@@ -1,0 +1,1 @@
+ALTER TABLE rounds ADD COLUMN rules TEXT NOT NULL DEFAULT 'mvp';

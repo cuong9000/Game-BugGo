@@ -1,0 +1,26 @@
+.hero-motion-stage {
+  position: relative;
+  /* Outline of the fly in BugGO's 1140 × 760 transparent character artwork. */
+  --fly-start: 51.97% 9.64%;
+  --fly-outline: var(--fly-start), 54.51% 6.24%, 67.19% 0%, 69.42% .1%,
+    77.89% 18.53%, 77.5% 23.51%, 64.95% 34.21%, 58.25% 32.5%, 51.58% 14.64%,
+    var(--fly-start);
+}
+
+.hero-motion-stage > picture {
+  display: block;
+}
+
+.hero-motion-split > picture > img {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--fly-outline), 0 0);
+}
+
+.hero-motion-fly {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-motion-fly img {
+  clip-path: polygon(var(--fly-outline));
+}

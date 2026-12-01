@@ -1,0 +1,260 @@
+body:has(.home-page) {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+body:has(.home-page) .site-header nav a,
+body:has(.home-page) .header-actions .button,
+body:has(.home-page) .footer-row {
+  font-size: 16px;
+}
+
+.home-page {
+  --world-leaf: #37651f;
+  --world-copy: #304c35;
+  --world-hero-base: #edf6e7;
+  --world-card: #fffefa;
+  --world-card-base: #e9dcbf;
+  --world-card-shadow: #55381d1a;
+  --world-button-base: #b77a17;
+  --world-gap: 24px;
+}
+
+.world-hero {
+  --world-copy-light: linear-gradient(90deg, #f5fbefc9, #f5fbef4d 40%, transparent 68%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(0deg, var(--paper), #ffffffc9 30%, transparent) center bottom / 100% 150px no-repeat,
+    var(--world-copy-light),
+    var(--world-hero-base) url("/assets/buggo-hero-depth.webp") center center / cover no-repeat;
+}
+
+.world-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: var(--world-gap);
+  min-height: clamp(512px, 44vw, 640px);
+  padding-block: 24px 40px;
+}
+
+.world-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 530px;
+}
+
+.world-copy h1 {
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+}
+
+.world-copy h1 em {
+  display: block;
+  color: var(--world-leaf);
+  font-style: normal;
+}
+
+.world-copy > p {
+  margin-top: 24px;
+  max-width: 37ch;
+  color: var(--world-copy);
+  font-size: 20px;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.world-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.world-actions .button {
+  min-height: 52px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.world-actions .button-primary {
+  box-shadow: 0 4px 0 var(--world-button-base);
+}
+
+.world-actions .button-primary:active {
+  box-shadow: 0 1px 0 var(--world-button-base);
+  transform: translateY(3px);
+}
+
+.world-actions .button-ghost {
+  background: #fffefa;
+  border-color: #829675;
+}
+
+.world-rules {
+  margin-top: 12px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.world-art {
+  display: block;
+  min-width: 0;
+}
+
+.world-art img {
+  width: 100%;
+  height: auto;
+  max-height: 606px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 18px #29452129);
+}
+
+.world-rooms {
+  padding-block: 24px 72px;
+}
+
+.world-rooms-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.world-rooms-heading h2 {
+  width: fit-content;
+  margin-inline: auto;
+  font-size: 40px;
+  font-weight: 700;
+  scroll-margin-top: 24px;
+}
+
+.world-rooms-heading p {
+  margin-top: 8px;
+  font-size: 18px;
+  color: var(--world-copy);
+}
+
+.world-rooms .room-grid {
+  gap: var(--world-gap);
+}
+
+.world-rooms .room-card {
+  border: 0;
+  background: var(--world-card);
+  box-shadow: 0 5px 0 var(--world-card-base), 0 12px 24px var(--world-card-shadow);
+}
+
+.world-rooms .room-card.lime {
+  --world-card-base: #b4cc83;
+}
+
+.world-rooms .room-art {
+  aspect-ratio: 1;
+}
+
+.world-rooms .room-art img {
+  object-position: center;
+}
+
+.world-rooms .room-status {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.world-rooms .room-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.world-rooms .room-copy {
+  min-height: 82px;
+}
+
+.world-rooms .room-copy strong {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .world-rooms .room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 0 var(--world-card-base), 0 18px 30px var(--world-card-shadow);
+  }
+}
+
+.world-rooms .room-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--world-card-base);
+}
+
+@media (max-width: 1100px) {
+  .world-copy h1 { font-size: 48px; }
+}
+
+@media (max-width: 900px) {
+  .world-hero-layout { min-height: 440px; }
+  .world-copy h1 { font-size: 40px; }
+  .world-copy > p { font-size: 16px; }
+  .world-rooms .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .world-rooms-heading h2 { font-size: 36px; }
+}
+
+@media (max-width: 760px) {
+  body:has(.home-page) .site-header nav a,
+  body:has(.home-page) .header-actions .button,
+  body:has(.home-page) .footer-row,
+  body:has(.home-page) .footer-row p {
+    font-size: 14px;
+  }
+
+  .world-hero {
+    --world-copy-light: linear-gradient(180deg, #f5fbefe8, #f5fbef66 46%, transparent 80%);
+    background-position: center bottom, center, 74% center;
+  }
+
+  .world-hero-layout {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 4px;
+    padding-block: 32px 16px;
+  }
+
+  .world-copy {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .world-copy h1 { font-size: 36px; }
+  .world-copy > p { margin: 16px auto 0; }
+  .world-actions { justify-content: center; gap: 8px; margin-top: 20px; }
+  .world-actions .button { min-height: 48px; padding-inline: 12px; font-size: 14px; }
+  .world-rules { margin-top: 8px; font-size: 14px; }
+  .world-art { width: min(100%, 480px); justify-self: center; }
+  .world-rooms { padding-block: 24px 52px; }
+  .world-rooms-heading { margin-bottom: 20px; }
+  .world-rooms-heading h2 { font-size: 24px; }
+  .world-rooms-heading p { font-size: 16px; }
+  .world-rooms .room-grid { gap: 14px; }
+  .world-rooms .room-copy strong { font-size: 16px; }
+}
+
+@media (max-width: 360px) {
+  .world-copy h1 { font-size: 32px; }
+  .world-rooms .room-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .world-rooms .room-card,
+  .world-rooms .room-art img { transition: none; }
+  .world-rooms .room-card:hover,
+  .world-rooms .room-card:active,
+  .world-rooms .room-card:hover img { transform: none; }
+}

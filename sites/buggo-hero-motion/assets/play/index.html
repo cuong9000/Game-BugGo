@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tắc kè săn mồi</title>
+  <link rel="stylesheet" href="../../style.css">
+  <script src="./game-original.js" defer></script>
+</head>
+<body class="classic-body motion-preview-game">
+  <main class="playfield classic-field" aria-label="Tắc kè săn mồi">
+    <canvas width="375" height="812" aria-label="Phòng tắm và vùng bắt ruồi"></canvas>
+    <div class="hud" hidden>
+      <div class="hud-item"><span>Điểm</span><strong class="score" aria-label="Điểm">0</strong></div>
+      <div class="hud-item hud-time"><span>Thời gian</span><output class="timer" aria-label="Thời gian còn lại">45s</output></div>
+      <div class="hud-controls">
+        <button id="sound" class="icon-button" type="button" aria-label="Tắt âm thanh" aria-pressed="false">♪</button>
+        <button id="pause" class="icon-button" type="button" aria-label="Tạm dừng">Ⅱ</button>
+      </div>
+    </div>
+    <section class="game-layer" id="menu" aria-labelledby="game-title">
+      <div class="game-panel">
+        <h1 id="game-title">Tắc kè săn mồi</h1>
+        <p>Chạm hoặc bấm vào ruồi đang bay để bắt!</p>
+        <button id="start" class="button button-primary" type="button">Chơi ngay</button>
+        <a class="button button-quiet" href="../../index.html">Về hero</a>
+      </div>
+    </section>
+    <section class="game-layer" id="paused" aria-labelledby="paused-title" hidden>
+      <div class="game-panel">
+        <h2 id="paused-title">Tạm dừng</h2>
+        <button id="resume" class="button button-primary" type="button">Chơi tiếp</button>
+      </div>
+    </section>
+    <section class="game-layer" id="result" aria-labelledby="result-title" hidden>
+      <div class="game-panel">
+        <h2 id="result-title">Hết giờ!</h2>
+        <strong class="result-score"><span id="final-score">0</span><small>điểm</small></strong>
+        <p class="classic-best">Kỷ lục trên máy <strong id="best-score">0</strong></p>
+        <button id="restart" class="button button-primary" type="button">Chơi lại</button>
+        <a class="button button-quiet" href="../../index.html">Về hero</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
