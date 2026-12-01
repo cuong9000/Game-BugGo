@@ -3,50 +3,26 @@
 
   const rest = "translate(0, 0) scale(1)";
   const settle = "cubic-bezier(.22, 1, .36, 1)";
-  const arc = "ease-in-out";
 
   function mount(hero) {
     const stage = hero?.querySelector(".hero-motion-stage");
     const image = stage?.querySelector("picture > img");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!image?.animate || reduced.matches) return () => {};
+    if (!image || !stage.animate || reduced.matches) return () => {};
 
     const listeners = new AbortController();
     const { signal } = listeners;
-    const canSplit = CSS.supports("clip-path", "polygon(evenodd, 0 0, 100% 0, 0 100%)");
     let state = "waiting";
     let visible = !("IntersectionObserver" in window);
     let observer;
-    let fly;
-    const animations = [];
+    let animation;
 
     function stop() {
       if (state === "done") return;
       state = "done";
       listeners.abort();
       observer?.disconnect();
-      for (const animation of animations) animation.cancel();
-      stage.classList.remove("hero-motion-running", "hero-motion-split");
-      fly?.remove();
-    }
-
-    async function prepareFly() {
-      if (!canSplit) return null;
-      const copy = new Image();
-      copy.alt = "";
-      copy.width = image.naturalWidth;
-      copy.height = image.naturalHeight;
-      copy.src = image.currentSrc || image.src;
-      try {
-        await copy.decode();
-      } catch {
-        return null;
-      }
-      const layer = document.createElement("div");
-      layer.className = "hero-motion-fly";
-      layer.setAttribute("aria-hidden", "true");
-      layer.append(copy);
-      return layer;
+      animation?.cancel();
     }
 
     async function start() {
@@ -59,8 +35,6 @@
         return;
       }
       if (signal.aborted) return;
-      const layer = await prepareFly();
-      if (signal.aborted) return;
       if (!visible || document.hidden) {
         state = "waiting";
         return;
@@ -68,29 +42,11 @@
 
       const compact = window.matchMedia("(max-width: 760px)").matches;
       state = "running";
-      stage.classList.add("hero-motion-running");
-      if (layer) {
-        fly = layer;
-        stage.append(fly);
-        stage.classList.add("hero-motion-split");
-      }
-
-      animations.push(stage.animate([
+      animation = stage.animate([
         { transform: compact ? "translate(0, 7px) scale(.99)" : "translate(18px, 10px) scale(.985)", opacity: .72 },
         { transform: rest, opacity: 1 }
-      ], { duration: 620, easing: settle }));
-
-      if (fly) {
-        const up = compact ? "translate(-6px, -7px) rotate(-1.5deg)" : "translate(-13px, -14px) rotate(-2deg)";
-        const over = compact ? "translate(4px, -3px)" : "translate(8px, -5px)";
-        animations.push(fly.animate([
-          { transform: "none", offset: 0, easing: arc },
-          { transform: up, offset: .38, easing: arc },
-          { transform: over, offset: .73, easing: arc },
-          { transform: "none", offset: 1 }
-        ], { delay: 140, duration: 800 }));
-      }
-      Promise.all(animations.map(animation => animation.finished)).then(stop, stop);
+      ], { duration: 620, easing: settle });
+      animation.finished.then(stop, stop);
     }
 
     if ("IntersectionObserver" in window) {
