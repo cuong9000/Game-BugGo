@@ -81,7 +81,7 @@ export function card(game, roomArt) {
 
 export const avatars = { leaf: "Lá", sun: "Nắng", berry: "Quả mọng", lake: "Hồ xanh" };
 
-export function avatar(name, tone = "leaf") {
+export function avatar(name, tone = "leaf", picture) {
   const letters = Array.from(name.trim()).slice(0, 1).join("").toLocaleUpperCase("vi");
-  return `<span class="avatar ${Object.hasOwn(avatars, tone) ? tone : "leaf"}" aria-hidden="true">${safe(letters)}</span>`;
+  return `<span class="avatar ${Object.hasOwn(avatars, tone) ? tone : "leaf"}" aria-hidden="true">${safe(letters)}${picture ? `<img src="${safe(picture)}" alt="" referrerpolicy="no-referrer" loading="lazy" data-google-avatar>` : ""}</span>`;
 }

@@ -119,7 +119,7 @@ test("a deterministic full hunt reaches all levels, awards the boss once and rep
   assert.equal(round.remaining, 0);
   assert.equal(round.aim(0, 0), null);
   const trace = { ticks: round.tick, shots };
-  const result = { score: round.score, caught: round.caught, seconds: round.elapsed };
+  const result = { score: round.score, caught: round.caught, seconds: round.elapsed, level: 10 };
   assert.deepEqual(replayProgression(trace, seed, legacy), result);
   assert.equal(replayProgression({ ...trace, ticks: trace.ticks + 1 }, seed, legacy), null);
   assert.equal(replayProgression({ ...trace, shots: [shots[0], shots[0]] }, seed, legacy), null);

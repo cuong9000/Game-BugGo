@@ -20,5 +20,5 @@ export function replayProgression(trace, seed, options) {
   }
   round.step(trace.ticks - round.tick);
   if (round.state !== GAME_OVER || round.tick !== trace.ticks) return null;
-  return { score: round.score, caught: round.caught, seconds: round.elapsed };
+  return { score: round.score, caught: round.caught, seconds: round.elapsed, level: round.level };
 }

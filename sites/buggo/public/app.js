@@ -1,4 +1,4 @@
-import { action, activeGame, activePath, avatar, avatars, bestScore, games, icon, safe, setting } from "./ui.js";
+import { action, activeGame, activePath, avatar, bestScore, games, icon, safe, setting } from "./ui.js";
 import { mountHub } from "./house/hub.js";
 import { houseState } from "./house/states.js";
 import { AUDIO_STATE, getSiteAudio, SOUND_KEY } from "./audio/audio-manager.js";
@@ -10,10 +10,11 @@ const dialog = document.querySelector("#dialog");
 const soundButton = document.querySelector("#sound");
 const accountLink = document.querySelector("#account-link");
 let user = null;
+let googleEnabled = null;
+let googleFailed = new URLSearchParams(location.search).get("auth") === "google";
 let activeRoute = "";
 let cleanupHub;
 let period = "week";
-let registering = false;
 let muted = setting(SOUND_KEY) === "true";
 const siteAudio = getSiteAudio();
 siteAudio.preload();
@@ -44,7 +45,7 @@ async function api(path, method = "GET", payload) {
 }
 
 function updateAccount() {
-  accountLink.textContent = user ? "Hồ sơ" : "Đăng nhập";
+  accountLink.title = user?.name ?? "Tài khoản";
 }
 
 function setPending(value) {
@@ -58,11 +59,19 @@ function setPending(value) {
 }
 
 async function savePending() {
-  if (!pending || !user) return null;
+  if (!pending || pending.ownerId !== user?.id) return null;
   const submitting = pending;
-  const result = await api("scores", "POST", submitting);
-  if (pending === submitting) setPending(null);
-  return result;
+  try {
+    const { id, trace } = submitting;
+    const result = await api("scores", "POST", { id, trace });
+    if (pending === submitting) setPending(null);
+    const ranking = visiblePage("leaderboard");
+    if (ranking) void updateRanking(ranking);
+    return result;
+  } catch (error) {
+    if ([401, 403, 422].includes(error.status) && pending === submitting) setPending(null);
+    throw error;
+  }
 }
 
 function soundControl(button) {
@@ -166,13 +175,13 @@ const gameOptions = {
     refreshSound();
   },
   reportRound: async round => {
-    if (!round) return { label: "Lượt ngoại tuyến · Điểm được lưu trên thiết bị." };
-    setPending(round);
-    if (!user) return { label: "Đăng nhập để lưu lượt săn vào bảng xếp hạng.", guest: true };
+    await initialAccount;
+    if (!round || !user) return { label: "Điểm lượt này được lưu trên thiết bị." };
+    setPending({ ...round, ownerId: user.id });
     try {
       return { label: "Đã lưu điểm vào tài khoản.", result: await savePending() };
     } catch (error) {
-      return { label: error.message, retry: true };
+      return { label: error.message, retry: Boolean(pending) };
     }
   }
 };
@@ -242,7 +251,7 @@ const periods = { week: "Tuần này", month: "Tháng này", all: "Tất cả" }
 function rankingRow(entry) {
   return `<li class="ranking-row">
     <span class="rank-number ${entry.rank <= 3 ? "podium-" + entry.rank : ""}">${entry.rank}</span>
-    ${avatar(entry.name, entry.avatar)}
+    ${avatar(entry.name, entry.avatar, entry.avatarUrl)}
     <strong>${safe(entry.name)}${entry.id === user?.id ? ' <small class="tag">Bạn</small>' : ""}</strong>
     <b>${entry.score} <small>điểm</small></b></li>`;
 }
@@ -253,7 +262,7 @@ async function updateRanking(root = main) {
   root.querySelectorAll("[data-period]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.period === selected)));
   target.innerHTML = '<p class="status" role="status">Đang tải bảng xếp hạng…</p>';
   try {
-    const { entries, me } = await api("leaderboard?period=" + selected + "&rules=" + PROGRESSION_RULES);
+    const { entries, me } = await api("leaderboard?period=" + selected + "&game=" + activeGame.id + "&rules=" + PROGRESSION_RULES);
     if (!target.isConnected || selected !== period) return;
     target.innerHTML = entries.length ? `<ol class="ranking-list">${entries.map(rankingRow).join("")}</ol>
       ${me && me.rank > 25 ? `<h2 class="your-rank">Vị trí của bạn</h2><ol class="ranking-list">${rankingRow(me)}</ol>` : ""}` :
@@ -274,21 +283,35 @@ function leaderboard(root = main) {
   updateRanking(root);
 }
 
-function auth(root = main) {
-  const label = registering ? "Tạo tài khoản" : "Đăng nhập";
+function auth(root) {
+  const content = `
+    <span class="auth-option-mark google-mark" aria-hidden="true">G</span>
+    <span class="auth-option-copy">
+      <strong>Đăng nhập với Google</strong>
+      <span>Lưu điểm vào tài khoản BugGO.</span>
+    </span>
+    <span class="auth-option-arrow" aria-hidden="true">${icon("arrow", 18)}</span>`;
+  const notification = googleFailed ? "Đăng nhập Google chưa hoàn tất. Hãy thử lại." :
+    googleEnabled === null ? "Đang kiểm tra kết nối…" :
+    googleEnabled === false ? "Đăng nhập Google chưa được cấu hình." : "";
   root.innerHTML = `<section class="wrap narrow page">
-    ${pageIntro("user", label, "Lưu điểm và xem lại những lượt săn của bạn.", root !== main)}
+    ${pageIntro("user", "Tài khoản", "Chơi ngay với tư cách khách hoặc dùng Google để lưu thành tích.", true)}
     <div class="sheet form-sheet">
-      ${pending ? '<p class="notice">Bạn có một lượt săn đang chờ lưu điểm.</p>' : ""}
-      <form data-auth>
-        ${registering ? '<label>Tên hiển thị<input name="name" autocomplete="nickname" minlength="2" maxlength="28" required></label>' : ""}
-        <label>Tên đăng nhập<input name="handle" autocomplete="username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" autocapitalize="none" required></label>
-        <label>Mật khẩu<input name="password" type="password" autocomplete="${registering ? "new-password" : "current-password"}" minlength="8" maxlength="128" required></label>
-        <p class="form-status" role="status"></p>
-        <button class="button button-primary" type="submit">${label} ${icon("arrow", 17)}</button>
-      </form>
-      <button type="button" class="button button-quiet auth-switch" data-auth-switch>${registering ? "Đăng nhập với tài khoản đã có" : "Tạo tài khoản mới"}</button>
-      <a class="text-link" href="#${activePath}">Chơi với tư cách khách</a>
+      <p class="form-status" role="status"${notification ? "" : " hidden"}>${notification}</p>
+      <div class="auth-options">
+        ${googleEnabled
+          ? `<a class="auth-option auth-option-google" href="/api/auth/google" aria-describedby="ranking-privacy">${content}</a>`
+          : `<button class="auth-option auth-option-google" type="button" disabled>${content}</button>`}
+        <p class="ranking-privacy" id="ranking-privacy">Tên và ảnh đại diện Google sẽ hiển thị công khai trên bảng xếp hạng khi bạn có điểm đã lưu.</p>
+        <a class="auth-option auth-option-guest" href="#${activePath}/play">
+          <span class="auth-option-mark guest-mark" aria-hidden="true">${icon("play", 20)}</span>
+          <span class="auth-option-copy">
+            <strong>Chơi với tư cách khách</strong>
+            <span>Điểm chỉ lưu trên thiết bị này.</span>
+          </span>
+          <span class="auth-option-arrow" aria-hidden="true">${icon("arrow", 18)}</span>
+        </a>
+      </div>
     </div></section>`;
 }
 
@@ -307,18 +330,13 @@ async function showHistory(root = main) {
   }
 }
 
-function profile(root = main) {
+function profile(root) {
   if (!user) return auth(root);
   root.innerHTML = `<section class="wrap narrow page">
     ${pageIntro("user", "Hồ sơ người chơi", "Thông tin và lịch sử săn ruồi của bạn.", root !== main)}
     <div class="sheet form-sheet profile">
-      <div class="profile-head">${avatar(user.name, user.avatar)}<div><h2>${safe(user.name)}</h2><p>@${safe(user.handle)}</p></div></div>
-      <form data-profile>
-        <label>Tên hiển thị<input name="name" autocomplete="nickname" minlength="2" maxlength="28" value="${safe(user.name)}" required></label>
-        <label>Ảnh đại diện<select name="avatar">${Object.entries(avatars).map(([key, label]) => `<option value="${key}" ${key === user.avatar ? "selected" : ""}>${label}</option>`).join("")}</select></label>
-        <p class="form-status" role="status"></p>
-        <button class="button button-primary" type="submit">Lưu hồ sơ</button>
-      </form>
+      <div class="profile-head">${avatar(user.name, user.avatar, user.avatarUrl)}<h2>${safe(user.name)}</h2></div>
+      <p class="ranking-privacy">Tên và ảnh đại diện Google hiển thị công khai khi bạn có điểm đã lưu.</p>
       <div class="actions">
         ${pending ? '<button type="button" class="button button-quiet" data-save-score>Lưu điểm lượt gần nhất</button>' : ""}
         <button type="button" class="button button-quiet" data-logout>Đăng xuất</button>
@@ -341,6 +359,12 @@ function navigate(path) {
 
 function render({ focus = true } = {}) {
   const requested = routePath();
+  if (requested === "/profile") {
+    history.replaceState(null, "", "/#/");
+    if (activeRoute !== "/") render({ focus: false });
+    openHubPanel("profile", () => navigate(activePath + "/play"));
+    return;
+  }
   const path = requested === "/games" ? "/" : requested;
   const parts = path.split("/");
   const game = parts[1] === "game" ? games.find(item => item.id === parts[2]) : null;
@@ -371,7 +395,6 @@ function render({ focus = true } = {}) {
   if (path === "/") home();
   else if (path === activePath) detail();
   else if (path === "/leaderboard") leaderboard();
-  else if (path === "/profile") profile();
   else if (playing) home(true);
   else {
     main.innerHTML = `<div class="wrap narrow page">${pageIntro("home", "Căn phòng này chưa có", "Chọn một trò chơi trong ngôi nhà BugGO.")}${action("Về ngôi nhà", "/", "primary", "home")}</div>`;
@@ -397,11 +420,6 @@ document.addEventListener("click", async event => {
     period = target.dataset.period || period;
     updateRanking(root);
   }
-  if (target.hasAttribute("data-auth-switch")) {
-    registering = !registering;
-    auth(root);
-    root.querySelector("input").focus();
-  }
   if (target.hasAttribute("data-logout") || target.hasAttribute("data-save-score")) {
     const message = root.querySelector("#profile-status");
     target.disabled = true;
@@ -409,7 +427,8 @@ document.addEventListener("click", async event => {
       if (target.hasAttribute("data-logout")) {
         await api("logout", "POST", {});
         user = null;
-        registering = false;
+        googleFailed = false;
+        setPending(null);
         updateAccount();
         if (visiblePage("profile") === root) profile(root);
       } else {
@@ -427,45 +446,14 @@ document.addEventListener("click", async event => {
   }
 });
 
-document.addEventListener("submit", async event => {
-  const form = event.target;
-  const root = eventRoot(form);
-  if (!root) return;
-  if (!form.matches("[data-auth], [data-profile]")) return;
+accountLink.addEventListener("click", event => {
   event.preventDefault();
-  const message = form.querySelector(".form-status");
-  const submit = form.querySelector("[type=submit]");
-  const editing = form.hasAttribute("data-profile");
-  submit.disabled = true;
-  message.textContent = editing ? "Đang lưu hồ sơ…" : "Đang kết nối…";
-  try {
-    const path = editing ? "profile" : registering ? "register" : "login";
-    const data = await api(path, editing ? "PATCH" : "POST", Object.fromEntries(new FormData(form)));
-    user = data.user;
-    updateAccount();
-    if (visiblePage("profile") === root) {
-      profile(root);
-      if (editing) root.querySelector("#profile-status").textContent = "Đã cập nhật hồ sơ.";
-    }
-    if (!editing && pending) {
-      let status;
-      try {
-        const saved = await savePending();
-        status = saved ? `Đã lưu ${saved.score} điểm · Hạng ${saved.rank}.` : "";
-      } catch (error) {
-        status = error.message;
-      }
-      if (visiblePage("profile") === root && user?.id === data.user.id) {
-        profile(root);
-        root.querySelector("#profile-status").textContent = status;
-      }
-    }
-  } catch (error) {
-    if (message.isConnected) message.textContent = error.message;
-  } finally {
-    submit.disabled = false;
-  }
+  openHubPanel("profile", () => navigate(activePath + "/play"));
 });
+
+document.addEventListener("error", event => {
+  if (event.target.matches?.("img[data-google-avatar]")) event.target.remove();
+}, true);
 
 window.addEventListener("hashchange", () => {
   if (location.hash === "#main") {
@@ -475,12 +463,19 @@ window.addEventListener("hashchange", () => {
 });
 
 render({ focus: false });
-api("me").then(data => {
-  if (user) return;
+const initialAccount = api("me").then(async data => {
   user = data.user;
+  googleEnabled = data.googleEnabled === true;
+  if (pending?.ownerId !== user?.id) setPending(null);
   updateAccount();
-  const account = visiblePage("profile");
-  if (user && account && !account.querySelector("form:focus-within")) profile(account);
   const ranking = visiblePage("leaderboard");
-  if (user && ranking) updateRanking(ranking);
-}).catch(() => {});
+  if (user && ranking) void updateRanking(ranking);
+  if (user && pending?.ownerId === user.id) {
+    try { await savePending(); } catch { /* Keep the account retry action on a temporary failure. */ }
+  }
+}).catch(() => {
+  googleEnabled = false;
+}).finally(() => {
+  const account = visiblePage("profile");
+  if (account) profile(account);
+});

@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import test from "node:test";
 import { BONUS_EXPLOSION, BONUS_FREEZE, BONUS_RAIN, LEVEL_TRANSITION } from "../public/gameplay/insect-rain.js";
 import { LEVELS } from "../public/gameplay/levels.js";
@@ -137,7 +137,7 @@ test("two timed rains suspend countdown, split score, advance after fade and rep
   assert.equal(round.level, 10);
   assert.equal(round.state,GAME_OVER);
   assert.deepEqual(replayProgression({ticks:round.tick,shots},seed), {
-    score:round.totalScore,caught:round.caught,seconds:round.elapsed
+    score:round.totalScore,caught:round.caught,seconds:round.elapsed,level:round.level
   });
   const fresh = createProgression(seed);
   assert.equal(fresh.insectRain,null);

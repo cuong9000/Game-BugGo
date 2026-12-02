@@ -6,11 +6,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
     "test": "node --test --test-isolation=none",
     "build:house": "node scripts/build-house-model.mjs && esbuild scripts/house-vendor.mjs --bundle --format=esm --minify --legal-comments=eof --outfile=public/house/vendor.js"
   },
+  "dependencies": {
+    "postgres": "^4.2.0"
+  },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "esbuild": "0.25.12",
     "gsap": "3.13.0",
     "three": "0.180.0"
