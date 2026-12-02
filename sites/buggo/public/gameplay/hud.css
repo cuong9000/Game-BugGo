@@ -1,0 +1,166 @@
+.progression-hud {
+  min-height: var(--hud-size, 36px);
+  display: grid;
+  place-items: center;
+  padding: 4px 10px;
+  border: 1px solid #a28656;
+  border-radius: 15px;
+  background: #fff9ecf5;
+  box-shadow: 0 3px #634d295b;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: .85rem;
+  font-weight: 950;
+}
+.progression-combo { color: #695b41; }
+
+.insect-rain-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.insect-rain-notice {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--hud-top, 0px) + var(--hud-size, 62px) + 21px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px clamp(13px, 3vw, 24px);
+  border: 1px solid #a37527;
+  border-radius: 999px;
+  color: #57310c;
+  background: #ffe188;
+  box-shadow: 0 3px 0 #50321c54;
+  font-size: clamp(.96rem, 3.2vw, 1.36rem);
+  font-weight: 1000;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.insect-rain-notice [data-rain-seconds] {
+  min-width: 2.5ch;
+  padding-left: 8px;
+  border-left: 1px solid #bf8d3d;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+@property --level-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a8d5ba;
+}
+.evolution-badge {
+  --level-accent: #a8d5ba;
+  --edge: color-mix(in srgb, var(--level-accent), white 43%);
+  --depth: color-mix(in srgb, var(--level-accent), #131f22 53%);
+  position: absolute;
+  z-index: 2;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  place-items: center;
+  min-width: clamp(62px, 9vw, 102px);
+  height: clamp(29px, 4.7dvh, 44px);
+  transform: translateX(-50%);
+  padding: 0 12px;
+  border: 2px solid var(--edge);
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--level-accent), white 24%) 0%,
+    var(--level-accent) 10%, color-mix(in srgb, var(--level-accent), #11190f 27%) 33%, var(--depth) 91%);
+  box-shadow: inset 0 1px 2px #fff9, inset 0 -2px 4px #14221951,
+    0 0 10px color-mix(in srgb, var(--level-accent), transparent 30%), 0 4px 10px #49352658;
+  color: #fffefa;
+  pointer-events: none;
+  transition: --level-accent .32s ease-out;
+}
+@media (prefers-reduced-motion: reduce) { .evolution-badge { transition: none; } }
+.evolution-badge strong {
+  font-size: clamp(.97rem, 2.65dvh, 1.44rem);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: -.035em;
+  text-shadow: 0 1px 2px #162213a8, 0 2px 1px #162213a8;
+}
+.evolution-badge[data-royal] {
+  --edge: #fff1a6;
+  --depth: #a04e06;
+  min-width: clamp(75px, 10.2vw, 117px);
+  box-shadow: inset 0 1px 3px #fffcd6, inset 0 -2px 4px #914729b3, 0 0 15px #ffc841c4, 0 4px 10px #49352658;
+}
+.evolution-badge-crown, .evolution-badge-laurel { position: absolute; display: none; }
+.evolution-badge[data-royal] :is(.evolution-badge-crown, .evolution-badge-laurel) { display: block; }
+.evolution-badge-crown {
+  top: -11px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 13px;
+  background: linear-gradient(#fff6bd, #ffd654 46%, #e98a12 63%, #ffd05b 87%);
+  clip-path: polygon(0 12%, 30% 44%, 50% 0, 70% 44%, 100% 12%, 87% 90%, 13% 90%);
+}
+.evolution-badge-crown::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 11px;
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  background: #bd4bc5;
+}
+.evolution-badge-laurel {
+  bottom: 1px;
+  left: -15px;
+  width: 17px;
+  height: 26px;
+}
+.evolution-badge-laurel:last-child { left: auto; right: -15px; transform: scaleX(-1); }
+.evolution-badge-laurel i {
+  position: absolute;
+  width: 10px;
+  height: 5px;
+  border-radius: 95% 4% 95% 4%;
+  background: linear-gradient(150deg, #fff2aa, #f2ab22 65%, #a65e0f);
+}
+.evolution-badge-laurel i:nth-child(1) { left: 3px; top: 3px; transform: rotate(-55deg); }
+.evolution-badge-laurel i:nth-child(2) { left: 0; top: 9px; transform: rotate(44deg); }
+.evolution-badge-laurel i:nth-child(3) { left: 2px; top: 15px; transform: rotate(30deg); }
+.evolution-badge-laurel i:nth-child(4) { left: 6px; top: 21px; transform: rotate(21deg); }
+.classic-field .evolution-badge {
+  bottom: max(6px, 1.1%);
+  min-width: 57px;
+  height: clamp(24px, 4.5dvh, 35px);
+}
+.classic-field @media (prefers-reduced-motion: reduce) { .evolution-badge { transition: none; } }
+.evolution-badge strong { font-size: clamp(.87rem, 2.5dvh, 1.14rem); }
+.progression-hud.has-combo .progression-combo { color: #835210; }
+.classic-field > .progression-hud {
+  position: absolute;
+  z-index: 3;
+  top: min(64px, 12%);
+  left: 50%;
+  min-height: 27px;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 9px;
+  font-size: .76rem;
+}
+.compact-game-hud .classic-field > .progression-hud { display: none; }
+.compact-game-hud .classic-field > .hud { padding-top: 5px; }
+#menu.classic-intro { background: transparent; backdrop-filter: none; overflow: hidden; pointer-events: none; }
+#menu.classic-intro .game-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(calc(100% - clamp(22px, 17%, 68px)), 305px);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+#menu.classic-intro .game-panel[data-swallowing] { pointer-events: none; will-change: transform, opacity; }

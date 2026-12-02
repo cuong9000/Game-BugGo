@@ -1,7 +1,12 @@
 import { activePath, icon } from "./ui.js";
+import { PROGRESSION_RULES } from "./gameplay/levels.js";
+import { bindPauseDialog, pauseDialogMarkup } from "./house/pause-dialog.js";
 
 export function mountGame(main, options) {
-  main.innerHTML = `<section class="wrap game-layout" aria-labelledby="play-title">
+  const playfield = `<iframe class="playfield arcade-frame" title="Màn chơi Tắc kè săn mồi" src="/classic.html?progression=1${options.inHub ? "&hub=1" : ""}" allow="autoplay"></iframe>`;
+  main.innerHTML = options.inHub
+    ? `<div class="hub-embedded-game">${playfield}</div>`
+    : `<section class="wrap game-layout" aria-labelledby="play-title">
     <aside class="game-aside">
       <a class="back-link" href="#${activePath}">${icon("back", 18)} Giới thiệu game</a>
       <p class="eyebrow">${icon("bath", 19)} PHÒNG TẮM</p>
@@ -16,62 +21,106 @@ export function mountGame(main, options) {
     </aside>
     <div class="arcade">
       <div class="arcade-top"><a class="back-link" href="#${activePath}">${icon("back", 18)} Giới thiệu game</a><strong>Tắc kè săn mồi</strong></div>
-      <iframe class="playfield arcade-frame" title="Màn chơi Tắc kè săn mồi" src="/classic.html" allow="autoplay"></iframe>
+      ${playfield}
     </div>
   </section>`;
+  main.insertAdjacentHTML("beforeend", pauseDialogMarkup());
   const game = main.querySelector(".arcade-frame");
+  const connection = connectClassic(game, {
+    ...options,
+    rules: PROGRESSION_RULES,
+    onGamePhase(phase) {
+      showPause(phase === "paused");
+      options.onGamePhase?.(phase);
+    }
+  });
+  const showPause = bindPauseDialog(main.querySelector("[data-pause-dialog]"), connection, connection.signal);
+  const compactHud = matchMedia("(max-width: 600px), (max-height: 500px) and (orientation: landscape)");
+  const syncHudLayout = () => game.contentDocument?.body?.classList.toggle("compact-game-hud", compactHud.matches);
+  game.addEventListener("load", syncHudLayout, { signal: connection.signal });
+  compactHud.addEventListener("change", syncHudLayout, { signal: connection.signal });
+  main.querySelector("[data-game-rules]")?.addEventListener("click", () => {
+    connection.pause();
+    options.openRules();
+  }, { signal: connection.signal });
+  const destroy = () => {
+    showPause(false);
+    connection.destroy();
+    game.remove();
+  };
+  destroy.pause = connection.pause;
+  return destroy;
+}
+
+export function connectClassic(game, options) {
   const abort = new AbortController();
   const { signal } = abort;
-  const prepareRound = () => options.api("rounds", "POST", {}).catch(() => null);
+  const progressive = options.rules === PROGRESSION_RULES;
+  const prepareRound = payload => options.api("rounds", "POST", payload).catch(() => null);
   const send = message => game.contentWindow?.postMessage(message, location.origin);
-  let nextRound = prepareRound();
+  const notify = outcome => options.onOutcome ? options.onOutcome(outcome) : send({ type: "savescore", ...outcome });
+  let nextRound = progressive ? null : prepareRound({});
   let round;
-  let finished;
-  let generation = 0;
+  let completed;
+  let reports = Promise.resolve();
 
-  async function report() {
-    const version = generation;
-    try {
-      const session = await round;
-      if (signal.aborted || version !== generation) return;
-      const outcome = await options.reportRound(session && finished ? { id: session.id, trace: finished } : null);
-      if (!signal.aborted && version === generation) send({ type: "savescore", ...outcome });
-    } catch {
-      if (!signal.aborted && version === generation) send({ type: "savescore", label: "Chưa lưu được lượt săn.", retry: true });
-    }
+  function report(result) {
+    if (!result || result.reporting) return;
+    result.reporting = true;
+    // Keep the completed round eligible for saving even after leaving the
+    // arena or starting the next round. Only the latest result may update its UI.
+    reports = reports.then(async () => {
+      try {
+        const session = await result.round;
+        const outcome = await options.reportRound(session ? { id: session.id, trace: result.trace } : null);
+        if (!signal.aborted && result === completed) notify(outcome);
+      } catch {
+        if (!signal.aborted && result === completed) notify({ label: "Chưa lưu được lượt săn.", retry: true });
+      } finally {
+        result.reporting = false;
+      }
+    });
   }
 
   window.addEventListener("message", ({ data, origin, source }) => {
     if (origin !== location.origin || source !== game.contentWindow || !data) return;
     switch (data.type) {
+      case "panel":
+        if (data.name === "profile" || data.name === "leaderboard") options.onPanel?.(data.name);
+        break;
+      case "home":
+        options.onReturnHome?.();
+        break;
       case "ready":
         send({ type: "sound", muted: options.isMuted() });
         break;
       case "sound":
         options.syncSound();
         break;
+      case "game-phase":
+        options.onGamePhase?.(data.phase);
+        break;
       case "start":
-        generation++;
-        round = nextRound;
-        finished = null;
+        round = progressive ? prepareRound({ rules: PROGRESSION_RULES, seed: data.seed }) : nextRound;
+        completed = null;
         break;
       case "finish":
-        finished = data.trace;
-        nextRound = prepareRound();
-        report();
+        if (!round || completed || !data.trace) break;
+        completed = { round, trace: data.trace, reporting: false };
+        if (!progressive) nextRound = prepareRound({});
+        report(completed);
         break;
       case "retry":
-        if (finished) report();
+        report(completed);
         break;
     }
   }, { signal });
   window.addEventListener("buggo:sound", () => send({ type: "sound", muted: options.isMuted() }), { signal });
-  main.querySelector("[data-game-rules]").addEventListener("click", () => {
-    send({ type: "pause" });
-    options.openRules();
-  }, { signal });
-  return () => {
-    abort.abort();
-    game.remove();
+  return {
+    signal,
+    pause: () => send({ type: "pause" }),
+    resume: () => send({ type: "resume" }),
+    restart: () => send({ type: "restart" }),
+    destroy: () => abort.abort()
   };
 }

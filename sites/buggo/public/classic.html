@@ -6,8 +6,10 @@
   <title>Tắc kè săn mồi</title>
   <link rel="stylesheet" href="/assets/fonts/nunito.css">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/gameplay/hud.css">
+  <script src="/arena-shell.js" defer></script>
   <script src="/game-original.js" defer></script>
-  <script src="/classic-bridge.js" defer></script>
+  <script src="/classic-bridge.js" type="module"></script>
 </head>
 <body class="classic-body">
   <main class="playfield classic-field" aria-label="Tắc kè săn mồi">
@@ -24,7 +26,7 @@
       <div class="game-panel">
         <h1 id="game-title">Tắc kè săn mồi</h1>
         <p>Chạm hoặc bấm vào ruồi đang bay để bắt!</p>
-        <button id="start" class="button button-primary" type="button">Chơi ngay</button>
+        <button id="start" class="button button-primary" type="button" disabled>Chơi ngay</button>
       </div>
     </section>
     <section class="game-layer" id="paused" aria-labelledby="paused-title" hidden>

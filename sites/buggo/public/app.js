@@ -1,4 +1,7 @@
-import { action, activeGame, activePath, avatar, avatars, bestScore, card, games, icon, safe, setting } from "./ui.js";
+import { action, activeGame, activePath, avatar, avatars, bestScore, games, icon, safe, setting } from "./ui.js";
+import { mountHub } from "./house/hub.js";
+import { PROGRESSION_RULES } from "./gameplay/levels.js";
+import { BEE_PENALTY_SECONDS, BONUS_BEE_PENALTY } from "./gameplay/round-state.js";
 
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#dialog");
@@ -6,9 +9,7 @@ const soundButton = document.querySelector("#sound");
 const accountLink = document.querySelector("#account-link");
 let user = null;
 let activeRoute = "";
-let cleanupGame;
-let cleanupHeroMotion;
-let renderId = 0;
+let cleanupHub;
 let period = "week";
 let registering = false;
 let muted = setting("tac-ke-bat-ruoi.muted") === "true";
@@ -66,13 +67,19 @@ function soundControl(button) {
   button.title = muted ? "Bật âm thanh" : "Tắt âm thanh";
 }
 
-soundControl(soundButton);
-soundButton.addEventListener("click", () => {
-  muted = !muted;
-  setting("tac-ke-bat-ruoi.muted", muted);
+function refreshSound() {
   soundControl(soundButton);
   window.dispatchEvent(new Event("buggo:sound"));
-});
+}
+
+function toggleSound() {
+  muted = !muted;
+  setting("tac-ke-bat-ruoi.muted", muted);
+  refreshSound();
+}
+
+soundControl(soundButton);
+soundButton.addEventListener("click", toggleSound);
 
 function openDialog(content, focusSelector = "[data-close]") {
   if (dialog.open) dialog.close();
@@ -115,9 +122,11 @@ function openRules() {
 
 function rules() {
   return `<ol class="rules">
-    <li><span>${icon("target")}</span><div><strong>Nhắm vào ruồi</strong><p>Chạm hoặc bấm vào vùng săn để tắc kè phóng lưỡi. Canh trước hướng ruồi đang bay.</p></div></li>
-    <li><span>${icon("star")}</span><div><strong>Ruồi hiếm được 30 điểm</strong><p>Ruồi thường được 10 điểm. Từ 100 điểm, ruồi xuất hiện thường xuyên hơn và bay nhanh hơn.</p></div></li>
-    <li><span>${icon("clock")}</span><div><strong>Bắt đồng hồ để thêm 5 giây</strong><p>Mỗi lượt bắt đầu với 45 giây. Nhấn Esc trong màn chơi để tạm dừng hoặc chơi tiếp.</p></div></li>
+    <li><span>${icon("target")}</span><div><strong>Nhắm vào ruồi</strong><p>Chạm hoặc bấm vào vùng săn để phóng lưỡi. Bắt ruồi liên tiếp để tăng combo. Bắt nhầm ong khi săn thường sẽ mất ${BEE_PENALTY_SECONDS} giây.</p></div></li>
+    <li><span>${icon("star")}</span><div><strong>Tự động tăng cấp</strong><p>Bắt ruồi thường được 10 điểm, ruồi vàng được 30 điểm. Mỗi mốc điểm mở một cấp khó hơn và cộng thêm thời gian.</p></div></li>
+    <li><span>${icon("target")}</span><div><strong>Ruồi cầm khiên từ cấp 3</strong><p>Ruồi thường có khiên cần 2 lần trúng, ruồi vàng có khiên cần 3 lần. Điểm được cộng khi bắt thành công.</p></div></li>
+    <li><span>${icon("down")}</span><div><strong>Mưa côn trùng</strong><p>Khi hoàn thành cấp 5 hoặc 9, đồng hồ tạm dừng. Bắt ruồi trong 5 giây để cộng điểm Bonus vào tổng điểm. Bắt ong trừ tối đa ${BONUS_BEE_PENALTY} điểm Bonus của đợt. Mốc lên cấp tính theo điểm săn thường.</p></div></li>
+    <li><span>${icon("clock")}</span><div><strong>Bắt đồng hồ để thêm 5 giây</strong><p>Mỗi lượt bắt đầu với 45 giây và đồng hồ tối đa 60 giây. Nhấn Esc để tạm dừng hoặc chơi tiếp.</p></div></li>
   </ol>`;
 }
 
@@ -125,7 +134,7 @@ function gameHero() {
   return `<section class="hero hero--game" data-enter aria-labelledby="hero-title">
     <div class="hero-art"><img src="${activeGame.art}" width="1536" height="1024" alt="Tắc kè xanh phóng lưỡi bắt ruồi trong phòng tắm" fetchpriority="high"></div>
     <div class="hero-copy">
-      <p class="hero-tag"><span></span> PHÒNG TẮM <b>·</b> ARCADE</p>
+      <p class="hero-tag"><span></span> PHÒNG KHÁCH <b>·</b> ARCADE</p>
       <h1 id="hero-title">Tắc kè<br> <em>săn mồi</em></h1>
       <p class="hero-description">Ruồi bay khắp phòng tắm. Bắt ruồi ghi điểm và chạm vào đồng hồ để kéo dài lượt săn.</p>
       <div class="actions">${action("Vào màn chơi", activePath + "/play", "primary", "play")}
@@ -136,53 +145,72 @@ function gameHero() {
   </section>`;
 }
 
-function gameList() {
-  return `<section class="house" aria-labelledby="house-title">
-    <div class="section-heading">
-      <div><p class="eyebrow">${icon("home", 17)} BUGGO HOUSE</p>
-      <h1 id="house-title">Danh sách trò chơi</h1>
-      <p>Chọn một căn phòng để xem trò chơi bên trong.</p></div>
-      <span class="room-count">${icon("home", 16)} ${games.length} căn phòng</span>
-    </div>
-    <div class="room-grid">${games.map(game => card(game)).join("")}</div>
-  </section>`;
+const gameOptions = {
+  api,
+  openRules,
+  isMuted: () => muted,
+  syncSound: () => {
+    muted = setting("tac-ke-bat-ruoi.muted") === "true";
+    refreshSound();
+  },
+  reportRound: async round => {
+    if (!round) return { label: "Lượt ngoại tuyến · Điểm được lưu trên thiết bị." };
+    setPending(round);
+    if (!user) return { label: "Đăng nhập để lưu lượt săn vào bảng xếp hạng.", guest: true };
+    try {
+      return { label: "Đã lưu điểm vào tài khoản.", result: await savePending() };
+    } catch (error) {
+      return { label: error.message, retry: true };
+    }
+  }
+};
+
+function openHubPanel(name, play) {
+  openDialog(closeButton() + '<div data-hub-panel="' + name + '"></div>');
+  const panel = dialog.querySelector("[data-hub-panel]");
+  (name === "leaderboard" ? leaderboard : profile)(panel);
+  panel.addEventListener("click", event => {
+    const link = event.target.closest("a");
+    if (link?.getAttribute("href") !== "#" + activePath) return;
+    event.preventDefault();
+    dialog.close();
+    play();
+  });
 }
 
-function home() {
-  main.innerHTML = `<div class="home-page">
-    <section class="world-hero" data-hero-motion aria-labelledby="world-title">
-      <div class="wrap world-hero-layout">
-        <div class="world-copy">
-          <h1 id="world-title">Khám phá <em>ngôi nhà BugGO</em></h1>
-          <p>Mỗi căn phòng có một trò chơi. Ghé phòng tắm để thử tài săn ruồi cùng tắc kè!</p>
-          <div class="world-actions">
-            ${action("Chơi Tắc kè", activePath + "/play", "primary", "play")}
-            <button class="button button-ghost" data-explore type="button">${icon("down")} Xem các phòng</button>
-          </div>
-          <button class="world-rules text-link" data-rules type="button">${icon("target", 18)} Cách chơi</button>
-        </div>
-        <div class="world-art hero-motion-stage">
-          <picture>
-            <source srcset="/assets/buggo-hero-characters.webp" type="image/webp">
-            <img src="/assets/buggo-hero-characters.png" width="1140" height="760" alt="Sáu nhân vật 3D của BugGO gồm tắc kè, chuột, kiến, ruồi, nhện và gián" fetchpriority="high">
-          </picture>
-        </div>
-      </div>
-    </section>
-    <section class="wrap world-rooms" aria-labelledby="world-rooms-title">
-      <div class="world-rooms-heading">
-        <h2 id="world-rooms-title" tabindex="-1">Sáu căn phòng</h2>
-        <p>Chọn một căn phòng để xem trò chơi bên trong.</p>
-      </div>
-      <div class="room-grid">${games.map(game => card(game, `/assets/rooms/${game.id}.webp`)).join("")}</div>
-    </section>
-  </div>`;
-  cleanupHeroMotion = window.BugGOHeroMotion?.mount(main.querySelector("[data-hero-motion]"));
+function visiblePage(section) {
+  if (activeRoute === "/" + section) return main;
+  if (!dialog.open) return null;
+  return dialog.querySelector('[data-hub-panel="' + section + '"]');
+}
+
+function home(directPlay = false) {
+  document.body.classList.add("hub-route");
+  cleanupHub = mountHub(main, {
+    paintSound: soundControl,
+    toggleSound,
+    openPanel: openHubPanel,
+    directPlay,
+    onReturnHub: () => {
+      history.replaceState(null, "", "/#/");
+      activeRoute = "/";
+    },
+    startGame: async (container, view, onReturnHome, onPanel, signal, reduced, onGamePhase) => {
+      const options = { ...gameOptions, inHub: true, onReturnHome, onPanel, signal, reduced, onGamePhase };
+      if (view) {
+        const { mountArena } = await import("./house/arena.js");
+        if (container.isConnected && !signal.aborted) return mountArena(container, view, options);
+      } else {
+        const { mountGame } = await import("./game.js");
+        if (container.isConnected && !signal.aborted) return mountGame(container, options);
+      }
+    }
+  });
 }
 
 function detail() {
   main.innerHTML = `<div class="wrap detail-page">
-    <a class="back-link" href="#/games">${icon("back", 18)} Danh sách trò chơi</a>
+    <a class="back-link" href="#/">${icon("back", 18)} Về ngôi nhà</a>
     ${gameHero()}
     <section class="detail-bottom"><div><h2>Cách chơi</h2>${rules()}</div>
       <aside class="record-panel">${icon("trophy", 33)}<h2>Kỷ lục trên máy</h2>
@@ -191,8 +219,8 @@ function detail() {
     </section></div>`;
 }
 
-function pageIntro(glyph, title, copy) {
-  return `<div class="page-intro"><div class="dialog-symbol lime">${icon(glyph, 38)}</div><h1>${title}</h1><p>${copy}</p></div>`;
+function pageIntro(glyph, title, copy, panel = false) {
+  return `<div class="page-intro"><div class="dialog-symbol lime">${icon(glyph, 38)}</div><h1${panel ? ' id="dialog-title"' : ""}>${title}</h1><p>${copy}</p></div>`;
 }
 
 const periods = { week: "Tuần này", month: "Tháng này", all: "Tất cả" };
@@ -204,13 +232,13 @@ function rankingRow(entry) {
     <b>${entry.score} <small>điểm</small></b></li>`;
 }
 
-async function updateRanking() {
-  const target = main.querySelector("#ranking-content");
+async function updateRanking(root = main) {
+  const target = root.querySelector("#ranking-content");
   const selected = period;
-  main.querySelectorAll("[data-period]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.period === selected)));
+  root.querySelectorAll("[data-period]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.period === selected)));
   target.innerHTML = '<p class="status" role="status">Đang tải bảng xếp hạng…</p>';
   try {
-    const { entries, me } = await api("leaderboard?period=" + selected);
+    const { entries, me } = await api("leaderboard?period=" + selected + "&rules=" + PROGRESSION_RULES);
     if (!target.isConnected || selected !== period) return;
     target.innerHTML = entries.length ? `<ol class="ranking-list">${entries.map(rankingRow).join("")}</ol>
       ${me && me.rank > 25 ? `<h2 class="your-rank">Vị trí của bạn</h2><ol class="ranking-list">${rankingRow(me)}</ol>` : ""}` :
@@ -222,19 +250,19 @@ async function updateRanking() {
   }
 }
 
-function leaderboard() {
-  main.innerHTML = `<section class="wrap narrow page">
-    ${pageIntro("trophy", "Bảng xếp hạng", "Điểm cao của người chơi Tắc kè săn mồi.")}
+function leaderboard(root = main) {
+  root.innerHTML = `<section class="wrap narrow page">
+    ${pageIntro("trophy", "Bảng xếp hạng", "Điểm cao của người chơi Tắc kè săn mồi.", root !== main)}
     <div class="sheet"><div class="segmented" role="group" aria-label="Kỳ xếp hạng">
     ${Object.entries(periods).map(([key, label]) => `<button type="button" data-period="${key}">${label}</button>`).join("")}</div>
     <div id="ranking-content"></div></div></section>`;
-  updateRanking();
+  updateRanking(root);
 }
 
-function auth() {
+function auth(root = main) {
   const label = registering ? "Tạo tài khoản" : "Đăng nhập";
-  main.innerHTML = `<section class="wrap narrow page">
-    ${pageIntro("user", label, "Lưu điểm và xem lại những lượt săn của bạn.")}
+  root.innerHTML = `<section class="wrap narrow page">
+    ${pageIntro("user", label, "Lưu điểm và xem lại những lượt săn của bạn.", root !== main)}
     <div class="sheet form-sheet">
       ${pending ? '<p class="notice">Bạn có một lượt săn đang chờ lưu điểm.</p>' : ""}
       <form data-auth>
@@ -251,8 +279,8 @@ function auth() {
 
 const dateFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
 
-async function showHistory() {
-  const target = main.querySelector("#history");
+async function showHistory(root = main) {
+  const target = root.querySelector("#history");
   try {
     const { entries, best } = await api("history");
     if (!target.isConnected) return;
@@ -264,10 +292,10 @@ async function showHistory() {
   }
 }
 
-function profile() {
-  if (!user) return auth();
-  main.innerHTML = `<section class="wrap narrow page">
-    ${pageIntro("user", "Hồ sơ người chơi", "Thông tin và lịch sử săn ruồi của bạn.")}
+function profile(root = main) {
+  if (!user) return auth(root);
+  root.innerHTML = `<section class="wrap narrow page">
+    ${pageIntro("user", "Hồ sơ người chơi", "Thông tin và lịch sử săn ruồi của bạn.", root !== main)}
     <div class="sheet form-sheet profile">
       <div class="profile-head">${avatar(user.name, user.avatar)}<div><h2>${safe(user.name)}</h2><p>@${safe(user.handle)}</p></div></div>
       <form data-profile>
@@ -284,7 +312,7 @@ function profile() {
     </div>
     <section class="sheet history"><h2>Lịch sử chơi</h2><div id="history" role="status">Đang tải lịch sử…</div></section>
     </section>`;
-  showHistory();
+  showHistory(root);
 }
 
 function routePath() {
@@ -296,8 +324,9 @@ function navigate(path) {
   else if (activeRoute !== path) render();
 }
 
-async function render({ focus = true } = {}) {
-  const path = routePath();
+function render({ focus = true } = {}) {
+  const requested = routePath();
+  const path = requested === "/games" ? "/" : requested;
   const parts = path.split("/");
   const game = parts[1] === "game" ? games.find(item => item.id === parts[2]) : null;
   if (game?.status === "coming_soon") {
@@ -313,84 +342,52 @@ async function render({ focus = true } = {}) {
   }
   if (path === activeRoute && focus) return;
   if (dialog.open) dialog.close();
-  cleanupHeroMotion?.();
-  cleanupHeroMotion = null;
-  cleanupGame?.();
-  cleanupGame = null;
-  const id = ++renderId;
+  cleanupHub?.();
+  cleanupHub = null;
   activeRoute = path;
   const playing = path === activePath + "/play";
-  document.body.classList.toggle("game-route", playing);
+  document.body.classList.toggle("hub-route", path === "/" || playing);
   document.querySelectorAll("[data-nav]").forEach(link => {
-    const key = path.startsWith("/game/") ? "/games" : path;
+    const key = path.startsWith("/game/") ? "/" : path;
     if (link.dataset.nav === key) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
   if (path === "/") home();
-  else if (path === "/games") main.innerHTML = `<div class="wrap list-page">${gameList()}</div>`;
   else if (path === activePath) detail();
   else if (path === "/leaderboard") leaderboard();
   else if (path === "/profile") profile();
-  else if (playing) {
-    main.innerHTML = '<p class="wrap status" role="status">Đang tải màn chơi…</p>';
-    try {
-      const { mountGame } = await import("./game.js");
-      if (id !== renderId) return;
-      cleanupGame = mountGame(main, {
-        api, openRules, isMuted: () => muted,
-        syncSound: () => {
-          muted = setting("tac-ke-bat-ruoi.muted") === "true";
-          soundControl(soundButton);
-        },
-        reportRound: async round => {
-          if (!round) return { label: "Lượt ngoại tuyến · Điểm được lưu trên thiết bị." };
-          setPending(round);
-          if (!user) return { label: "Đăng nhập để lưu lượt săn vào bảng xếp hạng.", guest: true };
-          try {
-            return { label: "Đã lưu điểm vào tài khoản.", result: await savePending() };
-          } catch (error) {
-            return { label: error.message, retry: true };
-          }
-        }
-      });
-    } catch {
-      if (id === renderId) main.innerHTML = `<div class="wrap narrow page">${pageIntro("target", "Chưa mở được màn chơi", "Tải lại trang để thử lại.")}${action("Về giới thiệu", activePath, "quiet", "back")}</div>`;
-    }
-  } else {
+  else if (playing) home(true);
+  else {
     main.innerHTML = `<div class="wrap narrow page">${pageIntro("home", "Căn phòng này chưa có", "Chọn một trò chơi trong ngôi nhà BugGO.")}${action("Về ngôi nhà", "/", "primary", "home")}</div>`;
   }
-  if (focus && id === renderId) {
+  if (focus) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
   }
 }
 
-main.addEventListener("click", async event => {
+function eventRoot(target) {
+  return target.closest("[data-hub-panel]") ?? (main.contains(target) ? main : null);
+}
+
+document.addEventListener("click", async event => {
   if (event.defaultPrevented) return;
+  const root = eventRoot(event.target);
+  if (!root) return;
   const target = event.target.closest("button, a");
   if (!target) return;
-  const room = games.find(game => game.id === target.dataset.room);
-  if (room?.status === "coming_soon" && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
-    event.preventDefault();
-    comingSoon(room);
-  }
   if (target.hasAttribute("data-rules")) openRules();
-  if (target.hasAttribute("data-explore")) {
-    const heading = main.querySelector("#world-rooms-title");
-    heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  }
   if (target.dataset.period || target.hasAttribute("data-rank-retry")) {
     period = target.dataset.period || period;
-    updateRanking();
+    updateRanking(root);
   }
   if (target.hasAttribute("data-auth-switch")) {
     registering = !registering;
-    auth();
-    main.querySelector("input").focus();
+    auth(root);
+    root.querySelector("input").focus();
   }
   if (target.hasAttribute("data-logout") || target.hasAttribute("data-save-score")) {
-    const message = main.querySelector("#profile-status");
+    const message = root.querySelector("#profile-status");
     target.disabled = true;
     try {
       if (target.hasAttribute("data-logout")) {
@@ -398,12 +395,12 @@ main.addEventListener("click", async event => {
         user = null;
         registering = false;
         updateAccount();
-        if (activeRoute === "/profile") profile();
+        if (visiblePage("profile") === root) profile(root);
       } else {
         await savePending();
-        if (activeRoute === "/profile") {
-          profile();
-          main.querySelector("#profile-status").textContent = "Đã lưu điểm vào tài khoản.";
+        if (visiblePage("profile") === root) {
+          profile(root);
+          root.querySelector("#profile-status").textContent = "Đã lưu điểm vào tài khoản.";
         }
       }
     } catch (error) {
@@ -414,8 +411,10 @@ main.addEventListener("click", async event => {
   }
 });
 
-main.addEventListener("submit", async event => {
+document.addEventListener("submit", async event => {
   const form = event.target;
+  const root = eventRoot(form);
+  if (!root) return;
   if (!form.matches("[data-auth], [data-profile]")) return;
   event.preventDefault();
   const message = form.querySelector(".form-status");
@@ -428,9 +427,9 @@ main.addEventListener("submit", async event => {
     const data = await api(path, editing ? "PATCH" : "POST", Object.fromEntries(new FormData(form)));
     user = data.user;
     updateAccount();
-    if (activeRoute === "/profile") {
-      profile();
-      if (editing) main.querySelector("#profile-status").textContent = "Đã cập nhật hồ sơ.";
+    if (visiblePage("profile") === root) {
+      profile(root);
+      if (editing) root.querySelector("#profile-status").textContent = "Đã cập nhật hồ sơ.";
     }
     if (!editing && pending) {
       let status;
@@ -440,9 +439,9 @@ main.addEventListener("submit", async event => {
       } catch (error) {
         status = error.message;
       }
-      if (activeRoute === "/profile" && user?.id === data.user.id) {
-        profile();
-        main.querySelector("#profile-status").textContent = status;
+      if (visiblePage("profile") === root && user?.id === data.user.id) {
+        profile(root);
+        root.querySelector("#profile-status").textContent = status;
       }
     }
   } catch (error) {
@@ -464,6 +463,8 @@ api("me").then(data => {
   if (user) return;
   user = data.user;
   updateAccount();
-  if (user && activeRoute === "/profile" && !main.querySelector("form:focus-within")) profile();
-  if (user && activeRoute === "/leaderboard") updateRanking();
+  const account = visiblePage("profile");
+  if (user && account && !account.querySelector("form:focus-within")) profile(account);
+  const ranking = visiblePage("leaderboard");
+  if (user && ranking) updateRanking(ranking);
 }).catch(() => {});

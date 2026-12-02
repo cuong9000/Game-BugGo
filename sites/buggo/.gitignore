@@ -2,3 +2,4 @@
 data/
 shots/
 *.log
+node_modules/

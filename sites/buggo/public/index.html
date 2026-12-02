@@ -7,27 +7,26 @@
   <meta name="page-type" content="software">
   <meta name="site-kind" content="gaming">
   <meta name="description" content="Khám phá sáu căn phòng của BugGO và thử phản xạ với Tắc kè săn mồi.">
-  <meta property="og:title" content="BugGO · Tắc kè săn mồi">
+  <meta property="og:title" content="BugGO House · Ngôi nhà trò chơi 3D">
   <meta property="og:description" content="Bắt ruồi ghi điểm và nhặt đồng hồ để kéo dài lượt săn.">
   <meta property="og:image" content="/assets/buggo-house-3d.jpg">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts/nunito.css">
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/home.css">
-  <link rel="stylesheet" href="/hero-motion.css">
-  <script defer src="/hero-motion.js"></script>
+  <link rel="stylesheet" href="/house/hub.css">
+  <link rel="stylesheet" href="/house/arena.css">
+  <link rel="stylesheet" href="/gameplay/hud.css">
   <script type="module" src="/app.js"></script>
-  <title>BugGO · Tắc kè săn mồi</title>
+  <title>BugGO House · Ngôi nhà trò chơi 3D</title>
 </head>
-<body>
+<body class="hub-route">
   <a class="skip" href="#main">Đến nội dung</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="#/" aria-label="BugGO · Trang chủ"><img src="/assets/buggo-logo.png" alt="" width="180" height="60"></a>
       <nav aria-label="Điều hướng chính" id="nav">
         <a href="#/" data-nav="/">Ngôi nhà</a>
-        <a href="#/games" data-nav="/games">Trò chơi</a>
         <a href="#/leaderboard" data-nav="/leaderboard">Bảng xếp hạng</a>
       </nav>
       <div class="header-actions">
@@ -46,7 +45,7 @@
     <div class="wrap footer-row">
       <a class="brand" href="#/"><img src="/assets/buggo-logo.png" alt="BugGO" width="180" height="60"></a>
       <p>Một ngôi nhà – Vô vàn thử thách.</p>
-      <a href="#/games">Khám phá trò chơi <span aria-hidden="true">↗</span></a>
+      <a href="#/">Khám phá trò chơi <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>

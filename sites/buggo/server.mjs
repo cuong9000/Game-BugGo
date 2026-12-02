@@ -7,6 +7,8 @@ import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { replayClassic } from "./classic-replay.mjs";
+import { replayProgression } from "./progression-replay.mjs";
+import { isProgressionRules, PREVIOUS_PROGRESSION_RULES, PROGRESSION_RULES, PROGRESSION_VERSIONS } from "./public/gameplay/levels.js";
 
 const root = fileURLToPath(new URL("./public", import.meta.url));
 const derive = promisify(scrypt);
@@ -18,8 +20,19 @@ const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg",
   ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml",
-  ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"
+  ".glb": "model/gltf-binary", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"
 };
+
+const compressedModelPaths = new Set(["/assets/house/buggo-house.glb", "/assets/house/gecko-evolution.glb"]);
+
+function acceptsGzip(header = "") {
+  return header.split(",").some(entry => {
+    const [name, ...parameters] = entry.trim().toLowerCase().split(";");
+    if (name.trim() !== "gzip") return false;
+    const quality = parameters.map(parameter => parameter.trim()).find(parameter => parameter.startsWith("q="));
+    return quality === undefined || Number(quality.slice(2)) > 0;
+  });
+}
 
 class RequestError extends Error {
   constructor(status, message) {
@@ -96,7 +109,7 @@ export function createBuggo({ database = ":memory:", clock = Date.now, secure = 
       WITH best AS (
         SELECT scores.*, ROW_NUMBER() OVER (
           PARTITION BY user_id ORDER BY score DESC, played_at ASC, round_id ASC
-        ) AS choice FROM scores JOIN rounds ON rounds.id = scores.round_id WHERE played_at >= ? AND rounds.rules = 'classic'
+        ) AS choice FROM scores JOIN rounds ON rounds.id = scores.round_id WHERE played_at >= ? AND rounds.rules IN (?, ?, ?)
       ), ranked AS (
         SELECT users.id, users.name, users.avatar, best.score,
           ROW_NUMBER() OVER (ORDER BY best.score DESC, best.played_at, users.id) AS rank
@@ -104,6 +117,9 @@ export function createBuggo({ database = ":memory:", clock = Date.now, secure = 
       )
       SELECT * FROM ranked WHERE rank <= 25 OR id = ? ORDER BY rank`)
   };
+  const rankedRounds = (start, rules, userId) => isProgressionRules(rules)
+    ? statements.ranking.all(start, ...PROGRESSION_VERSIONS, userId)
+    : statements.ranking.all(start, rules, rules, rules, userId);
   const attempts = new Map();
 
   function limit(key, maximum, now) {
@@ -192,17 +208,27 @@ export function createBuggo({ database = ":memory:", clock = Date.now, secure = 
       case "GET /api/history": {
         requireUser();
         const entries = db.prepare("SELECT score, caught, played_at AS playedAt, rounds.rules FROM scores JOIN rounds ON rounds.id = scores.round_id WHERE user_id = ? ORDER BY played_at DESC, round_id LIMIT 30").all(user.id);
-        const best = db.prepare("SELECT MAX(score) AS best FROM scores JOIN rounds ON rounds.id = scores.round_id WHERE user_id = ? AND rounds.rules = 'classic'").get(user.id).best ?? 0;
+        const best = db.prepare("SELECT MAX(score) AS best FROM scores JOIN rounds ON rounds.id = scores.round_id WHERE user_id = ? AND rounds.rules IN ('classic', ?, ?, ?)").get(user.id, ...PROGRESSION_VERSIONS).best ?? 0;
         return { entries, best };
       }
       case "GET /api/leaderboard": {
         const period = url.searchParams.get("period") ?? "all";
         if (!["week", "month", "all"].includes(period)) throw new RequestError(400, "Kỳ xếp hạng không hợp lệ.");
-        const rows = statements.ranking.all(periodStart(period, now), user?.id ?? -1);
+        const rules = url.searchParams.get("rules") ?? "classic";
+        if (rules !== "classic" && !isProgressionRules(rules)) throw new RequestError(400, "Bộ luật xếp hạng không hợp lệ.");
+        const rows = rankedRounds(periodStart(period, now), rules, user?.id ?? -1);
         return { entries: rows.filter(row => row.rank <= 25), me: rows.find(row => row.id === user?.id) ?? null };
       }
       case "POST /api/rounds": {
         limit(`round:${ip}`, 24, now);
+        const hasBody = Number(request.headers["content-length"]) > 0 || request.headers["transfer-encoding"];
+        const data = hasBody ? await body(request) : {};
+        const rules = data.rules ?? "classic";
+        const seed = isProgressionRules(rules) ? data.seed : 0;
+        if ((rules !== "classic" && !isProgressionRules(rules)) ||
+            !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff) {
+          throw new RequestError(400, "Bộ luật hoặc nguồn ngẫu nhiên của lượt chơi không hợp lệ.");
+        }
         let visitor = readToken(request, "buggo_visitor");
         if (!visitor) {
           visitor = randomBytes(32).toString("hex");
@@ -210,7 +236,7 @@ export function createBuggo({ database = ":memory:", clock = Date.now, secure = 
         }
         db.prepare("DELETE FROM rounds WHERE started_at < ? AND NOT EXISTS (SELECT 1 FROM scores WHERE round_id = rounds.id)").run(now - roundLifetime);
         const id = randomUUID();
-        db.prepare("INSERT INTO rounds(id, visitor_hash, started_by, seed, started_at, rules) VALUES (?, ?, ?, 0, ?, 'classic')").run(id, hash(visitor), user?.id ?? null, now);
+        db.prepare("INSERT INTO rounds(id, visitor_hash, started_by, seed, started_at, rules) VALUES (?, ?, ?, ?, ?, ?)").run(id, hash(visitor), user?.id ?? null, seed, now, rules);
         return { id };
       }
       case "POST /api/scores": {
@@ -219,23 +245,27 @@ export function createBuggo({ database = ":memory:", clock = Date.now, secure = 
         const data = await body(request, 1_100_000);
         const visitor = readToken(request, "buggo_visitor");
         const round = typeof data.id === "string" ? statements.round.get(data.id) : null;
-        if (!round || round.rules !== "classic" || !visitor || hash(visitor) !== round.visitor_hash ||
+        if (!round || (round.rules !== "classic" && !isProgressionRules(round.rules)) ||
+            !visitor || hash(visitor) !== round.visitor_hash ||
             (round.started_by !== null && round.started_by !== user.id)) {
           throw new RequestError(403, "Phiên chơi không thuộc tài khoản hoặc trình duyệt này.");
         }
-        const ranking = () => statements.ranking.all(0, user.id).find(row => row.id === user.id)?.rank ?? null;
+        const ranking = () => rankedRounds(0, round.rules, user.id).find(row => row.id === user.id)?.rank ?? null;
         const saved = statements.saved.get(round.id);
         if (saved) {
           if (saved.user_id !== user.id) throw new RequestError(409, "Lượt chơi đã được lưu vào tài khoản khác.");
           return { score: saved.score, caught: saved.caught, rank: ranking() };
         }
-        if (now - round.started_at < 44_750 || now - round.started_at > roundLifetime) {
+        const duration = now - round.started_at;
+        if (duration > roundLifetime || (round.rules === "classic" && duration < 44_750)) {
           throw new RequestError(422, "Phiên chơi chưa kết thúc hoặc đã hết hạn.");
         }
-        const result = replayClassic(data.trace);
+        const result = isProgressionRules(round.rules)
+          ? replayProgression(data.trace, round.seed, { insectRain: round.rules !== PREVIOUS_PROGRESSION_RULES, modernInsects: round.rules === PROGRESSION_RULES })
+          : replayClassic(data.trace);
         if (!result) throw new RequestError(422, "Dữ liệu lượt chơi không hợp lệ.");
         const { score, caught, seconds } = result;
-        if (now - round.started_at < seconds * 1000 - 750) throw new RequestError(422, "Phiên chơi chưa kết thúc.");
+        if (duration < seconds * 1000 - 750) throw new RequestError(422, "Phiên chơi chưa kết thúc.");
         db.prepare("INSERT INTO scores VALUES (?, ?, ?, ?, ?)").run(round.id, user.id, score, caught, now);
         return { score, caught, rank: ranking() };
       }
@@ -256,10 +286,19 @@ export function createBuggo({ database = ":memory:", clock = Date.now, secure = 
       const path = decodeURIComponent(url.pathname);
       const file = resolve(root, "." + (path === "/" || !extname(path) ? "/index.html" : path));
       if (!file.startsWith(root + sep) || !types[extname(file)]) throw new RequestError(404, "Không tìm thấy tệp.");
-      const data = await readFile(file).catch(error => {
+      const isModel = compressedModelPaths.has(path);
+      const compressed = isModel && acceptsGzip(request.headers["accept-encoding"])
+        ? await readFile(file + ".gz").catch(error => {
+          if (error.code === "ENOENT") return null;
+          throw error;
+        })
+        : null;
+      const data = compressed ?? await readFile(file).catch(error => {
         if (error.code === "ENOENT" || error.code === "EISDIR") throw new RequestError(404, "Không tìm thấy tệp.");
         throw error;
       });
+      if (isModel) response.setHeader("Vary", "Accept-Encoding");
+      if (compressed) response.setHeader("Content-Encoding", "gzip");
       response.writeHead(200, { "Content-Type": types[extname(file)], "Content-Length": data.length });
       response.end(request.method === "HEAD" ? undefined : data);
     } catch (error) {
