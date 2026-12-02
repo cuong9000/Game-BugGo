@@ -1,6 +1,7 @@
 // Both modes reuse the original canvas and round controls. The progression
 // simulation replaces only the classic update and input functions.
 import { createProgression } from "./gameplay/progression.js";
+import { getSiteAudio } from "./audio/audio-manager.js";
 import { GAME_OVER, TICK_RATE } from "./gameplay/round-state.js";
 import { createProgressionHud, progressionHudMarkup } from "./gameplay/hud.js";
 import { createEvolutionSprites } from "./gameplay/evolution-2d.js";
@@ -18,6 +19,14 @@ const query = new URLSearchParams(location.search);
 const inArena = query.get("arena") === "1";
 const inHub = query.get("hub") === "1";
 const progressive = query.get("progression") === "1";
+const siteAudio = progressive ? getSiteAudio() : null;
+const gameAudio = siteAudio?.connectGame(window);
+if (siteAudio) {
+  siteAudio.preload();
+  siteAudio.bindGestures(document);
+  // The original SFX keep their own envelopes and use the shared audio bus.
+  prepareAudio = () => { audio = gameAudio.facade; };
+}
 const status = document.querySelector("#save-status");
 const account = document.querySelector("#game-account");
 const retry = document.querySelector("#retry-score");
@@ -34,11 +43,16 @@ let frameFraction = 0;
 let announcedLevel = 1;
 let lastShieldSound;
 
+function syncAudio() {
+  gameAudio?.update(state, round?.insectRain ?? null, round?.level ?? 1);
+}
+
 const finishOriginal = finish;
 finish = () => {
   if (state !== "playing") return;
   resultSnapshot = { score, newRecord: score > best };
   finishOriginal();
+  syncAudio();
   reportPhase();
   status.textContent = host === window ? "" : "Đang kiểm tra lượt săn…";
   account.hidden = true;
@@ -54,7 +68,11 @@ function paintSound() {
   soundButton.title = soundButton.getAttribute("aria-label");
 }
 paintSound();
-soundButton.addEventListener("click", () => send({ type: "sound" }));
+soundButton.addEventListener("click", event => {
+  siteAudio?.setMuted(muted);
+  if (!muted) siteAudio?.unlock(event);
+  send({ type: "sound" });
+});
 
 if (inHub) {
   if (progressive) document.querySelector(".hud-controls").hidden = true;
@@ -134,19 +152,23 @@ function playShieldImpact(broken) {
 function syncProgression() {
   ({ score, remaining, elapsed, targets, effects, shot } = round);
   updateHud();
+  if (round.state === GAME_OVER) {
+    trace.ticks = round.tick;
+    finish();
+    return;
+  }
+  syncAudio();
   const shield = effects.findLast(effect => effect.shield);
   if (shield && shield !== lastShieldSound) {
     lastShieldSound = shield;
+    gameAudio?.duck();
     playShieldImpact(shield.broken);
   }
   if (round.level > announcedLevel) {
     announcedLevel = round.level;
     if (round.level > (Number(readSetting(maxLevelKey)) || 1)) saveSetting(maxLevelKey, round.level);
+    gameAudio?.duck();
     celebrate();
-  }
-  if (round.state === GAME_OVER) {
-    trace.ticks = round.tick;
-    finish();
   }
 }
 
@@ -156,7 +178,11 @@ function aimProgression(x, y) {
   trace.shots.push([fired.tick, fired.x, fired.y]);
   syncProgression();
   if (round.state === GAME_OVER) return;
-  if (!fired.levelUp && fired.kind !== "miss" && fired.kind !== "shield") playCatch(fired.kind);
+  gameAudio?.tongue();
+  if (!fired.levelUp && fired.kind !== "miss" && fired.kind !== "shield") {
+    if (fired.kind !== "normal") gameAudio?.duck();
+    playCatch(fired.kind);
+  }
 }
 
 function installProgression() {
@@ -199,6 +225,7 @@ function installProgression() {
     lastShieldSound = null;
     send({ type: "start", seed });
     originalStart();
+    gameAudio?.reset();
     reportPhase();
     syncProgression();
     refreshHud();
@@ -207,12 +234,14 @@ function installProgression() {
     round?.pause();
     originalPause();
     if (inHub && !inArena) paused.hidden = true;
+    syncAudio();
     reportPhase();
     refreshHud();
   };
   resume = () => {
     round?.resume();
     originalResume();
+    syncAudio();
     reportPhase();
     refreshHud();
   };
@@ -403,6 +432,7 @@ function installProgression() {
       if (state !== "menu" || intro.swallowing) return;
       if (reduced.matches) return enterPlay();
       prepareAudio();
+      gameAudio?.update("playing");
       intro.start(performance.now());
       queueIntro();
     };
@@ -477,7 +507,10 @@ if (inArena) {
     },
     pause() { pause(); },
     resume() { resume(); },
-    primeAudio: prepareAudio,
+    primeAudio() {
+      prepareAudio();
+      gameAudio?.update("playing");
+    },
     setMuted(value) {
       muted = value;
       if (!value && state === "playing") prepareAudio();

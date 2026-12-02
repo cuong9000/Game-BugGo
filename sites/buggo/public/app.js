@@ -1,5 +1,7 @@
 import { action, activeGame, activePath, avatar, avatars, bestScore, games, icon, safe, setting } from "./ui.js";
 import { mountHub } from "./house/hub.js";
+import { houseState } from "./house/states.js";
+import { AUDIO_STATE, getSiteAudio, SOUND_KEY } from "./audio/audio-manager.js";
 import { PROGRESSION_RULES } from "./gameplay/levels.js";
 import { BEE_PENALTY_SECONDS, BONUS_BEE_PENALTY } from "./gameplay/round-state.js";
 
@@ -12,7 +14,10 @@ let activeRoute = "";
 let cleanupHub;
 let period = "week";
 let registering = false;
-let muted = setting("tac-ke-bat-ruoi.muted") === "true";
+let muted = setting(SOUND_KEY) === "true";
+const siteAudio = getSiteAudio();
+siteAudio.preload();
+siteAudio.bindGestures(document);
 let pending;
 try {
   pending = JSON.parse(sessionStorage.getItem("buggo.classic.pending") || "null");
@@ -68,18 +73,25 @@ function soundControl(button) {
 }
 
 function refreshSound() {
+  siteAudio.setMuted(muted);
   soundControl(soundButton);
   window.dispatchEvent(new Event("buggo:sound"));
 }
 
-function toggleSound() {
+function toggleSound(event) {
   muted = !muted;
-  setting("tac-ke-bat-ruoi.muted", muted);
+  setting(SOUND_KEY, muted);
   refreshSound();
+  if (!muted) siteAudio.unlock(event);
 }
 
 soundControl(soundButton);
 soundButton.addEventListener("click", toggleSound);
+window.addEventListener("storage", event => {
+  if (event.key !== SOUND_KEY && event.key !== null) return;
+  muted = setting(SOUND_KEY) === "true";
+  refreshSound();
+});
 
 function openDialog(content, focusSelector = "[data-close]") {
   if (dialog.open) dialog.close();
@@ -150,7 +162,7 @@ const gameOptions = {
   openRules,
   isMuted: () => muted,
   syncSound: () => {
-    muted = setting("tac-ke-bat-ruoi.muted") === "true";
+    muted = setting(SOUND_KEY) === "true";
     refreshSound();
   },
   reportRound: async round => {
@@ -191,6 +203,9 @@ function home(directPlay = false) {
     toggleSound,
     openPanel: openHubPanel,
     directPlay,
+    onHousePhase: phase => siteAudio.setArea(
+      phase === houseState.focus || phase === houseState.interior || phase === houseState.gameplay
+        ? AUDIO_STATE.room : AUDIO_STATE.home),
     onReturnHub: () => {
       history.replaceState(null, "", "/#/");
       activeRoute = "/";
@@ -345,6 +360,7 @@ function render({ focus = true } = {}) {
   cleanupHub?.();
   cleanupHub = null;
   activeRoute = path;
+  siteAudio.setArea(AUDIO_STATE.home);
   const playing = path === activePath + "/play";
   document.body.classList.toggle("hub-route", path === "/" || playing);
   document.querySelectorAll("[data-nav]").forEach(link => {

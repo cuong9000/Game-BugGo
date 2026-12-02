@@ -24,6 +24,9 @@ Cần Node.js 24 trở lên. Mở terminal tại thư mục chứa `package.json
 - Bộ ảnh tạo bằng ImageGen theo mẫu `Splash_01.png` gồm logo BugGO nền trong suốt, ngôi nhà cây với chú bọ cam, tắc kè săn ruồi bên bồn rửa và nền phòng tắm 3D dựng theo bố cục gốc.
 - Trang chủ dùng Three.js, OrbitControls, raycasting và GSAP để xem và chọn phòng. Cấu hình phòng và góc camera nằm trong `public/house/`. Canvas phủ kín viewport. HUD nổi chứa âm thanh, bảng xếp hạng, tài khoản, cài đặt và nút về toàn cảnh. Chuyển động môi trường có thể tắt trong cài đặt và tự tắt theo chế độ giảm chuyển động của thiết bị.
 
+## Âm thanh
+Nhạc nền và nhạc Bonus được sáng tác riêng cho BugGO. Chạy `node scripts/build-audio.mjs` để dựng lại các bản WAV từ phần phối khí trong mã nguồn. Game dùng chung nút âm thanh ở trang chủ và lưu lựa chọn vào trình duyệt.
+
 ## Dựng lại mô hình 3D
 
 Chạy `npm ci` rồi `npm run build:house` để xuất mô hình GLB, bản nén gzip và thư viện hiển thị. Mô hình được tạo bằng `scripts/build-house-model.mjs` và `scripts/house-art.mjs`. Cổng, đường mòn và các nhân vật ở lối vào nằm trong `scripts/welcome-art.mjs`. Tài nguyên đã dựng được phục vụ bởi `npm start`. Máy chủ gửi bản nén GLB cho trình duyệt hỗ trợ gzip.

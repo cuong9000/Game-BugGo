@@ -50,7 +50,7 @@ function content() {
   </section>`;
 }
 
-export function mountHub(container, { startGame, openPanel, paintSound, toggleSound, directPlay = false, onReturnHub }) {
+export function mountHub(container, { startGame, openPanel, paintSound, toggleSound, directPlay = false, onReturnHub, onHousePhase }) {
   container.innerHTML = content();
   const stage = container.firstElementChild;
   const surface = stage.querySelector("[data-house-surface]");
@@ -85,6 +85,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   function setPhase(value, announcement = "") {
     phase = value;
     stage.dataset.houseState = value;
+    onHousePhase?.(value);
     if (value !== state.gameplay) pauseButton.hidden = true;
     const atGate = value === state.gate;
     surface.tabIndex = (atGate || value === state.overview) && !fallback ? 0 : -1;
@@ -323,7 +324,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     const action = event.target.closest("[data-hud]")?.dataset.hud;
     if (action === "home") home();
     else if (action === "pause") pauseFrame();
-    else if (action === "sound") toggleSound();
+    else if (action === "sound") toggleSound(event);
     else if (action === "leaderboard" || action === "profile") showPanel(action);
     else if (action === "settings") {
       pauseFrame();

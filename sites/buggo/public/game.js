@@ -1,6 +1,7 @@
 import { activePath, icon } from "./ui.js";
 import { PROGRESSION_RULES } from "./gameplay/levels.js";
 import { bindPauseDialog, pauseDialogMarkup } from "./house/pause-dialog.js";
+import { getSiteAudio } from "./audio/audio-manager.js";
 
 export function mountGame(main, options) {
   const playfield = `<iframe class="playfield arcade-frame" title="Màn chơi Tắc kè săn mồi" src="/classic.html?progression=1${options.inHub ? "&hub=1" : ""}" allow="autoplay"></iframe>`;
@@ -62,6 +63,7 @@ export function connectClassic(game, options) {
   let nextRound = progressive ? null : prepareRound({});
   let round;
   let completed;
+  let frameWindow;
   let reports = Promise.resolve();
 
   function report(result) {
@@ -92,6 +94,7 @@ export function connectClassic(game, options) {
         options.onReturnHome?.();
         break;
       case "ready":
+        frameWindow = source;
         send({ type: "sound", muted: options.isMuted() });
         break;
       case "sound":
@@ -121,6 +124,9 @@ export function connectClassic(game, options) {
     pause: () => send({ type: "pause" }),
     resume: () => send({ type: "resume" }),
     restart: () => send({ type: "restart" }),
-    destroy: () => abort.abort()
+    destroy() {
+      abort.abort();
+      getSiteAudio().detach(frameWindow ?? game.contentWindow);
+    }
   };
 }
