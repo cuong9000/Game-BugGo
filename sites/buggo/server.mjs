@@ -239,7 +239,7 @@ export async function createBuggo({
         return null;
       }
       case "GET /api/me":
-        return { user: publicUser(user), googleEnabled: supabaseAuth?.host === request.headers.host };
+        return { user: publicUser(user), googleEnabled: Boolean(supabaseAuth) };
       case "POST /api/logout":
         if (login) await query("DELETE FROM logins WHERE token_hash = $1", hash(login));
         cookie(response, "buggo_login", "", 0);
