@@ -28,6 +28,10 @@ Cần Node.js 24 trở lên. Mở terminal tại thư mục chứa `package.json
 
 Chạy `npm ci` rồi `npm run build:house` để xuất mô hình GLB, bản nén gzip và thư viện hiển thị. Mô hình được tạo bằng `scripts/build-house-model.mjs` và `scripts/house-art.mjs`. Cổng, đường mòn và các nhân vật ở lối vào nằm trong `scripts/welcome-art.mjs`. Tài nguyên đã dựng được phục vụ bởi `npm start`. Máy chủ gửi bản nén GLB cho trình duyệt hỗ trợ gzip.
 
+## Triển khai demo trên Vercel
+
+Đặt Root Directory của dự án Vercel thành `sites/buggo`. `vercel.json` dựng thư mục `public` và chuyển các yêu cầu `/api/*` tới Node.js Function. Function dùng SQLite trong bộ nhớ để phục vụ demo; tài khoản và điểm số không được lưu bền vững, có thể mất hoặc khác nhau sau khi function khởi động lại hay chạy trên instance khác.
+
 ## Kiểm thử và cấu hình
 
 Chạy `npm test` để kiểm tra gameplay, API và hành lang camera. Kiểm thử dùng cơ sở dữ liệu SQLite trong bộ nhớ, độc lập với dữ liệu chơi trên máy.
