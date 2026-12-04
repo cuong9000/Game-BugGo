@@ -9,13 +9,31 @@ import { replayClassic } from "./classic-replay.mjs";
 import { replayProgression } from "./progression-replay.mjs";
 import { isProgressionRules, PREVIOUS_PROGRESSION_RULES, PROGRESSION_RULES, PROGRESSION_VERSIONS } from "./public/gameplay/levels.js";
 import { connectPostgres } from "./postgres-database.mjs";
+import { ANT_GAME, ANT_RULES, replayAnt } from "./public/ants/engine.js";
+import { ROACH_GAME, ROACH_RULES, replayRoach } from "./public/cockroach/engine.js";
+import { ROACH_RUNNER_RULES, replayRoachRunner } from "./public/cockroach/runner-engine.js";
+import { MOSQUITO_GAME, MOSQUITO_RULES, replayMosquito } from "./public/mosquito/engine.js";
+import { MOSQUITO_HEIST_RULES, replayMosquitoHeist } from "./public/mosquito/heist-engine.js";
+import { DEFENDER_GAME, DEFENDER_RULES, replayHomeDefender } from "./public/home-defender/engine.js";
+import { DEFENDER_RULES as DEFENDER_V2_RULES, replayHomeDefender as replayDefenderV2 } from "./public/home-defender/engine-v2.js";
+import { DEFENDER_RULES as DEFENDER_PREVIOUS_RULES, replayHomeDefender as replayPreviousDefender } from "./public/home-defender/engine-v1.js";
 
 const root = fileURLToPath(new URL("./public", import.meta.url));
 const hash = value => createHash("sha256").update(value).digest("hex");
 const day = 86_400_000;
 const roundLifetime = 2 * 60 * 60 * 1000;
 const gameId = "hungry-gecko";
-const groupFor = rules => isProgressionRules(rules) ? "progression" : "classic";
+const replayGames = new Map([
+  [ANT_RULES, {gameId:ANT_GAME,replay:replayAnt}],
+  [ROACH_RULES, {gameId:ROACH_GAME,replay:replayRoach}],
+  [ROACH_RUNNER_RULES, {gameId:ROACH_GAME,replay:replayRoachRunner}],
+  [MOSQUITO_RULES, {gameId:MOSQUITO_GAME,replay:replayMosquito}],
+  [MOSQUITO_HEIST_RULES, {gameId:MOSQUITO_GAME,replay:replayMosquitoHeist}],
+  [DEFENDER_RULES, {gameId:DEFENDER_GAME,replay:replayHomeDefender}],
+  [DEFENDER_V2_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV2}],
+  [DEFENDER_PREVIOUS_RULES, {gameId:DEFENDER_GAME,replay:replayPreviousDefender}]
+]);
+const groupFor = rules => replayGames.has(rules) ? rules : isProgressionRules(rules) ? "progression" : "classic";
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg",
@@ -112,7 +130,7 @@ export async function createBuggo({
   // Hosted databases are migrated explicitly by the owner. The runtime role has no DDL privileges.
   const db = database ?? (databaseUrl ? connectPostgres(databaseUrl) : null);
   if (database) {
-    for (const file of ["003-postgres.sql", "004-supabase.sql"]) {
+    for (const file of ["003-postgres.sql", "004-supabase.sql", "005-ant-colony.sql", "006-cockroach-survival.sql", "007-mosquito-mission.sql", "009-home-defender.sql"]) {
       await db.exec(readFileSync(new URL("./migrations/" + file, import.meta.url), "utf8"));
     }
   }
@@ -259,7 +277,7 @@ export async function createBuggo({
         const period = url.searchParams.get("period") ?? "all";
         if (!["week", "month", "all"].includes(period)) throw new RequestError(400, "Kỳ xếp hạng không hợp lệ.");
         const rules = url.searchParams.get("rules") ?? "classic";
-        if (rules !== "classic" && !isProgressionRules(rules)) throw new RequestError(400, "Bộ luật xếp hạng không hợp lệ.");
+        if (rules !== "classic" && !replayGames.has(rules) && !isProgressionRules(rules)) throw new RequestError(400, "Bộ luật xếp hạng không hợp lệ.");
         const game = url.searchParams.get("game") ?? gameId;
         if (!/^[a-z][a-z0-9-]{0,47}$/.test(game)) throw new RequestError(400, "Mã trò chơi không hợp lệ.");
         const rows = (await rankedRounds(periodStart(period, now), rules, game, user?.id ?? -1))
@@ -271,9 +289,11 @@ export async function createBuggo({
         const hasBody = Number(request.headers["content-length"]) > 0 || request.headers["transfer-encoding"];
         const data = hasBody ? await body(request) : {};
         const rules = data.rules ?? "classic";
-        const seed = isProgressionRules(rules) ? data.seed : 0;
-        if (data.gameId !== undefined && data.gameId !== gameId) throw new RequestError(400, "Trò chơi chưa hỗ trợ lưu điểm.");
-        if ((rules !== "classic" && !isProgressionRules(rules)) ||
+        const special = replayGames.get(rules);
+        const roundGame = special?.gameId ?? gameId;
+        const seed = special ? randomBytes(4).readUInt32LE() : isProgressionRules(rules) ? data.seed : 0;
+        if ((data.gameId !== undefined && data.gameId !== roundGame) || (special && data.gameId !== roundGame)) throw new RequestError(400, "Trò chơi chưa hỗ trợ lưu điểm.");
+        if ((rules !== "classic" && !special && !isProgressionRules(rules)) ||
             !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff) {
           throw new RequestError(400, "Bộ luật hoặc nguồn ngẫu nhiên của lượt chơi không hợp lệ.");
         }
@@ -284,8 +304,8 @@ export async function createBuggo({
         }
         await query("DELETE FROM rounds WHERE started_at < $1 AND NOT EXISTS (SELECT 1 FROM scores WHERE round_id = rounds.id)", now - roundLifetime);
         const id = randomUUID();
-        await query("INSERT INTO rounds(id, visitor_hash, started_by, seed, started_at, rules, game_id) VALUES ($1, $2, $3, $4, $5, $6, $7)", id, hash(visitor), user?.id ?? null, seed, now, rules, gameId);
-        return { id };
+        await query("INSERT INTO rounds(id, visitor_hash, started_by, seed, started_at, rules, game_id) VALUES ($1, $2, $3, $4, $5, $6, $7)", id, hash(visitor), user?.id ?? null, seed, now, rules, roundGame);
+        return special ? { id, seed } : { id };
       }
       case "POST /api/scores": {
         requireUser();
@@ -295,9 +315,9 @@ export async function createBuggo({
         const round = typeof data.id === "string"
           ? (await query("SELECT id, visitor_hash, started_by, seed::double precision AS seed, started_at::double precision AS started_at, rules, game_id FROM rounds WHERE id = $1", data.id))[0]
           : null;
-        if (!round || (round.rules !== "classic" && !isProgressionRules(round.rules)) ||
+        if (!round || (round.rules !== "classic" && !replayGames.has(round.rules) && !isProgressionRules(round.rules)) ||
             !visitor || hash(visitor) !== round.visitor_hash ||
-            round.game_id !== gameId || round.started_by !== user.id) {
+            round.game_id !== (replayGames.get(round.rules)?.gameId ?? gameId) || round.started_by !== user.id) {
           throw new RequestError(403, "Phiên chơi không thuộc tài khoản hoặc trình duyệt này.");
         }
         const ranking = async () => (await rankedRounds(0, round.rules, round.game_id, user.id)).find(row => row.id === user.id)?.rank ?? null;
@@ -311,7 +331,7 @@ export async function createBuggo({
           if (duration > roundLifetime || (round.rules === "classic" && duration < 44_750)) {
             throw new RequestError(422, "Phiên chơi chưa kết thúc hoặc đã hết hạn.");
           }
-          const result = isProgressionRules(round.rules)
+          const result = replayGames.has(round.rules) ? replayGames.get(round.rules).replay(data.trace, round.seed) : isProgressionRules(round.rules)
             ? replayProgression(data.trace, round.seed, { insectRain: round.rules !== PREVIOUS_PROGRESSION_RULES, modernInsects: round.rules === PROGRESSION_RULES })
             : replayClassic(data.trace);
           if (!result) throw new RequestError(422, "Dữ liệu lượt chơi không hợp lệ.");

@@ -13,5 +13,10 @@
     "api/index.mjs": {
       "includeFiles": "migrations/**"
     }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "push-only-2026-12-04": false
+    }
   }
 }

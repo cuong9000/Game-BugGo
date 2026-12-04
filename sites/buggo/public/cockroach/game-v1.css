@@ -1,0 +1,19 @@
+.roach-game{position:absolute;inset:0;font-family:Nunito,Arial,sans-serif;pointer-events:none;color:#4c3525}
+.roach-input{position:absolute;inset:0;pointer-events:auto;touch-action:none;outline:none}
+.roach-hud{position:absolute;top:max(65px,env(safe-area-inset-top));left:18px;right:18px;display:flex;justify-content:space-between;gap:8px}
+.roach-hud>div{min-width:110px;padding:9px 18px;text-align:center;background:#fff4de;border:2px solid #d9ae78;border-radius:18px;box-shadow:0 4px 0 #795c3433}
+.roach-hud b{display:block;font-size:26px}.roach-hud small{display:block;font-size:12px;font-weight:800}.roach-hud [data-life]{font-size:20px;color:#d85f40}
+.roach-tip{position:absolute;bottom:110px;left:50%;transform:translateX(-50%);max-width:70%;padding:8px 18px;border-radius:30px;text-align:center;font-weight:800;background:#fff8e5ee}
+.roach-stick{display:none;position:absolute;left:20px;bottom:24px;width:100px;height:100px;border-radius:50%;border:3px solid #fff7dd;background:#fff8dc77;touch-action:none;pointer-events:auto}
+.roach-stick span{display:block;margin:auto;width:45px;height:45px;border-radius:50%;border:3px solid #a6833b;background:#f5c746}
+.roach-dash{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:20px;width:72px;height:72px;border-radius:20px;border:2px solid #bf9659;background:#fff0c6;color:#634421;font-size:30px;box-shadow:0 4px 0 #997741;cursor:pointer;pointer-events:auto}
+.roach-dash small{display:block;font:800 11px Nunito}.roach-dash:disabled{opacity:.55;cursor:default}
+.roach-overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:#0009;pointer-events:auto}.roach-overlay[hidden]{display:none}
+.roach-card{width:min(440px,100%);max-height:calc(100dvh - 36px);overflow:auto;padding:25px;border:3px solid #e3bd7a;border-radius:30px;background:#fff5df;text-align:center;box-shadow:0 10px 0 #644f293b,0 25px 70px #0005;outline:none}
+.roach-card>img{display:block;width:118px;height:118px;margin:0 auto;object-fit:cover;border-radius:50%;box-shadow:0 6px 0 #9b734452}
+.roach-card h1,.roach-card h2{margin:8px 0 12px;font-size:clamp(26px,5vw,38px);line-height:1.1;color:#6d492c}.roach-card p{margin:12px 0;line-height:1.5}.roach-card .button{margin:5px}
+.roach-kicker{font-size:11px;font-weight:900;letter-spacing:1.4px}.roach-help{font-size:14px;color:#696449}.roach-actions{display:flex;justify-content:center;align-items:center}
+.roach-ranks{list-style:none;margin:12px 0;padding:0;max-height:min(48dvh,360px);overflow:auto}.roach-ranks li{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;border-radius:12px}.roach-ranks li:nth-child(odd){background:#f5e6c4}.roach-ranks li>b{width:24px}.roach-ranks li>span:not(.avatar){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.roach-ranks .avatar{width:32px;height:32px;flex:0 0 32px}
+.roach-game button:focus-visible{outline:3px solid #3a8047;outline-offset:4px}
+@media(pointer:coarse){.roach-stick{display:block}}
+@media(max-width:600px){.roach-hud{top:60px;left:8px;right:8px}.roach-hud>div{min-width:0;padding:7px 10px;border-radius:14px}.roach-hud b{font-size:21px}.roach-hud small{font-size:9px}.roach-hud [data-life]{font-size:16px}.roach-tip{bottom:135px;width:85%;font-size:12px}.roach-stick{left:12px;width:90px;height:90px}.roach-dash{right:12px;bottom:24px;width:64px;height:64px}.roach-card{padding:20px}.roach-card>img{width:100px;height:100px}}

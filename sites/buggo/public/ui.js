@@ -1,11 +1,5 @@
-export const games = [
-  { id: "hungry-gecko", name: "Tắc kè săn mồi", room: "Phòng khách", icon: "sofa", tone: "lime", status: "active", art: "/assets/hungry-gecko-3d.jpg" },
-  { id: "mouse-smash", name: "Đập chuột", room: "Phòng bếp", icon: "cooking", tone: "peach", status: "coming_soon" },
-  { id: "ant-smash", name: "Tiêu diệt kiến", room: "Phòng tắm", icon: "bath", tone: "blue", status: "coming_soon" },
-  { id: "crazy-fly", name: "Chú ruồi ranh mãnh", room: "Phòng ngủ", icon: "bed", tone: "rose", status: "coming_soon" },
-  { id: "jumping-box", name: "Nhện giăng tơ", room: "Phòng kho", icon: "box", tone: "sand", status: "coming_soon" },
-  { id: "ninja-cat", name: "Gián chạy trốn", room: "Phòng ăn", icon: "meal", tone: "mint", status: "coming_soon" }
-];
+import {games} from './framework/registry.js';
+export {games};
 
 const icons = {
   play: '<path d="M8 5.5 19 12 8 18.5Z" fill="currentColor" stroke-linejoin="round"/>',

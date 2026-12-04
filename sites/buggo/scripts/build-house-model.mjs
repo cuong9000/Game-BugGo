@@ -199,7 +199,7 @@ function storage(g) {
 }
 
 const interiors = { "mouse-smash": kitchen, "hungry-gecko": living, "ninja-cat": dining,
-  "ant-smash": bathroom, "crazy-fly": bedroom, "jumping-box": storage };
+  "ant-smash": storage, "crazy-fly": bedroom, "jumping-box": bathroom };
 
 for (const room of houseRooms) {
   const { x, y, id, wall, floor, accent } = room;

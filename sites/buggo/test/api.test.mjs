@@ -9,6 +9,11 @@ import { recordClassic } from "../test-support/record-classic.mjs";
 import { PREVIOUS_PROGRESSION_RULES, PROGRESSION_RULES, RAIN_PROGRESSION_RULES } from "../public/gameplay/levels.js";
 import { createProgression } from "../public/gameplay/progression.js";
 import { BEE_PENALTY_SECONDS, GAME_OVER, SHOT_TICKS } from "../public/gameplay/round-state.js";
+import { ANT_GAME, ANT_RULES, replayAnt } from "../public/ants/engine.js";
+import { ROACH_GAME, ROACH_RULES, replayRoach } from "../public/cockroach/engine.js";
+import { ROACH_RUNNER_RULES, RoachRunner } from "../public/cockroach/runner-engine.js";
+import { MOSQUITO_GAME, MOSQUITO_RULES, MosquitoGame } from "../public/mosquito/engine.js";
+import { MOSQUITO_HEIST_RULES, MosquitoHeist } from "../public/mosquito/heist-engine.js";
 
 const player = {
   id: "9c79bd00-45ac-4f64-b9e1-ec2874531e11", sub: "tacke01",
@@ -211,6 +216,90 @@ test("Supabase Google accounts, guest exclusion, replay, high score and calendar
   assert.equal((await otherDevice("leaderboard?period=all")).data.me.avatarUrl, renamed.picture);
   const otherDeviceCount = await database.query("SELECT COUNT(*)::int AS total FROM users WHERE google_sub = $1", [player.sub]);
   assert.equal(otherDeviceCount.rows[0].total, 1);
+  const antRound = await otherDevice('rounds','POST',{gameId:ANT_GAME,rules:ANT_RULES,seed:1});
+  assert.equal(antRound.status,200);
+  assert.ok(Number.isInteger(antRound.data.seed));
+  const antTrace=[];
+  const antResult=replayAnt(antTrace,antRound.data.seed);
+  assert.equal((await otherDevice('scores','POST',{id:antRound.data.id,trace:antTrace})).status,422);
+  now+=121000;
+  assert.equal((await b('scores','POST',{id:antRound.data.id,trace:antTrace})).status,403);
+  const storedAnt=await otherDevice('scores','POST',{id:antRound.data.id,trace:antTrace,score:999999});
+  assert.equal(storedAnt.status,200);
+  assert.equal(storedAnt.data.score,antResult.score);
+  assert.equal(storedAnt.data.gameId,ANT_GAME);
+  assert.equal((await otherDevice(`leaderboard?game=${ANT_GAME}&rules=${ANT_RULES}&period=all`)).data.entries.length,1);
+  assert.equal((await otherDevice('leaderboard?period=all')).data.entries.length,2);
+  assert.equal((await otherDevice(`leaderboard?game=${ANT_GAME}&rules=${ANT_RULES}&period=week`)).data.entries.length,1);
+  assert.deepEqual((await otherDevice('scores','POST',{id:antRound.data.id,trace:antTrace})).data,storedAnt.data);
+  const roachRound=await otherDevice('rounds','POST',{gameId:ROACH_GAME,rules:ROACH_RULES,seed:7});
+  assert.equal(roachRound.status,200);
+  const roachTrace=[];
+  const roachResult=replayRoach(roachTrace,roachRound.data.seed);
+  assert.ok(roachResult);
+  assert.equal((await otherDevice('scores','POST',{id:roachRound.data.id,trace:roachTrace})).status,422);
+  now+=121000;
+  const storedRoach=await otherDevice('scores','POST',{id:roachRound.data.id,trace:roachTrace,score:999999});
+  assert.equal(storedRoach.status,200);
+  assert.equal(storedRoach.data.gameId,ROACH_GAME);
+  assert.equal(storedRoach.data.score,roachResult.score);
+  assert.equal(storedRoach.data.level,roachResult.level);
+  assert.deepEqual((await otherDevice('scores','POST',{id:roachRound.data.id,trace:roachTrace})).data,storedRoach.data);
+  assert.equal((await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RULES}&period=all`)).data.entries.length,1);
+  assert.equal((await otherDevice(`leaderboard?game=${ANT_GAME}&rules=${ANT_RULES}&period=all`)).data.entries.length,1);
+  const mosquitoRound=await otherDevice('rounds','POST',{gameId:MOSQUITO_GAME,rules:MOSQUITO_RULES,seed:9});
+  assert.equal(mosquitoRound.status,200);
+  const mosquito=new MosquitoGame(mosquitoRound.data.seed);mosquito.state='playing';
+  mosquito.command({kind:'target',x:0,z:.15});
+  while(mosquito.state==='playing'){
+    if(mosquito.tick===40)mosquito.command({kind:'feed',down:true});
+    if(mosquito.tick===70){mosquito.command({kind:'feed',down:false});mosquito.command({kind:'move',x:0,z:1});}
+    mosquito.step();mosquito.events.length=0;
+  }
+  assert.ok(mosquito.score>0);
+  assert.equal((await otherDevice('scores','POST',{id:mosquitoRound.data.id,trace:mosquito.trace})).status,422);
+  now+=121000;
+  const storedMosquito=await otherDevice('scores','POST',{id:mosquitoRound.data.id,trace:mosquito.trace,score:999999});
+  assert.equal(storedMosquito.status,200);
+  assert.equal(storedMosquito.data.gameId,MOSQUITO_GAME);
+  assert.equal(storedMosquito.data.score,mosquito.score);
+  assert.deepEqual((await otherDevice('scores','POST',{id:mosquitoRound.data.id,trace:mosquito.trace})).data,storedMosquito.data);
+  assert.equal((await otherDevice(`leaderboard?game=${MOSQUITO_GAME}&rules=${MOSQUITO_RULES}&period=all`)).data.entries.length,1);
+  assert.equal((await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RULES}&period=all`)).data.entries.length,1);
+  const runnerRound=await otherDevice('rounds','POST',{gameId:ROACH_GAME,rules:ROACH_RUNNER_RULES});
+  assert.equal(runnerRound.status,200);
+  const runner=new RoachRunner(runnerRound.data.seed);runner.state='playing';
+  while(runner.state==='playing')runner.step();
+  assert.ok(runner.distance>0);
+  assert.equal((await otherDevice('scores','POST',{id:runnerRound.data.id,trace:runner.trace})).status,422);
+  now+=Math.ceil(runner.time*1000)+1000;
+  const savedRunner=await otherDevice('scores','POST',{id:runnerRound.data.id,trace:runner.trace,score:999999});
+  assert.equal(savedRunner.status,200);
+  assert.equal(savedRunner.data.score,runner.score);
+  assert.equal(savedRunner.data.gameId,ROACH_GAME);
+  assert.equal((await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RUNNER_RULES}&period=all`)).data.entries.length,1);
+  assert.equal((await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RULES}&period=all`)).data.entries.length,1);
+  assert.deepEqual((await otherDevice('scores','POST',{id:runnerRound.data.id,trace:runner.trace})).data,savedRunner.data);
+  const heistRound=await otherDevice('rounds','POST',{gameId:MOSQUITO_GAME,rules:MOSQUITO_HEIST_RULES,seed:11});
+  assert.equal(heistRound.status,200);
+  const heist=new MosquitoHeist(heistRound.data.seed);heist.state='playing';
+  heist.command({kind:'move',x:0,y:0,z:-1});
+  for(let i=0;i<30;i++)heist.step();
+  heist.command({kind:'move',x:0,y:0,z:0});
+  heist.command({kind:'feed',down:true});
+  for(let i=0;i<42;i++)heist.step();
+  heist.command({kind:'feed',down:false});heist.command({kind:'move',x:0,y:1,z:1});
+  while(heist.state==='playing'){heist.step();heist.events.length=0;}
+  assert.ok(heist.score>0);
+  assert.equal((await otherDevice('scores','POST',{id:heistRound.data.id,trace:heist.trace})).status,422);
+  now+=Math.ceil(heist.time*1000)+1000;
+  const storedHeist=await otherDevice('scores','POST',{id:heistRound.data.id,trace:heist.trace,score:999999});
+  assert.equal(storedHeist.status,200);
+  assert.equal(storedHeist.data.score,heist.score);
+  assert.equal(storedHeist.data.gameId,MOSQUITO_GAME);
+  assert.deepEqual((await otherDevice('scores','POST',{id:heistRound.data.id,trace:heist.trace})).data,storedHeist.data);
+  assert.equal((await otherDevice(`leaderboard?game=${MOSQUITO_GAME}&rules=${MOSQUITO_HEIST_RULES}&period=all`)).data.entries.length,1);
+  assert.equal((await otherDevice(`leaderboard?game=${MOSQUITO_GAME}&rules=${MOSQUITO_RULES}&period=all`)).data.entries.length,1);
 });
 
 test("Supabase login is browser-bound, requires a Google identity, and reuses legacy account scores", async t => {

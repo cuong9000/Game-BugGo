@@ -4,7 +4,8 @@ import { houseState as state } from "./states.js";
 
 const rooms = houseRooms.map(room => ({ ...room, game: games.find(game => game.id === room.id) }));
 const byId = new Map(rooms.map(room => [room.id, room]));
-const playable = rooms.find(room => room.game.status === "active");
+const playable = rooms.find(room => room.id === "hungry-gecko" && room.game.status === "active")
+  ?? rooms.find(room => room.game.status === "active");
 const ambientKey = "buggo.house.ambient";
 let passedWelcome = false;
 const gear = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2-.6 2.9-1.8 1-2.8-.9-2 3.4L5 10.5v2L2.8 15l2 3.4 2.8-.9 1.8 1 .6 3h4l.6-3 1.8-1 2.8.9 2-3.4-2.2-2.5v-2l2.2-2.1-2-3.4-2.8.9-1.8-1L14 2Z"/><circle cx="12" cy="12" r="3"/></svg>`;
@@ -166,7 +167,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
 
   async function play() {
     if (signal.aborted || phase !== state.interior) return;
-    setPhase(state.gameplay, "Tắc kè săn mồi");
+    setPhase(state.gameplay, chosen.game.name);
     const session = new AbortController();
     gameSession = session;
     gameScreen.classList.toggle("hub-game-fallback", !view);
@@ -179,13 +180,13 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     try {
       const onGamePhase = value => {
         if (session.signal.aborted || phase !== state.gameplay) return;
-        pauseButton.hidden = value !== "playing" && value !== "paused";
-        pauseButton.disabled = value !== "playing";
-        if (view && value === "playing" && !document.querySelector("dialog[open]")) {
+        pauseButton.hidden = chosen.game.gameId === "home-defender" || value !== "playing" && value !== "paused";
+        pauseButton.disabled = pauseButton.hidden || value !== "playing";
+        if (view && !pauseButton.hidden && value === "playing" && !document.querySelector("dialog[open]")) {
           pauseButton.focus({ preventScroll: true });
         }
       };
-      const cleanup = await startGame(slot, view, home, showPanel, session.signal, reduced, onGamePhase);
+      const cleanup = await startGame(slot, view, home, showPanel, session.signal, reduced, onGamePhase, chosen.game.id);
       if (signal.aborted || session.signal.aborted || phase !== state.gameplay || !slot.isConnected) cleanup?.();
       else stopGame = cleanup;
     } catch {
@@ -196,7 +197,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   function arrive() {
     if (signal.aborted || phase !== state.interior) return;
     interiorReady = true;
-    if (chosen === playable) {
+    if (chosen.game.status === "active") {
       void play();
       return;
     }

@@ -1,0 +1,58 @@
+import {chromium} from '../.taste-skill/playwright-core/index.mjs';
+import {mkdir} from 'node:fs/promises';
+
+const mobile=process.argv.includes('--mobile'),mode=mobile?'mobile':'desktop';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+try{
+ const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1365,height:768},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'}),errors=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+ // Remove enemies only in this browser QA run so the timer can be observed through Wave 1.
+ await page.evaluate(async()=>{const {HomeDefender}=await import('/home-defender/engine.js');HomeDefender.prototype.spawnEdge=function(){};});
+ const surface=page.locator('[data-house-surface]');
+ await page.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='WELCOME_GATE');
+ await surface.focus();await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='HOUSE_OVERVIEW');
+ await surface.focus();await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter');
+ await page.locator('[data-defender=start]').click();
+ await page.locator('.defender-overlay').waitFor({state:'hidden'});
+ const meter=page.locator('[data-defender-wave-timer]');
+ const progress=()=>meter.evaluate(node=>Number(node.style.getPropertyValue('--wave-progress')));
+ if(await page.locator('.defender-hud [data-defender-hp],.defender-hud [data-defender=pause]').count()||await page.locator('.hub-game-pause').isVisible())throw Error('HP or Pause remains visible');
+ if(await page.locator('.defender-top-resources>.defender-resource').count()!==2)throw Error('Crystal and score counters are missing');
+ if(await page.locator('[data-defender-wave]').textContent()!=='1/10')throw Error('Wave 1 indicator is wrong');
+ const start=await progress();if(start<.95)throw Error(`Wave 1 meter did not start full: ${start}`);
+ await mkdir('reports/home-defender',{recursive:true});
+ await page.screenshot({path:`reports/home-defender/${mode}-hud-start.png`});
+ await page.waitForTimeout(900);
+ const during=await progress();if(during>=start)throw Error(`Wave 1 meter did not decrease: ${start} -> ${during}`);
+ await page.waitForFunction(()=>document.querySelector('[data-defender-wave-timer]')?.dataset.urgency==='warning',null,{timeout:52000});
+ const warning=await progress();if(warning>.35||warning<=.15)throw Error(`Warning threshold is wrong: ${warning}`);
+ await page.waitForTimeout(300);
+ const orange=await page.locator('.defender-time-fill').evaluate(node=>Number(getComputedStyle(node,'::before').opacity));
+ if(orange<.95)throw Error(`Warning color did not fade in: ${orange}`);
+ await page.waitForFunction(()=>document.querySelector('[data-defender-wave-timer]')?.dataset.urgency==='critical',null,{timeout:20000});
+ const critical=await progress();if(critical>.15)throw Error(`Critical threshold is wrong: ${critical}`);
+ await page.waitForTimeout(300);
+ const red=await page.locator('.defender-time-fill').evaluate(node=>Number(getComputedStyle(node,'::after').opacity));
+ if(red<.95)throw Error(`Critical color did not fade in: ${red}`);
+ await page.screenshot({path:`reports/home-defender/${mode}-hud-critical.png`});
+ await page.locator('[data-defender=next]').waitFor({state:'visible',timeout:20000});
+ const end=await progress();if(end>.001)throw Error(`Meter did not reach zero at Wave end: ${end}`);
+ await page.locator('[data-defender=next]').click();
+ await page.locator('.defender-overlay').waitFor({state:'hidden'});
+ await page.waitForFunction(()=>document.querySelector('[data-defender-wave]')?.textContent==='2/10',null,{timeout:2500});
+ const reset=await progress();if(reset<.95)throw Error(`Wave 2 meter did not reset: ${reset}`);
+ if(Number.parseInt(await page.locator('[data-defender-time]').textContent(),10)<59)throw Error('Wave 2 did not receive its 60-second duration');
+ await page.waitForTimeout(650);
+ const visualReset=await page.locator('.defender-time-fill').evaluate(node=>new DOMMatrixReadOnly(getComputedStyle(node).transform).a);
+ if(visualReset<.95)throw Error(`Wave 2 fill did not visually reset after its transition: ${visualReset}`);
+ await page.screenshot({path:`reports/home-defender/${mode}-hud-wave2.png`});
+ await page.setViewportSize({width:320,height:640});
+ const hudBoxes=await page.locator('.defender-top-resources>*').evaluateAll(nodes=>nodes.map(node=>{const rect=node.getBoundingClientRect();return {left:rect.left,right:rect.right};}));
+ if(hudBoxes.some((box,index)=>index&&box.left<hudBoxes[index-1].right-1))throw Error(`Compact HUD elements overlap: ${JSON.stringify(hudBoxes)}`);
+ await page.screenshot({path:`reports/home-defender/${mode}-hud-compact.png`});
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight);
+ if(overflow||errors.length)throw Error(`Viewport/browser error: ${JSON.stringify({overflow,errors})}`);
+ console.log(JSON.stringify({mode,start,during,warning,critical,end,reset,wave:'2/10',overflow,errors}));
+}finally{await browser.close();}

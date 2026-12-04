@@ -4,6 +4,8 @@ import { houseState } from "./house/states.js";
 import { AUDIO_STATE, getSiteAudio, SOUND_KEY } from "./audio/audio-manager.js";
 import { PROGRESSION_RULES } from "./gameplay/levels.js";
 import { BEE_PENALTY_SECONDS, BONUS_BEE_PENALTY } from "./gameplay/round-state.js";
+import { gameForRoom } from "./framework/registry.js";
+import { mountRegisteredGame } from "./framework/session.js";
 
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#dialog");
@@ -219,15 +221,9 @@ function home(directPlay = false) {
       history.replaceState(null, "", "/#/");
       activeRoute = "/";
     },
-    startGame: async (container, view, onReturnHome, onPanel, signal, reduced, onGamePhase) => {
-      const options = { ...gameOptions, inHub: true, onReturnHome, onPanel, signal, reduced, onGamePhase };
-      if (view) {
-        const { mountArena } = await import("./house/arena.js");
-        if (container.isConnected && !signal.aborted) return mountArena(container, view, options);
-      } else {
-        const { mountGame } = await import("./game.js");
-        if (container.isConnected && !signal.aborted) return mountGame(container, options);
-      }
+    startGame: async (container, view, onReturnHome, onPanel, signal, reduced, onGamePhase, gameId) => {
+      return mountRegisteredGame(gameForRoom(gameId),{container,view,onReturnHome,onPanel,signal,reduced,
+        onGamePhase,gameOptions,api,getUser:()=>user});
     }
   });
 }

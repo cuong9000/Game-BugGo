@@ -19,7 +19,7 @@ export const houseRooms = [
     end: [.26, 1.68, 2.1], target: [.04, 1.01, -.64]
   },
   {
-    id: "ant-smash", x: -roomWidth, y: .38 + roomHeight, level: 2,
+    id: "jumping-box", x: -roomWidth, y: .38 + roomHeight, level: 2,
     wall: 0xb8e1d7, floor: 0xc3ded4, accent: 0x4a9d90, color: "#33877c",
     end: [-.27, 1.64, 1.84], target: [0, .88, -.55]
   },
@@ -29,7 +29,7 @@ export const houseRooms = [
     end: [.04, 1.6, 1.85], target: [.081, 1.459, -.57]
   },
   {
-    id: "jumping-box", x: roomWidth, y: .38 + roomHeight, level: 2,
+    id: "ant-smash", x: roomWidth, y: .38 + roomHeight, level: 2,
     wall: 0xe8b67f, floor: 0xe7be8d, accent: 0xbb8051, color: "#996a45",
     end: [.34, 1.66, 1.88], target: [.06, 1.02, -.65]
   }

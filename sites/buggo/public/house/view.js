@@ -7,6 +7,7 @@ import { entryCurve, overview, roomCamera, welcomeCurve, welcomeLook, welcomePos
 import { prepareWelcomeGate } from "./gate.js";
 import { gateLayout } from "./gate-layout.js";
 import { houseRooms, roomDepth, roomWidth } from "./rooms.js";
+import { gameForRoom } from "../framework/registry.js";
 import { houseState as state } from "./states.js";
 import { createAmbient } from "./ambient.js";
 import { finishSurface } from "./surfaces.js";
@@ -97,10 +98,13 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     proxy(room, 1.50, -2.29, roomWidth - .06, 3.02, .21);
     proxy(room, 1.09, -.31, 2.63, 2.06, 1.79);
   }
-  const featured = houseRooms.find(room => room.id === "hungry-gecko");
-  const marker = playMarker(scene, featured);
-  proxy(featured, .66, 2.44, .84, .84, .28);
-  const markerProxy = proxies.at(-1);
+  const playableRooms = houseRooms.filter(room => gameForRoom(room.id)?.status === "active");
+  const markers = playableRooms.map(room => {
+    const marker = playMarker(scene, room);
+    proxy(room, .66, 2.44, .84, .84, .28);
+    return marker;
+  });
+  const markerProxies = proxies.slice(-markers.length);
   const gateHit = new Mesh(new BoxGeometry(5.65, 4.68, .68), pickMaterial);
   gateHit.position.set(gateLayout.x, gateLayout.y + 2.34, gateLayout.z + .20);
   gateHit.updateMatrixWorld();
@@ -131,6 +135,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   let model;
   let evolutionLoad;
   let arena;
+  let miniGame;
   let arenaEnded = false;
   let actors;
   let culled = [];
@@ -143,8 +148,10 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
 
   function draw() {
     sky.position.copy(camera.position);
-    marker.visible = mode === state.overview;
-    marker.quaternion.copy(camera.quaternion);
+    for (const marker of markers) {
+      marker.visible = mode === state.overview;
+      marker.quaternion.copy(camera.quaternion);
+    }
     renderer.render(scene, camera);
     if (mode === state.overview && highlighted) {
       anchor.set(highlighted.x, highlighted.y + 1.94, .74).project(camera);
@@ -171,6 +178,12 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
 
   function tick(now) {
     frame = 0;
+    if (miniGame) {
+      miniGame.frame(now, camera, canvas);
+      draw();
+      schedule();
+      return;
+    }
     if (arena) {
       const { clientWidth, clientHeight } = canvas;
       if (!clientWidth || !clientHeight) return;
@@ -554,6 +567,22 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   invalidate();
 
   return {
+    beginMiniGame(group, frame) {
+      const visible = model.visible;
+      const pose = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov };
+      model.visible = false;
+      scene.add(group);
+      mode = state.gameplay;
+      miniGame = { frame };
+      invalidate();
+      return () => {
+        miniGame = null;
+        scene.remove(group);
+        model.visible = visible;
+        mode = state.interior;
+        setPose(pose);
+      };
+    },
     pickGate(clientX, clientY) {
       if (mode !== state.gate) return false;
       rayAt(clientX, clientY);
@@ -565,7 +594,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       if (mode !== state.overview) return null;
       rayAt(clientX, clientY);
       // The 3D play medallion takes precedence over rooms behind it.
-      return (raycaster.intersectObject(markerProxy, false)[0] ??
+      return (raycaster.intersectObjects(markerProxies, false)[0] ??
         raycaster.intersectObjects(proxies, false)[0])?.object.userData.room ?? null;
     },
     highlight,
