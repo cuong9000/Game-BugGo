@@ -1,0 +1,122 @@
+[
+  {
+    "id": 41,
+    "ticks": 45,
+    "stars": 3,
+    "target": [
+      0,
+      1.15
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 42,
+    "ticks": 61,
+    "stars": 3,
+    "target": [
+      -1.3,
+      1.341212117334865
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 43,
+    "ticks": 83,
+    "stars": 3,
+    "target": [
+      -1.3,
+      1
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 44,
+    "ticks": 84,
+    "stars": 3,
+    "target": [
+      -0.3674584788751055,
+      2.8362645229977295
+    ],
+    "mechanics": [
+      "AntCarrier"
+    ]
+  },
+  {
+    "id": 45,
+    "ticks": 44,
+    "stars": 3,
+    "target": [
+      0,
+      1.341212117334865
+    ],
+    "mechanics": [
+      "BeetleObstacle"
+    ]
+  },
+  {
+    "id": 46,
+    "ticks": 49,
+    "stars": 3,
+    "target": [
+      1.0756383172008854,
+      1.3447942695440673
+    ],
+    "mechanics": [
+      "DragonflyWindZone"
+    ]
+  },
+  {
+    "id": 47,
+    "ticks": 82,
+    "stars": 3,
+    "target": [
+      0,
+      5.838721110765407
+    ],
+    "mechanics": [
+      "GravitySwitch"
+    ]
+  },
+  {
+    "id": 48,
+    "ticks": 74,
+    "stars": 3,
+    "target": [
+      -0.6829926373628298,
+      1.341212117334865
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 49,
+    "ticks": 101,
+    "stars": 3,
+    "target": [
+      -1.0429446440395487,
+      5.095157217399049
+    ],
+    "mechanics": [
+      "LeafPlatform",
+      "Spring",
+      "WindFan",
+      "WoodenBlock",
+      "RotatingGear"
+    ]
+  },
+  {
+    "id": 50,
+    "ticks": 216,
+    "stars": 3,
+    "target": [
+      -1.6,
+      5.956177461652835
+    ],
+    "mechanics": [
+      "FloatingBubble",
+      "PressureSwitch",
+      "MovingDoor",
+      "WindFan",
+      "Spring"
+    ]
+  }
+]

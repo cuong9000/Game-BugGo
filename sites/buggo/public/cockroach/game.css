@@ -1,5 +1,7 @@
 .roach-game{position:absolute;inset:0;font-family:Nunito,Arial,sans-serif;pointer-events:none;color:#4c3525}
 .roach-input{position:absolute;inset:0;pointer-events:auto;touch-action:none;outline:none}
+.roach-game .roach-overlay{z-index:6}
+.roach-game :is(.buggo-game-hud-details,.roach-tip,.roach-swipe){display:none}
 
 
 

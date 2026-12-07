@@ -1,0 +1,147 @@
+[
+  {
+    "config": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1.5
+    },
+    "performance": {
+      "fps": 60,
+      "p95Ms": 16.9,
+      "frames": 241,
+      "durationMs": 4016
+    },
+    "initial": {
+      "spiderMap": "",
+      "mapQuality": "high",
+      "mapFps": "60",
+      "mapCalls": "266",
+      "mapGeometries": "513",
+      "mapTextures": "2",
+      "mapDpr": "1.1785113019775793",
+      "mapTriangles": "92687"
+    },
+    "cycleGeometries": [
+      513,
+      513,
+      513
+    ],
+    "cycleTextures": [
+      2,
+      2,
+      2
+    ],
+    "uniqueNumberedNodes": true,
+    "starsMatchSavedData": true,
+    "navigation": true,
+    "errors": []
+  },
+  {
+    "config": {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "dpr": 2
+    },
+    "performance": {
+      "fps": 60,
+      "p95Ms": 16.8,
+      "frames": 241,
+      "durationMs": 4017
+    },
+    "initial": {
+      "spiderMap": "",
+      "mapQuality": "balanced",
+      "mapFps": "60",
+      "mapCalls": "238",
+      "mapGeometries": "513",
+      "mapTextures": "2",
+      "mapDpr": "1.15",
+      "mapTriangles": "82229"
+    },
+    "cycleGeometries": [
+      513,
+      513,
+      513
+    ],
+    "cycleTextures": [
+      2,
+      2,
+      2
+    ],
+    "uniqueNumberedNodes": true,
+    "starsMatchSavedData": true,
+    "navigation": true,
+    "errors": []
+  },
+  {
+    "config": {
+      "name": "narrow-reduced",
+      "width": 320,
+      "height": 740,
+      "dpr": 2,
+      "reduced": true
+    },
+    "performance": {
+      "fps": 60,
+      "p95Ms": 16.8,
+      "frames": 241,
+      "durationMs": 4016
+    },
+    "initial": {
+      "spiderMap": "",
+      "mapQuality": "balanced",
+      "mapFps": "60",
+      "mapCalls": "233",
+      "mapGeometries": "513",
+      "mapTextures": "2",
+      "mapDpr": "1.15",
+      "mapTriangles": "81251"
+    },
+    "cycleGeometries": [
+      513,
+      513,
+      513
+    ],
+    "cycleTextures": [
+      2,
+      2,
+      2
+    ],
+    "uniqueNumberedNodes": true,
+    "starsMatchSavedData": true,
+    "navigation": true,
+    "errors": []
+  },
+  {
+    "unlocked": 5,
+    "selection": true,
+    "errors": []
+  },
+  {
+    "unlocked": 15,
+    "selection": true,
+    "errors": []
+  },
+  {
+    "unlocked": 25,
+    "selection": true,
+    "errors": []
+  },
+  {
+    "unlocked": 35,
+    "selection": true,
+    "errors": []
+  },
+  {
+    "unlocked": 45,
+    "selection": true,
+    "errors": []
+  },
+  {
+    "unlocked": 50,
+    "selection": true,
+    "errors": []
+  }
+]

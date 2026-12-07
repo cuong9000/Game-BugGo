@@ -1,5 +1,83 @@
 # Changelog
 
+## 2026-12-08 - Spider Web Adventure: 50 màn Three.js
+
+- Triển khai 50 file màn độc lập/năm chương, 20 giây/ba sao, có gợi ý và lời giải vật lý kiểm chứng; constraint tơ, quán tính, va chạm, vật thể tương tác, nhiều ruồi/nhện và thứ tự ruồi vàng.
+- Nhân vật/vật thể Three.js, năm môi trường, animation, âm thanh theo chương, chuyển chương và tổng kết 150 sao. Giữ bản đồ/khóa tiến trình. Lazy loading, pooling, instancing, geometry/material chung và cleanup renderer/audio.
+- Editor nội bộ localhost `/spider/editor.html?dev=1`: kéo thả, nối tơ, chỉnh vật lý, sao, ghi/xác minh lời giải, nhập/xuất JSON. Lượt Developer không lưu tiến trình.
+- Test liên quan 68/68 PASS; toàn suite 165/166 (hash CRLF game gốc có sẵn). Chrome đủ 50 màn/150 sao desktop, sáu mẫu mobile; chuột/cảm ứng, lưu tiến trình, chuyển chương, pause, Editor và 50 lượt vào/thoát các game PASS. Chưa chứng nhận FPS trên điện thoại thật. Chi tiết `reports/spider-adventure/README.md`.
+
+## 2026-12-08 - Premium 3D ocean level map
+
+- Nâng cấp bản đồ Nhện bằng shader biển turquoise/cyan, vùng nông/sâu, sóng nhẹ, caustics, ánh nắng, bọt và vòng sóng quanh đảo/thuyền. Thay trang trí cũ bằng tám kiểu tiểu cảnh có cây cọ cong, hoa, bến gỗ, thuyền buồm, rương, hải đăng, san hô, sinh vật và mascot; milestone có cổng khám phá.
+- Đường S dùng tube mềm màu hồng với viền ấm ở phần đã mở; Node hoàn thành có viền vàng/sao thật, Node hiện tại pulse/vòng sáng, Node khóa xanh xám. Giữ nguyên tọa độ đường đi, camera, gameplay, 50 màn, tiến trình và API.
+- Instancing, hình học/material chung, ba cụm màn gần camera, distance LOD, DPR/quality thích ứng; hoạt ảnh dùng loop hiện có và tôn trọng reduced motion. Scope ánh sáng/fog/shadow riêng tự khôi phục khi về gameplay/House hoặc hủy renderer.
+- Chrome đo khoảng 60 FPS ở desktop và viewport mobile; kiểm tra ba lượt vào/thoát mỗi viewport giữ ổn định geometry/texture. Đây là đo trên máy thực thi, chưa đo điện thoại thật. Regression Nhện desktop/mobile và 50 lượt vào/thoát game House PASS; test mới/liên quan 17/17 PASS, toàn suite 114/115 PASS (lỗi hash CRLF cũ).
+- Chi tiết source, benchmark, giới hạn và bằng chứng tại `reports/spider-premium/README.md`.
+
+## 2026-12-08 - Spider map with ocean depth and candy trail
+
+- Bỏ ba nút riêng Home/đến màn hiện tại/âm thanh trong bản đồ. Giữ điều hướng Home chung của House và hỗ trợ cuộn, vuốt, phím lên/xuống, Home/End.
+- Thay nền nhìn từ trên xuống bằng không gian xanh ngọc theo ảnh tham chiếu: đường hồng xen sọc sáng, mốc nổi viền kem, san hô/rong biển/thuyền/rương, mây và đảo xa. Góc camera thấp hơn, mốc nhỏ dần theo phối cảnh.
+- Giữ 50 màn, năm vùng, sao và trạng thái khóa. Chỉ dựng ba cụm gần camera (30 mốc), dùng chung hình học/material và giải phóng hình học dải nền khi đổi cụm.
+- Chrome 1440/768/390/320px PASS: chọn màn đầu, màn khóa, cuộn/vuốt/bàn phím, đủ năm vùng, không overflow/lỗi JavaScript. Regression Nhện desktop/mobile PASS gồm cắt tơ thắng ba sao, pause/resume, restart, hết giờ và quay về bản đồ; Spider tests 11/11 PASS.
+
+## 2026-12-08 - Remove Home action from Cockroach pause popup
+
+- Bỏ nút Về ngôi nhà trong popup tạm dừng Gián; giữ Chơi tiếp và Chơi lại.
+
+## 2026-12-08 - Cockroach score/life HUD under popup overlay
+
+- HUD Gián chỉ hiện điểm và mạng; ẩn quãng đường, thức ăn, cấp độ, combo, thông báo phụ và hướng dẫn vuốt. Giữ nút Dash và cơ chế chơi.
+- Overlay popup nằm trên HUD để điểm/mạng không nổi lên trên popup chờ. Roach Runner tests 5/5 PASS; diff PASS.
+
+## 2026-12-08 - Spider win title shows current level
+
+- Đổi tiêu đề popup thắng thành “Đã hoàn thành lever X”, lấy X từ màn vừa hoàn thành (`game.level`).
+
+## 2026-12-07 - Spider direct next level and loss map action
+
+- Tiếp tục từ popup thắng khởi chạy ngay màn kế tiếp với timer và trạng thái mới, không dựng popup chờ; chọn màn từ bản đồ vẫn có màn chờ như trước.
+- Popup thua thay Về ngôi nhà bằng nút Bản đồ, dùng luồng mở bản đồ hiện có và giữ tiến trình.
+- Spider tests 11/11 PASS; kiểm tra cú pháp và diff PASS.
+
+## 2026-12-07 - Spider win popup next-level action
+
+- Popup thắng có nút “Tiếp tục” primary toàn hàng để mở màn chờ màn kế tiếp; “Chơi lại” và “Bản đồ” là nút phụ phía dưới, Bản đồ ở cuối. Bỏ nút Về ngôi nhà trong popup thắng.
+- Màn 50 không hiện Tiếp tục; Chơi lại là hành động chính. Giữ popup tạm dừng/thua và tiến trình mở khóa hiện có.
+- Spider tests 11/11 PASS; kiểm tra cú pháp và diff PASS.
+
+## 2026-12-07 - Spider first-play ready screen
+
+- Người chơi Nhện lần đầu vào thẳng popup chờ màn 1. Sau khi đã bắt đầu chơi, lần vào tiếp theo mở bản đồ; người có tiến trình cũ vẫn vào bản đồ và giữ màn đã mở khóa.
+- Bổ sung icon bản đồ SVG còn thiếu cho nút “Bản đồ màn chơi”. Nút vẫn cho người mới mở bản đồ từ màn chờ.
+
+## 2026-12-07 - Spider timer in top HUD row
+
+- Thanh thời gian Nhện luôn nằm ngang hàng logo và Home/Pause, có khoảng trống riêng và thu gọn trên mobile.
+- Đặt HUD dưới overlay của popup để màn chờ/tạm dừng/kết quả phủ mờ thanh thời gian. Giữ countdown 20 giây và logic pause/restart.
+- Spider engine tests 11/11 PASS; kiểm tra cú pháp và diff PASS.
+
+## 2026-12-07 - Cheese counter next to score
+
+- Ẩn hạng trong HUD gameplay Chuột và đưa số phô mai lên hàng trên cùng cạnh điểm số. Kết quả cuối vòng đua giữ nguyên.
+
+## 2026-12-07 - Simplify Cheese Racing gameplay information
+
+- HUD game Chuột chỉ hiển thị điểm số, hạng và số phô mai đang mang. Ẩn vòng đua, thời gian, tốc độ, thanh Nitro, thông báo phụ và nút Pause giữa màn.
+- Giữ nguyên điều khiển lái/Nitro, Pause góc trên, popup và logic đua. Bốn kiểm thử Cheese Racing PASS.
+
+## 2026-12-07 - Align game HUDs with Home Defender
+
+- Đưa điểm và mạng của shared HUD lên hàng trên cùng, cạnh logo; thanh thời gian/tiến trình nằm ngay bên dưới giống Home Defender. Các chỉ số phụ và nút riêng nằm ở hàng tiếp theo.
+- Chừa khoảng trống cho logo, Home/Pause và safe area; giữ timer, giá trị điểm/mạng và luật chơi hiện tại.
+- Chrome QA 24 luồng (sáu game tại House, Classic và Muỗi qua registry kiểm thử ở 1440/768/390px) PASS, không lỗi JavaScript hay overflow; timer giảm đúng. Shared HUD tests 3/3 PASS; toàn bộ suite 108/109 PASS, bài hash game-original thất bại do CRLF của working tree khác LF trong Git, nội dung sau chuẩn hóa giống nhau.
+
+## 2026-12-07 - Welcome gate automatic entry
+
+- Màn cổng chào tự mở cửa và đưa camera vào nhà sau 5 giây kể từ khi scene sẵn sàng. Click/Enter vẫn mở cửa ngay bằng hiệu ứng hiện có.
+- Hủy bộ hẹn giờ khi chuyển trạng thái hoặc unmount, tránh mở cửa lần nữa sau khi người chơi đã vào trong.
+
 ## 2026-12-07 - Remove Home button from Home Defender ready popup
 
 - Bỏ nút “Về ngôi nhà” khỏi popup chờ chơi; giữ nút này trong popup tạm dừng và kết quả.

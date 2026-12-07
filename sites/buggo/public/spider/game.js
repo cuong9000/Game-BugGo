@@ -1,103 +1,85 @@
-import {BoxGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,Vector3} from '../house/vendor.js';
+import {Group,Vector3} from '../house/vendor.js';
 import {adventureMap} from './adventure-map.js';
 import {SpiderPuzzle} from './engine.js';
-import {SPIDER_STEP,SPIDER_ROUND_SECONDS} from './levels.js';
-import {icon,setting} from '../ui.js';
-import {getSiteAudio,SOUND_KEY} from '../audio/audio-manager.js';
+import {SPIDER_STEP,SPIDER_ROUND_SECONDS,SPIDER_WORLDS,loadChapter} from './levels.js';
+import {createAdventureScene} from './game-scene.js';
+import {createSpiderAudio} from './game-audio.js';
+import {icon,setting,safe} from '../ui.js';
+import {getSiteAudio} from '../audio/audio-manager.js';
 import {houseRooms} from '../house/rooms.js';
 import {SharedGameHUD,createSharedGameHUD} from '../framework/shared-game-hud.js';
 
-const SAVE_KEY='buggo.spider.50-level.progress';
-const readProgress=()=>{try{const data=JSON.parse(setting(SAVE_KEY)||'{}');return {unlocked:Math.max(1,Math.min(50,Number(data.unlocked)||1)),best:Array.from({length:50},(_,i)=>Number(data.best?.[i])||0),stars:Array.from({length:50},(_,i)=>Number(data.stars?.[i])||0)};}catch{return {unlocked:1,best:Array(50).fill(0),stars:Array(50).fill(0)};}};
-export function mountSpider(host,view,{signal,onReturnHome,onGamePhase}){
+const SAVE_KEY='buggo.spider.50-level.progress',PLAYED_KEY='buggo.spider.played';
+const readProgress=()=>{try{const data=JSON.parse(setting(SAVE_KEY)||'{}'),stars=Array.from({length:50},(_,i)=>Math.max(0,Math.min(3,Number(data.stars?.[i])||0))),best=Array.from({length:50},(_,i)=>Number(data.best?.[i])||0);return {unlocked:Math.max(1,Math.min(50,Math.floor(Number(data.unlocked)||1))),best,stars,completed:Boolean(data.completed||best[49]>0)};}catch{return {unlocked:1,best:Array(50).fill(0),stars:Array(50).fill(0),completed:false};}};
+
+export async function mountSpider(host,view,{signal,onReturnHome,onGamePhase}){
  if(!view){host.textContent='Game Nhện cần WebGL. Hãy bật tăng tốc đồ họa rồi thử lại.';return ()=>{};}
- const abort=new AbortController(),options={signal:abort.signal};let disposed=false;
- signal.addEventListener('abort',()=>dispose(),{once:true});
- const room=houseRooms.find(item=>item.id==='jumping-box'),world=new Group();world.position.set(room.x,room.y+.25,0);world.scale.setScalar(.52);
- const geometry={sphere:new SphereGeometry(1,16,12),box:new BoxGeometry(1,1,1),thread:new CylinderGeometry(.025,.025,1,7),leg:new CylinderGeometry(.045,.055,1,8)};
- const materials=new Map(),mat=(color,basic=false)=>{const key=`${color}-${basic}`;if(!materials.has(key))materials.set(key,basic?new MeshBasicMaterial({color}):new MeshStandardMaterial({color,roughness:.75}));return materials.get(key);};
- function shape(parent,type,color,x,y,z,sx=1,sy=sx,sz=sx){const mesh=new Mesh(geometry[type],mat(color));mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;}
- // A quiet 3D bathroom backdrop keeps the playable web and characters legible.
- const backdrop=new Mesh(geometry.box,mat(0xc8e7df,true));backdrop.position.set(0,3,-3);backdrop.scale.set(100,100,.1);world.add(backdrop);
- shape(world,'box',0xb8deda,0,3.8,-.95,11,7.6,.18);
- shape(world,'box',0xe6ded4,0,.1,-.45,11,.25,1.5);
- for(const x of [-5.25,5.25])shape(world,'box',0xb3cec9,x,3.8,-.56,.2,7.6,.7);
- shape(world,'box',0xd6e8e3,-3.85,3.5,-.57,1.35,2.2,.25);
- shape(world,'box',0xf3e6d2,3.9,2.1,-.55,1.35,.55,.55);
- const spider=new Group();world.add(spider);
- shape(spider,'sphere',0xd97839,0,.08,.05,.48,.36,.38);shape(spider,'sphere',0xef9653,0,.24,.35,.43,.38,.4);
- for(const side of [-1,1])for(let index=0;index<4;index++){
-  const leg=shape(spider,'leg',0x975d45,side*(.38+index*.12),-.12+index*.11,.12,1,.46,1);leg.rotation.z=side*(.55+index*.12);
+ const abort=new AbortController(),options={signal:abort.signal},reduced=matchMedia('(prefers-reduced-motion: reduce)');let disposed=false,stop=()=>{},loading=false,generation=0;
+ const developer=['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('developer')==='1';
+ const room=houseRooms.find(item=>item.id==='jumping-box'),stage=new Group(),world=new Group();stage.add(world);world.position.set(room.x,room.y+.25,0);world.scale.setScalar(.52);
+ const scene=createAdventureScene(world,view,[room.x,room.y+2,0]);
+ host.innerHTML=`<section class="spider-game" aria-label="Nhện giăng tơ"><div class="spider-input" tabindex="0" aria-label="Vuốt để cắt tơ; chạm bong bóng để làm vỡ"></div><div class="spider-hud">${SharedGameHUD({timer:{timeRemaining:20,waveDuration:20}})}</div><p class="spider-hint" role="status"></p><div class="spider-map" data-spider-map aria-label="Bản đồ 50 màn chơi"></div><div class="spider-chapter-banner" hidden></div><div class="spider-overlay"><div class="spider-card" role="dialog" aria-modal="true" tabindex="-1"><p>Đang mở khu vườn…</p></div></div>${developer?'<div class="spider-dev-tools"><button type="button" data-spider="reference">Chạy lời giải</button><a href="/spider/editor.html?dev=1" target="_blank" rel="noopener">Level Editor</a><span>Developer · không lưu tiến trình khi chạy lời giải</span></div>':''}</section>`;
+ const root=host.firstElementChild,input=root.querySelector('.spider-input'),overlay=root.querySelector('.spider-overlay'),card=root.querySelector('.spider-card'),tip=root.querySelector('.spider-hint'),map=root.querySelector('[data-spider-map]'),banner=root.querySelector('.spider-chapter-banner');
+ const hud=createSharedGameHUD(root.querySelector('[data-shared-game-hud]'),{reducedMotion:()=>reduced.matches}),siteAudio=getSiteAudio(),audioOwner=new EventTarget(),audioSession=siteAudio.connectGame(audioOwner),sound=createSpiderAudio(),progress=readProgress();
+ let game=new SpiderPuzzle(1),last=0,accumulator=0,animation=0,cameraRef,canvasRef,walkedFrom,transition=null,reference=false,devRun=false,lastSceneStats=-1;
+ const phase=value=>{onGamePhase(value==='won'||value==='lost'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,game.level);sound.update(value,game.spec.world);root.dataset.spiderState=value;root.dataset.spiderLevel=String(game.level);};
+ const trail=adventureMap(map,scene.mascot,progress,{...options,beginEnvironment:()=>view.beginMapEnvironment()},level=>{void load(level);});stage.add(trail.group);
+ const showMap=()=>{if(loading)return;transition=null;banner.hidden=true;overlay.hidden=true;map.hidden=false;trail.open(walkedFrom);walkedFrom=undefined;sound.update('menu',game.spec.world);};
+ function cardContent(){
+  overlay.hidden=false;map.hidden=true;const emblem=glyph=>`<div class="spider-level-emblem" aria-hidden="true">${icon(glyph,38)}</div>`;
+  if(game.state==='ready')card.innerHTML=`${emblem('target')}<h1>Nhện giăng tơ</h1><p>Màn ${game.level} · ${safe(game.spec.name)}</p><p>${safe(game.spec.hint)}</p><p class="spider-ready-time">3 sao · 20 giây</p><button class="button button-primary" data-spider="start">${icon('play')} Chơi ngay</button><button class="button button-quiet" data-spider="map">${icon('map')} Bản đồ màn chơi</button>`;
+  if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Ruồi, vật thể và thời gian đang đứng yên.</p><button class="button button-primary" data-spider="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-spider="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-spider="home">${icon('home')} Về ngôi nhà</button>`;
+  if(game.state==='won'){
+   const chapterComplete=game.level%10===0,total=progress.stars.reduce((a,b)=>a+b,0);
+   card.innerHTML=`${emblem('trophy')}<h2>Đã hoàn thành lever ${game.level}</h2><div class="spider-stars">${'★'.repeat(game.result.stars)}${'☆'.repeat(3-game.result.stars)}</div><p>${game.result.perfect?'Perfect Web!':'Chơi lại để lấy đủ ba sao nhé!'} · ${game.cuts} lần cắt</p>${chapterComplete?`<p class="spider-chapter-complete">${game.level===50?'Đã hoàn thành hành trình!':'Hoàn thành Chapter '+game.spec.world+' · '+SPIDER_WORLDS[game.spec.world-1].name}</p>`:''}${game.level===50?`<p>Tổng sao đã thu thập: <strong>${total}/150</strong></p><p>Vào bản đồ để chơi lại các màn và tìm đủ 150 sao.</p>`:''}${devRun?'<p class="spider-dev-note">Lượt thử Developer · không lưu tiến trình</p>':''}<div class="spider-win-actions">${game.level<50?`<button class="button button-primary" data-spider="next">${icon('arrow')} Tiếp tục</button>`:''}<button class="button ${game.level<50?'button-quiet':'button-primary'}" data-spider="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-spider="map">${icon('map')} Bản đồ</button></div>`;
+  }
+  if(game.state==='lost'){const reason={timeout:'Hết giờ rồi!',order:'Ruồi vàng cần đến trước!',hazard:'Hãy tránh vật cản nguy hiểm!',rock:'Cẩn thận đá rơi!',floor:'Ruồi bay mất rồi!'}[game.lossReason]??'Thử lại nhé!';card.innerHTML=`${emblem('replay')}<h2>${reason}</h2><p>${safe(game.spec.hint)}</p><button class="button button-primary" data-spider="restart">${icon('replay')} Thử lại</button><button class="button button-quiet" data-spider="map">${icon('map')} Bản đồ</button>`;}
+  card.focus({preventScroll:true});
  }
- for(const x of [-.19,.19]){shape(spider,'sphere',0xfff4e6,x,.35,.67,.19,.2,.12);shape(spider,'sphere',0x312a36,x+.06,.34,.77,.095,.13,.06);}
- shape(spider,'sphere',0x8c4d48,0,.03,.45,.19,.07,.05);
- const prey=new Group();world.add(prey);
- shape(prey,'sphere',0x348a8d,0,0,.14,.31,.28,.33);
- shape(prey,'sphere',0x61ada8,-.21,-.04,.09,.17,.19,.22);
- for(const x of [-.16,.16]){shape(prey,'sphere',0xfff6e8,x,.13,.42,.13,.15,.1);shape(prey,'sphere',0x2d3337,x+.035,.11,.5,.065,.08,.04);}
- const wings=[-.16,.16].map(x=>{const wing=shape(prey,'sphere',0xebf9f6,x,.34,-.01,.16,.29,.055);wing.rotation.z=x<0?-.45:.45;return wing;});
- const ropeMeshes=[];for(let index=0;index<5;index++){const mesh=shape(world,'thread',0xf4efe1,0,0,.25);ropeMeshes.push(mesh);}
- const anchorMeshes=[];for(let index=0;index<5;index++)anchorMeshes.push(shape(world,'sphere',0x825a72,0,0,.3,.13,.13,.13));
- const starMeshes=[];for(let index=0;index<3;index++){
-  const star=new Group();world.add(star);shape(star,'sphere',0xffd34e,0,0,0,.11,.11,.08);
-  for(let point=0;point<5;point++){const angle=Math.PI/2+point*Math.PI*2/5,ray=shape(star,'sphere',0xffd34e,Math.cos(angle)*.13,Math.sin(angle)*.13,0,.075,.16,.07);ray.rotation.z=angle-Math.PI/2;}
-  starMeshes.push(star);
+ async function load(level,autoStart=false,trial=false){
+  const request=++generation;loading=true;reference=false;devRun=false;transition=null;banner.hidden=true;trail.close();map.hidden=true;overlay.hidden=false;card.innerHTML='<p>Đang mở màn chơi…</p>';
+  try{await loadChapter(Math.ceil(level/10));if(disposed||signal.aborted||request!==generation)return;const next=new SpiderPuzzle(level);await scene.load(next);if(disposed||signal.aborted||request!==generation)return;game=next;loading=false;last=0;accumulator=0;devRun=trial;root.dataset.chapter=game.spec.world;if(developer)root.dataset.bounds=JSON.stringify(scene.bounds);phase('ready');tip.textContent=game.spec.hint;updateHud();if(autoStart)start(trial);else cardContent();}
+  catch(error){if(!disposed&&request===generation){loading=false;card.innerHTML='<h2>Chưa mở được màn chơi</h2><p>Hãy thử lại hoặc trở về bản đồ.</p><button class="button button-primary" data-spider="retry-load">Thử lại</button><button class="button button-quiet" data-spider="map">Bản đồ</button>';root.dataset.loadLevel=level;console.error(error);}}
  }
- const obstacles=[];for(let index=0;index<2;index++)obstacles.push(shape(world,'box',0xa5859e,0,0,.28));
- const threadUp=new Vector3(0,1,0),delta=new Vector3(),a=new Vector3(),b=new Vector3(),sample=new Vector3();
- host.innerHTML=`<section class="spider-game" aria-label="Nhện giăng tơ"><div class="spider-input" tabindex="0" aria-label="Vuốt qua sợi tơ để cắt"></div><div class="spider-hud">${SharedGameHUD({timer:{timeRemaining:SPIDER_ROUND_SECONDS,waveDuration:SPIDER_ROUND_SECONDS}})}</div><p class="spider-hint" role="status"></p><div class="spider-map" data-spider-map aria-label="Bản đồ 50 màn chơi"></div><div class="spider-overlay" hidden><div class="spider-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
- const root=host.firstElementChild,input=root.querySelector('.spider-input'),overlay=root.querySelector('.spider-overlay'),card=root.querySelector('.spider-card'),tip=root.querySelector('.spider-hint'),map=root.querySelector('[data-spider-map]');
- const gameHud=createSharedGameHUD(root.querySelector('[data-shared-game-hud]'),{reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
- const audio=getSiteAudio(),audioOwner=new EventTarget(),session=audio.connectGame(audioOwner),progress=readProgress();
- let game=new SpiderPuzzle(1),last=0,accumulator=0,animation=0,cameraRef,canvasRef,audioContext;
- function tone(kind){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;const osc=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime;osc.frequency.setValueAtTime(kind==='win'?780:kind==='star'?630:kind==='lose'?230:400,t);osc.frequency.exponentialRampToValueAtTime(kind==='win'?1100:kind==='lose'?120:690,t+.16);gain.gain.setValueAtTime(.025,t);gain.gain.exponentialRampToValueAtTime(.001,t+.18);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(t+.18);}catch{}}
- function phase(value){onGamePhase(value==='won'||value==='lost'?'ended':value);session.update(value==='ready'?'menu':value,null,game.level);}
- function cardContent(){overlay.hidden=false;map.hidden=true;let body='';
-  if(game.state==='ready')body=`<div class="spider-hero">🕷️🪰</div><h1>Nhện giăng tơ</h1><p>Màn ${game.level}: ${game.spec.name}</p><p>Vuốt qua sợi tơ, dùng trọng lực và cú đu để đưa ruồi đến nhện trong ${game.spec.roundSeconds} giây.</p><button class="button button-primary" data-spider="start">${icon('play')} Chơi ngay</button><button class="button button-quiet" data-spider="map">${icon('map')} Bản đồ màn chơi</button>`;
-  if(game.state==='paused')body=`<h2>Tạm dừng</h2><p>Con mồi và sợi tơ đang đứng yên.</p><button class="button button-primary" data-spider="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-spider="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-spider="home">${icon('home')} Về ngôi nhà</button>`;
-  if(game.state==='won')body=`<div class="spider-hero">🕷️</div><h2>Nhện no bụng rồi!</h2><div class="spider-stars">${'★'.repeat(game.result.stars)}${'☆'.repeat(3-game.result.stars)}</div><p>${game.result.perfect?'Perfect Web!':'Thử lại để lấy đủ ba sao nhé!'} · ${game.cuts} lần cắt</p><button class="button button-primary" data-spider="map">${icon('map')} Bản đồ màn chơi</button><button class="button button-quiet" data-spider="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-spider="home">${icon('home')} Về ngôi nhà</button>`;
-  if(game.state==='lost')body=`<div class="spider-hero">🪰</div><h2>${game.lossReason==='timeout'?'Hết giờ rồi!':'Ruồi bay mất rồi!'}</h2><p>${game.lossReason==='timeout'?'Bạn có 20 giây để đưa ruồi đến nhện. Thử lại nhé!':'Thử cắt sợi tơ khác hoặc đổi thời điểm cắt.'}</p><button class="button button-primary" data-spider="restart">${icon('replay')} Thử lại</button><button class="button button-quiet" data-spider="home">${icon('home')} Về ngôi nhà</button>`;
-  card.innerHTML=body;card.focus({preventScroll:true});
- }
- const stage=new Group();stage.add(world);
- const trail=adventureMap(map,spider,progress,{...options,onBack:onReturnHome},load);stage.add(trail.group);
- let walkedFrom;
- function showMap(){overlay.hidden=true;map.hidden=false;trail.open(walkedFrom);walkedFrom=undefined;}
- function load(level){game=new SpiderPuzzle(level);last=0;accumulator=0;phase('ready');cardContent();tip.textContent=game.spec.hint;updateHud();}
- function start(){try{audioContext??=new AudioContext();void audioContext.resume();}catch{}game.start();phase('playing');overlay.hidden=true;input.focus();last=0;}
- function restart(){game.restart();phase('playing');overlay.hidden=true;tip.textContent=game.spec.hint;input.focus();last=0;updateHud();}
- function pause(){if(!game.pause())return;phase('paused');cardContent();}
- function updateHud(){root.dataset.spiderCuts=String(game.cuts);gameHud.update({timeRemaining:game.remaining,waveDuration:SPIDER_ROUND_SECONDS},performance.now());}
- function handleEvents(){for(const event of game.events.splice(0)){if(event.type==='cut'){tone('cut');tip.textContent='Sợi tơ đã đứt!';}
-  if(event.type==='star'){tone('star');tip.textContent='Lấy được một ngôi sao!';}
-  if(event.type==='win'){if(game.level===progress.unlocked&&game.level<50)walkedFrom=game.level;progress.best[game.level-1]=Math.max(Number(progress.best[game.level-1])||0,event.stars);progress.stars[game.level-1]=Math.max(progress.stars[game.level-1]||0,event.stars);progress.unlocked=Math.max(progress.unlocked,Math.min(50,game.level+1));setting(SAVE_KEY,JSON.stringify(progress));tone('win');phase('won');cardContent();}
-  if(event.type==='lost'){tone('lose');phase('lost');cardContent();}}
-  updateHud();}
- root.addEventListener('click',event=>{const level=Number(event.target.closest('[data-spider-level]')?.dataset.spiderLevel);if(level&&level<=progress.unlocked){load(level);return;}
-  switch(event.target.closest('[data-spider]')?.dataset.spider){case'start':start();break;case'map':showMap();break;case'map-home':onReturnHome();break;case'resume':game.resume();phase('playing');overlay.hidden=true;input.focus();last=0;break;case'restart':restart();break;case'next':load(Math.min(50,game.level+1));break;case'pause':pause();break;case'hint':tip.textContent=game.spec.hint;break;case'home':onReturnHome();break;}},options);
- window.addEventListener('keydown',event=>{if(event.code==='KeyR'&&game.state==='playing'){event.preventDefault();restart();}else if(event.code==='Escape'){if(game.state==='playing')pause();else if(game.state==='paused'){game.resume();phase('playing');overlay.hidden=true;last=0;}}},options);
- window.addEventListener('blur',pause,options);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},options);
- function pointerPoint(event){if(!cameraRef||!canvasRef)return null;const rect=canvasRef.getBoundingClientRect(),nx=(event.clientX-rect.left)/rect.width*2-1,ny=1-(event.clientY-rect.top)/rect.height*2;
-  sample.set(nx,ny,.5).unproject(cameraRef);delta.copy(sample).sub(cameraRef.position);if(Math.abs(delta.z)<.00001)return null;const t=(world.position.z+.13-cameraRef.position.z)/delta.z;
-  sample.copy(cameraRef.position).addScaledVector(delta,t);world.updateMatrixWorld();world.worldToLocal(sample);return [sample.x,sample.y];}
- const pointers=new Map();input.addEventListener('pointerdown',event=>{if(game.state!=='playing')return;event.preventDefault();input.setPointerCapture(event.pointerId);pointers.set(event.pointerId,pointerPoint(event));},options);
- input.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId)||game.state!=='playing')return;event.preventDefault();const current=pointerPoint(event),previous=pointers.get(event.pointerId);if(current&&previous){game.cutStroke(previous,current,event.pointerType==='touch'?.2:.12);handleEvents();}pointers.set(event.pointerId,current);},options);
- for(const type of ['pointerup','pointercancel','lostpointercapture'])input.addEventListener(type,event=>{pointers.delete(event.pointerId);},options);
- function positionThread(mesh,from,to){a.set(from[0],from[1],.24);b.set(to[0],to[1],.24);delta.copy(b).sub(a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(threadUp,delta.clone().normalize());mesh.scale.set(1,delta.length(),1);}
- const stop=view.beginMiniGame(stage,(now,camera,canvas)=>{cameraRef=camera;canvasRef=canvas;const dt=last?Math.min(.08,(now-last)/1000):0;last=now;animation+=dt;
+ function start(developerTrial=false){if(loading||!game.start())return;if(!developerTrial)setting(PLAYED_KEY,true);sound.resume(game.spec.world);phase('playing');overlay.hidden=true;input.focus();last=0;}
+ async function restart(){await load(game.level,true,devRun);}
+ function pause(){if(loading||!map.hidden||!game.pause())return;phase('paused');cardContent();}
+ function resume(){if(!game.resume())return;sound.resume(game.spec.world);phase('playing');overlay.hidden=true;input.focus();last=0;}
+ function updateHud(){root.dataset.spiderTick=String(game.tick);root.dataset.spiderCuts=String(game.cuts);root.dataset.spiderStars=String(game.stars.filter(star=>star.collected).length);root.dataset.spiderActors=String(game.bodies.filter(body=>body.role!=='weight'&&!body.caught).length);hud.update({timeRemaining:game.remaining,waveDuration:20},performance.now());}
+ function events(){for(const event of game.events.splice(0)){
+   if(['cut','ropeBreak','star','bounce','pop','attach','switch','gravity','catch','win','lost'].includes(event.type))sound.cue(event.type);
+   if(event.type==='star')tip.textContent='Đã thu thập '+game.stars.filter(star=>star.collected).length+'/3 sao';
+   if(event.type==='attach')tip.textContent='Đã bắt vào điểm neo mới · vuốt để cắt tơ';
+   if(event.type==='bubble')tip.textContent='Chạm vào bong bóng để thả ruồi';
+   if(event.type==='gravity')tip.textContent='Trọng lực đã đổi hướng';
+   if(event.type==='win'){
+    if(!devRun){if(game.level===progress.unlocked&&game.level<50)walkedFrom=game.level;progress.best[game.level-1]=Math.max(progress.best[game.level-1],event.stars);progress.stars[game.level-1]=Math.max(progress.stars[game.level-1],event.stars);progress.unlocked=Math.max(progress.unlocked,Math.min(50,game.level+1));if(game.level===50)progress.completed=true;setting(SAVE_KEY,JSON.stringify(progress));}
+    reference=false;phase('won');cardContent();
+   }
+   if(event.type==='lost'){reference=false;phase('lost');cardContent();}
+  }updateHud();}
+ function next(){if(game.state!=='won'||game.level>=50)return;if(game.level%10===0&&!devRun&&!reduced.matches){const level=game.level+1;showMap();transition={level,elapsed:0};banner.textContent='Chapter '+(game.spec.world+1)+' · '+SPIDER_WORLDS[game.spec.world].name;banner.hidden=false;}else void load(game.level+1,true,devRun);}
+ root.addEventListener('click',event=>{
+  switch(event.target.closest('[data-spider]')?.dataset.spider){case'start':start();break;case'map':showMap();break;case'home':onReturnHome();break;case'resume':resume();break;case'restart':void restart();break;case'next':next();break;case'retry-load':void load(Number(root.dataset.loadLevel)||1);break;case'reference':if(developer){void (async()=>{await load(game.level);if(!disposed){reference=true;devRun=true;start(true);}})();}break;}
+ },options);
+ window.addEventListener('keydown',event=>{if(event.code==='KeyR'&&game.state==='playing'){event.preventDefault();void restart();}else if(event.code==='Escape'){if(game.state==='playing')pause();else if(game.state==='paused')resume();}},options);
+ window.addEventListener('blur',pause,options);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();},options);window.addEventListener('buggo:sound',()=>sound.update(),options);
+ const sample=new Vector3(),delta=new Vector3(),pointers=new Map();
+ function point(event){if(!cameraRef||!canvasRef)return null;const r=canvasRef.getBoundingClientRect();sample.set((event.clientX-r.left)/r.width*2-1,1-(event.clientY-r.top)/r.height*2,.5).unproject(cameraRef);delta.copy(sample).sub(cameraRef.position);if(Math.abs(delta.z)<.00001)return null;sample.copy(cameraRef.position).addScaledVector(delta,(world.position.z+.10-cameraRef.position.z)/delta.z);world.updateMatrixWorld();world.worldToLocal(sample);return [sample.x,sample.y];}
+ input.addEventListener('pointerdown',event=>{if(game.state!=='playing'||loading)return;event.preventDefault();input.setPointerCapture(event.pointerId);const p=point(event);if(p&&game.tap(p))events();pointers.set(event.pointerId,p);},options);
+ input.addEventListener('pointermove',event=>{if(!pointers.has(event.pointerId)||game.state!=='playing')return;event.preventDefault();const p=point(event),previous=pointers.get(event.pointerId);if(p&&previous){game.cutStroke(previous,p,event.pointerType==='touch'?.20:.13);events();}pointers.set(event.pointerId,p);},options);
+ for(const type of['pointerup','pointercancel','lostpointercapture'])input.addEventListener(type,event=>pointers.delete(event.pointerId),options);
+ stop=view.beginMiniGame(stage,(now,camera,canvas)=>{
+  cameraRef=camera;canvasRef=canvas;const dt=last?Math.min(.08,(now-last)/1000):0;last=now;if(game.state!=='paused')animation+=dt;
   world.visible=map.hidden;trail.group.visible=!map.hidden;
-  if(!map.hidden){trail.frame(dt,animation,camera,canvas);return;}
-  if(game.state==='playing'){accumulator+=dt;while(accumulator>=SPIDER_STEP&&game.state==='playing'){game.step();accumulator-=SPIDER_STEP;}if(game.events.length)handleEvents();}
-  prey.position.set(game.x,game.y,.35);wings.forEach((wing,index)=>wing.rotation.z=(index?1:-1)*(.42+Math.sin(animation*28)*.22));spider.position.set(game.spec.target[0],game.spec.target[1]-.22,.28);spider.rotation.z=Math.sin(animation*3)*.035;
-  game.ropes.forEach((rope,index)=>{anchorMeshes[index].visible=true;anchorMeshes[index].position.set(rope.anchor[0],rope.anchor[1],.26);ropeMeshes[index].visible=!rope.cut;if(!rope.cut)positionThread(ropeMeshes[index],rope.anchor,[game.x,game.y]);});for(let index=game.ropes.length;index<5;index++){anchorMeshes[index].visible=false;ropeMeshes[index].visible=false;}
-  game.stars.forEach((star,index)=>{starMeshes[index].visible=!star.collected;starMeshes[index].position.set(star.point[0],star.point[1]+Math.sin(animation*3+index)*.04,.36);starMeshes[index].rotation.z=animation*.5;});
-  (game.spec.obstacles??[]).forEach((obstacle,index)=>{obstacles[index].visible=true;obstacles[index].position.set(obstacle.x,obstacle.y,.28);obstacles[index].scale.set(obstacle.w,obstacle.h,.55);});for(let index=(game.spec.obstacles??[]).length;index<2;index++)obstacles[index].visible=false;
-  const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight),fov=39,frameWidth=canvas.clientWidth<650?5.8:11.5;
-  const distance=Math.max(7.8*.52/(2*Math.tan(fov*Math.PI/360)),frameWidth*.52/(aspect*2*Math.tan(fov*Math.PI/360)));
-  camera.position.set(room.x,room.y+.25+3.6*.52,distance+.5);camera.lookAt(room.x,room.y+.25+3.6*.52,0);camera.fov=fov;camera.near=.1;camera.far=100;camera.updateProjectionMatrix();
-  updateHud();
+  if(!map.hidden){trail.frame(dt,animation,camera,canvas);if(transition){transition.elapsed+=dt;if(transition.elapsed>1.3)void load(transition.level,true);}return;}
+  if(!loading&&game.state==='playing'){accumulator+=dt;while(accumulator>=SPIDER_STEP&&game.state==='playing'){if(reference)for(const action of game.spec.solution.actions)if(action.tick===game.tick)game[action.kind](action.id);game.step();accumulator-=SPIDER_STEP;}if(game.events.length)events();}
+  scene.frame(game,animation,dt,reduced.matches);if(developer&&Math.floor(animation)!==lastSceneStats){lastSceneStats=Math.floor(animation);root.dataset.sceneStats=JSON.stringify(scene.stats());}
+  const b=scene.bounds,aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight),fov=39,usableHeight=.76,halfHeight=(b.maxY-b.minY)*.52/usableHeight/2,halfWidth=(b.maxX-b.minX)*.52/2+.18,distance=Math.max(halfHeight,halfWidth/aspect)/Math.tan(fov*Math.PI/360);
+  const x=room.x+(b.minX+b.maxX)*.26,y=room.y+.25+(b.minY+b.maxY)*.26;camera.position.set(x,y,distance+.5);camera.lookAt(x,y,0);camera.fov=fov;camera.near=.1;camera.far=100;camera.updateProjectionMatrix();updateHud();
  });
- load(1);showMap();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();trail.dispose();gameHud.dispose();Object.values(geometry).forEach(item=>item.dispose());materials.forEach(item=>item.dispose());void audioContext?.close();audio.detach(audioOwner);host.replaceChildren();}
+ function dispose(){if(disposed)return;disposed=true;generation++;abort.abort();transition=null;pointers.clear();trail.dispose();scene.dispose();stop();hud.dispose();sound.dispose();siteAudio.detach(audioOwner);host.replaceChildren();}
+ signal.addEventListener('abort',dispose,{once:true});if(signal.aborted){dispose();return dispose;}
+ await load(1);if(!disposed&&(progress.unlocked>1||progress.completed||setting(PLAYED_KEY)==='true'))showMap();
  return Object.assign(dispose,{pause});
 }

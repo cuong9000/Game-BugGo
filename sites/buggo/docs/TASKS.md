@@ -1,5 +1,100 @@
 # BugGO — Backlog & Phase Gates
 
+## Spider Web Adventure — 50 màn (2026-12-08)
+
+- [x] 50 config độc lập/năm chương, mỗi màn 20 giây/ba sao; kiểm chứng từng chương trước khi phát triển chương sau, đủ 150 sao.
+- [x] Vật lý fixed-step, constraint/quán tính/va chạm, các cơ chế tương tác, nhiều nhân vật và thứ tự bắt ruồi vàng.
+- [x] Gameplay Three.js, năm môi trường/âm thanh, animation, chuyển chương, tổng kết và tiến trình tương thích bản đồ cũ.
+- [x] Editor nội bộ kéo thả/tạo tơ/chỉnh vật lý/sao/chạy thử/ghi lời giải/JSON, kiểm tra schema, không ghi tiến trình.
+- [x] 68/68 test liên quan; 50 màn browser desktop và sáu mẫu mobile thắng ba sao; thao tác chuột/cảm ứng thực, pause, lưu tiến trình, chuyển chương, Editor và 50 lượt vào/thoát game PASS. Toàn suite 165/166: lỗi hash CRLF game gốc có sẵn.
+- [ ] Chứng nhận mục tiêu FPS trên PC/điện thoại phổ thông thật; hiện kiểm tra Chrome với viewport desktop/mobile. Báo cáo `reports/spider-adventure/README.md`.
+
+## Premium 3D Level Map Nhện (2026-12-08)
+
+- [x] Phân tích và tái sử dụng cấu trúc chunk/navigation hiện tại; giữ tọa độ đường S, camera, 50 màn, luật mở khóa, sao, dữ liệu và API.
+- [x] Shader biển có gradient nông/sâu, sóng nhẹ, caustics, glints ánh nắng, bọt và vòng sóng; chất lượng thấp giảm shader work.
+- [x] Tám kiểu tiểu cảnh khác nhau: đảo cọ/hoa/vỏ sò, bến thuyền, hải đăng, kho báu/đèn, vườn/bướm, cổng cổ, san hô, mascot. Cổng milestone 10/20/30/40/50; cá dưới nước, cua, chim, motes và cờ có animation nhẹ.
+- [x] Đường tube hồng liên tục có viền phần mở; Node phân biệt hoàn thành/hiện tại/khóa và sao thật; pulse/halo nhẹ không phát sáng mạnh ở Node khóa.
+- [x] InstancedMesh, geometry/material chung, frustum culling, LOD, ba chunk/30 Node, pool actor/motes hữu hạn, pixel budget/DPR thích ứng và shadow tier 512/1024. Không tạo thêm RAF loop hoặc dependency.
+- [x] Renderer session khôi phục đủ ánh sáng/fog/shadow/exposure/DPR; tài nguyên chunk/instancing/geometry/material được giải phóng; session đóng cả khi hủy renderer. Reduced motion tạo ảnh tĩnh byte-identical.
+- [x] Test map/quality/renderer/physics 17/17 PASS. Suite 114/115 PASS: hash file gốc vẫn lỗi do CRLF của checkout Windows; không đổi file gốc.
+- [x] Chrome desktop 1440×900, mobile 390×844 và 320×740 PASS: số màn liên tục/không trùng, sao khớp dữ liệu, màn khóa, chọn màn, pause/resume, năm vùng và màn 50; ba lượt vào/thoát mỗi viewport không tăng geometry/texture hoặc tạo thêm canvas, không lỗi JS/WebGL.
+- [x] Browser regression Nhện desktop/mobile PASS; regression 50 lượt vào/thoát sáu game House PASS, viewport GPU đúng và một canvas. Benchmark Chrome khoảng 60 FPS/p95 16.8–16.9 ms; dữ liệu ở `reports/spider-premium/`.
+- [ ] Chưa có benchmark điện thoại thật/thermal soak; mục tiêu 30 FPS trên mobile phổ thông chưa được xác nhận. Generic UI checker thiếu dependency, Bash/stylelint chưa có trong môi trường.
+
+## Bản đồ Nhện theo ảnh tham chiếu (2026-12-08)
+
+- [x] Bỏ toolbar ba nút Home/bản đồ/âm thanh riêng; giữ Home chung của House. Bổ sung điều hướng bàn phím và focus cho bản đồ.
+- [x] Dựng biển xanh ngọc, đường hồng uốn lượn và mốc nổi; cảnh 3D hai bên gồm san hô, rong biển, thuyền, rương, đảo và mây. Camera có phối cảnh rõ; hỗ trợ reduced motion.
+- [x] Giữ 50 màn, khóa/sao/tiến trình và năm vùng; tối đa 30 mốc được dựng, tài nguyên cảnh dùng chung và cleanup theo cụm.
+- [x] Chrome 1440×900, 768×1024, 390×844, 320×740 PASS: ba nút đã bỏ, chọn màn 1 bằng click, màn 50 khóa, cuộn/vuốt/Home/End, không overflow/lỗi JavaScript. Kiểm tra chọn màn tại năm vùng PASS. Bằng chứng ở `reports/spider-map-depth/results.json` và ảnh cùng thư mục.
+- [x] Regression Nhện desktop/mobile PASS: mở bản đồ → chơi → cắt tơ thắng ba sao → bản đồ → màn 2 → restart → hết giờ; pause/resume, không overflow/lỗi JavaScript. Đã cập nhật script QA cho việc bỏ nút về màn hiện tại và luồng lần đầu vào popup chờ. Spider tests 11/11 PASS; cú pháp/diff PASS.
+- [x] Chrome mobile với chuyển động bật: ba lượt vào bản đồ → chọn màn → về bản đồ → House PASS; chỉ một canvas, không lỗi JavaScript.
+- [ ] Check-ui tổng quát chưa chạy được vì thiếu dependency của skill; Bash/stylelint chưa có trong môi trường Windows. Chưa benchmark FPS trên thiết bị thật.
+
+## Popup tạm dừng Gián (2026-12-08)
+
+- [x] Bỏ Về ngôi nhà khỏi popup tạm dừng; giữ Chơi tiếp và Chơi lại.
+
+## Gián: HUD điểm/mạng dưới overlay (2026-12-08)
+
+- [x] Chỉ hiện điểm và mạng trong HUD gameplay; giữ Dash. Lớp phủ popup nằm trên HUD ở màn chờ.
+- [x] Roach Runner tests 5/5 PASS; không thay luật chơi hay thông tin kết quả, diff PASS.
+- [x] Chrome 1440/390/320px PASS: overlay che HUD ở popup chờ, gameplay chỉ hiện score/life, chỉ số phụ và thông báo/hướng dẫn ẩn, Dash còn hiển thị, Pause/Resume hoạt động và không lỗi JavaScript. Ảnh tại `reports/roach-hud/`.
+
+## Tiêu đề hoàn thành màn Nhện (2026-12-08)
+
+- [x] Popup thắng hiển thị “Đã hoàn thành lever X” theo màn hiện tại; kiểm tra cú pháp JavaScript và diff PASS.
+
+## Nhện: chơi tiếp ngay và về bản đồ khi thua (2026-12-07)
+
+- [x] Tiếp tục khởi chạy ngay màn kế tiếp, reset timer/cuts, không qua popup chờ. Chọn màn từ bản đồ giữ luồng chờ hiện có.
+- [x] Popup thua có Thử lại và Bản đồ; bỏ Về ngôi nhà ở popup này. Spider tests 11/11 PASS; cú pháp và diff PASS.
+- [x] Chrome 1440/390px PASS: swipe thắng màn 1 → Tiếp tục chạy ngay màn 2, không tạo popup chờ, timer reset 20 giây và tiếp tục giảm; hết giờ hiện Thử lại/Bản đồ; Bản đồ mở được và chọn lại màn 2, không lỗi JavaScript. Ảnh tại `reports/spider-flow/`.
+
+## Popup thắng Nhện: Tiếp tục (2026-12-07)
+
+- [x] Nút Tiếp tục primary nổi bật mở màn kế tiếp; Chơi lại phụ, Bản đồ phụ đặt cuối; bỏ Về ngôi nhà ở popup thắng.
+- [x] Không hiện Tiếp tục ở màn cuối và chỉ xử lý chuyển tiếp từ trạng thái thắng. Spider tests 11/11 PASS.
+- [x] Chrome 1440/390/320px: thắng màn 1 bằng swipe thật, kiểm tra thứ tự/nội dung/style ba nút, Tiếp tục mở màn 2 với 20 giây và bản đồ giữ màn 2 mở khóa; không lỗi JavaScript. UI màn 50 kiểm tra bằng fixture trình duyệt: không có Next, Chơi lại primary, Bản đồ hoạt động. Ảnh tại `reports/spider-win/`.
+
+## Nhện lần đầu vào màn chờ (2026-12-07)
+
+- [x] Người chưa chơi vào popup màn 1; ghi nhận lần chơi khi nhấn Chơi ngay. Lần vào sau và người có tiến trình cũ mở bản đồ.
+- [x] Thêm SVG bản đồ cho nút chọn bản đồ; giữ nguyên các màn đã mở khóa. Spider tests 11/11 PASS; kiểm tra cú pháp và diff PASS.
+- [x] Chrome 1440/390px PASS: lần đầu popup màn 1, icon có path, nút bản đồ hoạt động, chơi rồi vào lại mở bản đồ. Tiến trình cũ mở khóa màn 3 được giữ; không lỗi JavaScript. Ảnh tại `reports/spider-first-play/`.
+
+## Thanh thời gian Nhện trên cùng (2026-12-07)
+
+- [x] Giữ thanh thời gian ở hàng logo và Home/Pause trong cả màn chờ và gameplay; overlay popup nằm trên HUD.
+- [x] Spider engine tests 11/11 PASS; giữ nguyên thời lượng 20 giây và cơ chế pause/restart.
+- [x] Chrome 1440×900, 390×844, 320×740 và 844×390 PASS: thanh giữ vị trí trên cùng trước/sau khi bắt đầu, không chồng logo/Home/Pause, nằm dưới overlay; Pause/Resume giữ timer đúng, không lỗi JavaScript. Ảnh tại `reports/spider-hud/`.
+
+## Phô mai cùng hàng điểm số (2026-12-07)
+
+- [x] Ẩn hạng trên HUD Chuột, đưa bộ đếm phô mai vào hàng điểm số; giữ nguyên logic cập nhật giá trị và kết quả đua.
+- [x] Chrome 1440/390/320px PASS: chỉ điểm và phô mai hiển thị cùng hàng trên cùng, không tràn viewport hoặc lỗi JavaScript; cập nhật ảnh ở `reports/mouse-hud/`. Kiểm tra cú pháp và diff PASS.
+
+## Thông tin gameplay Chuột tối giản (2026-12-07)
+
+- [x] Giữ điểm, hạng và phô mai trên HUD; ẩn các thông tin phụ và Pause ở giữa màn, dùng Pause góc trên.
+- [x] Cheese Racing tests 4/4 PASS. Giữ nguyên luật chơi và các nút điều khiển.
+- [x] Chrome 1440/390/320px: chỉ ba bộ đếm điểm/hạng/phô mai hiển thị, sáu nút lái xe còn hoạt động, Pause/Resume góc trên PASS, không lỗi JavaScript. Ảnh ở `reports/mouse-hud/`.
+
+## HUD trên cùng theo Home Defender (2026-12-07)
+
+- [x] Điểm/mạng ở hàng cạnh logo; thanh tiến trình ngay bên dưới; chỉ số phụ ở hàng tiếp theo. Áp dụng shared HUD cho Tắc kè, Kiến, Gián, Chuột, Nhện, Muỗi và Classic theo thông tin từng game.
+- [x] Chrome desktop/tablet/mobile: 24 luồng PASS; timer tiếp tục giảm, không overflow hay lỗi JavaScript; hàng điểm/mạng không chồng logo/Home/Pause trong sáu game tại House. Ảnh kiểm tra ở `reports/hud-top/`.
+- [x] Kiểm tra bổ sung Kiến/Gián ở 320px PASS, điểm/mạng vẫn nằm trên cùng và không chồng logo/nút điều khiển.
+- [x] Shared HUD tests 3/3 PASS; suite 108/109 PASS. Bài kiểm tra SHA-256 của `game-original.js` thất bại do CRLF/LF từ checkout Windows; không thay file gốc. Bộ check-ui/lint tổng quát vẫn thiếu dependency/Bash như ghi nhận trước đó.
+
+## Cổng chào tự mở (2026-12-07)
+
+- [x] Tự mở cửa sau 5 giây khi màn chờ sẵn sàng; tái sử dụng luồng mở cửa thủ công và hủy timer khi chuyển trạng thái/unmount.
+- [x] Kiểm tra cú pháp JavaScript và hai kiểm thử đường camera PASS. Chrome desktop xác nhận bắt đầu mở sau 5004ms và đến overview bằng animation hiện có.
+- [x] Chrome mobile reduced motion: tự vào sau khoảng 5002ms; Enter mở ngay và không kích hoạt lại sau 5 giây. Không có lỗi JavaScript trong các luồng được kiểm tra.
+- [ ] Bộ kiểm tra UI tổng quát chưa chạy được do thiếu dependency và Bash trong môi trường Windows; không thay đổi HTML/CSS.
+
 ## Popup bảng xếp hạng tối giản (2026-12-07)
 
 - [x] Popup House hiển thị sáu ảnh 3D nhân vật trên một hàng, bỏ tên khỏi tab và hiển thị tên game trong nội dung bảng. Trạng thái hover/selected có scale, viền xanh, indicator và bounce nhẹ; hỗ trợ reduced motion.

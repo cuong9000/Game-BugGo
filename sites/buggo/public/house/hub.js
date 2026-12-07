@@ -82,9 +82,13 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   let stopGame;
   let gameSession;
   let fallback = false;
+  let welcomeTimer;
 
   function setPhase(value, announcement = "") {
+    clearTimeout(welcomeTimer);
+    welcomeTimer = undefined;
     phase = value;
+    if (value === state.gate) welcomeTimer = setTimeout(openWelcome, 5000);
     stage.dataset.houseState = value;
     onHousePhase?.(value);
     if (value !== state.gameplay) pauseButton.hidden = true;
@@ -112,7 +116,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   }
 
   function openWelcome() {
-    if (phase !== state.gate) return;
+    if (signal.aborted || phase !== state.gate) return;
     markGate(false);
     setPhase(state.enteringGate, "Đang mở cổng chào BugGO");
     view.enterWelcome(() => {
@@ -419,6 +423,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   void loadScene();
 
   return () => {
+    clearTimeout(welcomeTimer);
     abort.abort();
     if (popup.open) popup.close();
     if (settings.open) settings.close();

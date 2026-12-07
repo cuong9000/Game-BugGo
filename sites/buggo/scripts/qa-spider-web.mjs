@@ -15,14 +15,17 @@ try{
   await surface.focus();await page.keyboard.press('Enter');
   await page.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='HOUSE_OVERVIEW');
   await surface.focus();await page.keyboard.press('ArrowLeft');await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter');
+  await page.locator('[data-spider=start]').waitFor({timeout:15000});
+  await page.locator('[data-spider=map]').click();
   await page.locator('[data-spider-map]').waitFor({timeout:15000});
+  if(await page.locator('.trail-tools,[data-trail-back],[data-trail-current],[data-trail-sound]').count())throw Error('Removed map toolbar is still present');
   const initialNodes=await page.locator('[data-spider-level]').count();
   if(initialNodes<10||initialNodes>30)throw Error(`Spider map should mount nearby chunks only (got ${initialNodes})`);
   await page.locator('[data-spider-map]').hover();await page.mouse.wheel(0,-5000);await page.waitForTimeout(450);
   const farNodes=await page.locator('[data-spider-level]').count();
   if(farNodes<10||farNodes>30)throw Error(`Spider map should keep the visible chunk window bounded (got ${farNodes})`);
   if(!await page.locator('[data-spider-level="50"]').isDisabled())throw Error('Locked Level 50 became selectable');
-  await page.locator('[data-trail-current]').click();
+  await page.locator('[data-spider-map]').focus();await page.keyboard.press('Home');await page.waitForTimeout(650);
   await page.locator('[data-spider-level="1"]').click();
   await page.locator('[data-spider=start]').waitFor({timeout:15000});
   await mkdir('reports/spider',{recursive:true});

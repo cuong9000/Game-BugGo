@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BugGO · Spider Level Editor</title><link rel="icon" href="/assets/buggo-logo.png"><link rel="stylesheet" href="/spider/editor.css"></head>
+<body>
+ <div id="restricted" hidden>Level Editor chỉ mở trên localhost với tham số <code>?dev=1</code>.</div>
+ <main id="editor" hidden>
+  <header><a href="/">BugGO</a><h1>Spider Level Editor</h1><span class="badge">DEVELOPER · không ghi tiến trình</span></header>
+  <aside>
+   <label>Màn chơi<select id="level"></select></label>
+   <div class="row"><button id="edit" class="active">Thiết kế</button><button id="play">Chạy thử</button><button id="pause">Dừng</button></div>
+   <div class="row"><button id="reference">Chạy lời giải</button><button id="record">Ghi lời giải</button></div>
+   <h2>Vật thể</h2><p class="help">Chọn vật thể trên canvas rồi kéo để đổi vị trí. Chọn ruồi trước khi tạo hoặc nối tơ.</p>
+   <label>Loại<select id="kind"></select></label><div class="row"><button id="add">Thêm vật thể</button><button id="anchor">Đặt neo / nối tơ</button></div>
+   <div class="row"><button id="star">Đặt sao</button><button id="remove">Xóa lựa chọn</button></div>
+   <label>Trọng lực X / Y<div class="row"><input id="gravity-x" type="number" step=".1" aria-label="Trọng lực X"><input id="gravity-y" type="number" step=".1" aria-label="Trọng lực Y"></div></label>
+   <p class="help">20 giây mỗi màn · mô phỏng XY với collider thật.</p>
+   <label>Thuộc tính lựa chọn<textarea id="properties" rows="9" spellcheck="false" aria-label="JSON thuộc tính vật thể"></textarea></label><button id="apply">Áp dụng thuộc tính</button>
+   <h2>Level JSON</h2><div class="row"><button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+   <button id="verify">Kiểm chứng lời giải 3 sao</button>
+   <p id="status" role="status">Đang tải editor…</p>
+  </aside>
+  <section class="workspace" aria-label="Thiết kế và thử nghiệm màn chơi">
+   <div id="viewport" tabindex="0" aria-label="Canvas Three.js, kéo vật thể hoặc vuốt cắt tơ"></div>
+   <div class="viewport-hud"><span id="mode">Thiết kế</span><span id="timer">20.0s</span><span id="stars">0/3 sao</span><span id="state">ready</span></div>
+   <p class="viewport-help" id="selection">Chọn một vật thể để sửa.</p>
+  </section>
+ </main>
+ <script type="module" src="/spider/editor.js"></script>
+</body></html>

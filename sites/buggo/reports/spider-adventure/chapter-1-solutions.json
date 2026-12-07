@@ -1,0 +1,111 @@
+[
+  {
+    "id": 1,
+    "ticks": 44,
+    "stars": 3,
+    "target": [
+      0,
+      1.341212117334865
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 2,
+    "ticks": 49,
+    "stars": 3,
+    "target": [
+      0.4,
+      1.3277020580768117
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 3,
+    "ticks": 44,
+    "stars": 3,
+    "target": [
+      0,
+      1.341212117334865
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 4,
+    "ticks": 57,
+    "stars": 3,
+    "target": [
+      1.9147981771091636,
+      1.3551256327165762
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 5,
+    "ticks": 57,
+    "stars": 3,
+    "target": [
+      -1.9147981771091636,
+      1.3551256327165762
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 6,
+    "ticks": 52,
+    "stars": 3,
+    "target": [
+      -1.5520629492942826,
+      2.298127557917976
+    ],
+    "mechanics": [
+      "LeafPlatform"
+    ]
+  },
+  {
+    "id": 7,
+    "ticks": 92,
+    "stars": 3,
+    "target": [
+      2.25817844564134,
+      2.0490498915226727
+    ],
+    "mechanics": [
+      "BranchPlatform"
+    ]
+  },
+  {
+    "id": 8,
+    "ticks": 67,
+    "stars": 3,
+    "target": [
+      2.128972848093955,
+      1.299082369537844
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 9,
+    "ticks": 44,
+    "stars": 3,
+    "target": [
+      0,
+      1.341212117334865
+    ],
+    "mechanics": [
+      "WoodenBlock",
+      "WoodenBlock"
+    ]
+  },
+  {
+    "id": 10,
+    "ticks": 198,
+    "stars": 3,
+    "target": [
+      -0.541861022407705,
+      3.074883364375597
+    ],
+    "mechanics": [
+      "WoodenBlock"
+    ]
+  }
+]

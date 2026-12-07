@@ -1,0 +1,18 @@
+{
+  "recordedInputs": [
+    {
+      "tick": 4,
+      "kind": "cut",
+      "id": "a"
+    }
+  ],
+  "record": true,
+  "threeStarVerification": true,
+  "importExport": true,
+  "drag": true,
+  "anchorConnection": true,
+  "invalidatedVerificationAfterEdit": true,
+  "developerGate": true,
+  "progressUntouched": true,
+  "errors": []
+}

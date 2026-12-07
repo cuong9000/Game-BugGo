@@ -6,8 +6,9 @@ export const LevelIndicator=({level=1}={})=>`<span class="buggo-hud-level" data-
 export const WaveIndicator=({wave,total}={})=>`<span class="buggo-hud-level" data-game-wave aria-label="Wave ${wave} trên ${total}">Wave ${wave}/${total}</span>`;
 
 export function SharedGameHUD({score=false,timer=null,level=null,resources=[],actions='',className='',hidden=false}={}){
- const main=[score!==false?ScoreCounter({value:score===true?0:score}):'',...resources.map(item=>ResourceCounter(item)),level!==null&&!timer?LevelIndicator({level}):'',actions].join('');
- return `<div class="buggo-game-hud ${className}" data-shared-game-hud ${hidden?'hidden':''}>${main?`<div class="buggo-game-hud-primary">${main}</div>`:''}${timer?`<div class="buggo-game-hud-clock">${CountdownProgressBar(timer)}</div>`:''}</div>`;
+ const main=[score!==false?ScoreCounter({value:score===true?0:score}):'',...resources.filter(item=>item.kind==='life').map(item=>ResourceCounter(item))].join('');
+ const details=[...resources.filter(item=>item.kind!=='life').map(item=>ResourceCounter(item)),level!==null&&!timer?LevelIndicator({level}):'',actions].join('');
+ return `<div class="buggo-game-hud ${className}" data-shared-game-hud ${hidden?'hidden':''}>${main?`<div class="buggo-game-hud-primary">${main}</div>`:''}${timer?`<div class="buggo-game-hud-clock">${CountdownProgressBar(timer)}</div>`:''}${details?`<div class="buggo-game-hud-details">${details}</div>`:''}</div>`;
 }
 
 export function createSharedGameHUD(root,{reducedMotion=()=>false}={}){

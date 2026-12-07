@@ -1,0 +1,16 @@
+{
+  "touchSwipe": true,
+  "lowMapToHouse": true,
+  "gpu": {
+    "viewport": [
+      0,
+      0,
+      604,
+      1308
+    ],
+    "width": 604,
+    "height": 1308
+  },
+  "canvas": 1,
+  "errors": []
+}

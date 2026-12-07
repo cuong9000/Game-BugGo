@@ -1,6 +1,8 @@
 .mouse-game{position:absolute;inset:0;overflow:hidden;color:#48382e;font-family:Nunito,Arial,sans-serif;pointer-events:none}
 .mouse-input{position:absolute;inset:0;pointer-events:auto;touch-action:none;outline:none}
 
+.mouse-game .buggo-game-hud :is([data-defender-resource="rank"],[data-defender-resource="lap"],[data-defender-resource="elapsed"],[data-defender-resource="speed"],.mouse-pause),.mouse-game :is(.mouse-nitro,.mouse-tip){display:none}
+
 .mouse-pause{min-width:72px;padding:6px 11px;text-align:center;background:#fff4db;border:2px solid #d8ab73;border-radius:15px;box-shadow:0 4px 0 #80604455}
 .mouse-pause{min-width:38px;color:#604836;font-size:19px;font-weight:900;pointer-events:auto;cursor:pointer}
 .mouse-nitro{position:absolute;top:133px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 13px;border-radius:18px;background:#fff2dbe9;font-size:11px;font-weight:900}.mouse-nitro meter{width:130px;height:12px;accent-color:#4ac5c9}

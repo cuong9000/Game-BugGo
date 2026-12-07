@@ -1,0 +1,117 @@
+[
+  {
+    "id": 31,
+    "ticks": 49,
+    "stars": 3,
+    "target": [
+      1.232497694891959,
+      3.1722660459279646
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 32,
+    "ticks": 104,
+    "stars": 3,
+    "target": [
+      2.6079602556037265,
+      2.4338558669505783
+    ],
+    "mechanics": [
+      "AutomaticAnchor"
+    ]
+  },
+  {
+    "id": 33,
+    "ticks": 108,
+    "stars": 3,
+    "target": [
+      1.225164228249571,
+      2.7772262322824397
+    ],
+    "mechanics": [
+      "AutomaticAnchor",
+      "AutomaticAnchor"
+    ]
+  },
+  {
+    "id": 34,
+    "ticks": 82,
+    "stars": 3,
+    "target": [
+      0,
+      1.2926318223652176
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 35,
+    "ticks": 80,
+    "stars": 3,
+    "target": [
+      0,
+      1.2730767900453426
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 36,
+    "ticks": 72,
+    "stars": 3,
+    "target": [
+      1.916000252753221,
+      1.3559980654964874
+    ],
+    "mechanics": []
+  },
+  {
+    "id": 37,
+    "ticks": 60,
+    "stars": 3,
+    "target": [
+      2.238104890804066,
+      1.2771723984366743
+    ],
+    "mechanics": [
+      "CrystalObstacle"
+    ]
+  },
+  {
+    "id": 38,
+    "ticks": 117,
+    "stars": 3,
+    "target": [
+      0,
+      5.956177461652835
+    ],
+    "mechanics": [
+      "FloatingBubble"
+    ]
+  },
+  {
+    "id": 39,
+    "ticks": 136,
+    "stars": 3,
+    "target": [
+      2.604340983666009,
+      3.1545509559584426
+    ],
+    "mechanics": [
+      "AutomaticAnchor"
+    ]
+  },
+  {
+    "id": 40,
+    "ticks": 116,
+    "stars": 3,
+    "target": [
+      1.703361737768949,
+      5.300589159099991
+    ],
+    "mechanics": [
+      "AutomaticAnchor",
+      "FloatingBubble",
+      "CrystalObstacle"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "realTouch": true,
+    "stars": 3,
+    "unlocked": 2,
+    "errors": []
+  },
+  {
+    "realMouse": true,
+    "chapterTransition": "10 -> 11",
+    "directPlay": true,
+    "pauseFrozen": true,
+    "stars": 3,
+    "unlocked": 11
+  }
+]

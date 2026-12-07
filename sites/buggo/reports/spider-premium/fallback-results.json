@@ -1,0 +1,32 @@
+[
+  {
+    "low": true,
+    "reducedMotionStatic": true,
+    "stats": {
+      "spiderMap": "",
+      "mapQuality": "low",
+      "mapFps": "57",
+      "mapCalls": "222",
+      "mapGeometries": "513",
+      "mapTextures": "1",
+      "mapDpr": "0.85",
+      "mapTriangles": "69637"
+    },
+    "errors": []
+  },
+  {
+    "low": false,
+    "reducedMotionStatic": true,
+    "stats": {
+      "spiderMap": "",
+      "mapQuality": "balanced",
+      "mapFps": "56",
+      "mapCalls": "238",
+      "mapGeometries": "513",
+      "mapTextures": "2",
+      "mapDpr": "1.15",
+      "mapTriangles": "82229"
+    },
+    "errors": []
+  }
+]

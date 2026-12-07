@@ -1,0 +1,72 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "removedTools": true,
+    "nodes": 30,
+    "firstLevelClick": true,
+    "locked50": true,
+    "wheelDragKeyboard": true,
+    "errors": []
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "removedTools": true,
+    "nodes": 30,
+    "firstLevelClick": true,
+    "locked50": true,
+    "wheelDragKeyboard": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "removedTools": true,
+    "nodes": 30,
+    "firstLevelClick": true,
+    "locked50": true,
+    "wheelDragKeyboard": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 740,
+    "removedTools": true,
+    "nodes": 30,
+    "firstLevelClick": true,
+    "locked50": true,
+    "wheelDragKeyboard": true,
+    "errors": []
+  },
+  {
+    "level": 5,
+    "caption": "Khu vườn xanh",
+    "selection": true,
+    "errors": []
+  },
+  {
+    "level": 15,
+    "caption": "Rừng nấm",
+    "selection": true,
+    "errors": []
+  },
+  {
+    "level": 25,
+    "caption": "Nhà kho bỏ hoang",
+    "selection": true,
+    "errors": []
+  },
+  {
+    "level": 35,
+    "caption": "Hang động tơ nhện",
+    "selection": true,
+    "errors": []
+  },
+  {
+    "level": 45,
+    "caption": "Vương quốc côn trùng",
+    "selection": true,
+    "errors": []
+  }
+]

@@ -1,0 +1,11 @@
+import level21 from '../levels/21.js';
+import level22 from '../levels/22.js';
+import level23 from '../levels/23.js';
+import level24 from '../levels/24.js';
+import level25 from '../levels/25.js';
+import level26 from '../levels/26.js';
+import level27 from '../levels/27.js';
+import level28 from '../levels/28.js';
+import level29 from '../levels/29.js';
+import level30 from '../levels/30.js';
+export default [level21,level22,level23,level24,level25,level26,level27,level28,level29,level30];

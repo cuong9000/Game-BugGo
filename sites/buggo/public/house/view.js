@@ -14,6 +14,7 @@ import { finishSurface } from "./surfaces.js";
 import { addSky } from "./world.js";
 import { createArenaActors } from "./arena-actors.js";
 import { createArenaPortrait } from "./arena-portrait.js";
+import { createMapRenderSession } from "./map-render-session.js";
 
 function playMarker(scene, room) {
   const marker = new Group();
@@ -141,6 +142,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   let evolutionLoad;
   let arena;
   let miniGame;
+  let mapEnvironment;
   let arenaEnded = false;
   let actors;
   let culled = [];
@@ -493,6 +495,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   function destroy() {
     if (destroyed) return;
     destroyed = true;
+    mapEnvironment?.dispose();
     timeline?.kill();
     gsap.killTweensOf(doors);
     for (const entry of rooms.values()) gsap.killTweensOf(entry.characters.scale);
@@ -626,6 +629,8 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   invalidate();
 
   return {
+    beginMapEnvironment(){mapEnvironment?.dispose();mapEnvironment=createMapRenderSession({renderer,scene,hemi,sun,fill,rim,focusLight,syncSize});return mapEnvironment;},
+    beginSpiderEnvironment(settings){mapEnvironment?.dispose();mapEnvironment=createMapRenderSession({renderer,scene,hemi,sun,fill,rim,focusLight,syncSize,settings});return mapEnvironment;},
     beginMiniGame(group, frame) {
       const visible = model.visible;
       const pose = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov };
@@ -636,6 +641,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       invalidate();
       return () => {
         miniGame = null;
+        mapEnvironment?.dispose();
         scene.remove(group);
         model.visible = visible;
         restoreRendererState();

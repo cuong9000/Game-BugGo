@@ -1,0 +1,133 @@
+[
+  {
+    "id": 21,
+    "ticks": 60,
+    "stars": 3,
+    "target": [
+      2.238104890804066,
+      1.2771723984366743
+    ],
+    "mechanics": [
+      "WoodenBlock"
+    ]
+  },
+  {
+    "id": 22,
+    "ticks": 54,
+    "stars": 3,
+    "target": [
+      0,
+      5.560368112083226
+    ],
+    "mechanics": [
+      "Spring"
+    ]
+  },
+  {
+    "id": 23,
+    "ticks": 44,
+    "stars": 3,
+    "target": [
+      0.8774410785180927,
+      1.341212117334865
+    ],
+    "mechanics": [
+      "WindFan"
+    ]
+  },
+  {
+    "id": 24,
+    "ticks": 44,
+    "stars": 3,
+    "target": [
+      2.177473683393146,
+      1.341212117334865
+    ],
+    "mechanics": [
+      "WindFan"
+    ]
+  },
+  {
+    "id": 25,
+    "ticks": 64,
+    "stars": 3,
+    "target": [
+      0,
+      1.341212117334865
+    ],
+    "mechanics": [
+      "RotatingGear"
+    ]
+  },
+  {
+    "id": 26,
+    "ticks": 35,
+    "stars": 3,
+    "target": [
+      0.3827449900599631,
+      2.9947049777578334
+    ],
+    "mechanics": [
+      "MovingPlatform"
+    ]
+  },
+  {
+    "id": 27,
+    "ticks": 91,
+    "stars": 3,
+    "target": [
+      0.421039721107007,
+      2.83252601591635
+    ],
+    "mechanics": [
+      "MovingPlatform",
+      "Pulley"
+    ]
+  },
+  {
+    "id": 28,
+    "ticks": 44,
+    "stars": 3,
+    "target": [
+      0,
+      1.341212117334865
+    ],
+    "mechanics": [
+      "PressureSwitch",
+      "MovingDoor"
+    ]
+  },
+  {
+    "id": 29,
+    "ticks": 59,
+    "stars": 3,
+    "target": [
+      -1.6126540275764005,
+      5.285341739839513
+    ],
+    "mechanics": [
+      "PressureSwitch",
+      "MovingDoor",
+      "WindFan",
+      "Spring"
+    ]
+  },
+  {
+    "id": 30,
+    "ticks": 167,
+    "stars": 3,
+    "target": [
+      1.7311241092588299,
+      5.21938623027083
+    ],
+    "mechanics": [
+      "ConveyorBelt",
+      "Pulley",
+      "PressureSwitch",
+      "MovingDoor",
+      "WindFan",
+      "Spring",
+      "RotatingGear"
+    ]
+  }
+]
