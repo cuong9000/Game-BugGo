@@ -16,7 +16,8 @@ let googleEnabled = null;
 let googleFailed = new URLSearchParams(location.search).get("auth") === "google";
 let activeRoute = "";
 let cleanupHub;
-let period = "week";
+let rankingGameId = activeGame.gameId;
+let rankingRequest = 0;
 let muted = setting(SOUND_KEY) === "true";
 const siteAudio = getSiteAudio();
 siteAudio.preload();
@@ -243,7 +244,14 @@ function pageIntro(glyph, title, copy, panel = false) {
   return `<div class="page-intro"><div class="dialog-symbol lime">${icon(glyph, 38)}</div><h1${panel ? ' id="dialog-title"' : ""}>${title}</h1><p>${copy}</p></div>`;
 }
 
-const periods = { week: "Tuần này", month: "Tháng này", all: "Tất cả" };
+// These are the currently server-validated rule groups for online scores.
+// Mouse and Spider retain their own tabs but do not submit online scores yet.
+const rankingRules = Object.freeze({
+  "hungry-gecko": PROGRESSION_RULES,
+  "ant-colony": "ant-colony-v1",
+  "cockroach-survival": "cockroach-runner-v2",
+  "home-defender": "home-defender-v4"
+});
 function rankingRow(entry) {
   return `<li class="ranking-row">
     <span class="rank-number ${entry.rank <= 3 ? "podium-" + entry.rank : ""}">${entry.rank}</span>
@@ -254,29 +262,51 @@ function rankingRow(entry) {
 
 async function updateRanking(root = main) {
   const target = root.querySelector("#ranking-content");
-  const selected = period;
-  root.querySelectorAll("[data-period]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.period === selected)));
-  target.innerHTML = '<p class="status" role="status">Đang tải bảng xếp hạng…</p>';
+  if (!target) return;
+  const request = ++rankingRequest;
+  const game = games.find(item => item.gameId === rankingGameId) ?? activeGame;
+  const rules = rankingRules[game.gameId];
+  const popup = root !== main;
+  const show = content => {
+    target.innerHTML = popup
+      ? `<div class="ranking-view"><h2 class="ranking-game-title">${safe(game.name)}</h2>${content}</div>`
+      : content;
+  };
+  target.setAttribute("aria-labelledby", "ranking-tab-" + game.id);
+  root.querySelectorAll("[data-ranking-game]").forEach(button => {
+    const selected = button.dataset.rankingGame === game.gameId;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  });
+  if (!rules) {
+    show(`<div class="empty">${icon("trophy", 38)}${popup ? "" : `<h2>${safe(game.name)}</h2>`}
+      <p>Game này chưa hỗ trợ bảng xếp hạng trực tuyến. Thành tích vẫn được lưu trên thiết bị.</p></div>`);
+    return;
+  }
+  show('<p class="status" role="status">Đang tải bảng xếp hạng…</p>');
   try {
-    const { entries, me } = await api("leaderboard?period=" + selected + "&game=" + activeGame.id + "&rules=" + PROGRESSION_RULES);
-    if (!target.isConnected || selected !== period) return;
-    target.innerHTML = entries.length ? `<ol class="ranking-list">${entries.map(rankingRow).join("")}</ol>
+    const query = new URLSearchParams({ period: "all", game: game.gameId, rules });
+    const { entries, me } = await api("leaderboard?" + query);
+    if (!target.isConnected || request !== rankingRequest) return;
+    show(entries.length ? `<ol class="ranking-list">${entries.map(rankingRow).join("")}</ol>
       ${me && me.rank > 25 ? `<h2 class="your-rank">Vị trí của bạn</h2><ol class="ranking-list">${rankingRow(me)}</ol>` : ""}` :
-      `<div class="empty">${icon("trophy", 38)}<h2>Chưa có điểm trong kỳ này</h2>
-      <p>Đăng nhập rồi chơi một lượt để ghi tên trên bảng xếp hạng.</p>${action("Chơi Tắc kè săn mồi", activePath, "primary", "play")}</div>`;
+      `<div class="empty">${icon("trophy", 38)}<h2>Chưa có điểm online${popup ? "" : ` cho ${safe(game.name)}`}</h2>
+      <p>Đăng nhập rồi chơi một lượt để ghi tên trên bảng xếp hạng.</p></div>`);
   } catch (error) {
-    if (target.isConnected && selected === period) target.innerHTML = `<p class="status" role="status">${safe(error.message)}</p>
-      <button class="button button-quiet" type="button" data-rank-retry>Thử lại</button>`;
+    if (target.isConnected && request === rankingRequest) show(`<p class="status" role="status">${safe(error.message)}</p>
+      <button class="button button-quiet" type="button" data-rank-retry>Thử lại</button>`);
   }
 }
 
 function leaderboard(root = main) {
-  root.innerHTML = `<section class="wrap narrow page">
-    ${pageIntro("trophy", "Bảng xếp hạng", "Điểm cao của người chơi Tắc kè săn mồi.", root !== main)}
-    <div class="sheet"><div class="segmented" role="group" aria-label="Kỳ xếp hạng">
-    ${Object.entries(periods).map(([key, label]) => `<button type="button" data-period="${key}">${label}</button>`).join("")}</div>
-    <div id="ranking-content"></div></div></section>`;
-  updateRanking(root);
+  const popup = root !== main;
+  root.innerHTML = `<section class="wrap narrow page${popup ? " ranking-popup-page" : ""}">
+    ${pageIntro("trophy", "Bảng xếp hạng", "Kỷ lục trực tuyến riêng cho từng game BugGO.", root !== main)}
+    <div class="sheet"><div class="ranking-game-tabs" role="tablist" aria-label="Chọn game">
+    ${games.map(game => `<button type="button" id="ranking-tab-${game.id}" role="tab" data-ranking-game="${game.gameId}" aria-controls="ranking-content" aria-label="${safe(game.name)}" title="${safe(game.name)}" aria-selected="false">
+      <img src="/assets/rooms/${game.id}.webp" alt="" width="${popup ? 56 : 34}" height="${popup ? 56 : 34}" loading="lazy">${popup ? "" : `<span>${safe(game.name)}</span>`}</button>`).join("")}</div>
+    <div id="ranking-content" role="tabpanel"></div></div></section>`;
+  void updateRanking(root);
 }
 
 function auth(root) {
@@ -412,9 +442,9 @@ document.addEventListener("click", async event => {
   const target = event.target.closest("button, a");
   if (!target) return;
   if (target.hasAttribute("data-rules")) openRules();
-  if (target.dataset.period || target.hasAttribute("data-rank-retry")) {
-    period = target.dataset.period || period;
-    updateRanking(root);
+  if (target.hasAttribute("data-ranking-game") || target.hasAttribute("data-rank-retry")) {
+    rankingGameId = target.dataset.rankingGame || rankingGameId;
+    void updateRanking(root);
   }
   if (target.hasAttribute("data-logout") || target.hasAttribute("data-save-score")) {
     const message = root.querySelector("#profile-status");
@@ -440,6 +470,21 @@ document.addEventListener("click", async event => {
       target.disabled = false;
     }
   }
+});
+
+document.addEventListener("keydown", event => {
+  const tab = event.target.closest?.("[data-ranking-game]");
+  if (!tab || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+  const root = eventRoot(tab);
+  if (!root) return;
+  const tabs = [...root.querySelectorAll("[data-ranking-game]")];
+  const index = tabs.indexOf(tab);
+  const next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 :
+    (index + (["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : -1) + tabs.length) % tabs.length;
+  event.preventDefault();
+  rankingGameId = tabs[next].dataset.rankingGame;
+  tabs[next].focus();
+  void updateRanking(root);
 });
 
 accountLink.addEventListener("click", event => {

@@ -1,5 +1,17 @@
 # BugGO — Backlog & Phase Gates
 
+## Popup bảng xếp hạng tối giản (2026-12-07)
+
+- [x] Popup House hiển thị sáu ảnh 3D nhân vật trên một hàng, bỏ tên khỏi tab và hiển thị tên game trong nội dung bảng. Trạng thái hover/selected có scale, viền xanh, indicator và bounce nhẹ; hỗ trợ reduced motion.
+- [x] Bỏ khung sheet và chiều cao thừa của popup, giữ điểm và các trạng thái tải/trống/chưa hỗ trợ/lỗi, không đổi truy vấn API hoặc trang bảng xếp hạng độc lập.
+- [x] Chrome QA desktop 1440px, mobile 390px và 320px: đủ sáu icon cùng hàng, ảnh tải được, trạng thái trống và game chưa hỗ trợ hiển thị đúng, không tràn ngang hoặc lỗi JavaScript. `npm test` 108/108 PASS. Ảnh tại `reports/leaderboard/house-popup-*.png` dùng dữ liệu kiểm thử.
+
+## Bảng xếp hạng theo game (2026-12-07)
+
+- [x] Thay lựa chọn Tuần/Tháng/Tất cả bằng sáu tab game có ảnh nhân vật và tên. Các game có điểm online truy vấn `period=all` với `gameId` và rules riêng; đổi tab nhanh không để kết quả cũ ghi đè tab mới.
+- [x] Chrome QA desktop/mobile và popup House: sáu tab, icon tải được, điều khiển bằng chuột/bàn phím, không tràn ngang hoặc lỗi JavaScript. `npm test` 108/108 PASS.
+- [ ] Chuột trộm phô mai và Nhện giăng tơ chưa có luồng lưu điểm online đã xác thực. Tab riêng hiển thị trạng thái chưa hỗ trợ; cần thiết kế replay/migration và phê duyệt trước khi bật bảng điểm trực tuyến cho hai game này. Không đổi production DB.
+
 ## House viewport sau khi thoát game (2026-12-07)
 
 - [x] Tái hiện mảng xanh hình chữ nhật với pixel ratio 0,8; nguyên nhân là `restoreRendererState()` truyền kích thước pixel vật lý vào `setViewport` và `setScissor`, khiến Three.js nhân pixel ratio lần thứ hai.

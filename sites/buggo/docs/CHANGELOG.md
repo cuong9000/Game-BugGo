@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-07 - Compact House leaderboard popup
+
+- Chuyển sáu tab trong popup bảng xếp hạng House thành một hàng icon nhân vật 3D, bỏ tên game khỏi tab và đưa tên game vào phần nội dung. Thêm trạng thái hover, selected, indicator, bounce và fade nhẹ, có hỗ trợ reduced motion.
+- Bỏ khung lồng và chiều cao thừa; giao diện trang bảng xếp hạng độc lập, dữ liệu, API và gameplay giữ nguyên.
+- Chrome QA 1440/390/320px PASS, gồm bảng trống và tab chưa hỗ trợ; `npm test` 108/108 PASS. Ảnh QA dùng dữ liệu mô phỏng, không ghi production.
+
+## 2026-12-07 - Leaderboard tabs by game
+
+- Thay bộ lọc tuần/tháng bằng sáu tab game, mỗi tab có ảnh nhân vật và tên. Các bảng điểm online hiện có dùng game ID/rules riêng và chỉ xếp hạng toàn thời gian.
+- Chuột và Nhện có tab riêng với thông báo chưa hỗ trợ điểm online, không hiển thị dữ liệu giả. Không đổi API cũ, gameplay hoặc production DB.
+- Chrome QA desktop/mobile và popup House PASS; `npm test` 108/108 PASS. Ảnh QA trong `reports/leaderboard/` dùng dữ liệu mô phỏng để kiểm tra giao diện.
+
 ## 2026-12-07 - Spider map world backgrounds
 
 - Thay nền 3D bản đồ Nhện bằng 5 vùng theo chủ đề: vườn xanh, rừng nấm, nhà kho bỏ hoang, hang động tơ nhện và vương quốc côn trùng. Mỗi vùng có bảng màu và vật thể riêng, ranh giới nền chuyển màu theo đoạn.
