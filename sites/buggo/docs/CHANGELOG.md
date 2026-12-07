@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-07 - Remove Home button from Home Defender ready popup
+
+- Bỏ nút “Về ngôi nhà” khỏi popup chờ chơi; giữ nút này trong popup tạm dừng và kết quả.
+- Cập nhật QA desktop/mobile để kiểm tra hai trạng thái.
+
+## 2026-12-07 - Cockroach obstacle impact feedback
+
+- Khi gián va vào vật cản, nhân vật chớp màu, bật nhẹ và văng tia sáng cam; hiệu ứng tôn trọng tùy chọn giảm chuyển động.
+- Bổ sung kiểm tra số sự kiện va chạm từ game engine.
+
+## 2026-12-07 - Ant obstacle impact feedback
+
+- Khi kiến bị chặn bởi chướng ngại vật, kiến chớp màu và bật nhẹ kèm tia sáng cam; hiệu ứng được giới hạn tần suất và tôn trọng tùy chọn giảm chuyển động.
+- Thêm kiểm thử va chạm và thời gian hồi hiệu ứng.
+
 ## 2026-12-07 - Compact House leaderboard popup
 
 - Chuyển sáu tab trong popup bảng xếp hạng House thành một hàng icon nhân vật 3D, bỏ tên game khỏi tab và đưa tên game vào phần nội dung. Thêm trạng thái hover, selected, indicator, bounce và fade nhẹ, có hỗ trợ reduced motion.

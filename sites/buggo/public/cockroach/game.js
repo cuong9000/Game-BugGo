@@ -42,13 +42,14 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
   return {group,parts:{box,beam,slipper,gap,broom,water},shadow};
  });
  const foodPool=Array.from({length:28},()=>{const group=new Group();world.add(group);const orb=shape(group,'sphere',0xffdd75,0,.65,0,.33);return {group,orb};});
- const particles=Array.from({length:20},()=>{const mesh=shape(world,'sphere',0xffd65b,0,0,0,.1);mesh.visible=false;return {mesh,life:0,vx:0,vz:0};});
+ const particles=Array.from({length:20},()=>{const mesh=shape(world,'sphere',0xffd65b,0,0,0,.1);mesh.visible=false;return {mesh,life:0,maxLife:0,size:.1,vx:0,vz:0};});
  host.innerHTML=`<section class="roach-game" aria-label="Gián sinh tồn Endless Runner"><div class="roach-input" tabindex="0" aria-label="Vuốt hoặc dùng phím để đổi làn, nhảy và trượt"></div><div class="roach-hud">${SharedGameHUD({score:0,resources:[{kind:'life',value:RUNNER_CONFIG.life},{kind:'distance',value:0},{kind:'food',value:0}],level:1,actions:'<span class="buggo-hud-level" data-combo hidden></span>'})}</div><p class="roach-tip" role="status"></p><span class="roach-swipe">Vuốt ← → đổi làn · ↑ nhảy · ↓ trượt</span><button class="roach-dash" data-roach="dash" aria-label="Tăng tốc">⚡<small>Dash</small></button><div class="roach-overlay"><div class="roach-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
  const root=host.firstElementChild,input=root.querySelector('.roach-input'),overlay=root.querySelector('.roach-overlay'),card=root.querySelector('.roach-card'),tip=root.querySelector('.roach-tip'),dashButton=root.querySelector('.roach-dash');
  const gameHud=createSharedGameHUD(root.querySelector('[data-shared-game-hud]'),{reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
  root.querySelector('[data-defender-resource="distance"] .defender-resource-number').setAttribute('data-distance','');
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
- let audioContext,g,seed,owner=null,round=null,savePromise=null,last=0,accumulator=0,lastHud='',rafTime=0,pointerStart=null;
+ let audioContext,g,seed,owner=null,round=null,savePromise=null,last=0,accumulator=0,lastHud='',rafTime=0,pointerStart=null,impactTime=0;
  const look=new Vector3(room.x,room.y+.4,-.5);
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;
   const oscillator=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;
@@ -56,7 +57,7 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
   gain.gain.setValueAtTime(.03,now);gain.gain.exponentialRampToValueAtTime(.001,now+.18);oscillator.connect(gain).connect(audioContext.destination);oscillator.start();oscillator.stop(now+.19);
  }catch{}}
  function phase(value){g.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,g.level);}
- function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];g=new RoachRunner(seed);owner=null;round=null;savePromise=null;last=0;accumulator=0;lastHud='';gameHud.reset({score:0,life:RUNNER_CONFIG.life,distance:0,food:0});phase('ready');showCard();}
+ function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];g=new RoachRunner(seed);owner=null;round=null;savePromise=null;last=0;accumulator=0;lastHud='';impactTime=0;for(const particle of particles){particle.life=0;particle.mesh.visible=false;}gameHud.reset({score:0,life:RUNNER_CONFIG.life,distance:0,food:0});phase('ready');showCard();}
  function showCard(){overlay.hidden=false;const best=Number(setting('buggo.roach.runner.best')||0);
   if(g.state==='ready')card.innerHTML=`<p class="roach-kicker">BUGGO HOUSE · GIÁN SINH TỒN V2</p><img src="/assets/rooms/ninja-cat.webp" alt="Gián BugGO"><h1>Gián sinh tồn</h1><p>Chạy không ngừng qua nhà bếp! Thu thập thức ăn, né dép và sống sót để lập kỷ lục.</p><p class="roach-help">A/D hoặc ←/→ đổi làn · W/↑/Space nhảy · S/↓ trượt · Shift Dash.<br>Trên điện thoại, vuốt theo hướng tương ứng.</p><button class="button button-primary" data-roach="start">${icon('play')} Chơi ngay</button>`;
   if(g.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>${Math.floor(g.distance)}m · ${g.score} điểm</p><button class="button button-primary" data-roach="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-roach="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-roach="home">${icon('home')} Về ngôi nhà</button>`;
@@ -92,13 +93,15 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
   if(Math.abs(dx)>Math.abs(dy))g.command({kind:'lane',direction:dx>0?1:-1});
   else g.command({kind:dy<0?'jump':'slide'});},opts);
  input.addEventListener('pointercancel',()=>{pointerStart=null;},opts);
- function burst(){for(const particle of particles.filter(item=>!item.life).slice(0,8)){particle.life=.5;particle.mesh.visible=true;particle.mesh.position.set(g.x,.8,4);
-  particle.vx=(Math.random()-.5)*2;particle.vz=(Math.random()-.5)*2;}}
+ function burst(impact=false){const duration=impact?.38:.5;for(const particle of particles.filter(item=>!item.life).slice(0,impact?12:8)){
+  particle.life=duration;particle.maxLife=duration;particle.size=impact?.2:.1;particle.mesh.material=mat(impact?0xff7048:0xffd65b);particle.mesh.visible=true;particle.mesh.position.set(g.x,.8,4);
+  particle.vx=(Math.random()-.5)*(impact?4:2);particle.vz=(Math.random()-.5)*(impact?4:2);}}
  const stop=view.beginMiniGame(world,(now,camera,canvas)=>{
-  const dt=last?Math.min(.2,(now-last)/1000):0;last=now;rafTime+=dt;
+  const dt=last?Math.min(.2,(now-last)/1000):0;last=now;rafTime+=dt;impactTime=Math.max(0,impactTime-dt);
   if(g.state==='playing'){
    accumulator+=dt;while(accumulator>=RUNNER_CONFIG.step&&g.state==='playing'){g.step();accumulator-=RUNNER_CONFIG.step;}
    for(const event of g.events.splice(0)){tone(event.type);if(event.type==='food'||event.type==='perfect')burst();
+    if(event.type==='hit'){impactTime=.32;if(!reducedMotion.matches)burst(true);}
     if(event.type==='food')tip.textContent=`+${event.value} điểm · ${g.collected} thức ăn`;
     if(event.type==='perfect')tip.textContent=`PERFECT DODGE · +${event.value}`;
     if(event.type==='hit')tip.textContent=`Va chạm! Còn ${g.life} mạng`;
@@ -111,8 +114,11 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
   camera.fov=47+(g.dashTime>0?3:0);camera.position.set(look.x,room.y+1.55,1.58);camera.lookAt(look);camera.updateProjectionMatrix();
   const fraction=g.distance%RUNNER_CONFIG.segmentLength;
   segments.forEach((group,index)=>{group.position.z=4+fraction-index*RUNNER_CONFIG.segmentLength-RUNNER_CONFIG.segmentLength/2;});
-  player.position.set(g.x,g.y,4);player.scale.setScalar(1.25+(g.level-1)*.025);body.scale.y=g.slideTime>0?.48:1;
-  body.rotation.z=(RUNNER_CONFIG.lanes[g.targetLane]-g.x)*.08;head.material=mat(RUNNER_CONFIG.colors[g.level-1]);abdomen.material=mat(g.level>=6?RUNNER_CONFIG.colors[g.level-1]:0x955536);
+  const impactProgress=impactTime>0?1-impactTime/.32:0,impactPulse=!reducedMotion.matches&&g.state!=='paused'?Math.sin(impactProgress*Math.PI):0,baseScale=1.25+(g.level-1)*.025;
+  player.position.set(g.x,g.y+impactPulse*.16,4);player.scale.set(baseScale*(1-impactPulse*.14),baseScale*(1+impactPulse*.12),baseScale*(1-impactPulse*.14));
+  body.scale.y=(g.slideTime>0?.48:1)*(1-impactPulse*.12);body.position.z=-impactPulse*.12;
+  body.rotation.z=(RUNNER_CONFIG.lanes[g.targetLane]-g.x)*.08+impactPulse*.16;
+  const flashing=impactTime>0&&g.state!=='paused';head.material=mat(flashing?0xff7048:RUNNER_CONFIG.colors[g.level-1]);abdomen.material=mat(flashing?0x9f3f32:g.level>=6?RUNNER_CONFIG.colors[g.level-1]:0x955536);
   legs.forEach((leg,index)=>leg.rotation.x=g.state==='playing'?Math.sin(rafTime*g.speed*2+index)*.42:0);
   hazardPool.forEach(({group,parts,shadow},index)=>{const item=g.obstacles[index];group.visible=!!item;if(!item)return;
    group.position.set(RUNNER_CONFIG.lanes[item.lane],0,4-(item.distance-g.distance));
@@ -124,8 +130,8 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
    group.position.set(RUNNER_CONFIG.lanes[food.lane],0,4-(food.distance-g.distance));
    orb.material=mat(RUNNER_CONFIG.food[food.type][2]);orb.position.y=.66+Math.sin(rafTime*5+index)*.1;
    orb.scale.setScalar(food.type>=7?.5:.28+food.type*.025);});
-  if(g.state==='playing')for(const particle of particles)if(particle.life>0){particle.life-=dt;particle.mesh.position.x+=particle.vx*dt;
-   particle.mesh.position.z+=particle.vz*dt;particle.mesh.position.y+=dt;particle.mesh.scale.setScalar(Math.max(0,particle.life)*.2);if(particle.life<=0)particle.mesh.visible=false;}
+  for(const particle of particles)if(particle.life>0){particle.life-=dt;particle.mesh.position.x+=particle.vx*dt;
+   particle.mesh.position.z+=particle.vz*dt;particle.mesh.position.y+=dt;particle.mesh.scale.setScalar(Math.max(0,particle.life/particle.maxLife)*particle.size);if(particle.life<=0)particle.mesh.visible=false;}
   gameHud.update({score:g.score,resources:{life:g.life,distance:Math.floor(g.distance),food:g.collected},currentLevel:g.level},performance.now());
   const hud=[g.life,g.level,g.combo,Math.ceil(g.dashCooldown)].join('|');
   if(hud!==lastHud){lastHud=hud;const combo=root.querySelector('[data-combo]');combo.hidden=g.combo<=1;combo.textContent=`×${g.combo}`;

@@ -14,6 +14,7 @@ try{
   await page.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='HOUSE_OVERVIEW');
   await surface.focus();await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter');
   await page.locator('[data-defender=start]').waitFor({timeout:10000});
+  if(await page.locator('[data-defender=home]').count())throw Error('Home button is visible on the ready popup');
   if(await page.locator('[data-defender-pet]').isVisible())throw Error('Gecko pet visible before purchase');
   await mkdir('reports/home-defender',{recursive:true});await page.screenshot({path:`reports/home-defender/${mobile?'mobile':'desktop'}-ready.png`});
   await page.locator('[data-defender=start]').click();await page.locator('.defender-overlay').waitFor({state:'hidden'});
@@ -25,7 +26,7 @@ try{
    await page.waitForTimeout(600);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
   }else{await page.keyboard.down('KeyD');await page.waitForTimeout(600);await page.keyboard.up('KeyD');}
   await page.screenshot({path:`reports/home-defender/${mobile?'mobile':'desktop'}-playing.png`});
-  await page.keyboard.press('Escape');await page.locator('[data-defender=resume]').waitFor();
+  await page.keyboard.press('Escape');await page.locator('[data-defender=resume]').waitFor();await page.locator('[data-defender=home]').waitFor({state:'visible'});
   const frozen=await page.locator('[data-defender-time]').textContent();await page.waitForTimeout(400);
   if(await page.locator('[data-defender-time]').textContent()!==frozen)throw Error('Wave timer advanced during pause');
   await page.locator('[data-defender=resume]').click();

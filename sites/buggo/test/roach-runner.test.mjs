@@ -35,6 +35,7 @@ test('third major hit ends once, while old V1 score rules remain independent',()
  const game=started();game.obstacles=[1,2,3].map((id,index)=>({id,lane:1,kind:'box',distance:1+index*18,resolved:false}));
  while(game.state==='playing'&&game.distance<60)game.step();
  assert.equal(game.state,'over');assert.equal(game.life,0);
+ assert.equal(game.events.filter(event=>event.type==='hit').length,3);
  const distance=game.distance,score=game.score;game.step();assert.equal(game.distance,distance);assert.equal(game.score,score);
 });
 

@@ -15,6 +15,13 @@ test('ants route and seeded food avoid obstacles; rain lasts five simulation sec
  const g=new Colony(9);assert.ok(g.food.every(f=>validPoint(f,.8)));const path=route({x:-8,z:-2},{x:0,z:-2});assert.ok(path.length);assert.ok(path.every(p=>validPoint(p,.65)));
  g.state='playing';g.nextRain=0;g.step();assert.ok(g.rain>4.9);for(let i=0;i<150;i++)g.step();assert.equal(g.rain,0);
 });
+test('ants emit a brief, throttled bump when they collide with obstacles',()=>{
+ const g=new Colony(9);g.state='playing';g.food=[];const a=g.ants[0];Object.assign(a,{x:-4,z:-3.86,vx:0,vz:0});g.command({kind:'move',x:0,z:1});g.step();
+ assert.equal(g.events.filter(e=>e.type==='bump').length,1);assert.equal(a.z,-3.86);assert.ok(a.bump>0);
+ for(let i=0;i<9;i++){g.events=[];g.step();}assert.equal(g.events.filter(e=>e.type==='bump').length,0);
+ let bumped=false;for(let i=0;i<5;i++){g.events=[];g.step();bumped ||= g.events.some(e=>e.type==='bump');}assert.ok(bumped);
+ const edge=new Colony(3);edge.state='playing';edge.food=[];Object.assign(edge.ants[0],{x:11.5,z:0});edge.command({kind:'move',x:1,z:0});let edgeBumped=false;for(let i=0;i<8;i++){edge.events=[];edge.step();edgeBumped ||= edge.events.some(e=>e.type==='bump');}assert.equal(edgeBumped,false);
+});
 test('ant server replay rejects malformed commands and reproduces a complete hunt',()=>{
  const g=new Colony(72);g.state='playing';while(g.state==='playing'){if(g.tick%120===0)g.command({kind:'target',x:Math.sin(g.tick)*7,z:Math.cos(g.tick)*7});g.step();g.events=[];}
  const result=replayAnt(g.trace,72);assert.equal(result.score,g.score);assert.equal(result.seconds,g.time);
