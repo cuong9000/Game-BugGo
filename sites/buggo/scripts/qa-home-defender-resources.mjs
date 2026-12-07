@@ -17,7 +17,7 @@ try{
   await page.locator('[data-defender=start]').click();await page.locator('.defender-overlay').waitFor({state:'hidden'});
   const crystal=page.locator('[data-defender-resource="crystal"]'),score=page.locator('[data-defender-resource="score"]');
   if(await page.locator('.defender-resource').count()!==2||await page.locator('.defender-hud-stat').count())throw Error(`${mode}: old vertical stat layout remains`);
-  if(await page.locator('.defender-resource button,.defender-hud [data-defender-hp],.hub-game-pause:visible').count())throw Error(`${mode}: removed HUD controls remain visible`);
+  if(await page.locator('.defender-resource button,.defender-hud [data-defender-hp]').count()||!await page.locator('.hub-game-pause').isVisible())throw Error(`${mode}: external Pause is missing or compact HUD controls remain`);
   for(const counter of [crystal,score]){
    const bar=await counter.boundingBox(),icon=await counter.locator('.defender-resource-icon').boundingBox();
    if(!bar||!icon||icon.height<=bar.height||icon.x>=bar.x||await counter.locator('.defender-resource-art').count()!==1)throw Error(`${mode}: icon does not protrude from horizontal bar`);

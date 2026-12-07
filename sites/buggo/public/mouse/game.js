@@ -3,6 +3,7 @@ import {CheeseRacing,RACE_CONFIG,TRACK_LENGTH,trackPosition} from './engine.js';
 import {icon,setting} from '../ui.js';
 import {getSiteAudio,SOUND_KEY} from '../audio/audio-manager.js';
 import {houseRooms} from '../house/rooms.js';
+import {SharedGameHUD,createSharedGameHUD} from '../framework/shared-game-hud.js';
 
 const BEST_KEY='buggo.mouse.racing.best';
 const round=value=>Math.round(value);
@@ -70,8 +71,11 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase}){
   shape(itemGroup,'sphere',0xf4a541,.12,.57,.03,.07,.06,.05);
   return {group:itemGroup,body};
  });
- host.innerHTML=`<section class="mouse-game" aria-label="Chuột trộm phô mai — Cheese Racing"><div class="mouse-input" tabindex="0" aria-label="Dùng bàn phím hoặc nút trên màn hình để lái xe"></div><div class="mouse-hud"><div><b data-mouse-rank>4/4</b><small>Thứ hạng</small></div><div><b data-mouse-lap>1/2</b><small>Vòng đua</small></div><div><b data-mouse-time>0:00</b><small>Thời gian</small></div><div><b data-mouse-speed>0</b><small>Tốc độ</small></div><div><b data-mouse-cargo>0/30</b><small>Khoang phô mai</small></div><button class="mouse-pause" data-mouse="pause" aria-label="Tạm dừng">Ⅱ</button></div><div class="mouse-nitro"><span>Nitro</span><meter min="0" max="1" value="0"></meter></div><p class="mouse-tip" role="status"></p><div class="mouse-controls"><div class="mouse-steer"><button data-hold="left" aria-label="Rẽ trái">◀</button><button data-hold="right" aria-label="Rẽ phải">▶</button></div><div class="mouse-actions"><button data-hold="brake" aria-label="Phanh hoặc lùi">Phanh</button><button data-hold="drift" aria-label="Drift">Drift</button><button data-mouse="nitro" aria-label="Kích hoạt Nitro">Nitro</button><button class="mouse-accelerate" data-hold="accelerate" aria-label="Tăng tốc">Ga</button></div></div><div class="mouse-overlay"><div class="mouse-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
+ host.innerHTML=`<section class="mouse-game" aria-label="Chuột trộm phô mai — Cheese Racing"><div class="mouse-input" tabindex="0" aria-label="Dùng bàn phím hoặc nút trên màn hình để lái xe"></div><div class="mouse-hud">${SharedGameHUD({score:0,resources:[{kind:'rank',value:'4/4'},{kind:'lap',value:`1/${RACE_CONFIG.laps}`},{kind:'elapsed',value:'0:00'},{kind:'speed',value:0},{kind:'cargo',value:`0/${RACE_CONFIG.cargoCapacity}`}],actions:'<button class="mouse-pause" data-mouse="pause" aria-label="Tạm dừng">Ⅱ</button>'})}</div><div class="mouse-nitro"><span>Nitro</span><meter min="0" max="1" value="0"></meter></div><p class="mouse-tip" role="status"></p><div class="mouse-controls"><div class="mouse-steer"><button data-hold="left" aria-label="Rẽ trái">◀</button><button data-hold="right" aria-label="Rẽ phải">▶</button></div><div class="mouse-actions"><button data-hold="brake" aria-label="Phanh hoặc lùi">Phanh</button><button data-hold="drift" aria-label="Drift">Drift</button><button data-mouse="nitro" aria-label="Kích hoạt Nitro">Nitro</button><button class="mouse-accelerate" data-hold="accelerate" aria-label="Tăng tốc">Ga</button></div></div><div class="mouse-overlay"><div class="mouse-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
  const root=host.firstElementChild,input=root.querySelector('.mouse-input'),overlay=root.querySelector('.mouse-overlay'),card=root.querySelector('.mouse-card'),tip=root.querySelector('.mouse-tip'),nitroMeter=root.querySelector('.mouse-nitro meter');
+ const gameHud=createSharedGameHUD(root.querySelector('[data-shared-game-hud]'),{reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
+ root.querySelector('[data-defender-resource="speed"] .defender-resource-number').setAttribute('data-mouse-speed','');
+ root.querySelector('[data-defender-resource="elapsed"] .defender-resource-number').setAttribute('data-mouse-time','');
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
  const keys=new Set(),touch=new Map(),cameraPosition=new Vector3(),cameraLook=new Vector3();
  let game,seed,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext;
@@ -81,7 +85,7 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase}){
   gain.gain.setValueAtTime(.025,t);gain.gain.exponentialRampToValueAtTime(.001,t+.18);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(t+.18);
  }catch{}}
  function phase(value){game.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,game.level);}
- function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new CheeseRacing(seed);last=0;accumulator=0;animationTime=0;lastHud='';lastInput='';finished=false;keys.clear();touch.clear();phase('ready');showCard();}
+ function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new CheeseRacing(seed);last=0;accumulator=0;animationTime=0;lastHud='';lastInput='';finished=false;gameHud.reset({score:0,speed:0});keys.clear();touch.clear();phase('ready');showCard();}
  function showCard(){overlay.hidden=false;tip.hidden=true;const best=Number(setting(BEST_KEY)||0);
   if(game.state==='ready')card.innerHTML=`<p class="mouse-kicker">BUGGO HOUSE · PHÒNG BẾP</p><div class="mouse-hero">🐭🏎️🧀</div><h1>Chuột trộm phô mai</h1><p>Đua hai vòng, nhặt phô mai và mang về hang để chốt điểm. Ba tay đua chuột đang chờ bạn!</p><p class="mouse-help">W/↑ tăng tốc · S/↓ phanh · A/D rẽ · Space Drift · Shift Nitro · Esc tạm dừng. Trên điện thoại dùng các nút ở hai bên.</p><button class="button button-primary" data-mouse="start">${icon('play')} Đua ngay</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Vị trí xe, đối thủ và thời gian được giữ nguyên.</p><button class="button button-primary" data-mouse="resume">${icon('play')} Đua tiếp</button><button class="button button-quiet" data-mouse="restart">${icon('replay')} Đua lại</button><button class="button button-quiet" data-mouse="home">${icon('home')} Về ngôi nhà</button>`;
@@ -136,13 +140,12 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase}){
   cameraPosition.lerp(desired,1-Math.exp(-dt*6));cameraLook.lerp(target,1-Math.exp(-dt*6));camera.position.copy(cameraPosition);
   camera.fov=mobile?68:game.nitroTime>0?61:56;camera.lookAt(cameraLook);camera.updateProjectionMatrix();
   const hud=[game.rank,game.lap,Math.floor(game.time),round(game.speed*10),game.cargoWeight,round(game.nitro*100),Math.ceil(game.countdown)].join('|');
-  if(hud!==lastHud){lastHud=hud;root.querySelector('[data-mouse-rank]').textContent=`${game.rank}/4`;root.querySelector('[data-mouse-lap]').textContent=`${game.lap}/${RACE_CONFIG.laps}`;
-   root.querySelector('[data-mouse-time]').textContent=`${Math.floor(game.time/60)}:${String(Math.floor(game.time%60)).padStart(2,'0')}`;
-   root.querySelector('[data-mouse-speed]').textContent=round(Math.abs(game.speed)*10);root.querySelector('[data-mouse-cargo]').textContent=`${game.cargoWeight}/${RACE_CONFIG.cargoCapacity}`;nitroMeter.value=game.nitro;
+  gameHud.update({score:game.score,resources:{rank:`${game.rank}/4`,lap:`${game.lap}/${RACE_CONFIG.laps}`,elapsed:`${Math.floor(game.time/60)}:${String(Math.floor(game.time%60)).padStart(2,'0')}`,speed:round(Math.abs(game.speed)*10),cargo:`${game.cargoWeight}/${RACE_CONFIG.cargoCapacity}`}},performance.now());
+  if(hud!==lastHud){lastHud=hud;nitroMeter.value=game.nitro;
    if(game.state==='playing'&&game.countdown>0)tip.textContent=String(Math.ceil(game.countdown));else if(game.state==='playing'&&game.tick===Math.ceil(RACE_CONFIG.countdown/RACE_CONFIG.step))tip.textContent='GO!';
   }
  });
  reset();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();for(const item of Object.values(geo))item.dispose();for(const item of materials.values())item.dispose();void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
+ function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameHud.dispose();for(const item of Object.values(geo))item.dispose();for(const item of materials.values())item.dispose();void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
  return Object.assign(dispose,{pause});
 }

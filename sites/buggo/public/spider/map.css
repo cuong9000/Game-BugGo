@@ -1,0 +1,12 @@
+.spider-map{position:absolute;inset:0;pointer-events:auto;touch-action:none;overflow:hidden;cursor:grab}
+.spider-map:active{cursor:grabbing}
+.spider-map[hidden],.trail-node[hidden],.spider-game:has(.spider-map:not([hidden])) :is(.spider-hud,.spider-hint){display:none}
+.trail-caption,.trail-tools button{background:#fff5de;color:#48372c;border:2px solid #af905e;border-radius:18px;box-shadow:0 3px 0 #72573544}
+.trail-caption{position:absolute;top:max(75px,env(safe-area-inset-top));left:15px;padding:8px 14px;pointer-events:none}
+.trail-caption small{display:block;font-weight:800}
+.trail-tools{position:absolute;bottom:max(15px,env(safe-area-inset-bottom));right:15px;display:flex;gap:8px}
+.trail-tools button{width:44px;height:44px;cursor:pointer}
+.trail-node{position:absolute;left:0;top:0;width:48px;height:44px;padding:0;border:0;background:transparent;color:white;text-shadow:0 1px 3px #342d25,0 2px 0 #574734;font:900 22px Nunito,sans-serif;cursor:pointer}
+.trail-node b,.trail-node small{display:block;line-height:1;transition:scale .14s}
+.trail-node small{font-size:11px;color:#ffdd70}
+.trail-node:hover:enabled b{scale:1.15}.trail-node:active:enabled b{scale:.85}.trail-node:disabled{cursor:grab}

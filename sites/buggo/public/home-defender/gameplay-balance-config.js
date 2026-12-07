@@ -18,9 +18,8 @@ export const GameplayBalanceConfig=Object.freeze({
 
 export function spawnPace(wave){return GameplayBalanceConfig.waveSeconds/GameplayBalanceConfig.previousWaveSeconds[wave-1];}
 export function spawnInterval(wave){return Math.max(.38,1.5-wave*.11)*spawnPace(wave)/GameplayBalanceConfig.spawnMultiplier;}
-export function enemyScore(type,elite=false){
- const baseScore={mosquito:8,fly:8,ant:10,cockroach:18,spider:13,rat:17,bee:14}[type];
- if(baseScore===undefined)throw new RangeError('Unknown enemy');
+export function enemyScore(baseScore,elite=false){
+ if(!Number.isFinite(baseScore)||baseScore<0)throw new RangeError('Invalid enemy score');
  return Math.max(1,Math.round(baseScore*(elite?2:1)*GameplayBalanceConfig.scoreFactor));
 }
 export function enemyExperience(type,crystalValue){

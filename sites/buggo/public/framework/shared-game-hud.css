@@ -1,0 +1,39 @@
+:root{--buggo-hud-cream:#fff5dc;--buggo-hud-border:#cda178;--buggo-hud-shadow:#9a6d4d66;--buggo-hud-ink:#65432e}
+.buggo-game-hud{position:absolute;z-index:5;top:calc(var(--hud-top,16px) + var(--hud-size,48px) + 10px);left:8px;right:8px;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;transform:none;pointer-events:none;font-family:Nunito,Arial,sans-serif;color:var(--buggo-hud-ink)}
+.buggo-game-hud[hidden]{display:none}
+.buggo-game-hud [hidden]{display:none!important}
+.classic-field .hud:not([hidden]){display:contents}
+.classic-field .hud[hidden]{display:none}
+.classic-field [data-classic-hud]{display:contents}
+.ant-hud:has(>.buggo-game-hud),.roach-hud:has(>.buggo-game-hud),.mosquito-hud:has(>.buggo-game-hud),.mouse-hud:has(>.buggo-game-hud),.spider-hud:has(>.buggo-game-hud){display:contents}
+:is(.ant-hud,.roach-hud,.mosquito-hud,.mouse-hud,.spider-hud)>.buggo-game-hud{width:auto;min-width:0;padding:0;border:0;background:none;box-shadow:none;text-align:initial}
+.spider-hud .buggo-hud-level{padding:0 8px;border:2px solid var(--buggo-hud-border);border-radius:15px;background:var(--buggo-hud-cream);box-shadow:0 3px 0 var(--buggo-hud-shadow)}
+.buggo-game-hud>div{width:auto;min-width:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.buggo-game-hud-primary{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;width:min(100%,650px)}
+.buggo-game-hud>.buggo-game-hud-clock{width:min(440px,100%);min-width:350px}
+.spider-game .buggo-game-hud>.buggo-game-hud-clock{width:min(440px,calc(100vw - 130px));min-width:350px}
+.defender-hud>.defender-wave-timer{min-width:350px}
+.buggo-game-hud .defender-resource{position:relative;display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;min-width:72px;height:31px;padding:0 10px 0 28px;border:2px solid var(--buggo-hud-border);border-radius:16px;background:linear-gradient(180deg,#fff9e9,#ffedcd);box-shadow:0 3px 0 var(--buggo-hud-shadow),0 5px 10px #76533d26;white-space:nowrap}
+.buggo-game-hud .defender-resource-icon{position:absolute;left:-9px;top:50%;display:grid;place-items:center;width:39px;height:39px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;transform:translateY(-50%);pointer-events:none}
+.buggo-game-hud .defender-resource-art{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px #63433547);transform-origin:center}
+.buggo-game-hud .defender-resource-number{display:block;color:var(--buggo-hud-ink);font-size:17px;font-weight:1000;line-height:1;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.buggo-hud-level{display:grid;place-items:center;min-width:45px;height:31px;padding:0 8px;border:2px solid var(--buggo-hud-border);border-radius:15px;background:var(--buggo-hud-cream);box-shadow:0 3px 0 var(--buggo-hud-shadow);font-size:13px;font-weight:1000;white-space:nowrap}
+.buggo-game-hud .defender-wave-timer{display:flex;align-items:center;gap:9px;box-sizing:border-box;width:100%;min-width:0;height:35px;padding:5px 10px;border:2px solid #b88259;border-radius:14px;background:#fff5dcf2;box-shadow:0 4px 0 #79594255}
+.buggo-game-hud .defender-wave-indicator{display:flex;align-items:baseline;gap:3px;white-space:nowrap;color:#6e482e}
+.buggo-game-hud .defender-wave-indicator small{font-size:10px;font-weight:1000;text-transform:uppercase;letter-spacing:.04em}
+.buggo-game-hud .defender-wave-indicator b{display:inline;font-size:16px;line-height:1;font-weight:1000}
+.buggo-game-hud .defender-time-track{position:relative;flex:1;min-width:42px;height:16px;overflow:hidden;border:2px solid #966f51;border-radius:999px;background:#aa836a;box-shadow:inset 0 2px 4px #51382566}
+.buggo-game-hud .defender-time-fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,#c9ed75,#68b94d);box-shadow:inset 0 2px 2px #ffffff99;transform:scaleX(var(--wave-progress,1));transform-origin:left center;transition:transform .18s linear}
+.buggo-game-hud .defender-time-fill::before,.buggo-game-hud .defender-time-fill::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
+.buggo-game-hud .defender-time-fill::before{background:linear-gradient(180deg,#ffd87a,#f09a38)}
+.buggo-game-hud .defender-time-fill::after{background:linear-gradient(180deg,#ffb36e,#e45248)}
+.buggo-game-hud .defender-wave-timer[data-urgency="warning"] .defender-time-fill::before,.buggo-game-hud .defender-wave-timer[data-urgency="critical"] .defender-time-fill::before{opacity:1}
+.buggo-game-hud .defender-wave-timer[data-urgency="critical"] .defender-time-fill::after{opacity:1}
+.buggo-game-hud .defender-wave-timer[data-urgency="critical"] .defender-time-fill{animation:buggo-hud-pulse .8s ease-in-out infinite alternate}
+.buggo-game-hud .defender-time-seconds{min-width:29px;color:#694634;font-size:12px;font-weight:1000;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.buggo-game-hud button{pointer-events:auto}
+@keyframes buggo-hud-pulse{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+@media(max-width:640px){.buggo-game-hud{top:calc(var(--hud-top,10px) + var(--hud-size,42px) + 8px);left:5px;right:5px;gap:5px}.buggo-game-hud-primary{gap:6px}.buggo-game-hud>.buggo-game-hud-clock{width:100%;min-width:0}.buggo-game-hud .defender-resource{min-width:59px;height:27px;padding:0 6px 0 22px;border-radius:14px}.buggo-game-hud .defender-resource-icon{left:-8px;width:34px;height:34px}.buggo-game-hud .defender-resource-number{font-size:14px}.buggo-game-hud .defender-wave-timer,.defender-hud>.defender-wave-timer{min-width:0;gap:5px;height:31px;padding:4px 7px}.buggo-game-hud .defender-wave-indicator b{font-size:12px}.buggo-game-hud .defender-time-track{height:14px}.buggo-hud-level{height:27px;font-size:11px}}
+@media(max-width:380px){.buggo-game-hud-primary{gap:4px}.buggo-game-hud .defender-resource{min-width:51px;padding:0 4px 0 20px}.buggo-game-hud .defender-resource-icon{left:-7px;width:31px;height:31px}.buggo-game-hud .defender-resource-number{font-size:12px}}
+@media(max-width:640px){.mouse-game:has(.buggo-game-hud) .mouse-nitro{top:151px}.mosquito-game:has(.buggo-game-hud) .mosquito-status{top:126px}}
+@media(prefers-reduced-motion:reduce){.buggo-game-hud .defender-time-fill,.buggo-game-hud .defender-time-fill::before,.buggo-game-hud .defender-time-fill::after{transition:none;animation:none!important}}

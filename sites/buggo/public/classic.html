@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/assets/fonts/nunito.css">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/gameplay/hud.css">
+  <link rel="stylesheet" href="/framework/shared-game-hud.css">
   <script src="/arena-shell.js" defer></script>
   <script src="/game-original.js" defer></script>
   <script src="/classic-bridge.js" type="module"></script>
@@ -15,8 +16,8 @@
   <main class="playfield classic-field" aria-label="Tắc kè săn mồi">
     <canvas width="375" height="812" aria-label="Phòng tắm và vùng bắt ruồi"></canvas>
     <div class="hud" hidden>
-      <div class="hud-item"><span>Điểm</span><strong class="score" aria-label="Điểm">0</strong></div>
-      <div class="hud-item hud-time"><span>Thời gian</span><output class="timer" aria-label="Thời gian còn lại">45s</output></div>
+      <strong class="score" hidden>0</strong><output class="timer" hidden>45s</output>
+      <div data-classic-hud></div>
       <div class="hud-controls">
         <button id="sound" class="icon-button" type="button" aria-label="Tắt âm thanh" aria-pressed="false">♪</button>
         <button id="pause" class="icon-button" type="button" aria-label="Tạm dừng">Ⅱ</button>

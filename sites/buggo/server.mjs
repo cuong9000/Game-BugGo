@@ -15,6 +15,7 @@ import { ROACH_RUNNER_RULES, replayRoachRunner } from "./public/cockroach/runner
 import { MOSQUITO_GAME, MOSQUITO_RULES, replayMosquito } from "./public/mosquito/engine.js";
 import { MOSQUITO_HEIST_RULES, replayMosquitoHeist } from "./public/mosquito/heist-engine.js";
 import { DEFENDER_GAME, DEFENDER_RULES, replayHomeDefender } from "./public/home-defender/engine.js";
+import { DEFENDER_RULES as DEFENDER_V3_RULES, replayHomeDefender as replayDefenderV3 } from "./public/home-defender/engine-v3.js";
 import { DEFENDER_RULES as DEFENDER_V2_RULES, replayHomeDefender as replayDefenderV2 } from "./public/home-defender/engine-v2.js";
 import { DEFENDER_RULES as DEFENDER_PREVIOUS_RULES, replayHomeDefender as replayPreviousDefender } from "./public/home-defender/engine-v1.js";
 
@@ -30,6 +31,7 @@ const replayGames = new Map([
   [MOSQUITO_RULES, {gameId:MOSQUITO_GAME,replay:replayMosquito}],
   [MOSQUITO_HEIST_RULES, {gameId:MOSQUITO_GAME,replay:replayMosquitoHeist}],
   [DEFENDER_RULES, {gameId:DEFENDER_GAME,replay:replayHomeDefender}],
+  [DEFENDER_V3_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV3}],
   [DEFENDER_V2_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV2}],
   [DEFENDER_PREVIOUS_RULES, {gameId:DEFENDER_GAME,replay:replayPreviousDefender}]
 ]);

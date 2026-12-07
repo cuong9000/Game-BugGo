@@ -1,10 +1,10 @@
 import {ScoreBook,levelForXp} from '../framework/core.js';
 import {ARENA,BOSS_TYPES,DEFENDER_STEP,ENEMIES,PET_LEVEL_XP,PLAYER_LEVEL_XP,SHOP_RARITY,UPGRADE_POOL,WAVE_SECONDS,WEAPONS} from './config.js';
-import {GameplayBalanceConfig,enemyExperience,spawnInterval,spawnPace} from './gameplay-balance-config.js';
+import {GameplayBalanceConfig,enemyExperience,enemyScore,spawnInterval,spawnPace} from './gameplay-balance-config.js';
 import {geckoStage} from './gecko-evolution-config.js';
 
 export const DEFENDER_GAME='home-defender';
-export const DEFENDER_RULES='home-defender-v3';
+export const DEFENDER_RULES='home-defender-v4';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const range=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -20,7 +20,7 @@ export class HomeDefender{
   this.pet={owned:false,x:-.8,z:.5,hp:35,maxHp:35,level:1,xp:0,damage:6,range:3.5,cooldown:0,retreat:0,target:null,attackSpeed:1,xpMultiplier:1,
    state:'idle',stateTimer:0,targetId:null,tailTargets:[],tailIndex:0,tailTimer:0,weapon:null};
   this.weapons=[{type:'electric',level:1,cooldown:0}];this.enemies=[];this.projectiles=[];this.crystals=[];this.warnings=[];this.boss=null;
-  this.shop=[];this.coins=0;this.kills=0;this.completed=0;this.totalDamage=0;this.petDamage=0;this.time=0;this.spawnTimer=GameplayBalanceConfig.initialSpawnSeconds*spawnPace(1);this.miniBossSpawned=false;
+  this.shop=[];this.coins=0;this.kills=0;this.crystalPips=GameplayBalanceConfig.normalCrystalInitialPips;this.completed=0;this.totalDamage=0;this.petDamage=0;this.time=0;this.spawnTimer=GameplayBalanceConfig.initialSpawnSeconds*spawnPace(1)/GameplayBalanceConfig.spawnMultiplier;this.miniBossSpawned=false;
   this.nextId=1;this.events=[];this.trace=[];
  }
  random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296;}
@@ -82,9 +82,12 @@ export class HomeDefender{
   if(enemy.hp===0)this.kill(enemy);
  }
  kill(enemy){if(enemy.boss){this.xp+=GameplayBalanceConfig.bossExperience*GameplayBalanceConfig.experienceFactor;this.book.award(`boss:${enemy.id}`,500);this.boss=null;this.state='victory';this.completed=10;this.events.push({type:'victory',score:this.score});return;}
-  this.enemies=this.enemies.filter(item=>item!==enemy);this.kills++;const spec=ENEMIES[enemy.type];this.book.award(`enemy:${enemy.id}`,spec.score*(enemy.elite?2:1));
-  const value=enemy.elite?4:1;
-  this.crystals.push({id:enemy.id,x:enemy.x,z:enemy.z,value,xp:enemyExperience(enemy.type,value)});this.events.push({type:'kill',x:enemy.x,z:enemy.z,kind:enemy.type});
+  this.enemies=this.enemies.filter(item=>item!==enemy);this.kills++;const spec=ENEMIES[enemy.type];this.book.award(`enemy:${enemy.id}`,enemyScore(spec.score,enemy.elite));
+  let value=GameplayBalanceConfig.eliteCrystalValue;
+  if(!enemy.elite){this.crystalPips+=GameplayBalanceConfig.normalCrystalPipsPerKill;value=this.crystalPips>=GameplayBalanceConfig.normalCrystalPipsPerDrop?1:0;
+   if(value)this.crystalPips-=GameplayBalanceConfig.normalCrystalPipsPerDrop;}
+  if(value)this.crystals.push({id:enemy.id,x:enemy.x,z:enemy.z,value,xp:enemyExperience(enemy.type,value)});
+  this.events.push({type:'kill',x:enemy.x,z:enemy.z,kind:enemy.type,crystals:value});
  }
  updateWeapons(dt){for(const weapon of this.weapons){if(this.state!=='playing')return;if(weapon.type==='pet')continue;weapon.cooldown=Math.max(0,weapon.cooldown-dt);if(weapon.cooldown>0)continue;
    const spec=WEAPONS[weapon.type],target=this.chooseTarget(weapon);if(!target)continue;
@@ -220,7 +223,7 @@ export class HomeDefender{
  reroll(record=true){if(this.state!=='shop'||this.coins<3)return false;this.coins-=3;const lockedPet=!this.pet.owned&&this.shop.some(item=>item?.locked&&item.type==='pet'),offers=this.shopOffers(lockedPet);this.shop=this.shop.map(item=>item?.locked?item:offers.shift());if(record)this.trace.push({tick:this.tick,kind:'reroll'});return true;}
  lock(index,record=true){if(this.state!=='shop'||!this.shop[index])return false;this.shop[index].locked=!this.shop[index].locked;if(record)this.trace.push({tick:this.tick,kind:'lock',index});return true;}
  nextWave(record=true){if(this.state!=='shop'||this.wave>=10)return false;
-  this.wave++;this.waveTick=0;this.waveRemaining=WAVE_SECONDS[this.wave-1];this.spawnTimer=GameplayBalanceConfig.nextWaveSpawnSeconds*spawnPace(this.wave);this.miniBossSpawned=false;this.state='playing';this.input={x:0,z:0};
+  this.wave++;this.waveTick=0;this.waveRemaining=WAVE_SECONDS[this.wave-1];this.spawnTimer=GameplayBalanceConfig.nextWaveSpawnSeconds*spawnPace(this.wave)/GameplayBalanceConfig.spawnMultiplier;this.miniBossSpawned=false;this.state='playing';this.input={x:0,z:0};
   if(this.wave===10)this.spawnBoss();if(record)this.trace.push({tick:this.tick,kind:'nextWave'});this.events.push({type:'wave',wave:this.wave});return true;
  }
  updateBoss(dt){const boss=this.boss;if(!boss||this.state!=='playing')return;
@@ -261,7 +264,7 @@ export class HomeDefender{
    this.miniBossSpawned=true;const elite=this.spawnEnemy('cockroach',this.player.x>0?-ARENA.x+.8:ARENA.x-.8,this.player.z,true);
    elite.hp*=2;elite.maxHp=elite.hp;elite.damage*=1.2;this.events.push({type:'miniBoss',name:'Gián đầu đàn'});
   }
-  this.spawnTimer-=dt;if(this.spawnTimer<=0){this.spawnEdge();this.spawnTimer=spawnInterval(this.wave)+(this.random()-.5)*.15*spawnPace(this.wave);}
+  this.spawnTimer-=dt;if(this.spawnTimer<=0){this.spawnEdge();this.spawnTimer=spawnInterval(this.wave)+(this.random()-.5)*.15*spawnPace(this.wave)/GameplayBalanceConfig.spawnMultiplier;}
   for(let i=this.warnings.length-1;i>=0;i--){const warning=this.warnings[i];warning.age+=dt;if(warning.age>=ARENA.spawnWarning){this.spawnEnemy(warning.type,warning.x,warning.z,warning.elite);this.warnings.splice(i,1);}}
   this.updateEnemies(dt);if(this.state!=='playing')return;
   this.updateBoss(dt);if(this.state!=='playing')return;

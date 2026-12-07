@@ -21,7 +21,7 @@ test('weapons and gecko auto-target; kills score once and drop collectible cryst
  const game=start(2);game.spawnEdge=()=>{};
  const enemy=game.spawnEnemy('ant',1,0);game.player.invulnerable=Infinity;
  for(let i=0;i<90&&enemy.hp>0;i++)game.step();
- assert.equal(enemy.hp,0);assert.equal(game.kills,1);assert.ok(game.score>=ENEMIES.ant.score);
+ assert.equal(enemy.hp,0);assert.equal(game.kills,1);assert.equal(game.score,Math.round(ENEMIES.ant.score*.4));
  if(game.crystals.length){game.player.x=game.crystals[0].x;game.player.z=game.crystals[0].z;game.step();}
  assert.equal(game.crystals.length,0);assert.ok(game.coins>0);assert.equal(game.pet.xp,0);
  const score=game.score;game.damageEnemy(enemy,100,'electric');assert.equal(game.score,score);

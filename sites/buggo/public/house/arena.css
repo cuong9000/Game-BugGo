@@ -10,25 +10,6 @@
   pointer-events: auto;
 }
 
-.arena-stat {
-  min-width: 76px;
-  height: var(--hud-size);
-  padding: 4px 10px;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  line-height: 1.05;
-  border: 1px solid #917343;
-  border-radius: 15px;
-  color: #374e32;
-  background: #fff9e8f5;
-  box-shadow: 0 3px 0 #5c513f54, 0 8px 21px #263c2e21;
-}
-.arena-stat span { font-size: .875rem; font-weight: 850; }
-.arena-stat strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; font-weight: 950; }
-.arena-time { min-width: 91px; }
-.arena-urgent { color: #ae352c; }
-
 .arena-card {
   position: absolute;
   z-index: 1;
@@ -345,8 +326,6 @@ dialog.arena-over .arena-over-shared {
   .arena-card.arena-intro { width: min(calc(100% - 84px), 300px); }
   .arena-card h1 { font-size: clamp(1.34rem, 3.7vw, 2.18rem); }
   .arena-intro h1 em { display: inline; }
-  .arena-stat { min-width: 67px; }
-  .arena-time { min-width: 77px; }
 }
 
 @media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
@@ -360,12 +339,4 @@ dialog.arena-over .arena-over-shared {
     pointer-events: none;
   }
   .arena-hud .progression-hud { display: none; }
-  .arena-stat {
-    flex: 0 1 76px;
-    min-width: 0;
-    padding-inline: clamp(4px, 1.5vw, 10px);
-  }
-  .arena-time { flex-basis: 91px; }
-  .arena-stat span { font-size: clamp(.7rem, 2.2vw, .875rem); white-space: nowrap; }
-  .arena-stat strong { font-size: clamp(1rem, 4.2vw, 1.25rem); }
 }

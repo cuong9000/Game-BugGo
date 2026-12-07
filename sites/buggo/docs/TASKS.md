@@ -1,6 +1,73 @@
 # BugGO — Backlog & Phase Gates
 
+## House viewport sau khi thoát game (2026-12-07)
+
+- [x] Tái hiện mảng xanh hình chữ nhật với pixel ratio 0,8; nguyên nhân là `restoreRendererState()` truyền kích thước pixel vật lý vào `setViewport` và `setScissor`, khiến Three.js nhân pixel ratio lần thứ hai.
+- [x] Dùng kích thước CSS của surface khi khôi phục viewport/scissor; không thay đổi camera, gameplay hoặc mô hình.
+- [x] Chrome headless: 50 lượt vào/thoát luân phiên sáu phòng ở 1912×913, pixel ratio 0,8; viewport 1529×730 khớp drawing buffer 1529×730 sau mỗi lượt, một canvas, không lỗi JavaScript. Ảnh kiểm tra `reports/house-return-5.png` và `reports/house-return-50.png`.
+
+## House WebGL black-frame guard (2026-12-07)
+
+- [x] Thêm màu nền fallback và sky gradient không depth-test để tránh clear color đen khi canvas vừa tải, resize hoặc khôi phục WebGL.
+- [x] Warm-up shadow map trong các frame đầu sau khi GLB tải xong; QA viewport 976x768 và House marker desktop/mobile không còn mảng đen, không có lỗi console.
+
+## Home Defender - Pause button in House HUD (2026-12-07)
+
+- [x] Hiển thị nút Pause cạnh Home ở góc phải trên khi Home Defender đang chơi; tái sử dụng `stopGame.pause()` và popup Pause/Resume hiện có.
+- [x] Điều chỉnh khoảng trống HUD trên mobile để nút Home, Pause, tinh thể và điểm không chồng nhau.
+- [x] Chrome desktop/mobile: Pause mở đúng popup, Resume tiếp tục game; không có lỗi console hoặc overflow.
+
+## House cleanup after gameplay (2026-12-07)
+
+- [x] Ẩn lại nhóm Welcome Gate khi `endArena()` khôi phục scene; không để mesh backdrop màu xanh xuất hiện phía sau ngôi nhà khi quay về overview.
+- [x] House marker regression desktop/mobile PASS sau luồng vào game và quay lại.
+
+## House scene lifecycle hardening (2026-12-07)
+
+- [x] Gom cleanup cho tất cả gameplay vào `createHouseView`: ẩn toàn bộ mesh `welcome-*`, khôi phục render target/viewport/scissor/clear buffer/tone mapping/camera clipping và đánh dấu shadow map cập nhật lại trước frame House tiếp theo.
+- [x] Dọn nhóm Welcome khi kết thúc cả `beginMiniGame` và `beginArena`, tránh callback/game scene cũ để lại mesh hoặc trạng thái renderer.
+- [x] `npm test` 108/108 PASS; `node --check` các module House PASS. Chrome loop 50 lần còn chờ môi trường cho phép Playwright spawn (EPERM).
+
+## Spider 50-level world map (2026-12-07)
+
+- [x] Phân biệt nền 3D của đủ 5 vùng: vườn cây, rừng nấm, kho gỗ, hang đá/tơ nhện và vương quốc côn trùng. Chuyển màu nền theo từng đoạn đường, giữ nguyên vị trí node và logic chọn màn.
+- [x] Chrome QA chụp 5 vùng tại `reports/spider/map-world-1.png` đến `map-world-5.png`: caption đúng, 20–30 node lân cận, không lỗi JavaScript. Regression Nhện desktop/mobile: bản đồ → gameplay → hoàn thành → về House, không tràn viewport. `npm test`: 108/108 PASS.
+
+- [x] Mở rộng cấu hình Nhện từ 5 lên 50 level; giữ nguyên 5 puzzle đầu, thêm difficulty/world/round-time tập trung và level 50 Final Challenge.
+- [x] Tạo bản đồ phiêu lưu 3D toàn màn hình với đường đi uốn lượn theo chiều dọc, 5 chủ đề liền mạch và node hoàn thành/đang chinh phục/khóa/đặc biệt.
+- [x] Bản đồ chỉ mount các chunk lân cận (cửa sổ tối đa 30 node, thường 20 node), có wheel/drag/swipe + momentum, tự focus level mới nhất, nút đưa camera về vị trí hiện tại và nút về ngôi nhà.
+- [x] Chọn node mở khóa để vào Ready, quay lại bản đồ sau khi thắng; engine vẫn dùng cùng cơ chế cắt tơ, sao, timeout và pause.
+- [x] Unit level 1-5 và cấu hình 50 level/chunk được kiểm tra; script QA regression đã cập nhật cho chunk động, khóa Level 50, chọn level 1, restart/pause/timeout và overflow desktop/mobile.
+- [ ] Chạy lại Chrome QA end-to-end cho bản đồ mới; môi trường hiện chặn Playwright spawn với `EPERM` và cần phiên Chrome/approval khả dụng.
+
 Theo dõi từ 2026-12-03. P0 = nền tảng bắt buộc; P1 = gameplay/progression; P2/P3 = nâng cao. Checkbox chỉ đánh dấu khi đã có bằng chứng.
+
+## Chuẩn độ rộng progress bar (2026-12-07)
+
+- [x] Đặt độ rộng tối thiểu 350px cho mọi Countdown Progress Bar trên desktop/tablet; thanh dùng chung hiện hiển thị 440px trong viewport kiểm thử. Nhện không còn giới hạn 300px.
+- [x] Mobile bỏ ngưỡng cố định và co theo viewport; Chrome QA xác nhận desktop/tablet/mobile không tràn ngang, không lỗi JavaScript.
+
+## Nhện giăng tơ — giới hạn 20 giây (2026-12-07)
+
+- [x] Ẩn cụm sao, lượt cắt, level và các nút điều khiển ở giữa HUD gameplay; chỉ giữ Countdown Progress Bar 20 giây ở phía trên. Nút Pause của Game Hub và nút trong popup vẫn hoạt động.
+- [x] Engine fixed-step kết thúc lượt chơi một lần khi hết 20 giây. Pause đóng băng đồng hồ; Restart và màn mới bắt đầu lại từ 20 giây; popup phân biệt hết giờ với rơi/vật cản.
+- [x] Unit test 5 màn giải được, timeout, Pause/Resume/Restart; Chrome desktop/mobile kiểm tra timer, cắt tơ, thắng, màn tiếp theo, hết giờ, không lỗi JS hoặc tràn viewport.
+
+## Shared Gameplay HUD (2026-12-07)
+
+- [x] Tách `ResourceCounter` và `WaveTimerBar` của Home Defender vào `public/framework/`; giữ export cũ để Home Defender tiếp tục chạy. Tạo `SharedGameHUD`, `CountdownProgressBar`, `ScoreCounter`, `LevelIndicator`, `WaveIndicator` và theme CSS chung.
+- [x] Chuyển HUD Tắc kè 3D/cổ điển, Chuột trộm phô mai, Kiến vận chuyển, Gián sinh tồn, Nhện giăng tơ sang component chung. Home Defender dùng cùng nguồn component. Module Muỗi hút máu đã chuyển HUD, nhưng hiện không nằm trong registry 6 phòng nên chưa có luồng mở từ BugGO House.
+- [x] Giữ thời lượng gốc: Tắc kè 45 giây, Kiến 120 giây, Home Defender 60 giây/Wave, Muỗi 120 giây. Không thêm countdown cho Chuột và Gián. Nhện được bổ sung 20 giây theo yêu cầu sau đó.
+- [x] `npm test` 106/106 PASS; Chrome desktop/tablet/mobile: 6 game trong House, Tắc kè cổ điển và module Muỗi (registry override chỉ trong QA), đồng hồ giảm đúng, không tràn viewport hoặc lỗi JavaScript. QA chuyên biệt Kiến, Chuột, Nhện, Home Defender đạt.
+- [ ] Khi Muỗi được đưa trở lại registry thật, kiểm tra thêm luồng điều hướng và ghi điểm production. Script QA Gián cũ dừng vì nút Dash bị vô hiệu sau va chạm trong kịch bản rút gọn; kiểm thử HUD riêng và unit gameplay vẫn đạt.
+
+## Home Defender — Nhịp sinh và kinh tế V4 (2026-12-07)
+
+- [x] Tăng tần suất thử sinh côn trùng gấp đôi ở cả 10 Wave, gồm đợt đầu và sau Shop; giữ Wave 60 giây, cảnh báo sinh và trần 75 địch để bảo vệ hiệu năng.
+- [x] Điểm hạ địch còn 40% giá trị trước, làm tròn số nguyên. Tinh thể thường trả theo nhịp xác định 2 viên/5 địch (lần đầu có rơi); địch tinh anh trả 2 viên thay 4. Điểm Wave/Boss, giá Shop và sát thương giữ nguyên. EXP vẫn tính từ tinh thể thực rơi, nên tiến độ chậm hơn khi mật độ địch tăng.
+- [x] Đặt rules `home-defender-v4`; giữ bản sao engine/config/balance V3 và đăng ký replay V1–V4 trên server. Không chỉnh sửa bảng điểm production.
+- [x] `npm test` 103/103 PASS; kiểm tra tỷ lệ lần sinh ở Wave 1/5/9, điểm/tinh thể nguyên, replay V3/V4, leaderboard và Shop. Chrome desktop/mobile kiểm tra Ready → Play → Pause → Restart → Home, Shop → mua Pet → Wave tiếp, sáu slot, không lỗi JS hoặc tràn viewport.
+- [ ] Playtest độ khó với người chơi thật và đo FPS trên điện thoại vật lý. Mô phỏng năm seed dùng nhân vật bất tử: trước Boss có sáu trang bị, tinh thể còn 341–451 so với 549–697 của V3; ba trong năm seed thắng Boss, hai seed hết giờ.
 
 ## Home Defender — Balance, Critical Hit & Gecko Evolution V3 (2026-12-04)
 

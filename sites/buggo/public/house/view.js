@@ -1,6 +1,6 @@
 import {
   BoxGeometry, CircleGeometry, DirectionalLight, FogExp2, GLTFLoader, Group, HemisphereLight,
-  Mesh, MeshBasicMaterial, NeutralToneMapping, OrbitControls, PCFSoftShadowMap,
+  Mesh, MeshBasicMaterial, NeutralToneMapping, OrbitControls, PCFSoftShadowMap, Color,
   PerspectiveCamera, PointLight, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, gsap
 } from "./vendor.js";
 import { entryCurve, overview, roomCamera, welcomeCurve, welcomeLook, welcomePose } from "./camera.js";
@@ -39,9 +39,13 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   renderer.shadowMap.type = PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const scene = new Scene();
+  // Never expose the renderer's default black clear color while the sky or
+  // GLB is loading, resizing, or restoring a WebGL context.
+  scene.background = new Color(0x9ed0df);
   const camera = new PerspectiveCamera(38, 1, .1, 175);
   scene.fog = new FogExp2(0xdde7cc, .0079);
   const sky = addSky(scene);
+  sky.material.depthTest = false;
 
   const hemi = new HemisphereLight(0xffead0, 0xd6b0a2, 1.16);
   const sun = new DirectionalLight(0xffe3c2, 2.58);
@@ -131,6 +135,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   let attention = false;
   let doorShadow = 0;
   let destroyed = false;
+  let shadowWarmupFrames = 0;
   const assets = new GLTFLoader();
   let model;
   let evolutionLoad;
@@ -146,8 +151,56 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   const resize = new ResizeObserver(syncSize);
   const anchor = new Vector3();
 
+  function setWelcomeMeshes(visible) {
+    if (!model) return;
+    model.traverse(node => {
+      if (node.name?.startsWith("welcome-")) node.visible = Boolean(visible);
+    });
+    if (!visible) gate?.setVisible(false);
+  }
+
+  function restoreRendererState() {
+    // Gameplay modules share the House renderer. Restore every state that a
+    // custom scene or future post-process pass could leave behind before the
+    // next House frame is drawn.
+    renderer.resetState?.();
+    renderer.setRenderTarget(null);
+    renderer.setScissorTest(false);
+    // Three.js applies the renderer pixel ratio inside these setters. Canvas
+    // width/height are already device pixels; passing them shrinks the drawn
+    // area a second time whenever adaptive quality drops below 1.
+    renderer.setViewport(0, 0, surface.clientWidth, surface.clientHeight);
+    renderer.setScissor(0, 0, surface.clientWidth, surface.clientHeight);
+    renderer.autoClear = true;
+    renderer.autoClearColor = true;
+    renderer.autoClearDepth = true;
+    renderer.autoClearStencil = true;
+    renderer.setClearColor(0x9ed0df, 1);
+    renderer.clear(true, true, true);
+    renderer.toneMapping = NeutralToneMapping;
+    renderer.toneMappingExposure = 1.01;
+    renderer.xr.enabled = false;
+    renderer.localClippingEnabled = false;
+    scene.background = new Color(0x9ed0df);
+    scene.environment = null;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    camera.near = .1;
+    camera.far = 175;
+    camera.updateProjectionMatrix();
+    setWelcomeMeshes(false);
+    shadowWarmupFrames = Math.max(shadowWarmupFrames, 3);
+  }
+
   function draw() {
     sky.position.copy(camera.position);
+    if (shadowWarmupFrames > 0) {
+      // A few forced updates prevent an empty shadow texture from presenting
+      // as a large black polygon on browsers that restore WebGL asynchronously.
+      renderer.shadowMap.needsUpdate = true;
+      shadowWarmupFrames -= 1;
+    }
     for (const marker of markers) {
       marker.visible = mode === state.overview;
       marker.quaternion.copy(camera.quaternion);
@@ -406,6 +459,10 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       timeline = null;
       journey = null;
       mode = state.overview;
+      // The entry gate is only part of the welcome scene. Keep its backdrop
+      // hidden once the camera has arrived at the House overview so it cannot
+      // reappear when a mini-game is closed.
+      setWelcomeMeshes(false);
       centerSun(0, 0);
       setPose(defaultPose);
       controls.enabled = true;
@@ -531,8 +588,10 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     if (!startAtGate) {
       doors.angle = fullyOpen;
       gate.setAngle(doors.angle);
+      setWelcomeMeshes(false);
     }
     ambient = createAmbient(model);
+    shadowWarmupFrames = 4;
     renderer.shadowMap.needsUpdate = true;
   } catch (error) {
     destroy();
@@ -579,8 +638,10 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
         miniGame = null;
         scene.remove(group);
         model.visible = visible;
+        restoreRendererState();
         mode = state.interior;
         setPose(pose);
+        invalidate();
       };
     },
     pickGate(clientX, clientY) {
@@ -645,6 +706,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       arenaEnded = false;
       mode = state.gameplay;
       fadeWalls(activeRoom, 0);
+      setWelcomeMeshes(false);
       culled = model.children.filter(node => node.visible &&
         /^(welcome-|clouds$|garden$|landscape$|characters-)/.test(node.name) &&
         node.name !== "characters-" + activeRoom.id);
@@ -663,11 +725,15 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       arena = null;
       actors.stop();
       mode = state.interior;
+      // Welcome-gate geometry is only part of the entry scene. Restoring it
+      // after gameplay leaves its large backdrop mesh behind the house when
+      // returning to the overview (the visible blue block reported by QA).
       for (const node of culled) node.visible = true;
+      setWelcomeMeshes(false);
       culled = [];
       sun.shadow.intensity = .66;
       lastTick = 0;
-      renderer.shadowMap.needsUpdate = true;
+      restoreRendererState();
       syncSize();
     },
     setAmbient(enabled) {

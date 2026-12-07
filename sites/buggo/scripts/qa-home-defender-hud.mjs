@@ -18,7 +18,7 @@ try{
  await page.locator('.defender-overlay').waitFor({state:'hidden'});
  const meter=page.locator('[data-defender-wave-timer]');
  const progress=()=>meter.evaluate(node=>Number(node.style.getPropertyValue('--wave-progress')));
- if(await page.locator('.defender-hud [data-defender-hp],.defender-hud [data-defender=pause]').count()||await page.locator('.hub-game-pause').isVisible())throw Error('HP or Pause remains visible');
+ if(await page.locator('.defender-hud [data-defender-hp],.defender-hud [data-defender=pause]').count()||!await page.locator('.hub-game-pause').isVisible())throw Error('HP or external Pause is missing');
  if(await page.locator('.defender-top-resources>.defender-resource').count()!==2)throw Error('Crystal and score counters are missing');
  if(await page.locator('[data-defender-wave]').textContent()!=='1/10')throw Error('Wave 1 indicator is wrong');
  const start=await progress();if(start<.95)throw Error(`Wave 1 meter did not start full: ${start}`);

@@ -1,8 +1,8 @@
 .roach-game{position:absolute;inset:0;font-family:Nunito,Arial,sans-serif;pointer-events:none;color:#4c3525}
 .roach-input{position:absolute;inset:0;pointer-events:auto;touch-action:none;outline:none}
-.roach-hud{position:absolute;top:max(65px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;gap:8px}
-.roach-hud>div{min-width:115px;padding:8px 16px;text-align:center;background:#fff4de;border:2px solid #d9ae78;border-radius:18px;box-shadow:0 4px 0 #795c3433}
-.roach-hud b{display:block;font-size:24px}.roach-hud small{display:block;font-size:11px;font-weight:800}.roach-hud [data-life]{color:#d85f40;font-size:18px}
+
+
+
 .roach-tip{position:absolute;bottom:72px;left:50%;transform:translateX(-50%);max-width:76%;padding:8px 18px;border-radius:30px;text-align:center;font-weight:800;background:#fff8e5ee}
 .roach-dash{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:20px;width:72px;height:72px;border-radius:20px;border:2px solid #bf9659;background:#fff0c6;color:#634421;font-size:28px;box-shadow:0 4px 0 #997741;cursor:pointer;pointer-events:auto}
 .roach-dash small{display:block;font:800 11px Nunito}.roach-dash:disabled{opacity:.55;cursor:default}
@@ -13,4 +13,4 @@
 .roach-kicker{font-size:11px;font-weight:900;letter-spacing:1.3px}.roach-help{font-size:14px;color:#696449}.roach-actions{display:flex;justify-content:center;align-items:center}
 .roach-ranks{list-style:none;margin:12px 0;padding:0;max-height:min(48dvh,360px);overflow:auto}.roach-ranks li{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;border-radius:12px}.roach-ranks li:nth-child(odd){background:#f5e6c4}.roach-ranks li>b{width:24px}.roach-ranks li>span:not(.avatar){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.roach-ranks .avatar{width:32px;height:32px;flex:0 0 32px}
 .roach-game button:focus-visible{outline:3px solid #3a8047;outline-offset:4px}
-@media(max-width:600px){.roach-hud{top:60px;left:8px;right:8px}.roach-hud>div{min-width:0;padding:6px 8px;border-radius:13px}.roach-hud b{font-size:19px}.roach-hud small{font-size:9px}.roach-hud [data-life]{font-size:14px}.roach-tip{bottom:80px;max-width:85%;font-size:12px}.roach-dash{right:12px;bottom:18px;width:64px;height:64px}.roach-swipe{left:10px;bottom:18px;max-width:55%;font-size:11px}.roach-card{padding:19px}.roach-card>img{width:90px;height:90px}}
+@media(max-width:600px){.roach-tip{bottom:80px;max-width:85%;font-size:12px}.roach-dash{right:12px;bottom:18px;width:64px;height:64px}.roach-swipe{left:10px;bottom:18px;max-width:55%;font-size:11px}.roach-card{padding:19px}.roach-card>img{width:90px;height:90px}}

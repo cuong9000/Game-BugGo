@@ -60,6 +60,10 @@ export async function prepareWelcomeGate(model) {
   }
 
   return {
+    setVisible(value) {
+      wood.visible = Boolean(value) && useWood;
+      garden.visible = Boolean(value) && !useWood;
+    },
     updateCue(seconds) {
       elapsed = (elapsed + Math.min(seconds, .12)) % 4.25;
       const t = Math.min(1, elapsed / 2.18);

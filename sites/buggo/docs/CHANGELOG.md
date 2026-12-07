@@ -1,5 +1,72 @@
 # Changelog
 
+## 2026-12-07 - Spider map world backgrounds
+
+- Thay nền 3D bản đồ Nhện bằng 5 vùng theo chủ đề: vườn xanh, rừng nấm, nhà kho bỏ hoang, hang động tơ nhện và vương quốc côn trùng. Mỗi vùng có bảng màu và vật thể riêng, ranh giới nền chuyển màu theo đoạn.
+- Sửa việc một mesh nền dùng chung bị đổi material nhiều lần, khiến màu cả vùng không đúng. Giữ nguyên đường đi, node, mở khóa và gameplay.
+- Bổ sung Chrome QA ảnh cho 5 vùng; sửa hướng cuộn trong script regression. `npm test` 108/108 PASS; Chrome regression desktop/mobile PASS, không lỗi JavaScript hoặc tràn viewport.
+
+## 2026-12-07 - Fix House viewport after returning from gameplay
+
+- Sửa kích thước viewport/scissor khi khôi phục WebGL sau gameplay: dùng CSS pixels vì Three.js tự nhân pixel ratio. Trước sửa, ratio 0,8 khiến House chỉ chiếm 80% mỗi chiều và lộ nền xanh chữ nhật; sau sửa, viewport khớp drawing buffer.
+- Chrome headless đi qua sáu phòng trong 50 lần vào/thoát, xác nhận một canvas, không lỗi JavaScript và không tái hiện viền xanh. Ảnh tại `reports/house-return-5.png` và `reports/house-return-50.png`.
+
+## 2026-12-07 - House WebGL black-frame guard
+
+- Thêm nền fallback xanh cho scene House và đảm bảo sky gradient luôn render phía sau mô hình.
+- Warm-up shadow map sau khi tải GLB để tránh mảng đen dạng đa giác trong frame đầu hoặc khi WebGL được khôi phục.
+- Kiểm thử Chrome viewport 976x768 và House marker desktop/mobile: trạng thái HOUSE_OVERVIEW, không lỗi JavaScript/WebGL.
+
+## 2026-12-07 - Home Defender Pause button
+
+- Hiển thị Pause cạnh Home trong gameplay Home Defender, dùng chung luồng pause/resume của các game khác.
+- Tinh chỉnh HUD mobile để các counter không va chạm với cụm nút góc phải.
+- Kiểm thử click Pause -> Resume trên Chrome, không lỗi console.
+
+## 2026-12-07 - House cleanup after gameplay
+
+- Sửa lifecycle Welcome Gate: nhóm cổng và backdrop được ẩn sau khi kết thúc gameplay, tránh xuất hiện cục màu xanh phía sau nhà khi quay lại overview.
+- House marker desktop/mobile regression đạt, không lỗi console.
+
+## 2026-12-07 - House scene lifecycle hardening
+
+- Dọn toàn bộ mesh `welcome-*` khi thoát mọi gameplay, không chỉ cổng đang chọn.
+- Khôi phục render target, viewport, scissor, clear buffer, tone mapping, clipping camera và shadow map trước frame House tiếp theo.
+- Bổ sung warm-up shadow sau chuyển scene để tránh polygon đen/xanh do shadow buffer hoặc mesh Welcome còn sót.
+- Unit/regression hiện đạt 108/108; Chrome loop 50 lần chưa chạy được vì Playwright bị môi trường chặn `spawn EPERM`.
+
+## 2026-12-07 - Spider 50-level world map
+
+- Refactor màn hình chọn màn thành bản đồ phiêu lưu 3D cuộn dọc: đường đi uốn lượn, năm vùng chủ đề, node 3D và token nhện trong cùng Three.js scene.
+- Chỉ tải các chunk 10 level gần camera, hỗ trợ wheel/drag/swipe có quán tính, tự căn vào level đã mở khóa và cho phép đi lùi chọn các màn đã hoàn thành.
+- Giữ nguyên puzzle, timeout 20 giây, sao, lưu tiến trình localStorage và luồng Ready/Pause/Result; script QA cập nhật để xác nhận cửa sổ node động và Level 50 vẫn khóa. Unit/regression hiện đạt; Chrome end-to-end bản map mới còn chờ môi trường cho phép spawn Playwright (EPERM).
+
+- Mở rộng Nhện giăng tơ lên 50 level với 5 world, difficulty tăng dần và level 50 Final Challenge (nền tảng dữ liệu của bản đồ).
+- Bản đồ dùng cửa sổ chunk động thay cho việc dựng đồng thời toàn bộ 50 node; trạng thái unlocked/best/stars vẫn được lưu theo từng level.
+
+## 2026-12-07 — Chuẩn độ rộng Countdown Progress Bar
+
+- Tăng độ rộng tối thiểu của mọi thanh countdown lên 350px trên desktop/tablet; thanh dùng chung và Home Defender hiển thị 440px trong QA. Thanh Nhện được mở từ 300px lên cùng chuẩn.
+- Mobile giữ layout co giãn theo viewport để không tạo scrollbar.
+- Chrome QA desktop/tablet/mobile xác nhận progress bar và thời gian hoạt động đúng, không overflow.
+
+## 2026-12-07 — Nhện giăng tơ: HUD thời gian và luật 20 giây
+
+- Thay cụm sao/lượt cắt/level/nút giữa HUD bằng thanh countdown 20 giây. Đồng hồ dùng fixed-step của màn chơi; Pause dừng thời gian, Restart và màn mới reset 20 giây. Hết giờ dẫn đến thất bại với thông báo riêng.
+- Kiểm thử unit timeout, Pause, Restart và lời giải 5 màn; Chrome desktop/mobile qua chơi, thắng, chuyển màn và hết giờ, không lỗi JavaScript hoặc tràn viewport.
+
+## 2026-12-07 — Shared Gameplay HUD
+
+- Dùng lại phong cách HUD Home Defender cho các game BugGO: điểm sao và tài nguyên dạng icon + số, countdown bar cho game có giới hạn thời gian, badge Wave/Level theo cơ chế có sẵn. Tắc kè, Chuột, Kiến, Gián, Nhện và module Muỗi đã cập nhật; Home Defender dùng lại module gốc qua re-export. Nhện được thêm thời hạn riêng ở thay đổi sau.
+- Giữ nguyên thời lượng, điểm, điều khiển và các màn hình kết thúc. Dọn CSS ô HUD cũ; bổ sung CSS Muỗi vào bundle giao diện để sẵn sàng khi game được kích hoạt lại.
+- Kiểm thử: `npm test` 106/106 PASS; Chrome desktop/tablet/mobile xác nhận HUD của 6 game trong House, Tắc kè cổ điển và Muỗi bằng registry override chỉ trong QA; đồng hồ giảm đúng, không lỗi JavaScript hoặc tràn viewport. QA Kiến, Chuột, Nhện, Home Defender đạt. Muỗi chưa có route trong registry thật; script QA Gián cũ dừng ở kịch bản Dash bị vô hiệu, không phải lỗi HUD.
+
+## 2026-12-07 — Home Defender Spawn & Economy V4
+
+- Tăng nhịp sinh côn trùng gấp đôi cho 10 Wave, giữ trần địch đang tồn tại. Giảm điểm mỗi lần hạ còn 40%; tinh thể thường rơi theo nhịp 2/5, tinh anh còn 2 viên. Giữ điểm Wave/Boss, giá Shop và luật chiến đấu.
+- Cấu hình nhịp sinh và phần thưởng tập trung trong `GameplayBalanceConfig`. Tách rules V4 và giữ replay V3 nguyên bản qua `engine-v3.js`, `config-v3.js`, `gameplay-balance-config-v3.js` để xác minh kết quả cũ; server tiếp tục hỗ trợ V1/V2/V3.
+- Kiểm thử: `npm test` 103/103 PASS; Chrome desktop/mobile qua luồng Ready/Play/Pause/Restart/Home và Shop/Pet/Wave tiếp, không lỗi JS hoặc tràn viewport. Mô phỏng năm seed với nhân vật bất tử cho thấy sáu trang bị trước Boss nhưng chưa thay cho playtest thực tế; chưa đo FPS điện thoại vật lý.
+
 ## 2026-12-04 — Home Defender Balance & Gecko Evolution V3
 
 - Đặt 10 Wave đều 60 giây qua `GameplayBalanceConfig`; cân nhịp spawn theo tổng số kẻ địch của thời lượng cũ, giảm EXP nền 40% mà giữ giá tinh thể và điểm. Côn trùng mạnh có trọng số EXP cao hơn, Boss thưởng EXP riêng. Mở rộng giới hạn replay để đủ thời lượng mới.

@@ -3,6 +3,10 @@ import { BackSide, Color, Mesh, ShaderMaterial, SphereGeometry } from "./vendor.
 export function addSky(scene) {
   const material = new ShaderMaterial({
     side: BackSide,
+    // Keep the gradient behind every house mesh while the first depth buffer
+    // is being populated. This avoids a transient black clear area on slower
+    // WebGL devices during the initial House render.
+    depthTest: false,
     depthWrite: false,
     uniforms: {
       blue: { value: new Color(0x9ed0df) },
@@ -31,7 +35,10 @@ export function addSky(scene) {
         #include <colorspace_fragment>
       }`
   });
-  const sky = new Mesh(new SphereGeometry(105, 28, 16), material);
+  // Keep enough tessellation for the gradient to remain smooth at wide
+  // desktop aspect ratios; a coarse sphere can expose a single blue facet
+  // behind the roof when the camera rotates after a scene transition.
+  const sky = new Mesh(new SphereGeometry(105, 64, 32), material);
   sky.frustumCulled = false;
   sky.renderOrder = -10;
   scene.add(sky);

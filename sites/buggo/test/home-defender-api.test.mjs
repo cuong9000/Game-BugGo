@@ -7,6 +7,7 @@ import {fakeSupabase} from '../test-support/supabase-fixture.mjs';
 import {DEFENDER_GAME,DEFENDER_RULES,HomeDefender} from '../public/home-defender/engine.js';
 import {DEFENDER_RULES as PREVIOUS_RULES,HomeDefender as PreviousHomeDefender} from '../public/home-defender/engine-v1.js';
 import {DEFENDER_RULES as V2_RULES,HomeDefender as DefenderV2} from '../public/home-defender/engine-v2.js';
+import {DEFENDER_RULES as V3_RULES,HomeDefender as DefenderV3} from '../public/home-defender/engine-v3.js';
 
 test('Home Defender Google player score is replayed server-side and appears once on its leaderboard',async t=>{
  let now=Date.parse('2026-12-03T06:00:00Z');const provider=fakeSupabase(),database=await createTestDatabase();
@@ -53,4 +54,14 @@ test('Home Defender Google player score is replayed server-side and appears once
  now+=Math.ceil(v2.time*1000)+1000;
  assert.equal((await request('scores','POST',{id:v2Round.data.id,trace:v2.trace})).status,200);
  assert.equal((await request(`leaderboard?game=${DEFENDER_GAME}&rules=${V2_RULES}&period=all`)).data.entries.length,1);
+ const v3Round=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:V3_RULES});assert.equal(v3Round.status,200);
+ const v3=new DefenderV3(v3Round.data.seed);v3.start();
+ for(let i=0;i<20000&&v3.state!=='over'&&v3.state!=='victory';i++){
+  if(v3.state==='playing')v3.step();else if(v3.state==='levelup')v3.upgrade(0);else if(v3.state==='shop')v3.nextWave();v3.events.length=0;
+ }
+ now+=Math.ceil(v3.time*1000)+1000;
+ const v3Score=await request('scores','POST',{id:v3Round.data.id,trace:v3.trace});assert.equal(v3Score.status,200);
+ assert.equal(v3Score.data.score,v3.score);
+ assert.equal((await request(`leaderboard?game=${DEFENDER_GAME}&rules=${V3_RULES}&period=all`)).data.entries.length,1);
+ assert.equal((await request(`leaderboard?game=${DEFENDER_GAME}&rules=${DEFENDER_RULES}&period=all`)).data.entries.length,1);
 });

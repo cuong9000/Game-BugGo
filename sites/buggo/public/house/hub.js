@@ -180,7 +180,10 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     try {
       const onGamePhase = value => {
         if (session.signal.aborted || phase !== state.gameplay) return;
-        pauseButton.hidden = chosen.game.gameId === "home-defender" || value !== "playing" && value !== "paused";
+        // Home Defender uses the same external House pause control as the
+        // other games. Its in-game HUD remains compact and does not duplicate
+        // the control.
+        pauseButton.hidden = value !== "playing" && value !== "paused";
         pauseButton.disabled = pauseButton.hidden || value !== "playing";
         if (view && !pauseButton.hidden && value === "playing" && !document.querySelector("dialog[open]")) {
           pauseButton.focus({ preventScroll: true });

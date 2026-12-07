@@ -2,6 +2,8 @@ import { connectClassic } from "../game.js";
 import { icon } from "../ui.js";
 import { PROGRESSION_RULES } from "../gameplay/levels.js";
 import { createProgressionHud, progressionHudMarkup } from "../gameplay/hud.js";
+import {SharedGameHUD,createSharedGameHUD} from '../framework/shared-game-hud.js';
+import {START_SECONDS} from '../gameplay/round-state.js';
 import { createLevelBadge, levelBadgeMarkup } from "../gameplay/level-badge.js";
 import { createGazePointer } from "../gameplay/gecko-gaze.js";
 import { createInsectRainEffects, insectRainMarkup } from "../gameplay/insect-rain-effects.js";
@@ -12,11 +14,7 @@ import { createGameOver, GAME_OVER, gameOverMarkup } from "./game-over.js";
 
 function interfaceMarkup() {
   return `<div class="arena-fx" aria-hidden="true">${'<span hidden></span>'.repeat(6)}</div>
-    <div class="arena-hud" aria-label="Thông tin lượt săn" hidden>
-      <div class="arena-stat"><span>Điểm</span><strong data-arena-score>0</strong></div>
-      <div class="arena-stat arena-time"><span>Thời gian</span><strong data-arena-time>45s</strong></div>
-      ${progressionHudMarkup()}
-    </div>
+    ${SharedGameHUD({score:0,timer:{timeRemaining:START_SECONDS,waveDuration:START_SECONDS},actions:progressionHudMarkup(),className:'arena-hud',hidden:true})}
     <section class="arena-card arena-intro" data-arena-screen="menu" aria-labelledby="arena-title">
       <h1 id="arena-title">Tắc kè <em>săn mồi</em></h1>
       <p>Chạm hoặc bấm vào ruồi đang bay để bắt.</p>
@@ -36,8 +34,7 @@ export async function mountArena(host, view, options) {
   const stage = host.closest(".hub-stage");
   const pointerGaze = createGazePointer();
   const hud = host.querySelector(".arena-hud");
-  const points = host.querySelector("[data-arena-score]");
-  const timer = host.querySelector("[data-arena-time]");
+  const gameHud=createSharedGameHUD(hud,{reducedMotion:()=>options.reduced.matches});
   const paintProgression = createProgressionHud(host.querySelector("[data-progression]"));
   const paintRain = createInsectRainEffects(host);
   const levelBadge = createLevelBadge(host.querySelector("[data-evolution-badge]"));
@@ -61,8 +58,6 @@ export async function mountArena(host, view, options) {
   let phase;
   let layout;
   let worldTime = 0;
-  let previousScore = -1;
-  let previousSeconds = -1;
   let reduceDecor = options.reduced.matches;
 
   const rounds = connectClassic(frame, { ...options, rules: PROGRESSION_RULES, onOutcome: gameOver.announceSave });
@@ -94,17 +89,7 @@ export async function mountArena(host, view, options) {
   }
 
   function paintHud() {
-    const score = engine.score;
-    if (score !== previousScore) {
-      points.textContent = score;
-      previousScore = score;
-    }
-    const seconds = Math.ceil(engine.remaining);
-    if (seconds !== previousSeconds) {
-      timer.textContent = seconds + "s";
-      timer.classList.toggle("arena-urgent", seconds <= 8);
-      previousSeconds = seconds;
-    }
+    gameHud.update({score:engine.score,timeRemaining:engine.remaining,waveDuration:Math.max(START_SECONDS,engine.remaining)},performance.now());
     paintProgression(engine, phase === "playing" || phase === "paused");
     levelBadge.paint(engine.level, phase !== GAME_OVER);
   }
@@ -139,7 +124,7 @@ export async function mountArena(host, view, options) {
     const allowed = { start: ["menu"], restart: [GAME_OVER, "paused"], resume: ["paused"] }[command];
     if (!allowed.includes(engine.state)) return;
     if (command === "resume") engine.resume();
-    else engine.start();
+    else{engine.start();gameHud.reset({score:0});}
     if (command === "start") intro.destroy();
     last = now;
     setPhase(now);
@@ -244,6 +229,7 @@ export async function mountArena(host, view, options) {
     setPhase();
   } catch (error) {
     abort.abort();
+    gameHud.dispose();
     gameOver.destroy();
     intro.destroy();
     rounds.destroy();
@@ -256,6 +242,7 @@ export async function mountArena(host, view, options) {
   const destroy = () => {
     showPause(false);
     abort.abort();
+    gameHud.dispose();
     gameOver.destroy();
     intro.destroy();
     rounds.destroy();

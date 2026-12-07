@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HomeDefender,replayHomeDefender,DEFENDER_RULES} from '../public/home-defender/engine.js';
+import {HomeDefender,replayHomeDefender,DEFENDER_RULES} from '../public/home-defender/engine-v3.js';
 import {HomeDefender as PreviousHomeDefender,replayHomeDefender as replayV2,DEFENDER_RULES as V2_RULES} from '../public/home-defender/engine-v2.js';
-import {WAVE_SECONDS,PET_LEVEL_XP} from '../public/home-defender/config.js';
-import {GameplayBalanceConfig,enemyExperience,spawnInterval} from '../public/home-defender/gameplay-balance-config.js';
+import {WAVE_SECONDS,PET_LEVEL_XP} from '../public/home-defender/config-v3.js';
+import {GameplayBalanceConfig,enemyExperience,spawnInterval} from '../public/home-defender/gameplay-balance-config-v3.js';
 import {geckoStage} from '../public/home-defender/gecko-evolution-config.js';
 
 function companion(level){const game=new HomeDefender(71);game.start();game.state='shop';game.coins=100;game.shop=[{type:'pet',id:'pet',cost:6,rarity:'common'}];

@@ -31,7 +31,7 @@ try{
   await page.locator('[data-defender=resume]').click();
   await page.keyboard.press('Escape');await page.locator('[data-defender=restart]').click();
   await page.locator('.defender-overlay').waitFor({state:'hidden'});
-  if(Number.parseInt(await page.locator('[data-defender-time]').textContent(),10)<19)throw Error('Restart did not reset Wave timer');
+  if(Number.parseInt(await page.locator('[data-defender-time]').textContent(),10)<59)throw Error('Restart did not reset the 60-second Wave timer');
   await page.locator('.hub-home').click();
   await page.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='HOUSE_OVERVIEW');
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight);

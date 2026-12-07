@@ -1,4 +1,4 @@
-import {FIRST_WEB,SPIDER_STEP} from './levels.js';
+import {SPIDER_LEVELS,SPIDER_STEP,SPIDER_ROUND_SECONDS} from './levels.js';
 
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
@@ -11,7 +11,8 @@ function segmentsDistance(a,b,c,d){
 }
 export class SpiderPuzzle{
  constructor(level=1){this.load(level);}
- load(level){const spec=FIRST_WEB[level-1];if(!spec)throw new RangeError('Unknown First Web level');this.spec=spec;this.level=level;this.state='ready';this.x=spec.prey[0];this.y=spec.prey[1];this.vx=0;this.vy=0;this.tick=0;this.cuts=0;this.ropes=spec.ropes.map(rope=>({...rope,cut:false}));this.stars=spec.stars.map((point,index)=>({point,id:index,collected:false}));this.events=[];this.trace=[];this.result=null;}
+ get remaining(){return Math.max(0,(this.spec.roundSeconds ?? SPIDER_ROUND_SECONDS)-this.tick*SPIDER_STEP);}
+ load(level){const spec=SPIDER_LEVELS[level-1];if(!spec)throw new RangeError('Unknown Spider level');this.spec=spec;this.level=level;this.state='ready';this.x=spec.prey[0];this.y=spec.prey[1];this.vx=0;this.vy=0;this.tick=0;this.cuts=0;this.ropes=spec.ropes.map(rope=>({...rope,cut:false}));this.stars=spec.stars.map((point,index)=>({point,id:index,collected:false}));this.events=[];this.trace=[];this.result=null;this.lossReason=null;}
  start(){if(this.state!=='ready')return false;this.state='playing';return true;}
  pause(){if(this.state!=='playing')return false;this.state='paused';return true;}
  resume(){if(this.state!=='paused')return false;this.state='playing';return true;}
@@ -25,7 +26,8 @@ export class SpiderPuzzle{
   rope.cut=true;this.cuts++;this.trace.push({tick:this.tick,id:rope.id});this.events.push({type:'cut',id:rope.id});return true;
  }
  step(){if(this.state!=='playing')return;
-  this.tick++;const prev=[this.x,this.y];this.vy-=10.8*SPIDER_STEP;this.vx*=.999;this.vy*=.999;
+  this.tick++;if(this.remaining<=0){this.state='lost';this.lossReason='timeout';this.events.push({type:'lost',reason:'timeout'});return;}
+  const prev=[this.x,this.y];this.vy-=10.8*SPIDER_STEP;this.vx*=.999;this.vy*=.999;
   this.x+=this.vx*SPIDER_STEP;this.y+=this.vy*SPIDER_STEP;
   for(let i=0;i<5;i++)for(const rope of this.ropes){if(rope.cut)continue;const dx=this.x-rope.anchor[0],dy=this.y-rope.anchor[1],length=Math.hypot(dx,dy);
    if(length<=rope.length||length<.0001)continue;const nx=dx/length,ny=dy/length;this.x=rope.anchor[0]+nx*rope.length;this.y=rope.anchor[1]+ny*rope.length;
@@ -35,7 +37,7 @@ export class SpiderPuzzle{
   for(const star of this.stars)if(!star.collected&&segmentsDistance(prev,[this.x,this.y],star.point,star.point)<.3){star.collected=true;this.events.push({type:'star',id:star.id});}
   const target=this.spec.target;if(segmentsDistance(prev,[this.x,this.y],target,target)<.47){this.state='won';const stars=this.stars.filter(star=>star.collected).length;
    this.result={stars,cuts:this.cuts,perfect:stars===3&&this.cuts<=this.spec.optimalCuts};this.events.push({type:'win',...this.result});return;}
-  for(const block of this.spec.obstacles??[])if(this.x>block.x-block.w/2-.18&&this.x<block.x+block.w/2+.18&&this.y>block.y-block.h/2-.18&&this.y<block.y+block.h/2+.18){this.state='lost';this.events.push({type:'lost',reason:'obstacle'});return;}
-  if(this.y<.34||Math.abs(this.x)>5.1){this.state='lost';this.events.push({type:'lost',reason:'floor'});}
+  for(const block of this.spec.obstacles??[])if(this.x>block.x-block.w/2-.18&&this.x<block.x+block.w/2+.18&&this.y>block.y-block.h/2-.18&&this.y<block.y+block.h/2+.18){this.state='lost';this.lossReason='obstacle';this.events.push({type:'lost',reason:'obstacle'});return;}
+  if(this.y<.34||Math.abs(this.x)>5.1){this.state='lost';this.lossReason='floor';this.events.push({type:'lost',reason:'floor'});}
  }
 }
