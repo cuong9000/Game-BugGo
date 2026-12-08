@@ -5,7 +5,9 @@
 - Fixed game mounting before account restoration, which could classify an authenticated returning player as a guest. Added abort-aware regression coverage.
 - Increased API timeout from 5 to 20 seconds for cold serverless/database requests; gameplay and scoring remain unchanged.
 - Added read-only `scripts/check-online-games.mjs` and idempotent registration migration `011-register-active-games.sql`.
-- Production audit found missing canonical IDs `ant-colony`, `cockroach-survival`, `home-defender`; runtime role lacks registration permission. Migration remains pending database-owner execution, and real production Google score submissions remain unverified.
+- Production audit found missing canonical IDs `ant-colony`, `cockroach-survival`, `home-defender`; applied additive registration through the authenticated Supabase SQL Editor. No score, user or RLS changes.
+- Production smoke: all six game registrations present; leaderboard and round creation return 200 for each game; unauthenticated score POSTs return 401. No synthetic production score was submitted. Actual Google-authenticated production score submissions remain unverified; local replay/save integration uses the isolated auth fixture.
+- Released application fix from `52d25cb` to https://game-bug-go.vercel.app/ and verified the live account gate and API timeout.
 - Validation: 206/206 tests passed; `npm run build:house` passed. Six production leaderboard APIs returned 200 using their active rule groups.
 
 ## 2026-12-08 - Scope Vercel database connections to each request

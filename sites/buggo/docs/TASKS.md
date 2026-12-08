@@ -6,7 +6,9 @@
 - [x] Wait for restored authentication before mounting games; prevent stale mounts after navigation. Allow 20 seconds for cold API requests.
 - [x] 206/206 tests and production build passed.
 - [x] Read-only production audit: all six leaderboard APIs return 200; Gecko, Racing and Spider IDs exist.
-- [ ] Database owner must run `migrations/011-register-active-games.sql`: production is missing Ant, Cockroach and Home Defender IDs; runtime role cannot INSERT into games.
+- [x] Applied `migrations/011-register-active-games.sql` through the authenticated Supabase SQL Editor; all six canonical IDs now exist. Runtime permissions remain unchanged.
+- [x] Production smoke: six leaderboard GETs and six round creations return 200; all six unauthenticated score submissions return 401. No test score inserted into production.
+- [x] Fix deployed to production from commit `52d25cb`; live application and account gate module return 200.
 - [ ] Verify real Google-authenticated score submissions on production after registration. Fixture-auth integration tests do not replace this check.
 
 ## Vercel database connection lifecycle (2026-12-08)
