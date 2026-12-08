@@ -1,0 +1,485 @@
+[
+  {
+    "width": 1440,
+    "fixture": "28/75 authored enemies, six-slot Shop purchases, invulnerable QA player; no engine source changes",
+    "full": {
+      "quality": "high",
+      "particles": 80,
+      "enemies": 28,
+      "dying": 0,
+      "actorDraws": 26,
+      "actorParts": 733,
+      "geometries": 10,
+      "materials": 84,
+      "pooledEnemies": 0,
+      "render": {
+        "calls": 261,
+        "triangles": 162354,
+        "geometries": 576,
+        "textures": 7,
+        "pixelRatio": 1
+      }
+    },
+    "stress": {
+      "quality": "high",
+      "particles": 42,
+      "enemies": 75,
+      "dying": 0,
+      "actorDraws": 27,
+      "actorParts": 1987,
+      "geometries": 10,
+      "materials": 84,
+      "pooledEnemies": 0,
+      "render": {
+        "calls": 229,
+        "triangles": 284566,
+        "geometries": 576,
+        "textures": 7,
+        "pixelRatio": 1
+      }
+    },
+    "low": {
+      "quality": "low",
+      "particles": 102,
+      "enemies": 75,
+      "dying": 0,
+      "actorDraws": 46,
+      "actorParts": 1987,
+      "geometries": 10,
+      "materials": 84,
+      "pooledEnemies": 0,
+      "render": {
+        "calls": 256,
+        "triangles": 200190,
+        "geometries": 578,
+        "textures": 6,
+        "pixelRatio": 0.85
+      }
+    },
+    "timing": {
+      "medianMs": 39.899999999999636,
+      "p95Ms": 66.89999999999964
+    },
+    "cycles": [
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      },
+      {
+        "calls": 76,
+        "triangles": 26728,
+        "geometries": 506,
+        "textures": 6,
+        "pixelRatio": 0.85
+      }
+    ],
+    "canvases": 1,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "fixture": "28/75 authored enemies, six-slot Shop purchases, invulnerable QA player; no engine source changes",
+    "full": {
+      "quality": "high",
+      "particles": 26,
+      "enemies": 28,
+      "dying": 0,
+      "actorDraws": 26,
+      "actorParts": 732,
+      "geometries": 10,
+      "materials": 84,
+      "pooledEnemies": 0,
+      "render": {
+        "calls": 191,
+        "triangles": 152914,
+        "geometries": 576,
+        "textures": 7,
+        "pixelRatio": 1
+      }
+    },
+    "stress": {
+      "quality": "high",
+      "particles": 82,
+      "enemies": 75,
+      "dying": 0,
+      "actorDraws": 27,
+      "actorParts": 1985,
+      "geometries": 10,
+      "materials": 84,
+      "pooledEnemies": 0,
+      "render": {
+        "calls": 230,
+        "triangles": 284350,
+        "geometries": 576,
+        "textures": 7,
+        "pixelRatio": 1
+      }
+    },
+    "low": {
+      "quality": "low",
+      "particles": 34,
+      "enemies": 75,
+      "dying": 0,
+      "actorDraws": 46,
+      "actorParts": 1986,
+      "geometries": 10,
+      "materials": 84,
+      "pooledEnemies": 0,
+      "render": {
+        "calls": 253,
+        "triangles": 197930,
+        "geometries": 578,
+        "textures": 6,
+        "pixelRatio": 0.85
+      }
+    },
+    "timing": {
+      "medianMs": 13.399999999999636,
+      "p95Ms": 26.699999999999818
+    },
+    "cycles": [],
+    "canvases": 1,
+    "overflow": false,
+    "errors": []
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "source": [
+    {
+      "file": "public/home-defender/engine.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/home-defender/config.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/home-defender/gameplay-balance-config.js",
+      "unchanged": true
+    },
+    {
+      "file": "public/home-defender/gecko-evolution-config.js",
+      "unchanged": true
+    }
+  ],
+  "gameOverTemplateUnchanged": true
+}

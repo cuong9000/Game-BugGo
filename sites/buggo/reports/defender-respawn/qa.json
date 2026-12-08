@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "reused": true,
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "bodyTilt": [
+      0,
+      0
+    ],
+    "healthVisible": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "reused": true,
+    "rootRotation": [
+      0,
+      0,
+      0
+    ],
+    "bodyTilt": [
+      0,
+      0
+    ],
+    "healthVisible": true,
+    "errors": []
+  }
+]

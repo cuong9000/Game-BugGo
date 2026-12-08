@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-08 - Fix tilted Home Defender insect respawns
+
+- Death animation rolls the enemy root; pooled respawns previously reset only the body child. Reset root/body transforms, HP bar and hit flash on reuse so insects and health bars respawn upright.
+- Regression covers seven species, eight reuse cycles each, with/without reduced motion. Chrome desktop/mobile reproduced actual death/reuse and verified zero root tilt; 197/197 tests passed. Evidence: reports/defender-respawn/.
+
+## 2026-12-08 - Welcome sign cleanup
+
+- Removed the two protruding sign-support blocks above the BugGO logo from the garden gate model source and rebuilt house.glb.
+- Build and welcome-camera test passed; Chrome desktop/mobile entry verification and screenshots: reports/welcome-sign/.
+
+## 2026-12-08 - Home Defender 3D presentation upgrade
+
+- Rebuilt the cutaway room and chibi/insect art as owned procedural Three.js assets. Added articulated movement, held weapons, expressive reactions, textured floor/rug and exterior furniture.
+- Added pooled weapon effects, instanced articulated enemies with LOD, directed spray/electric particles, purple crystal pickup animation, player feedback, camera controls and cooldown overlays.
+- Reused engine, AI, wave timing, score/economy, six-slot Shop/Pet and unchanged Game Over. Added Low/Medium/High/Auto graphics settings in ready/pause only.
+- Validation: 196/196 tests and build passed; desktop/mobile Shop/Pet/Level Up/weapon visual regression passed; 50 real entry/exit cycles kept one canvas and stable GPU counters.
+- Benchmark fixture reduced median WebGL calls 1,278 → 154; frame-time median 26.6 → 13.5 ms. Hardware guarantees and full post-process SSAO/bloom remain outside the measured result; see docs/home-defender-graphics-upgrade.md.
+
 ## 2026-12-08 - Correct vehicle-relative steering direction
 
 - Fixed inverted left/right yaw for the kart's local +Z forward axis and chase-camera view. On-screen controls and A/D/arrow keys now turn toward the correct vehicle side.

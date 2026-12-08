@@ -1,0 +1,31 @@
+[
+  {
+    "version": "before-HEAD",
+    "fixture": "same seed, 75 insects, six weapons, ordinary AI, immortal QA player, reduced motion, adaptive quality",
+    "timing": {
+      "samples": 120,
+      "medianFrameMs": 26.600000000000364,
+      "p95FrameMs": 53.5,
+      "medianDrawCalls": 1278
+    },
+    "errors": []
+  },
+  {
+    "version": "after-working-tree",
+    "fixture": "same seed, 75 insects, six weapons, ordinary AI, immortal QA player, reduced motion, adaptive quality",
+    "timing": {
+      "samples": 120,
+      "medianFrameMs": 13.5,
+      "p95FrameMs": 26.80000000000109,
+      "medianDrawCalls": 154,
+      "render": {
+        "calls": 244,
+        "triangles": 171252,
+        "geometries": 515,
+        "textures": 7,
+        "pixelRatio": 0.85
+      }
+    },
+    "errors": []
+  }
+]

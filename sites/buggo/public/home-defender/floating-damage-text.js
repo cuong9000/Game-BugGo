@@ -21,12 +21,12 @@ export class FloatingDamageText{
  spawn(event,now){
   if(!Number.isFinite(event.value)||event.value<=0)return;
   let entry=this.entries.find(item=>!item.active);
-  if(!entry)for(const item of this.entries)if(item.kind!=='lethal'&&(!entry||item.sequence<entry.sequence))entry=item;
+  if(!entry)for(const item of this.entries)if(item.kind!=='lethal'&&item.kind!=='player'&&(!entry||item.sequence<entry.sequence))entry=item;
   if(!entry)return;
-  const kind=damageTextKind(event),offset=(this.random()-.5)*32;
+  const kind=event.presentationReward?'crystal':event.source==='player'?'player':damageTextKind(event),offset=(this.random()-.5)*32;
   entry.active=true;entry.sequence=++this.sequence;entry.start=now;entry.duration=kind==='critical'?800:700;
   entry.x=event.x;entry.z=event.z;entry.y=(event.flying?.28:0)+(event.radius??.4)*(event.elite?2.8:2.3)+(event.boss?.45:.25);
-  entry.drift=offset;entry.kind=kind;entry.node.textContent=`-${Math.round(event.value)}`;
+  entry.drift=offset;entry.kind=kind;entry.node.textContent=`${event.presentationReward?'+':'-'}${Math.round(event.value)}`;
   entry.node.className=`defender-damage-number is-${kind}`;entry.node.hidden=false;
  }
  update(now,project){

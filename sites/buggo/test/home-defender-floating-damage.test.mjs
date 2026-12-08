@@ -49,3 +49,11 @@ test('damage number color priority covers lethal, critical Pet, Pet, DOT and nor
   damageTextKind({source:'poison'}),damageTextKind({critical:true}),damageTextKind({source:'electric'})
  ],['lethal','critical','pet','dot','critical','normal']);
 });
+test('presentation-only resource gains use a plus sign and player injuries retain actual negative HP',()=>{
+ const previous=globalThis.document,children=[];globalThis.document={createElement:()=>({style:{},remove(){}})};
+ try{const pool=new FloatingDamageText({append(n){children.push(n);}},{capacity:2,random:()=>.5});
+  pool.spawn({x:0,z:0,value:3,presentationReward:true},0);pool.spawn({x:0,z:0,value:7,source:'player'},0);
+  assert.equal(children[0].textContent,'+3');assert.match(children[0].className,/is-crystal/);
+  assert.equal(children[1].textContent,'-7');assert.match(children[1].className,/is-player/);pool.dispose();
+ }finally{globalThis.document=previous;}
+});

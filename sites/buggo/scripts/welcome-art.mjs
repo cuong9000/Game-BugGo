@@ -275,9 +275,6 @@ export function buildGardenGate(gate) {
     shingle.rotation.z = Math.atan2(1.51 * Math.cos(angle), -2.77 * Math.sin(angle));
   }
 
-  for (const x of [-.97, .97]) {
-    box(gate, x, layout.signHeight + .175, .397, .113, .51, .116, 0xae8057);
-  }
   disk(gate, 0, layout.signHeight, .45, 1.415, .17, .426, 0xa77953).rotation.x = Math.PI / 2;
   disk(gate, 0, layout.signHeight, .527, 1.331, .085, .374, 0xffe6b7).rotation.x = Math.PI / 2;
   for (const x of [-1.15, 1.15]) ball(gate, x, layout.signHeight, .572, .037, .036, .021, 0xb48b61, true);

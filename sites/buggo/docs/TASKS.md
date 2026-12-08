@@ -1,5 +1,24 @@
 # BugGO — Backlog & Phase Gates
 
+## Upright insect respawn fix (2026-12-08)
+
+- [x] Reset death roll on the enemy root as well as body pose, scale, health bar and hit flash when reusing a pooled insect.
+- [x] Seven-species repeated-reuse regression and Chrome desktop/mobile death → respawn verification passed; 197/197 tests.
+
+## Welcome sign cleanup (2026-12-08)
+
+- [x] Remove only the two supports protruding above the BugGO welcome sign; rebuild model and verify camera/entry on desktop/mobile.
+
+## Home Defender presentation upgrade (2026-12-08)
+
+- [x] Procedural cutaway room, chibi rig, seven articulated insect species; unchanged engine/config/hitboxes and Game Over.
+- [x] Weapon mesh pool, instanced enemy rendering and LOD, directed combat particles, crystal feedback, camera settings and cooldown UI.
+- [x] Low/Medium/High/Auto; reduced-motion and owned GPU cleanup.
+- [x] 196 tests and build passed; Pet/inventory/Level Up/weapon art browser regression passed on desktop/mobile.
+- [x] 50 real House → Defender → House cycles: one canvas, stable 506 geometries/6 textures after warm-up, no console/WebGL errors.
+- [x] Before/after benchmark, screenshots and report: docs/home-defender-graphics-upgrade.md; reports/defender-upgrade/.
+- [ ] Physical target-device FPS/readability review. Full post-process SSAO/bloom is not enabled; current art uses local glow/contact shadows.
+
 ## Steering direction correction (2026-12-08)
 
 - [x] Correct left/right turn sign relative to vehicle forward and chase camera for both keyboard and on-screen controls.
