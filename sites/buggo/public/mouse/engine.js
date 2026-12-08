@@ -92,7 +92,7 @@ export class CheeseRacing{
   this.lane=clamp(this.lane+this.lateralSpeed*dt,-(c.maxLane??c.recoveryDistance),c.maxLane??c.recoveryDistance);
   if(Math.abs(this.lane)>=c.recoveryDistance){this.lane=Math.sign(this.lane)*c.roadHalfWidth;this.lateralSpeed=0;this.speed=Math.min(this.speed,3);this.events.push({type:'recover'});}
   const onEdge=c.uniformAcceleration&&Math.abs(this.lane)>=c.edgeStart;if(onEdge)this.speed=Math.min(this.speed,c.maxSpeed*c.edgeSpeedFactor);
-  this.progress=Math.max(0,Math.min(this.finishDistance,this.progress+this.speed*dt*(this.driftBoost>0&&!onEdge?1.13:1)));
+  this.progress=Math.max(c.minimumProgress??0,Math.min(this.finishDistance,this.progress+this.speed*dt*(this.driftBoost>0&&!onEdge?1.13:1)));
   for(const racer of this.ai){if(racer.finishedAt!==null)continue;
    if(c.uniformAcceleration){racer.speed=advanceRacerSpeed(racer.speed,{lane:racer.lane,boost:racer.nitroTime>0,stunned:racer.stun>0},c);racer.nitroTime=Math.max(0,(racer.nitroTime??0)-dt);}
    racer.progress=Math.min(this.finishDistance,racer.progress+racer.speed*dt*(c.uniformAcceleration?1:1+.015*Math.sin(this.time*1.4+racer.speed)));

@@ -67,7 +67,7 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase}){
   if(game.state==='over')card.querySelector('h2').textContent=`Hạng ${game.finishRank}/6`;
   card.focus({preventScroll:true});
  }
- async function start(){try{audioContext??=new AudioContext();void audioContext.resume();}catch{}game.start();phase('playing');overlay.hidden=true;tip.hidden=false;input.focus();last=0;tip.textContent='3 · 2 · 1 · GO!';}
+ async function start(){try{audioContext??=new AudioContext();void audioContext.resume();}catch{}game.start();raceCamera.reset();phase('playing');overlay.hidden=true;tip.hidden=false;input.focus();last=0;tip.textContent='3 · 2 · 1 · GO!';}
  function releaseControls(){keys.clear();touch.clear();lastInput='';}
  function pause(){if(game.state!=='playing')return;releaseControls();phase('paused');showCard();}
  function finish(){if(finished)return;finished=true;setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),game.score));phase('over');showCard();tone('finish');}

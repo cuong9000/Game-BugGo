@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 - Countdown and grid behind start line
+
+- Made 3–2–1–GO a prominent floating HUD badge with reduced-motion support. Repositioned all six racers behind the zero-distance start line, including bumper clearance.
+- Combat-only negative grid progress is preserved through launch so karts do not teleport onto the line. Legacy race minimum progress remains unchanged; camera resets to the actual starting grid.
+- Eighteen focused racing/camera tests passed; Chrome desktop/mobile observed 3, 2, 1, GO with no page errors. Screenshots: reports/racing-start/.
+
 ## 2026-12-08 - Cheese Racing visual overhaul
 
 - Replaced prototype mouse/kart construction with six sculpted/lathed/bevelled vehicle rigs, articulated accessories and native procedural reactions.

@@ -1,5 +1,10 @@
 # BugGO — Backlog & Phase Gates
 
+## Racing start feedback (2026-12-08)
+
+- [x] Six karts behind start line, stationary during countdown, no launch teleport.
+- [x] Prominent 3–2–1–GO badge; desktop/mobile browser sequence verified; 18 focused tests passed.
+
 ## Cheese Racing visual overhaul (2026-12-08)
 
 - [x] Isolated branch, original source baseline and before/after camera comparison.
