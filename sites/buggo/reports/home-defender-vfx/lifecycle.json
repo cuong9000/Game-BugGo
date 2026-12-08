@@ -1,0 +1,13 @@
+{
+  "cycles": 20,
+  "activeLoopsAfter": 0,
+  "peakLoops": 1,
+  "canvasCount": 1,
+  "updateP95Ms": 0.30000000447034836,
+  "vfx": {
+    "calls": 3,
+    "triangles": 2064,
+    "particles": 28
+  },
+  "errors": []
+}

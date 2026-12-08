@@ -1,5 +1,33 @@
 # BugGO — Backlog & Phase Gates
 
+## Cheese Combat Racing (2026-12-08)
+
+- [x] Separate branch; isolated Pixel VFX Codex checkout and concrete effect audit with MIT attribution.
+- [x] Playable existing mouse game: six racers, three laps, eight combat items, AI item use, shield, cargo loss, rocket start, ramp/trick, cheese turbo, shortcut and sweeper.
+- [x] Pooled projectiles, instanced particle budgets, drift tier colours, shockwaves, Fresnel shield, mobile controls and local debug output.
+- [x] Regression 172/172; desktop/mobile race E2E; 20 actual House/race navigation cycles, one canvas each, no page errors.
+- [ ] Full art/VFX brief acceptance, five environments, bespoke kart silhouettes/stat selection, spring camera, per-item layered ribbons/lightning/fire, full tuning controls, hardware FPS/GPU profiling. See games/cheese-combat-vfx.md.
+
+## Cheese Racing graphics (2026-12-08)
+
+- [x] Audit confirmed current mouse game is kart racing. Preserve race control, score, cargo, nitro, opponents and results.
+- [x] Mouse secondary motion, smooth turns, procedural floor/kitchen props, contact shadows, bevelled cheese and bounded pickup/drift/nitro particles.
+- [x] Regression 168/168, desktop/mobile race QA, production build and synthetic lifecycle 20 cycles.
+- [ ] Hardware FPS/GPU stress, 20 actual navigation cycles, complete art/VFX acceptance and advanced effects appropriate to the existing racing engine.
+
+## Ant graphics upgrade (2026-12-08)
+
+- [x] Modular procedural floor/environment/nest/food art; jointed ant legs, antennae/jaw motion, contact shadow and translucent hazard rings.
+- [x] Tests 168/168; desktop/mobile shortened-round E2E, return to House and switch game; production build.
+- [ ] Full-duration visual acceptance, measured FPS/GPU lifecycle, advanced skill trails, floating scores and death animation polish.
+
+## Home Defender combat presentation (2026-12-08)
+
+- [x] Instanced particle pool, pooled shockwaves, critical and lethal feedback, spray mist; adaptive VFX quality.
+- [x] Contact shadows, floor detail, hemisphere fill, smooth turns, insect limb motion, death shrink/tumble and rarity equipment borders.
+- [x] Regression suite 168/168; desktop/mobile start/pause/restart/return QA; synthetic lifecycle 20 cycles and real WebGL VFX draw verification.
+- [ ] Full visual acceptance of all weapon/Pet stages, boss encounters, hardware FPS and 20 full navigation cycles. Synthetic lifecycle checks do not replace these checks.
+
 ## Spider Web Adventure — 50 màn (2026-12-08)
 
 - [x] 50 config độc lập/năm chương, mỗi màn 20 giây/ba sao; kiểm chứng từng chương trước khi phát triển chương sau, đủ 150 sao.

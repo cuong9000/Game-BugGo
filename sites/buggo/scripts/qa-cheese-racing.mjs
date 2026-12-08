@@ -21,7 +21,7 @@ try{
   let touchSpeed=null;
   if(mobile){
    const ga=await page.locator('[data-hold=accelerate]').boundingBox();
-   await page.mouse.move(ga.x+ga.width/2,ga.y+ga.height/2);await page.mouse.down();await page.waitForTimeout(1800);
+   await page.mouse.move(ga.x+ga.width/2,ga.y+ga.height/2);await page.mouse.down();await page.waitForFunction(()=>Number(document.querySelector('[data-mouse-speed]')?.textContent)>0,{},{timeout:12000});
    touchSpeed=Number(await page.locator('[data-mouse-speed]').textContent());await page.mouse.up();
    if(touchSpeed<=0)throw Error('Mobile accelerator did not move the kart');
    await page.keyboard.down('KeyW');
@@ -37,7 +37,7 @@ try{
   const paused=await page.locator('[data-mouse-time]').textContent();await page.waitForTimeout(450);
   if(await page.locator('[data-mouse-time]').textContent()!==paused)throw Error('Pause did not freeze racing time');
   await page.locator('[data-mouse=resume]').click();await page.keyboard.down('KeyW');
-  await page.locator('[data-mouse=restart]').waitFor({timeout:30000});await page.keyboard.up('KeyW');
+  await page.locator('[data-mouse=restart]').waitFor({timeout:60000});await page.keyboard.up('KeyW');
   const score=await page.locator('.mouse-score').textContent();
   await page.screenshot({path:`reports/mouse/${mobile?'mobile':'desktop'}-result.png`});
   await page.locator('[data-mouse=restart]').click();await page.locator('.mouse-overlay').waitFor({state:'hidden'});

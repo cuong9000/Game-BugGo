@@ -1,5 +1,56 @@
 # Changelog
 
+## 2026-12-08 - Racing lap counter in primary HUD
+
+- Replaced the top score counter with the existing lap counter, avoiding duplicate lap displays. Uses configured five-lap total; score calculation and results remain unchanged.
+
+## 2026-12-08 - Five-lap combat race
+
+- Increased the active mouse combat race to five laps; ready copy reads the configured lap count. Updated finish/checkpoint and cheese-spawn test expectations.
+
+## 2026-12-08 - Equal racer acceleration and border slowdown
+
+- Combat player and five AI now start from zero with shared acceleration, drag and maximum speed. Removed AI random cruising speed, sine speed variation and permanent item speed increments; AI boosts use timed nitro. Cargo no longer reduces baseline combat player speed.
+- Both borders start at absolute lane 2.25 (road half-width 2.5). Speed cap is 60% of normal maximum, including active boosts; centre restores acceleration. Legacy racing defaults remain unchanged.
+- Eleven focused racing tests passed: identical neutral acceleration curves, both edge thresholds, boosts, return-to-centre, pause/stun, finish and legacy replay.
+
+## 2026-12-08 - Mouse auto acceleration
+
+- Combat race automatically accelerates after countdown; stun and pause still suppress acceleration. Hidden touch buttons for brake, drift, nitro and throttle; updated ready instructions. Steering and item controls retained.
+- Nine focused racing tests passed, including no-input movement, pause/resume and stun.
+
+## 2026-12-08 - Playable Cheese Combat Racing slice
+
+- Branch feature/cheese-combat-racing. Added configurable base race engine (legacy defaults preserved), combat subclass and native Three.js combat visuals. Existing mouse game now uses six racers/three laps, item boxes, eight combat items, rocket start, jumps/tricks, cheese turbo and moving sweeper/shortcut.
+- Added pooled item visuals, drift colours, Fresnel shield, ease-out shockwaves, attachment markers, touch actions and local-only VFX quality debug. Separate combat local record key; no API/database changes or production deployment.
+- Codex references and MIT notice recorded in docs/games/cheese-combat-vfx.md and pixel-vfx-codex-LICENSE.txt. Full advanced visual brief remains in progress; no hardware FPS/GPU memory claim.
+
+## 2026-12-08 - Cheese Racing visual upgrade
+
+- Added mouse/racing-art.js: procedural wood floor, kitchen props outside the racing line, contact shadows, hemisphere fill, whiskers, ears, articulated tail and speed-dependent secondary motion.
+- Added bevelled triangular cheese, decorative cheese holes, smooth kart steering and a bounded 80-instance particle pool for pickup, dust, drift and nitro. Engine/race rules and result popup unchanged; no HP/traps/cat mechanics invented.
+- Checks: 168/168 regression tests; desktop/mobile race, pause, finish, retry and return QA passed (mobile uses intercepted shorter race). Build passed. Synthetic 20-cycle mount/update/dispose: peak callback 1, active callback 0 after cleanup, no page errors. This synthetic test does not exercise renderer/GPU disposal or full navigation.
+- Pending: full graphics acceptance, GPU/FPS stress measurements, 20 actual navigation cycles, occlusion/postprocessing and advanced collection/impact animations. No claim of complete graphics brief acceptance.
+
+## 2026-12-08 - Ant miniature scene graphics
+
+- Added scene-art module with procedural wood texture, carton/can obstacles at existing collider positions, soil/pebble nest, contact shadows and hemisphere fill.
+- Added separate food silhouettes, jointed legs, feeler/jaw motion, idle body motion and translucent danger rings. Gameplay engine, account APIs and result popup unchanged.
+- Exported CanvasTexture in the existing Three.js bundle. Fixed specificity of hidden colony HUD counter against shared HUD CSS.
+- Checks: 168/168 tests, production build, desktop/mobile start/pause/retry/result/ranking/home and switching to gecko passed with no page errors or overflow. QA uses an intercepted 3-second round; it is not a production duration change.
+- Pending: hardware FPS/GPU lifecycle measurements, full-session stress tests, advanced AO, floating scores and complete skill/death animation polish. Visuals are procedural approximations of the supplied reference.
+
+## 2026-12-08 - Hide ant carry-count labels
+
+- Hidden floating ant-count labels over food in Ant Colony gameplay. Carry requirements, colony HUD and game rules remain unchanged.
+
+## 2026-12-08 - Home Defender combat presentation
+
+- Added CombatVFX with 160 instanced particle slots, 10 pooled shockwaves, critical bursts, spray mist, lethal fragments and adaptive quality. No gameplay engine/config changes.
+- Added contact shadows, hemisphere fill, floor seams, smooth turns, insect limb animation and death shrink/tumble. Equipment HUD uses rarity borders without numeric levels.
+- Checks: 168/168 unit tests; desktop/mobile QA passed; 20 synthetic mount/update/dispose cycles with one callback peak, zero afterward and one shared canvas. Isolated VFX: 3 draw calls, 2064 triangles, 28 particles; update p95 0.5ms in headless Chrome. Not a full combat FPS measurement.
+- Production build passed. Full boss/weapon/Pet visual acceptance and hardware FPS remain pending.
+
 ## 2026-12-08 - Spider Web Adventure: 50 màn Three.js
 
 - Triển khai 50 file màn độc lập/năm chương, 20 giây/ba sao, có gợi ý và lời giải vật lý kiểm chứng; constraint tơ, quán tính, va chạm, vật thể tương tác, nhiều ruồi/nhện và thứ tự ruồi vàng.

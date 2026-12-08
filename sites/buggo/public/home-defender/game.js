@@ -14,6 +14,8 @@ import {WaveTimerBar,updateWaveTimerBar} from './wave-timer-bar.js';
 import {ResourceCounter,createResourceCounter} from './resource-counter.js';
 import {FloatingDamageText} from './floating-damage-text.js';
 import {geckoStage} from './gecko-evolution-config.js';
+import {CombatVFX} from './combat-vfx.js';
+import {HemisphereLight} from '../house/vendor.js';
 
 const BEST_KEY='buggo.home-defender.local.best';
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
@@ -27,6 +29,10 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  const room=houseRooms.find(item=>item.id==='crazy-fly'),world=new Group();world.position.set(room.x,room.y+.2,0);world.scale.setScalar(.18);
  const geometry={sphere:new SphereGeometry(1,14,10),gem:new SphereGeometry(1,4,2),box:new BoxGeometry(1,1,1),cylinder:new CylinderGeometry(1,1,1,10),beam:new CylinderGeometry(.03,.045,1,7),disc:new CircleGeometry(1,20),ring:new RingGeometry(.83,1,40),swingArc:new RingGeometry(.8,1,32,1,-.95,Math.PI*1.35)};
  const materials=new Map();
+ const combatVFX=new CombatVFX(world,{quality:innerWidth<650?'medium':'high',reduced:motionPreference.matches});
+ const fillLight=new HemisphereLight(0xfff6e5,0xb9b0a0,.45);world.add(fillLight);
+ const dyingActors=[];
+ motionPreference.addEventListener('change',event=>{combatVFX.reduced=event.matches;},options);
  const basicWeaponMaterial=new MeshBasicMaterial({color:0x000000,wireframe:true});
  const bloodMaterial=new MeshBasicMaterial({color:0xe87562,depthTest:false,depthWrite:false});
  const petOutlineMaterial=new MeshBasicMaterial({color:0x201f1b,side:BackSide});
@@ -50,6 +56,11 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  }
  shape(world,'box',0xffefce,0,-1,0,200,.1,200);
  shape(world,'box',0xe9cba9,0,-.15,0,17,.3,12);shape(world,'box',0xd4b6b2,0,.015,0,11,.03,7);
+ // Quiet floor detail keeps the arena readable while anchoring actors in space.
+ for(let x=-8;x<=8;x+=1)shape(world,'box',0xe0c5a8,x,.011,0,.016,.012,11.8);
+ for(const z of [-3.45,3.45])shape(world,'box',0xead6c4,0,.035,z,10.9,.014,.06);
+ const contactMaterial=new MeshBasicMaterial({color:0x514437,transparent:true,opacity:.13,depthWrite:false});
+ const playerShadow=new Mesh(geometry.disc,contactMaterial);playerShadow.rotation.x=-Math.PI/2;playerShadow.scale.set(.65,.42,1);world.add(playerShadow);
  for(const x of [-8.4,8.4])shape(world,'box',0xe0b8a3,x,.36,0,.2,.8,12);
  for(const z of [-5.9,5.9])shape(world,'box',0xe0b8a3,0,.36,z,17,.8,.2);
  for(const [x,z,color] of [[-7.2,-5,0xc6d8b5],[7.1,-5,0xf4ddad],[-7,5,0xcbd9db],[7.1,5,0xd4c8df]]){
@@ -112,7 +123,8 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   const health=new Group(),width=enemy.boss?1.36:.72;health.position.set(0,size*2.05+.25,.12);health.rotation.x=-.85;group.add(health);
   shape(health,'box',0x344a4a,0,0,0,width+.09,.12,.045);
   const fill=shape(health,'box',0x76cf75,0,0,.035,width,.066,.035);
-  group.userData={actor,wings,healthFill:fill,healthWidth:width};return group;
+  const shadow=new Mesh(geometry.disc,contactMaterial);shadow.rotation.x=-Math.PI/2;shadow.position.y=.055;shadow.scale.set(size*1.2,size*.8,1);group.add(shadow);
+  const limbs=actor.children.filter(node=>node.geometry===geometry.cylinder);group.userData={actor,wings,limbs,healthFill:fill,healthWidth:width};return group;
  }
  function syncEnemyVisual(visual,enemy,player,dt){
   visual.position.set(enemy.x,ENEMIES[enemy.type].flying?.28+Math.sin(animation*13+enemy.id)*.08:0,enemy.z);
@@ -120,6 +132,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   // Eyes are on local -Z; bias toward the camera while keeping a slight turn toward the player.
   visual.userData.actor.rotation.y=Math.atan2(-(.17+dx/length*.4),-(.88+dz/length*.35));
   if(!motionPreference.matches)for(const {mesh,side} of visual.userData.wings)mesh.rotation.z=side*(.2+Math.sin(animation*32+enemy.id)*.28);
+  if(!motionPreference.matches){visual.userData.actor.position.y=Math.sin(animation*(ENEMIES[enemy.type].flying?8:16)+enemy.id)*.035;for(let i=0;i<visual.userData.limbs.length;i++)visual.userData.limbs[i].rotation.x=Math.sin(animation*14+i*2)*.18;}
   const ratio=clamp(enemy.hp/enemy.maxHp,0,1),fill=visual.userData.healthFill,width=visual.userData.healthWidth;
   fill.scale.x=width*ratio;fill.position.x=-width*(1-ratio)/2;
   fill.material=material(ratio>.55?0x76cf75:ratio>.25?0xf2c36a:0xed7975,true);
@@ -390,6 +403,9 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  joystick.addEventListener('pointermove',event=>{if(stickPointer===event.pointerId)steer(event);},options);
  for(const type of ['pointerup','pointercancel','lostpointercapture'])joystick.addEventListener(type,event=>{if(stickPointer!==event.pointerId)return;stickPointer=null;stick={x:0,z:0};thumb.style.transform='';movement();},options);
  function processEvents(){for(const event of game.events.splice(0)){
+  combatVFX.event(event);
+  if(event.type==='damage'&&event.lethal){const actor=enemyVisuals.get(event.enemyId);if(actor){enemyVisuals.delete(event.enemyId);actor.userData.healthFill.parent.visible=false;if(dyingActors.length<20)dyingActors.push({actor,ttl:.35});else actor.removeFromParent();}}
+  if(event.type==='wave'&&event.wave===1){combatVFX.reset();for(const item of dyingActors)item.actor.removeFromParent();dyingActors.length=0;}
   if(['hit','victory','bossEnter','tongue','attack','collect','levelup','shop'].includes(event.type))tone(event.type);
   if(event.type==='hit'){tip.textContent=`Cẩn thận! Còn ${event.hp} HP`;hitPulse=.23;}
   else if(event.type==='miniBoss')tip.textContent=`Mini Boss ${event.name} xuất hiện!`;
@@ -413,7 +429,10 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   else if(event.type==='attack'){attackPulse=.18;weaponModel(event);if(event.critical)tip.textContent='Chí mạng!';}
   else if(event.type==='damage'){floatingDamage.spawn(event,performance.now());injuryEffect(event);impact(event);if(event.critical){criticalImpact(event);tone('critical');}}
  }}
- function syncVisuals(dt){const p=game.player;human.position.set(p.x,Math.sin(animation*7)*.025,p.z);human.rotation.y=p.heading;
+ function syncVisuals(dt){const p=game.player;human.position.set(p.x,Math.sin(animation*7)*.025,p.z);
+  for(let i=dyingActors.length-1;i>=0;i--){const item=dyingActors[i];item.ttl=Math.max(0,item.ttl-dt);const t=item.ttl/.35;item.actor.scale.setScalar(t);if(!motionPreference.matches){item.actor.rotation.z=(1-t)*1.5;item.actor.position.y+=dt*.7;}if(!item.ttl){item.actor.removeFromParent();dyingActors.splice(i,1);}}
+  const yaw=Math.atan2(Math.sin(p.heading-human.rotation.y),Math.cos(p.heading-human.rotation.y));human.rotation.y+=yaw*(motionPreference.matches?1:1-Math.exp(-dt*15));
+  playerShadow.position.set(p.x,.052,p.z);
   const healthRatio=clamp(p.hp/p.maxHp,0,1);playerHealth.position.set(p.x,2.69+Math.sin(animation*7)*.025,p.z+.04);
   playerHealthFill.scale.x=1.02*healthRatio;playerHealthFill.position.x=-1.02*(1-healthRatio)/2;
   playerHealthFill.material=material(healthRatio>.55?0x76cf75:healthRatio>.25?0xf2c36a:0xed7975,true);
@@ -485,14 +504,15 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   const hud=[game.wave,game.pet.owned,game.pet.level,game.level,game.bossHp,slots.map(item=>item?item.type+item.level:'-').join(',')].join('|');
   if(hud===lastHud)return;lastHud=hud;
   const bossHud=root.querySelector('.defender-boss');bossHud.hidden=!game.boss;if(game.boss){bossHud.querySelector('strong').textContent=`${game.boss.name} · Giai đoạn ${game.boss.phase}`;bossHud.querySelector('meter').value=game.boss.hp/game.boss.maxHp*100;}
-  const petBadge=root.querySelector('[data-defender-pet]');petBadge.hidden=!game.pet.owned;petBadge.textContent=`🦎 Lv.${game.pet.level}`;
-  root.querySelector('.defender-loadout').innerHTML=slots.map(weapon=>`<div class="defender-slot" title="${weapon?weapon.type==='pet'?'Pet Tắc kè':WEAPONS[weapon.type].name:'Ô trống'}">${weapon?`${itemArt(weapon.type,weapon.level)}<small>${weapon.level}</small>`:'+'}</div>`).join('');
+  const petBadge=root.querySelector('[data-defender-pet]');petBadge.hidden=!game.pet.owned;petBadge.textContent=`Tắc kè · ${game.pet.level}`;
+  root.querySelector('.defender-loadout').innerHTML=slots.map(weapon=>`<div class="defender-slot" style="border-color:${weapon?weaponVisual(weapon.level).color:'#cbbda6'}" title="${weapon?weapon.type==='pet'?'Pet Tắc kè':WEAPONS[weapon.type].name:'Ô trống'}">${weapon?itemArt(weapon.type,weapon.level):'+'}</div>`).join('');
  }
  const stop=view.beginMiniGame(world,(now,camera,canvas)=>{
   const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(game.state==='playing')animation+=dt;
   if(game.state==='playing'){accumulator+=dt;while(accumulator>=DEFENDER_STEP&&game.state==='playing'){game.step();accumulator-=DEFENDER_STEP;}}
   processEvents();if(game.state!==previousState){previousState=game.state;if(game.state==='over'||game.state==='victory')saveBest();phase();if(game.state!=='playing')showCard();else overlay.hidden=true;if(game.state==='over'||game.state==='victory')void saveScore(game);}
-  syncVisuals(game.state==='playing'?dt:0);updateHud(now);
+  const visualDt=game.state==='playing'?dt:0;combatVFX.sampleFrame(visualDt);combatVFX.update(visualDt);
+  syncVisuals(combatVFX.hitStop>0?0:visualDt);updateHud(now);
   const p=game.player,mobile=canvas.clientWidth<650,desired=new Vector3(room.x+p.x*.18,room.y+(mobile?3.1:2.4),p.z*.18+(mobile?2:1.7)),target=new Vector3(room.x+p.x*.18,room.y+.3,p.z*.18);
   cameraPosition.lerp(desired,1-Math.exp(-dt*5));cameraLook.lerp(target,1-Math.exp(-dt*5));camera.position.copy(cameraPosition);camera.lookAt(cameraLook);
   criticalShake=Math.max(0,criticalShake-dt);if(criticalShake>0&&!motionPreference.matches){const strength=criticalShake/.1;camera.position.x+=Math.sin(now*.085)*.012*strength;camera.position.y+=Math.cos(now*.11)*.008*strength;}
@@ -504,7 +524,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
    out.visible=damagePoint.z>=-1&&damagePoint.z<=1&&out.x>=-30&&out.x<=damageWidth+30&&out.y>=-30&&out.y<=damageHeight+30;});
  });
  reset();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();floatingDamage.dispose();resourceCounters.crystal.dispose();resourceCounters.score.dispose();for(const effect of effects)effect.ownMaterial?.dispose();for(const ring of petRings)ring.mesh.material.dispose();Object.values(geometry).forEach(item=>item.dispose());materials.forEach(item=>item.dispose());basicWeaponMaterial.dispose();bloodMaterial.dispose();petOutlineMaterial.dispose();
+ function dispose(){if(disposed)return;disposed=true;abort.abort();stop();combatVFX.dispose();contactMaterial.dispose();floatingDamage.dispose();resourceCounters.crystal.dispose();resourceCounters.score.dispose();for(const effect of effects)effect.ownMaterial?.dispose();for(const ring of petRings)ring.mesh.material.dispose();Object.values(geometry).forEach(item=>item.dispose());materials.forEach(item=>item.dispose());basicWeaponMaterial.dispose();bloodMaterial.dispose();petOutlineMaterial.dispose();
   if(loadedRig)disposeRig(loadedRig);void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
  return Object.assign(dispose,{pause});
 }

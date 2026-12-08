@@ -1,4 +1,5 @@
 import {ScoreBook,levelForXp} from '../framework/core.js';
+import {advanceRacerSpeed} from './speed-rules.js';
 
 export const MOUSE_GAME='cheese-heist';
 export const CHEESE_RACING_RULES='cheese-racing-v2';
@@ -20,14 +21,15 @@ const finishDistance=TRACK_LENGTH*RACE_CONFIG.laps;
 export function trackPosition(progress,lane=0){const theta=progress/RACE_CONFIG.radius;return {x:(RACE_CONFIG.radius+lane)*Math.cos(theta),z:(RACE_CONFIG.radius+lane)*Math.sin(theta),heading:theta===0?0:-theta};}
 
 export class CheeseRacing{
- constructor(seed=1){
+ constructor(seed=1,config=RACE_CONFIG){
+  this.config=config;this.finishDistance=TRACK_LENGTH*config.laps;
   this.seed=seed>>>0;this.state='ready';this.tick=0;this.book=new ScoreBook();
   this.progress=0;this.lane=0;this.lateralSpeed=0;this.speed=0;this.input={throttle:0,steer:0,drift:false};
   this.lap=1;this.nextCheckpoint=1;this.lastCheckpoint=0;this.rank=4;this.finishRank=null;
   this.driftTime=0;this.driftBoost=0;this.nitro=0;this.nitroTime=0;this.driftCount=0;
   this.cargoWeight=0;this.pendingCheese=0;this.deliveredCheese=0;this.picked=0;this.lost=0;this.perfectDelivery=false;
   this.level=1;this.stars=0;this.events=[];this.trace=[];
-  this.ai=RACE_CONFIG.ai.map((spec,index)=>({...spec,speed:spec.speed+(this.random()-.5)*.3,progress:-(index+1)*1.3,finishedAt:null}));
+  this.ai=config.ai.map((spec,index)=>({...spec,speed:config.uniformAcceleration?0:spec.speed+(this.random()-.5)*.3,progress:-(index+1)*1.3,finishedAt:null}));
   this.cheese=[];this.generateCheese();
  }
  random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296;}
@@ -35,9 +37,9 @@ export class CheeseRacing{
  get countdown(){return Math.max(0,RACE_CONFIG.countdown-this.tick*RACE_CONFIG.step);}
  get score(){return this.book.points;}
  get position(){return trackPosition(this.progress,this.lane);}
- get complete(){return this.progress>=finishDistance;}
+ get complete(){return this.progress>=this.finishDistance;}
  start(){if(this.state!=='ready')return;this.state='playing';this.events.push({type:'countdown'});}
- generateCheese(){for(let lap=0;lap<RACE_CONFIG.laps;lap++)for(let slot=0;slot<14;slot++){
+ generateCheese(){for(let lap=0;lap<this.config.laps;lap++)for(let slot=0;slot<14;slot++){
   const type=slot%7===6?3:slot%3===0?2:Math.floor(this.random()*2);
   const lane=slot%4===0?0:(this.random()<.5?-.95:.95);
   this.cheese.push({id:`${lap}:${slot}`,progress:lap*TRACK_LENGTH+(slot+1)*TRACK_LENGTH/15,lane,type,collected:false});
@@ -60,22 +62,24 @@ export class CheeseRacing{
   item.collected=true;this.cargoWeight+=spec.weight;this.pendingCheese+=spec.score;this.picked++;
   this.events.push({type:'cheese',value:spec.score,progress:item.progress,lane:item.lane});
  }
- finish(){if(this.state==='over')return;this.progress=finishDistance;this.state='over';
+ finish(){if(this.state==='over')return;this.progress=this.finishDistance;this.state='over';
   this.finishRank=1+this.ai.filter(racer=>racer.finishedAt!==null&&racer.finishedAt<=this.time).length;this.rank=this.finishRank;
   this.deliveredCheese=this.pendingCheese;this.cargoWeight=0;this.pendingCheese=0;
-  this.book.award('delivery',this.deliveredCheese);this.book.award('position',RACE_CONFIG.positionBonus[this.finishRank-1]);
+  this.book.award('delivery',this.deliveredCheese);this.book.award('position',this.config.positionBonus[this.finishRank-1]);
   this.perfectDelivery=this.picked>=8&&this.lost===0;if(this.perfectDelivery)this.book.award('perfect-delivery',100);
   this.level=levelForXp(this.score,RACE_CONFIG.xp);
   this.stars=this.finishRank===1&&this.deliveredCheese>=100?3:this.finishRank<=2&&this.deliveredCheese>=60?2:1;
   this.events.push({type:'finish',rank:this.rank,score:this.score});
  }
- step(){if(this.state!=='playing')return;const c=RACE_CONFIG,dt=c.step;this.tick++;if(this.countdown>0)return;
+ step(){if(this.state!=='playing')return;const c=this.config,dt=c.step;this.tick++;if(this.countdown>0)return;
   const oldProgress=this.progress,offroad=Math.abs(this.lane)>c.roadHalfWidth;
-  const cargoPenalty=1-.1*this.cargoWeight/c.cargoCapacity;
+  const cargoPenalty=c.uniformAcceleration?1:1-.1*this.cargoWeight/c.cargoCapacity;
+  const uniformSpeed=c.uniformAcceleration?advanceRacerSpeed(this.speed,{lane:this.lane,boost:this.nitroTime>0,driftBoost:this.driftBoost>0,stunned:this.stun>0,throttle:this.input.throttle},c):null;
   const boost=this.nitroTime>0?c.nitroExtraSpeed:0,maxSpeed=(offroad?c.offroadSpeed:c.maxSpeed)*cargoPenalty+boost;
   this.nitroTime=Math.max(0,this.nitroTime-dt);this.driftBoost=Math.max(0,this.driftBoost-dt);
   const acceleration=this.input.throttle>=0?c.acceleration*this.input.throttle*cargoPenalty+(this.nitroTime>0?c.nitroAcceleration:0):-c.brake*Math.abs(this.input.throttle);
   this.speed=clamp(this.speed+(acceleration-Math.sign(this.speed)*c.drag)*dt,-c.reverseSpeed,maxSpeed+(this.driftBoost>0?2.5:0));
+  if(uniformSpeed!==null)this.speed=uniformSpeed;
   if(!this.input.throttle&&Math.abs(this.speed)<c.drag*dt)this.speed=0;
   const drifting=this.input.drift&&Math.abs(this.input.steer)>.2&&this.speed>c.driftMinSpeed&&!offroad;
   if(drifting)this.driftTime+=dt;
@@ -87,10 +91,12 @@ export class CheeseRacing{
   this.lateralSpeed+=(this.input.steer*c.steering*(.45+.55*Math.abs(this.speed)/c.maxSpeed)-this.lateralSpeed*grip-this.lane*.65)*dt;
   this.lane=clamp(this.lane+this.lateralSpeed*dt,-c.recoveryDistance,c.recoveryDistance);
   if(Math.abs(this.lane)>=c.recoveryDistance){this.lane=Math.sign(this.lane)*c.roadHalfWidth;this.lateralSpeed=0;this.speed=Math.min(this.speed,3);this.events.push({type:'recover'});}
-  this.progress=Math.max(0,Math.min(finishDistance,this.progress+this.speed*dt*(this.driftBoost>0?1.13:1)));
+  const onEdge=c.uniformAcceleration&&Math.abs(this.lane)>=c.edgeStart;if(onEdge)this.speed=Math.min(this.speed,c.maxSpeed*c.edgeSpeedFactor);
+  this.progress=Math.max(0,Math.min(this.finishDistance,this.progress+this.speed*dt*(this.driftBoost>0&&!onEdge?1.13:1)));
   for(const racer of this.ai){if(racer.finishedAt!==null)continue;
-   racer.progress=Math.min(finishDistance,racer.progress+racer.speed*dt*(1+.015*Math.sin(this.time*1.4+racer.speed)));
-   if(racer.progress>=finishDistance)racer.finishedAt=this.time;
+   if(c.uniformAcceleration){racer.speed=advanceRacerSpeed(racer.speed,{lane:racer.lane,boost:racer.nitroTime>0,stunned:racer.stun>0},c);racer.nitroTime=Math.max(0,(racer.nitroTime??0)-dt);}
+   racer.progress=Math.min(this.finishDistance,racer.progress+racer.speed*dt*(c.uniformAcceleration?1:1+.015*Math.sin(this.time*1.4+racer.speed)));
+   if(racer.progress>=this.finishDistance)racer.finishedAt=this.time;
   }
   this.rank=1+this.ai.filter(racer=>racer.progress>this.progress).length;
   if(this.progress>oldProgress){const stepDistance=TRACK_LENGTH/c.checkpoints;

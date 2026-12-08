@@ -3,6 +3,8 @@ import {Colony,CONFIG,ANT_RULES,ANT_GAME} from './engine.js';
 import {avatar,icon,safe,setting} from '../ui.js';
 import {getSiteAudio,AUDIO_STATE,SOUND_KEY} from '../audio/audio-manager.js';
 import {SharedGameHUD,createSharedGameHUD} from '../framework/shared-game-hud.js';
+import {createColonyArt} from './scene-art.js';
+import {MeshBasicMaterial,RingGeometry} from '../house/vendor.js';
 
 export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUser}){
  if(!view){host.innerHTML='<p>Game kiến cần WebGL. Hãy bật tăng tốc đồ họa rồi mở lại ngôi nhà.</p>';return ()=>{};}
@@ -10,20 +12,21 @@ export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUs
  const world=new Group();world.position.set(4.25,3.85,0);world.scale.setScalar(.12);
  const geo={sphere:new SphereGeometry(1,12,8),box:new BoxGeometry(1,1,1),disc:new CircleGeometry(1,24),cylinder:new CylinderGeometry(1,1,1,16)};
  const materials=new Map();
- const mat=color=>{if(!materials.has(color))materials.set(color,new MeshStandardMaterial({color,roughness:.78}));return materials.get(color);};
+ const dangerMaterial=new MeshBasicMaterial({color:0xff5945,transparent:true,opacity:.25,depthWrite:false,side:2});materials.set('danger',dangerMaterial);
+ const dangerRimMaterial=new MeshBasicMaterial({color:0xff8062,transparent:true,opacity:.85,depthWrite:false,side:2});materials.set('danger-rim',dangerRimMaterial);geo.dangerRing=new RingGeometry(.96,1,40);
+ const mat=color=>{if(!materials.has(color))materials.set(color,new MeshStandardMaterial({color,roughness:.48}));return materials.get(color);};
  function shape(parent,type,color,x,y,z,sx=1,sy=sx,sz=sx){const m=new Mesh(geo[type],mat(color));m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;}
- const floor=shape(world,'box',0xe2cba0,0,-.18,0,25,.3,25);
- for(let z=-12;z<13;z+=3)shape(world,'box',0xd1b58a,0,-.018,z,24,.02,.035);
- for(const o of CONFIG.obstacles){shape(world,o.type==='bottle'?'cylinder':'box',o.type==='bottle'?0x94bcb6:0xbd925f,o.x,o.type==='bottle'?1.7:1,o.z,o.r*1.35,o.type==='bottle'?3.4:2,o.r*1.35);if(o.type==='box')shape(world,'box',0xf1dbab,o.x,2.02,o.z,.35,.02,o.r*1.35);}
+ const art=createColonyArt(world,{shape,geo,mat,config:CONFIG});
  for(const t of CONFIG.terrain){const m=shape(world,'disc',t.type==='water'?0x88bfce:0x826547,t.x,.015,t.z,t.r,t.r,1);m.rotation.x=-Math.PI/2;}
  const nest=new Group();nest.position.set(0,0,9);world.add(nest);
- const base=shape(nest,'sphere',0xa67746,0,.1,0,1.6,.55,1.4);shape(nest,'sphere',0x493523,0,.5,.4,.65,.14,.55);
+ const base=shape(nest,'sphere',0xa67746,0,-.5,0,1.6,.1,1.4);nest.visible=false;
  for(let i=0;i<6;i++){const s=shape(nest,'sphere',0xba8b50,Math.sin(i)*1.8,.1,Math.cos(i)*1.8,.55,.45,.55);s.userData.threshold=i+4;}
  function ant(){const g=new Group(),body=shape(g,'sphere',0xba542b,0,.42,-.48,.34,.33,.48);shape(g,'sphere',0xe77738,0,.44,0,.25,.27,.31);const head=shape(g,'sphere',0xed8647,0,.7,.4,.49,.44,.43);
   for(const x of [-.23,.23]){shape(g,'sphere',0xfff8e4,x,.91,.69,.22,.24,.15);shape(g,'sphere',0x35241d,x,.96,.81,.11,.14,.065);shape(g,'sphere',0xffffff,x-.035,1.02,.86,.038,.04,.026);const feeler=shape(g,'cylinder',0xba542b,x,1.16,.36,.037,.4,.037);feeler.rotation.z=x>0?-.5:.5;shape(g,'sphere',0xba542b,x*1.55,1.34,.36,.09,.085,.085);}
   shape(g,'sphere',0x7a3427,0,.58,.85,.2,.07,.035);
-  const legs=[];for(let i=0;i<6;i++){const l=shape(g,'cylinder',0x823f29,(i%2?1:-1)*.3,.23,-.35+Math.floor(i/2)*.3,.045,.5,.045);l.rotation.z=(i%2?1:-1)*.9;legs.push(l);}
-  const crown=shape(g,'sphere',0xffd33c,0,1.03,.4,.16,.12,.16);g.userData={legs,head,body,crown};return g;}
+  const legs=[];for(let i=0;i<6;i++){const side=i%2?1:-1,pivot=new Group();pivot.position.set(side*.22,.4,-.35+Math.floor(i/2)*.3);g.add(pivot);const l=shape(pivot,'cylinder',0x823f29,side*.2,-.08,0,.045,.48,.045);l.rotation.z=side*.95;const joint=shape(pivot,'sphere',0xa95630,side*.39,-.22,0,.07);const foot=shape(pivot,'cylinder',0x823f29,side*.48,-.3,.05,.04,.28,.04);foot.rotation.z=-side*.55;legs.push(pivot);}
+  const feelers=g.children.filter(node=>node.geometry===geo.cylinder),mouth=g.children.find(node=>node.geometry===geo.sphere&&node.scale.y===.07);art.shadow(g,0,0,.65);
+  const crown=shape(g,'sphere',0xffd33c,0,1.03,.4,.16,.12,.16);g.userData={legs,head,body,crown,feelers,mouth};return g;}
  const antPool=Array.from({length:30},()=>{const g=ant();world.add(g);return g;});
  const goldHalo=new MeshStandardMaterial({color:0xffda56,emissive:0xffad21,emissiveIntensity:1.1,transparent:true,opacity:.28,depthWrite:false});materials.set('gold-halo',goldHalo);
  const foodPool=Array.from({length:48},()=>{const g=new Group();shape(g,'sphere',0xffffff,0,0,0);const halo=new Mesh(geo.sphere,goldHalo);halo.visible=false;g.add(halo);world.add(g);return g;});
@@ -38,7 +41,7 @@ export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUs
   if(kind===2){shape(m,'sphere',0x84ad4c,0,.4,-1,.25,.25,.9);shape(m,'sphere',0xf6899b,0,.35,1.7,.13,.07,1);}
   return m;
  }
- const dangerPool=Array.from({length:12},()=>{const g=new Group(),ring=shape(g,'disc',0xf16c4f,0,.025,0,1.4,1.4,1);ring.rotation.x=-Math.PI/2;const models=Array.from({length:5},(_,i)=>enemyModel(i));for(const m of models)g.add(m);g.userData={ring,models};world.add(g);return g;});
+ const dangerPool=Array.from({length:12},()=>{const g=new Group(),ring=shape(g,'disc',0xf16c4f,0,.025,0,1.4,1.4,1);ring.material=dangerMaterial;ring.rotation.x=-Math.PI/2;const rim=new Mesh(geo.dangerRing,dangerRimMaterial);rim.position.z=.005;ring.add(rim);const models=Array.from({length:5},(_,i)=>enemyModel(i));for(const m of models)g.add(m);g.userData={ring,models};world.add(g);return g;});
  const particles=Array.from({length:50},()=>{const m=shape(world,'sphere',0xffdf65,0,0,0,.1);m.visible=false;return {m,life:0,maxLife:0,size:.18,vx:0,vz:0};});
  let g,seed,round=null,owner=null,savePromise=null,disposed=false,last=0,accumulator=0,lastHud='',lastState='',cameraRef,canvasRef,rafTime=0,audioContext;
  const ray=new Raycaster(),pointer=new Vector2(),point=new Vector3(),look=new Vector3();
@@ -81,7 +84,14 @@ export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUs
   const hero=g.ants[0],wide=canvas.clientWidth/canvas.clientHeight,zoom=wide<1?20:15;
   const target=new Vector3(4.25+hero.x*.12,3.85,hero.z*.12);look.lerp(target,1-Math.exp(-dt*5));camera.fov=48;camera.position.set(look.x,3.85+zoom*.12,look.z+zoom*.12*.65);camera.lookAt(look);camera.updateProjectionMatrix();
   antPool.forEach((m,i)=>{const a=g.ants[i];m.visible=!!a;if(!a)return;const baseScale=i===0?1.15+g.level*.015:.85,progress=a.bump>0?1-a.bump/.24:0,pulse=g.state==='playing'&&!reducedMotion.matches?Math.sin(progress*Math.PI):0;m.position.set(a.x,pulse*.22,a.z);m.rotation.x=pulse*.16;m.rotation.y=a.angle;m.scale.set(baseScale*(1-pulse*.16),baseScale*(1+pulse*.12),baseScale*(1-pulse*.16));m.userData.crown.visible=i===0;m.userData.head.material=mat(a.bump>0?0xffa43a:i===0?CONFIG.colors[g.level-1]:0xed8647);m.userData.legs.forEach((l,j)=>l.rotation.x=g.state==='playing'?Math.sin(g.time*18+j)*Math.min(.5,Math.hypot(a.vx,a.vz)*.12):0);});
-  foodPool.forEach((m,i)=>{const f=g.food[i],label=foodLabels[i];m.visible=!!f;label.hidden=!f;if(!f)return;const spec=CONFIG.food[f.type],size=.2+Math.sqrt(spec[2])*.18;m.children[0].material=mat(spec[3]);m.children[0].scale.set(size,f.type===2?.1:size,f.type===2?size*1.8:size);m.children[1].visible=f.type>=7;if(f.type>=7){const glow=size*(1.22+Math.sin(rafTime*7)*.09);m.children[1].scale.setScalar(glow);}const height=f.status==='carry'?1.2:f.status==='lift'?size+(1.2-size)*Math.min(1,f.lift/.35):size+Math.max(0,1-(g.time-f.born)*2)*3;m.position.set(f.x,height,f.z);if(f.type>=7)m.rotation.y=rafTime;point.copy(m.position);world.localToWorld(point);point.y+=.07;point.project(camera);label.style.transform=`translate(${(point.x+1)*canvas.clientWidth/2}px,${(1-point.y)*canvas.clientHeight/2}px)`;label.textContent=spec[2]>1?`${spec[2]} 🐜`:'';label.title=`${spec[0]} · ${spec[1]} điểm`;});
+  art.update(g.time,Math.hypot(hero.x,hero.z-9)<3);
+  if(!reducedMotion.matches)antPool.forEach((model,i)=>{const a=g.ants[i];if(!a)return;const moving=Math.min(1,Math.hypot(a.vx,a.vz)/3),carry=a.state==='Carry'||a.state==='Lift';model.userData.body.rotation.x=Math.sin(g.time*8+i)*.045;model.userData.feelers.forEach((f,j)=>f.rotation.x=Math.sin(g.time*5+j+i)*.16);if(model.userData.mouth)model.userData.mouth.scale.y=.07+(carry?.055:0)+Math.sin(g.time*7)*.008;model.position.y+=Math.abs(Math.sin(g.time*18+i))*.035*moving;});
+  foodPool.forEach((m,i)=>{const f=g.food[i];m.visible=!!f;foodLabels[i].hidden=true;if(!f)return;const spec=CONFIG.food[f.type],size=.2+Math.sqrt(spec[2])*.18;
+   m.children[0].visible=false;if(m.userData.type!==f.type){if(m.userData.art)m.remove(m.userData.art);m.userData.art=art.foodModel(f.type);m.add(m.userData.art);m.userData.type=f.type;}
+   m.userData.art.scale.setScalar(size);m.children[1].visible=f.type>=7;if(f.type>=7)m.children[1].scale.setScalar(size*(1.22+Math.sin(g.time*7)*.09));
+   const height=f.status==='carry'?1.2:f.status==='lift'?size+(1.2-size)*Math.min(1,f.lift/.35):size+Math.max(0,1-(g.time-f.born)*2)*3;
+   m.position.set(f.x,height+(f.status==='ground'&&!reducedMotion.matches?Math.sin(g.time*3+f.id)*.035:0),f.z);m.rotation.y=f.type>=7?g.time*.6:0;
+  });
   dangerPool.forEach((m,i)=>{const e=g.enemies[i];m.visible=!!e;if(!e)return;m.position.set(e.x,0,e.z);m.userData.ring.scale.setScalar(e.r*(.9+Math.sin(e.age*12)*.1));m.userData.models.forEach((model,k)=>{model.visible=k===e.kind&&e.age>=1.6;model.position.y=k===4?Math.max(0,2-(e.age-1.6)*10):0;});});
   base.scale.set(1.6+g.level*.06,.55,1.4+g.level*.05);nest.children.forEach(m=>{if(m.userData.threshold)m.visible=g.level>=m.userData.threshold;});
   if(g.state==='playing')for(const p of particles){if(p.life>0){p.life-=dt;p.m.position.x+=p.vx*dt;p.m.position.z+=p.vz*dt;p.m.position.y+=dt;p.m.scale.setScalar(Math.max(0,p.life/p.maxLife)*p.size);if(p.life<=0)p.m.visible=false;}}
@@ -90,6 +100,6 @@ export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUs
   if(hud!==lastHud){lastHud=hud;const eventBadge=root.querySelector('[data-event]');eventBadge.hidden=!g.rain&&!g.invasion;eventBadge.textContent=g.rain?`MƯA · ${Math.ceil(g.rain)}s`:g.invasion?`XÂM LƯỢC · ${Math.ceil(g.invasion)}s`:'';root.querySelectorAll('[data-skill]').forEach((b,i)=>{b.disabled=g.state!=='playing'||g.level<CONFIG.skills[i][1]||g.cooldowns[i]>0;b.querySelector('small').textContent=g.level<CONFIG.skills[i][1]?'Lv.'+CONFIG.skills[i][1]:g.cooldowns[i]>0?Math.ceil(g.cooldowns[i])+'s':CONFIG.skills[i][0];});}
  });
  look.set(4.25,3.85,0);reset();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameHud.dispose();for(const v of Object.values(geo))v.dispose();for(const m of materials.values())m.dispose();void audioContext?.close();sound.detach(audioOwner);sound.setArea(AUDIO_STATE.home);host.replaceChildren();}
+ function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameHud.dispose();art.dispose();for(const v of Object.values(geo))v.dispose();for(const m of materials.values())m.dispose();void audioContext?.close();sound.detach(audioOwner);sound.setArea(AUDIO_STATE.home);host.replaceChildren();}
  return Object.assign(dispose,{pause});
 }
