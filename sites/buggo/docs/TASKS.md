@@ -1,5 +1,10 @@
 # BugGO — Backlog & Phase Gates
 
+## Remove obsolete folders (2026-12-08)
+
+- [x] Delete sites/buggo-hero-motion and sites/Game-BugGo at Product Owner request; retain active sites/buggo.
+- [x] Verify no active app references require either removed directory.
+
 ## Online leaderboards for Cheese Racing and Spider (2026-12-08)
 
 - [x] Add server replay validation, account-bound score submission and individual leaderboard rules for Cheese Racing and Spider.

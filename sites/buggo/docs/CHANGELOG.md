@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 - Remove obsolete preview and nested clone
+
+- Deleted sites/buggo-hero-motion and sites/Game-BugGo, including the tracked nested-repository gitlink. The active app remains in sites/buggo.
+- Checked active public/scripts/config references before removal; no dependency on the deleted directories.
+
 ## 2026-12-08 - Online leaderboards for Cheese Racing and Spider
 
 - Added server-verified replay and score submissions for Cheese Racing and all 50 Spider levels. Spider ranking totals each player's best stars per level, then ranks by completed levels and Perfect Web count.
