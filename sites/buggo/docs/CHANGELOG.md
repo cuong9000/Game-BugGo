@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-08 - Compact Spider player stars
+
+- Keep the star icon after its number and tighten the earned-star row directly under the player name by removing its top margin and reducing line height.
+
+## 2026-12-08 - Simplify leaderboard metrics to icons
+
+- Replace visible score labels with a star after the number in game leaderboard rows.
+- Spider now shows a flag before completed levels on the right and the earned stars under the player name, with no totals, unit text or Perfect Web.
+- Preserve player identity, Bạn tag, tabs and PostgreSQL ranking logic. Desktop/mobile real-data browser checks cover both page and popup.
+
+## 2026-12-08 - Spider leaderboard prioritizes completed levels
+
+- Display completed levels prominently in green, stars below and Perfect Web under the player name; preserve avatars, ranks, Bạn labels and game tabs.
+- Rank in PostgreSQL by unique completed levels, summed per-level best stars and first attainment time; equal/worse replays never add progress or postpone tie-break time.
+- Reuse existing Supabase schema and RLS without changing other games or deleting round history. Live database verification was read-only.
+- Validation: 201/201 tests, build and real-data Chrome page/popup checks at 1440/390/320px passed. See docs/spider-leaderboard.md and reports/spider-leaderboard/.
+
 ## 2026-12-08 - Remove obsolete preview and nested clone
 
 - Deleted sites/buggo-hero-motion and sites/Game-BugGo, including the tracked nested-repository gitlink. The active app remains in sites/buggo.

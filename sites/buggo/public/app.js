@@ -1,4 +1,5 @@
 import { action, activeGame, activePath, avatar, bestScore, games, icon, safe, setting } from "./ui.js";
+import { spiderRankingRow } from "./spider/leaderboard-row.js";
 import { mountHub } from "./house/hub.js";
 import { houseState } from "./house/states.js";
 import { AUDIO_STATE, getSiteAudio, SOUND_KEY } from "./audio/audio-manager.js";
@@ -254,12 +255,12 @@ const rankingRules = Object.freeze({
   "spider-web-master": "spider-web-master-v1"
 });
 function rankingRow(entry, gameId) {
-  const isSpider = gameId === "spider-web-master";
+  if(gameId === "spider-web-master")return spiderRankingRow(entry,user?.id);
   return `<li class="ranking-row">
     <span class="rank-number ${entry.rank <= 3 ? "podium-" + entry.rank : ""}">${entry.rank}</span>
     ${avatar(entry.name, entry.avatar, entry.avatarUrl)}
     <strong>${safe(entry.name)}${entry.id === user?.id ? ' <small class="tag">Bạn</small>' : ""}</strong>
-    <b class="ranking-score">${entry.score} <small>${isSpider ? "sao" : "điểm"}</small>${isSpider ? `<small class="ranking-detail">${entry.levels}/50 màn · ${entry.perfects} Perfect Web</small>` : ""}</b></li>`;
+    <b class="ranking-score ranking-score--points" aria-label="${entry.score} điểm"><span>${entry.score}</span>${icon('star',17)}</b></li>`;
 }
 
 async function updateRanking(root = main) {

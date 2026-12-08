@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { spiderLeaderboardQuery } from "./spider-leaderboard.mjs";
 import { createSupabaseAuth } from "./supabase-auth.mjs";
 import { replayClassic } from "./classic-replay.mjs";
 import { replayProgression } from "./progression-replay.mjs";
@@ -158,24 +159,8 @@ export async function createBuggo({
     FROM best JOIN users ON users.id = best.user_id`;
   async function rankedRounds(start, rules, game, userId) {
     if(game===SPIDER_GAME&&rules===SPIDER_RULES){
-      const periodFilter=start===0?"":"AND s.played_at >= $3";
-      const binding=start===0?[game,rules,userId]:[game,rules,start,userId];
-      return query(`WITH best_per_level AS (
-          SELECT s.user_id,s.level,MAX(s.score)::int AS stars,BOOL_OR(s.perfect) AS perfect
-          FROM scores s JOIN rounds r ON r.id=s.round_id
-          WHERE s.game_id=$1 AND r.rules=$2 AND s.level BETWEEN 1 AND 50
-            AND s.score BETWEEN 0 AND 3 ${periodFilter}
-          GROUP BY s.user_id,s.level
-        ), totals AS (
-          SELECT user_id,SUM(stars)::int AS score,COUNT(*)::int AS levels,
-            SUM(CASE WHEN perfect THEN 1 ELSE 0 END)::int AS perfects
-          FROM best_per_level GROUP BY user_id
-        ), ranked AS (
-          SELECT users.id,users.name,users.avatar,users.avatar_url,totals.score,totals.levels,totals.perfects,
-            ROW_NUMBER() OVER (ORDER BY totals.score DESC,totals.levels DESC,totals.perfects DESC,users.id)::int AS rank
-          FROM totals JOIN users ON users.id=totals.user_id
-        )
-        SELECT * FROM ranked WHERE rank<=25 OR id=$${binding.length} ORDER BY rank`,...binding);
+      const {statement,parameters}=spiderLeaderboardQuery(start,game,rules,userId);
+      return query(statement,...parameters);
     }
     const window = start === 0 ? `
       SELECT user_id, score, played_at FROM high_scores WHERE game_id = $1 AND rule_group = $2

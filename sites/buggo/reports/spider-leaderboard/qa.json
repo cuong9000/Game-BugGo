@@ -1,0 +1,74 @@
+[
+  {
+    "width": 1440,
+    "popup": false,
+    "database": "configured Supabase; real API responses",
+    "rows": 1,
+    "style": {
+      "color": "rgb(78, 124, 54)",
+      "weight": "1000",
+      "size": "25.6px"
+    },
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "popup": true,
+    "database": "configured Supabase; real API responses",
+    "rows": 1,
+    "style": {
+      "color": "rgb(78, 124, 54)",
+      "weight": "1000",
+      "size": "25.6px"
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "popup": false,
+    "database": "configured Supabase; real API responses",
+    "rows": 1,
+    "style": {
+      "color": "rgb(78, 124, 54)",
+      "weight": "1000",
+      "size": "19.2px"
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "popup": true,
+    "database": "configured Supabase; real API responses",
+    "rows": 1,
+    "style": {
+      "color": "rgb(78, 124, 54)",
+      "weight": "1000",
+      "size": "19.2px"
+    },
+    "errors": []
+  },
+  {
+    "width": 320,
+    "popup": false,
+    "database": "configured Supabase; real API responses",
+    "rows": 1,
+    "style": {
+      "color": "rgb(78, 124, 54)",
+      "weight": "1000",
+      "size": "19.2px"
+    },
+    "errors": []
+  },
+  {
+    "width": 320,
+    "popup": true,
+    "database": "configured Supabase; real API responses",
+    "rows": 1,
+    "style": {
+      "color": "rgb(78, 124, 54)",
+      "weight": "1000",
+      "size": "19.2px"
+    },
+    "errors": []
+  }
+]

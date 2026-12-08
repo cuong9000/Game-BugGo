@@ -22,6 +22,7 @@ const icons = {
   trophy: '<path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-4 2h8"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+  flag: '<path d="M5 21V3m0 1c5-4 9 4 14 0v10c-5 4-9-4-14 0" stroke-linejoin="round"/>',
   bath: '<path d="M2 13h20M4 13v3a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-3M5 22l2-2m12 2-2-2M6 13V6a3 3 0 0 1 6 0v1m-2 0h4"/>',
   cooking: '<path d="M3 10h18v5a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Zm5-3h8m-4 0V4M1 13h2m18 0h2M3 10h18"/>',
   sofa: '<path d="M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3M5 19v2m14-2v2M5 11a2 2 0 0 0-2 2v5h18v-5a2 2 0 0 0-4 0v1H7v-1a2 2 0 0 0-2-2Z"/>',

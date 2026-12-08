@@ -1,5 +1,22 @@
 # BugGO — Backlog & Phase Gates
 
+## Spider stars spacing (2026-12-08)
+
+- [x] Keep star icon after count; move the cluster closer beneath the player name.
+
+## Leaderboard metric icons (2026-12-08)
+
+- [x] Score/star number followed by star icon; no visible score unit labels.
+- [x] Spider: flag + completed count on the right; earned stars under name; remove totals and Perfect Web.
+- [x] Preserve ranking logic and verify page/popup at desktop/mobile widths with real data.
+
+## Spider completion-first leaderboard (2026-12-08)
+
+- [x] Main completed-level metric, secondary stars, Perfect Web under player name; preserve identity/rank/game tabs.
+- [x] PostgreSQL order: unique completed levels, best total stars, first current-achievement time. Replays never stack or reduce per-level bests.
+- [x] Supabase read-only verification, PostgreSQL/API regressions and real-data browser checks at 1440/390/320px.
+- [x] 201/201 tests and build passed. Details/environment QA limitation: docs/spider-leaderboard.md.
+
 ## Remove obsolete folders (2026-12-08)
 
 - [x] Delete sites/buggo-hero-motion and sites/Game-BugGo at Product Owner request; retain active sites/buggo.

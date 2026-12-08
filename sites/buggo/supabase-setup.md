@@ -56,6 +56,8 @@ Mở [BugGO local](http://127.0.0.1:4173/), qua cổng rồi bấm **Tài khoả
 
 ## 5. Điểm số và dữ liệu công khai
 
+Riêng Nhện giăng tơ: SQL trên Supabase đếm màn hoàn thành duy nhất, cộng sao tốt nhất mỗi màn và xếp theo màn → sao → thời điểm đạt thành tích. Chơi lại không cộng trùng hoặc giảm sao. Perfect Web chỉ để hiển thị. Không cần migration mới ngoài schema Nhện hiện có (010); chi tiết tại [spider-leaderboard.md](docs/spider-leaderboard.md).
+
 - Lượt xếp hạng gắn với tài khoản đăng nhập khi bắt đầu và khi gửi kết quả. Khách vẫn chơi được và chỉ lưu kỷ lục cục bộ.
 - Server tự tính điểm, cấp độ và thời lượng từ lượt phát lại. Kết quả hợp lệ được ghi một lần theo mã lượt cùng thời điểm server xác nhận, rồi cập nhật kỷ lục trong cùng câu lệnh PostgreSQL. Bảng tuần, tháng và mọi thời gian đều lấy điểm cao nhất mỗi người chơi, theo kỳ giờ Việt Nam.
 - Tên và avatar xuất hiện công khai khi tài khoản có lượt đã lưu. Thông báo này nằm ngay cạnh nút Google. Email, mã OAuth và token nhà cung cấp không xuất hiện trong API công khai.

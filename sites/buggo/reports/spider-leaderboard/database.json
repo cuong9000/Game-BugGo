@@ -1,0 +1,7 @@
+{
+  "database": "configured Supabase PostgreSQL",
+  "readOnly": true,
+  "rows": 1,
+  "orderedBy": "completed levels DESC, best stars DESC, first attainment ASC",
+  "querySha256": "8717beb679ec62a3d0b014da309e78d00f83487ab57fef2451c43a0ab5438cb2"
+}
