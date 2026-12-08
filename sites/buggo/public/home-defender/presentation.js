@@ -70,7 +70,8 @@ export function createDefenderPresentation(){
   const head=new Group();head.position.y=1.83;body.add(head);
   const headGeometry=ownGeometry('head',()=>new LatheGeometry([[0,-.45],[.24,-.42],[.42,-.22],[.49,.12],[.43,.36],[.2,.47],[0,.48]].map(([x,y])=>new Vector2(x,y)),20));const face=new Mesh(headGeometry,mat(0xf1be98));face.position.z=.02;head.add(face);
   for(const side of [-1,1]){mesh(head,'sphere',0xeaae88,side*.47,-.05,.02,.12,.17,.1);mesh(head,'sphere',0xfff6e6,side*.19,.03,.45,.12,.15,.085);mesh(head,'sphere',0x4a3029,side*.19,.02,.53,.066,.09,.025);mesh(head,'sphere',0xffffff,side*.18,.05,.553,.023,.028,.012);const brow=mesh(head,'round',0x704a36,side*.19,.19,.49,.16,.045,.035);brow.rotation.z=side*-.13;}
-  mesh(head,'sphere',0xe9a87e,0,-.08,.53,.09,.075,.07);mesh(head,'round',0x9e5e4e,0,-.24,.43,.14,.035,.025);
+  mesh(head,'sphere',0xe9a87e,0,-.08,.53,.09,.075,.07);const mouth=mesh(head,'round',0x9e5e4e,0,-.24,.43,.14,.035,.025);
+  const sadMouth=new Mesh(ownGeometry('sad-mouth',()=>new TorusGeometry(.085,.016,5,12,Math.PI)),mat(0x9e5e4e));sadMouth.position.set(0,-.28,.46);sadMouth.visible=false;head.add(sadMouth);
   const hair=new Group();head.add(hair);mesh(hair,'sphere',0x704934,0,.34,-.06,.51,.23,.43);
   for(let i=0;i<4;i++){const tuft=mesh(hair,'sphere',i%2?0x81563b:0x704934,-.32+i*.21,.34+i*.035,.29,.24,.15,.22);tuft.rotation.z=-.2+i*.15;}
   const arms=[],legs=[],eyes=head.children.filter(n=>n.material===mat(0x4a3029));
@@ -97,7 +98,13 @@ export function createDefenderPresentation(){
    held.scale.setScalar(critical&&pulse>0?1+Math.sin(pulse/.34*Math.PI)*.3:1);
    if(state==='victory'&&!reduced){arms[0].rotation.z=-2.4;arms[1].rotation.z=2.4;body.position.y=Math.abs(Math.sin(time*5))*.13;}
    else{arms[0].rotation.z=-.1;arms[1].rotation.z=.1;body.position.y=0;}
-   root.rotation.z=state==='over'&&!reduced?-.35:0;
+   const sad=state==='over';
+   mouth.visible=!sad;sadMouth.visible=sad;for(const eye of eyes)eye.position.y=sad?-.02:.02;
+   head.rotation.x=sad?.18+(reduced?0:Math.sin(time*1.7)*.035):0;
+   head.rotation.z=sad?-.09:0;held.visible=!sad;
+   if(sad){arms[0].rotation.z=.13;arms[1].rotation.z=-.13;body.rotation.x=.06;}
+   else body.rotation.x=0;
+   root.rotation.z=0;
   }};
  }
  function enemy(enemy){

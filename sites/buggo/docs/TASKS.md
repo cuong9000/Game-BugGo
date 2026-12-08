@@ -1,5 +1,21 @@
 # BugGO — Backlog & Phase Gates
 
+## Cartoon 3D Game Over pilot (2026-12-08)
+
+- [x] Apply the new approved brief to Home Defender defeat only: blue beveled frame, cream inset, protruding 3D mascot, green replay and blue ranking buttons.
+- [x] Extract opt-in popup/header/mascot/button/icon/close/stat/reward/animation components and CSS tokens; do not restyle other popups.
+- [x] Reuse existing model/materials and renderer; restore render state and release portrait target on close; prevent duplicate exit actions.
+- [x] 211/211 tests and build passed. Browser QA covers four sizes, 20 restart cycles, reduced motion, one WebGL context and stable seven textures after closing.
+- [x] Release requested by PO; package only popup-related source, documentation and QA evidence.
+
+## Home Defender minimal Game Over UI (2026-12-08)
+
+- [x] Updated defeat popup: no portrait or result-card backgrounds; icons beside the two-line label/value cluster with matching height; replay/ranking only.
+- [x] Removed portrait renderer resources; count-up uses the existing game loop without a separate scene or render target.
+- [x] Keep score persistence, victory UI, game rules and database unchanged.
+- [x] 208 automated tests passed; production build passed. Browser QA at 1440×900, 390×844, 320×640 (reduced motion), 844×390; five restarts per viewport, no console errors, stable seven GPU textures after closing, one WebGL context.
+- [x] Evidence and implementation notes: `docs/home-defender-game-over.md`, `reports/defender-game-over/`.
+
 ## All-game online score audit (2026-12-08)
 
 - [x] Audit six canonical game IDs, frontend round/score wiring and server replay coverage.

@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-08 - Cartoon 3D popup components and Home Defender pilot
+
+- New opt-in framework components and design tokens for layered blue/cream popups, glossy green/blue buttons, stat icons and mascot portraits. Applied only to Home Defender defeat per the latest brief.
+- Reuse the existing character with a sad expression and the shared renderer; no extra WebGL context or game loop. Render target disposed on close, and renderer viewport/scissor/clear state restored after every portrait pass.
+- Add entrance/stagger/shine and exit scale/fade animations with reduced-motion support and duplicate-action prevention. Keep both existing actions, completed-wave metrics, count-up, game rules and online persistence unchanged.
+- 211 automated tests and production build passed; four responsive viewports, 20 restart cycles, no console errors, one WebGL context and stable texture count after closing.
+
+## 2026-12-08 - Simplify Home Defender result metrics
+
+- Removed the character portrait and result-card backgrounds, borders and shadows.
+- Placed each icon to the left of its label/value cluster, matching the height of both lines. Kept existing actions, count-up and result persistence unchanged.
+- Removed portrait rendering resources and restored the original three-argument house frame callback.
+
+## 2026-12-08 - Minimal Cozy Home Defender defeat popup
+
+- Replace defeat statistics with two cards driven by score and `completed / WAVE_SECONDS.length`; retain replay/ranking actions, remove Home action inside this popup.
+- Reuse the existing 3D player with a lowered head, downcast eyes and frown. Paint its portrait through the existing WebGL renderer to a small disposable render target and a 2D UI canvas; no extra renderer or loop.
+- Add count-up, staggered card entrance, gentle icon floating, background dim/blur and reduced-motion support. Release the portrait target on ranking/restart/unmount and restore renderer state after each portrait pass.
+- Preserve victory UI, local/online saves, wave/scoring logic and other game UI. The shared frame callback receives an optional fourth renderer argument, compatible with existing three-argument consumers.
+- Validation: 208 tests passed, build passed; four desktop/mobile viewports and twenty restarts passed with no console errors, one WebGL context and stable GPU textures after closing.
+
 ## 2026-12-08 - Audit online scores across all six games
 
 - Fixed game mounting before account restoration, which could classify an authenticated returning player as a guest. Added abort-aware regression coverage.

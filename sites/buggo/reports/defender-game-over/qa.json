@@ -1,0 +1,102 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "reduced": false,
+    "text": "Lượt chơi kết thúc\nĐiểm số\n184\nĐã qua màn\n1/10\nChơi lại\nXếp hạng",
+    "score": "184",
+    "waves": "1/10",
+    "portraitPixels": 15358,
+    "mascotProtrudes": true,
+    "inlineValues": true,
+    "buttonVariants": [
+      "button game-button-3d game-button-3d--primary",
+      "button game-button-3d game-button-3d--secondary"
+    ],
+    "webglContexts": 1,
+    "insideViewport": true,
+    "scrollbar": false,
+    "restarts": 5,
+    "texturesAfterRestart": 7,
+    "renderer": {
+      "contexts": 1,
+      "textures": 7
+    },
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "reduced": false,
+    "text": "Lượt chơi kết thúc\nĐiểm số\n184\nĐã qua màn\n1/10\nChơi lại\nXếp hạng",
+    "score": "184",
+    "waves": "1/10",
+    "portraitPixels": 15438,
+    "mascotProtrudes": true,
+    "inlineValues": true,
+    "buttonVariants": [
+      "button game-button-3d game-button-3d--primary",
+      "button game-button-3d game-button-3d--secondary"
+    ],
+    "webglContexts": 1,
+    "insideViewport": true,
+    "scrollbar": false,
+    "restarts": 5,
+    "texturesAfterRestart": 7,
+    "renderer": {
+      "contexts": 1,
+      "textures": 7
+    },
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "reduced": true,
+    "text": "Lượt chơi kết thúc\nĐiểm số\n184\nĐã qua màn\n1/10\nChơi lại\nXếp hạng",
+    "score": "184",
+    "waves": "1/10",
+    "portraitPixels": 15562,
+    "mascotProtrudes": true,
+    "inlineValues": true,
+    "buttonVariants": [
+      "button game-button-3d game-button-3d--primary",
+      "button game-button-3d game-button-3d--secondary"
+    ],
+    "webglContexts": 1,
+    "insideViewport": true,
+    "scrollbar": false,
+    "restarts": 5,
+    "texturesAfterRestart": 7,
+    "renderer": {
+      "contexts": 1,
+      "textures": 7
+    },
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "reduced": false,
+    "text": "Lượt chơi kết thúc\nĐiểm số\n184\nĐã qua màn\n1/10\nChơi lại\nXếp hạng",
+    "score": "184",
+    "waves": "1/10",
+    "portraitPixels": 15423,
+    "mascotProtrudes": true,
+    "inlineValues": true,
+    "buttonVariants": [
+      "button game-button-3d game-button-3d--primary",
+      "button game-button-3d game-button-3d--secondary"
+    ],
+    "webglContexts": 1,
+    "insideViewport": true,
+    "scrollbar": false,
+    "restarts": 5,
+    "texturesAfterRestart": 7,
+    "renderer": {
+      "contexts": 1,
+      "textures": 7
+    },
+    "errors": []
+  }
+]

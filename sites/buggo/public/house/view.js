@@ -234,7 +234,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   function tick(now) {
     frame = 0;
     if (miniGame) {
-      miniGame.frame(now, camera, canvas);
+      miniGame.frame(now, camera, canvas, renderer);
       draw();
       schedule();
       return;

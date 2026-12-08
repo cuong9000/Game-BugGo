@@ -1,0 +1,34 @@
+# Cartoon 3D Game Over pilot - 2026-12-08
+
+The latest Product Owner brief supersedes the earlier minimal/no-mascot revisions. This implementation changes only the Home Defender defeat popup: layered blue frame, cream inset, existing 3D player above the frame, large score/completed-wave values and two glossy buttons. Replay is green, rankings blue. Other popups and victory UI remain unchanged.
+
+## Source changes
+
+- public/framework/game-popup.js: GamePopup3D, GamePopupHeader, GamePopupMascot, GameButton3D, GameIcon3D, GameCloseButton, GameStatDisplay, GameRewardCard, GamePopupAnimation.
+- public/framework/game-popup.css: opt-in color, radius, bevel, shadow, highlight, typography, motion and button tokens; responsive styles and reduced motion.
+- public/framework/game-popup-mascot.js: optional mascot renderer using the host model and existing WebGL renderer.
+- public/home-defender/game-over.js: pilot composition and score count-up.
+- public/home-defender/game.js, game.css: scoped integration and exit sequencing.
+- public/home-defender/presentation.js: sad pose, downcast eyes and frown.
+- public/house/view.js: optional fourth frame callback argument supplies the existing renderer; three-argument consumers remain compatible.
+- scripts/house-vendor.mjs, generated public/house/vendor.js: export existing renderer target/light/vector classes.
+- test/defender-game-over.test.mjs, test/game-popup.test.mjs, scripts/qa-defender-game-over.mjs: regression and browser checks.
+- docs/TASKS.md, docs/CHANGELOG.md: tracking.
+
+## Lifecycle and safety
+
+The 256x256 portrait target paints to a 2D UI canvas at up to 24 FPS while open. It creates no extra WebGL context or animation loop. The existing presentation factory owns shared model materials/geometry. On close, ranking navigation, restart or unmount, portrait targets and transient references are released. Every portrait pass restores render target, viewport, scissor/test, clear color/alpha and autoClear in a finally block.
+
+The current game score and game.completed drive metrics; total waves uses WAVE_SECONDS.length. Active wave is never substituted for completed waves. No engine, server, database, scoring or routing changes. Exit animation accepts only one action; aborted/disposed sessions cannot complete delayed navigation.
+
+## Verification
+
+- npm test: 211 passed, zero failed. Includes markup/result semantics, generic components, duplicate exit protection, cancellation and reduced motion; existing gameplay/auth/replay tests pass.
+- npm run build:house: passed.
+- node scripts/qa-defender-game-over.mjs: 1440x900, 390x844, 320x640 (reduced motion), 844x390. Each has five defeat/restart cycles plus ranking/result navigation.
+- Verified real portrait pixels, mascot protruding from frame, no overflow/scrollbar, correct score and completed-wave values, two button variants, zero console/page errors, one WebGL context, seven textures after restart remaining seven after repeated cycles.
+- Test result values are deterministic local presentation fixtures, never submitted online.
+- Screenshots and JSON evidence: reports/defender-game-over/.
+- Repeat browser checks against deployment: node scripts/qa-defender-game-over.mjs https://game-bug-go.vercel.app/
+
+Only the pilot popup is enabled. Other popup types are ready to opt into these components after Product Owner review.
