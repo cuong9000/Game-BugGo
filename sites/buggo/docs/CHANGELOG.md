@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-08 - Audit online scores across all six games
+
+- Fixed game mounting before account restoration, which could classify an authenticated returning player as a guest. Added abort-aware regression coverage.
+- Increased API timeout from 5 to 20 seconds for cold serverless/database requests; gameplay and scoring remain unchanged.
+- Added read-only `scripts/check-online-games.mjs` and idempotent registration migration `011-register-active-games.sql`.
+- Production audit found missing canonical IDs `ant-colony`, `cockroach-survival`, `home-defender`; runtime role lacks registration permission. Migration remains pending database-owner execution, and real production Google score submissions remain unverified.
+- Validation: 206/206 tests passed; `npm run build:house` passed. Six production leaderboard APIs returned 200 using their active rule groups.
+
 ## 2026-12-08 - Scope Vercel database connections to each request
 
 - Create and close a database pool per serverless invocation; reuse the pool only within that request, avoiding sockets retained across suspended invocations.

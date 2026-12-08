@@ -7,6 +7,7 @@ import { PROGRESSION_RULES } from "./gameplay/levels.js";
 import { BEE_PENALTY_SECONDS, BONUS_BEE_PENALTY } from "./gameplay/round-state.js";
 import { gameForRoom } from "./framework/registry.js";
 import { mountRegisteredGame } from "./framework/session.js";
+import { withRestoredAccount } from "./framework/account-ready.js";
 
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#dialog");
@@ -31,7 +32,7 @@ try {
 }
 
 async function api(path, method = "GET", payload) {
-  const options = { method, signal: AbortSignal.timeout(5000) };
+  const options = { method, signal: AbortSignal.timeout(20000) };
   if (payload !== undefined) {
     options.headers = { "Content-Type": "application/json" };
     options.body = JSON.stringify(payload);
@@ -224,8 +225,9 @@ function home(directPlay = false) {
       activeRoute = "/";
     },
     startGame: async (container, view, onReturnHome, onPanel, signal, reduced, onGamePhase, gameId) => {
-      return mountRegisteredGame(gameForRoom(gameId),{container,view,onReturnHome,onPanel,signal,reduced,
-        onGamePhase,gameOptions,api,getUser:()=>user});
+      return withRestoredAccount(initialAccount, signal, () =>
+        mountRegisteredGame(gameForRoom(gameId),{container,view,onReturnHome,onPanel,signal,reduced,
+          onGamePhase,gameOptions,api,getUser:()=>user}));
     }
   });
 }

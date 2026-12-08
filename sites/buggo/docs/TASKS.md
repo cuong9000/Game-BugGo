@@ -1,5 +1,14 @@
 # BugGO — Backlog & Phase Gates
 
+## All-game online score audit (2026-12-08)
+
+- [x] Audit six canonical game IDs, frontend round/score wiring and server replay coverage.
+- [x] Wait for restored authentication before mounting games; prevent stale mounts after navigation. Allow 20 seconds for cold API requests.
+- [x] 206/206 tests and production build passed.
+- [x] Read-only production audit: all six leaderboard APIs return 200; Gecko, Racing and Spider IDs exist.
+- [ ] Database owner must run `migrations/011-register-active-games.sql`: production is missing Ant, Cockroach and Home Defender IDs; runtime role cannot INSERT into games.
+- [ ] Verify real Google-authenticated score submissions on production after registration. Fixture-auth integration tests do not replace this check.
+
 ## Vercel database connection lifecycle (2026-12-08)
 
 - [x] Use request-scoped database pools on Vercel and await cleanup; retain shared abuse limits.
