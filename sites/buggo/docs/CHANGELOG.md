@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-08 - Correct vehicle-relative steering direction
+
+- Fixed inverted left/right yaw for the kart's local +Z forward axis and chase-camera view. On-screen controls and A/D/arrow keys now turn toward the correct vehicle side.
+- Preserved reverse steering, auto acceleration and five-lap rules.
+- Validation: npm test passed 188/188, including left/right at all four world orientations, reverse and complete five-lap steering simulation.
+
+## 2026-12-08 - Manual kart steering and reverse override
+
+- Removed automatic player alignment with the racing line. The car retains its world heading until the player steers; edge collisions slow it without steering it back automatically.
+- Added held Reverse touch control alongside left/right. S/Down and touch reverse override auto acceleration (including boost), brake into reverse, then resume forward drive on release.
+- Model/chase camera now use the actual heading; speed gauge identifies reverse with R. Updated the in-game driving instructions.
+- Preserved five laps, neutral player/AI acceleration, item combat, scoring and other games. Legacy race replay keeps its previous movement branch.
+- Validation: 187/187 regression tests, build:house passed; Chrome desktop/mobile keyboard/touch smoke passed with no page/console errors or overflow. Screenshots and JSON: reports/racing-steering/. Real hardware driving-feel review remains pending.
+
 ## 2026-12-08 - Countdown and grid behind start line
 
 - Made 3–2–1–GO a prominent floating HUD badge with reduced-motion support. Repositioned all six racers behind the zero-distance start line, including bumper clearance.

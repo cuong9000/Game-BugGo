@@ -1,5 +1,19 @@
 # BugGO — Backlog & Phase Gates
 
+## Steering direction correction (2026-12-08)
+
+- [x] Correct left/right turn sign relative to vehicle forward and chase camera for both keyboard and on-screen controls.
+- [x] Regression: 188/188 tests passed, including four world headings, reverse and five-lap finish with steering commands.
+
+## Manual steering and reverse (2026-12-08)
+
+- [x] Player auto-accelerates along its own heading; bends require left/right steering; barriers retain the existing 60% speed cap.
+- [x] Holding S/Down or the new touch Reverse control brakes then reverses, overriding auto gas and boost; release resumes forward acceleration.
+- [x] Chase camera and model follow the actual vehicle heading. Speed gauge shows positive magnitude with R while reversing.
+- [x] 187 regression tests and production build passed. Five-lap finish verified through real steering commands in simulation.
+- [x] Local Chrome 1440px/390px: keyboard/touch reverse and release passed, no page/console errors or horizontal overflow. Evidence: reports/racing-steering/.
+- [ ] Manual driving feel review on physical mobile hardware; no production deployment in this task.
+
 ## Racing start feedback (2026-12-08)
 
 - [x] Six karts behind start line, stationary during countdown, no launch teleport.

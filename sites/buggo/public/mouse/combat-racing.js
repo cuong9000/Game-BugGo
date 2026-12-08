@@ -11,12 +11,12 @@ export const RACERS=Object.freeze([
  {name:'Kem',color:0xe6ceb1,speed:.99,handling:1.15,kart:'toy'}
 ]);
 export const ITEMS=Object.freeze({rocket:{name:'Cheese Rocket',color:0xffbf43},acorn:{name:'Acorn Missile',color:0xbd8856},beetle:{name:'Homing Beetle',color:0x67c5b2},tomato:{name:'Tomato Bomb',color:0xf26f5a},shield:{name:'Soap Shield',color:0x9be6ed},honey:{name:'Honey Trap',color:0xeeb646},electric:{name:'Electric Bug',color:0x86beff},golden:{name:'Golden Cheese',color:0xffde75}});
-export const RACE_CONFIG=Object.freeze({...BASE,laps:5,minimumProgress:-13,roadHalfWidth:4.2,maxLane:3.35,recoveryDistance:5.6,uniformAcceleration:true,edgeStart:3,edgeSpeedFactor:.6,positionBonus:[1000,800,650,500,350,200],ai:RACERS.slice(1).map((r,i)=>({...r,speed:BASE.maxSpeed,lane:(i%3-1)*2.4}))});
+export const RACE_CONFIG=Object.freeze({...BASE,laps:5,minimumProgress:-TRACK_LENGTH,manualSteering:true,turnRate:1.55,roadHalfWidth:4.2,maxLane:3.35,recoveryDistance:5.6,uniformAcceleration:true,edgeStart:3,edgeSpeedFactor:.6,positionBonus:[1000,800,650,500,350,200],ai:RACERS.slice(1).map((r,i)=>({...r,speed:BASE.maxSpeed,lane:(i%3-1)*2.4}))});
 const wrap=d=>((d+TRACK_LENGTH/2)%TRACK_LENGTH+TRACK_LENGTH)%TRACK_LENGTH-TRACK_LENGTH/2;
 export class CombatRacing extends CheeseRacing {
- get position(){return trackPosition(this.progress,this.lane);}
+ get position(){const p=trackPosition(this.progress,this.lane);return{...p,heading:this.heading??p.heading};}
  constructor(seed=1){super(seed,RACE_CONFIG);this.rank=6;this.item=null;this.energy=0;this.shield=0;this.invulnerable=0;this.stun=0;this.jump=0;this.trick=false;this.rocketCharge=0;this.launched=false;this.serial=0;this.projectiles=[];this.traps=[];this.itemBoxes=Array.from({length:18},(_,i)=>({id:i,progress:(i+1)*TRACK_LENGTH/6,lane:(i%3-1)*1.2,taken:false}));this.ai.forEach(r=>Object.assign(r,{stun:0,shield:0,invulnerable:0,nextItem:8+this.random()*6}));this.nextRamp=TRACK_LENGTH*.23;this.bumpCooldown=0;}
- start(){if(this.state!=='ready')return;this.progress=-12.8;this.ai.forEach((r,i)=>{r.progress=-7.6+5.2*Math.floor(i/3);r.lane=[-2.4,0,2.4][i%3];});super.start();}
+ start(){if(this.state!=='ready')return;this.progress=-12.8;this.heading=trackPosition(this.progress,this.lane).heading;this.ai.forEach((r,i)=>{r.progress=-7.6+5.2*Math.floor(i/3);r.lane=[-2.4,0,2.4][i%3];});super.start();}
  command(c,record=true){if(this.state!=='playing')return;
   if(c.kind==='item'){this.useItem(this,this.item);this.item=null;if(record)this.trace.push({tick:this.tick,...c});}
   else if(c.kind==='cheeseTurbo'){if(this.energy>=10){this.energy-=10;this.nitroTime=3;this.shield=3;this.events.push({type:'combatBoost',color:0xffdc62});}if(record)this.trace.push({tick:this.tick,...c});}
@@ -24,6 +24,16 @@ export class CombatRacing extends CheeseRacing {
   else super.command(c,record);
  }
  collect(item){const before=this.picked;super.collect(item);if(this.picked>before)this.energy=Math.min(10,this.energy+1);}
+ advancePlayerMotion(dt){const c=this.config,reference=trackPosition(this.progress,this.lane);this.heading??=reference.heading;const steering=this.stun>0?0:this.input.steer,amount=Math.min(1,Math.abs(this.speed)/3);
+  // Forward is local +Z: from the chase camera, vehicle-right is local -X.
+  this.heading-=steering*c.turnRate*amount*dt*(this.speed<0?-1:1);this.heading=Math.atan2(Math.sin(this.heading),Math.cos(this.heading));
+  const angle=this.heading-reference.heading,sideways=this.speed*Math.sin(angle),lane=this.lane+sideways*dt;this.lateralSpeed=sideways;
+  this.lane=Math.max(-c.maxLane,Math.min(c.maxLane,lane));
+  if(Math.abs(this.lane)>=c.edgeStart)this.speed=Math.min(this.speed,c.maxSpeed*c.edgeSpeedFactor);
+  if(Math.abs(lane)>c.maxLane&&this.bumpCooldown<=0){this.speed*=.65;this.bumpCooldown=.7;this.events.push({type:'bump',...reference});}
+  const multiplier=this.driftBoost>0&&Math.abs(this.lane)<c.edgeStart?1.13:1;
+  this.progress=Math.max(c.minimumProgress,Math.min(this.finishDistance,this.progress+this.speed*Math.cos(angle)*dt*multiplier));
+ }
  hit(target,kind){if(target.invulnerable>0)return;const p=trackPosition(target.progress,target.lane);if(target.shield>0){target.shield=0;this.events.push({type:'shieldBreak',...p});return;}
   target.stun=kind==='honey'?.7:1.1;target.invulnerable=2;target.speed*=.35;
   if(target===this){const lost=Math.min(this.cargoWeight,3);this.cargoWeight-=lost;this.pendingCheese=Math.max(0,this.pendingCheese-lost*5);this.lost+=lost;}
@@ -38,13 +48,13 @@ export class CombatRacing extends CheeseRacing {
  step(){if(this.state!=='playing')return;const dt=RACE_CONFIG.step,old=this.progress;
   if(this.countdown>0){if(this.input.throttle>0)this.rocketCharge+=dt;else this.rocketCharge=0;}
   for(const r of [this,...this.ai]){r.shield=Math.max(0,r.shield-dt);r.invulnerable=Math.max(0,r.invulnerable-dt);r.stun=Math.max(0,r.stun-dt);}
-  const input=this.input;this.input={...input,throttle:1};if(this.stun>0)this.input={throttle:0,steer:0,drift:false};super.step();this.input=input;
+  const input=this.input;this.input={...input,throttle:input.throttle<0?-1:1};if(this.stun>0)this.input={throttle:0,steer:0,drift:false};super.step();this.input=input;
   if(this.countdown>0||this.state!=='playing')return;
   if(!this.launched){this.launched=true;if(this.rocketCharge>.15&&this.rocketCharge<1){this.nitroTime=1.7;this.events.push({type:'rocketStart'});}else if(this.rocketCharge>1.8){this.stun=.75;this.speed=0;this.events.push({type:'burnout'});}}
   this.bumpCooldown=Math.max(0,this.bumpCooldown-dt);
   // Inner-lane shortcut trades speed for a moving sweeper at the exit.
   const sector=(this.progress%TRACK_LENGTH)/TRACK_LENGTH;this.shortcut=sector>.53&&sector<.67&&this.lane<-1.7;
-  if(this.shortcut)this.progress=Math.min(this.finishDistance,this.progress+this.speed*dt*.12);
+  if(this.shortcut)this.progress=Math.max(this.config.minimumProgress,Math.min(this.finishDistance,this.progress+this.speed*Math.cos(this.heading-trackPosition(this.progress).heading)*dt*.12));
   this.hazardLane=Math.sin(this.time*1.6)*1.8;this.hazardProgress=TRACK_LENGTH*.68;
   if(this.bumpCooldown===0&&Math.abs(wrap(this.progress-this.hazardProgress))<.7&&Math.abs(this.lane-this.hazardLane)<.7&&this.jump===0){this.hit(this,'acorn');this.bumpCooldown=1;}
   for(const r of this.ai){if(this.time>=r.nextItem){this.useItem(r,Object.keys(ITEMS)[Math.floor(this.random()*8)]);r.nextItem=this.time+9+this.random()*8;}}

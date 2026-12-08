@@ -5,6 +5,7 @@ export function createRacingCamera(){
  function spring(value,speed,end,dt,omega){const f=Math.exp(-omega*dt);for(const axis of ['x','y','z']){const delta=value[axis]-end[axis],c=speed[axis]+omega*delta;value[axis]=end[axis]+(delta+c*dt)*f;speed[axis]=(speed[axis]-omega*c*dt)*f;}}
  return{reset(){initialized=false;velocity.set(0,0,0);targetVelocity.set(0,0,0);},update(camera,game,room,width,height,dt,reduced,blockers=[]){
   const scale=.12,p=game.position,mobile=width/height<1,boost=!reduced&&(game.nitroTime>0||game.driftBoost>0),behind=trackPosition(game.progress-(mobile?12:11.5),game.lane*.35),ahead=trackPosition(game.progress+8.5,game.lane*.25);
+  if(game.config.manualSteering){ahead.x=p.x+Math.sin(p.heading)*8.5;ahead.z=p.z+Math.cos(p.heading)*8.5;ahead.y=p.y;}
   const dx=p.x-ahead.x,dz=p.z-ahead.z,length=Math.hypot(dx,dz)||1,distance=(mobile?11.5:10.8)+(boost?.7:0);
   desired.set(room.x+(p.x+dx/length*distance)*scale,room.y+.18+(p.y+(mobile?6.2:5.8))*scale,(p.z+dz/length*distance)*scale);
   look.set(room.x+ahead.x*scale,room.y+.18+(ahead.y+2.5)*scale,ahead.z*scale);

@@ -1,0 +1,18 @@
+[
+  {
+    "width": 1440,
+    "reverseSpeed": "20",
+    "reverseButtonVisible": true,
+    "forwardResumed": true,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "reverseSpeed": "20",
+    "reverseButtonVisible": true,
+    "forwardResumed": true,
+    "overflow": false,
+    "errors": []
+  }
+]
