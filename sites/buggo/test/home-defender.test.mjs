@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {HomeDefender,replayHomeDefender} from '../public/home-defender/engine.js';
 import {HomeDefender as PreviousHomeDefender,replayHomeDefender as replayPreviousDefender} from '../public/home-defender/engine-v1.js';
+
+test('fresh and restarted sessions begin with 50 HP; healing caps at the real maximum',()=>{
+ for(const seed of[1,42]){const game=new HomeDefender(seed);assert.equal(game.player.hp,50);assert.equal(game.player.maxHp,50);game.start();game.hurt(20);assert.equal(game.player.hp,30);
+  game.state='shop';game.coins=100;game.shop=[{type:'heal',cost:1,rarity:'common'}];assert.ok(game.buy(0));assert.equal(game.player.hp,50);
+  game.state='levelup';game.levelChoices=[{id:'health'}];assert.ok(game.upgrade(0));assert.equal(game.player.maxHp,70);assert.equal(game.player.hp,70);
+ }
+});
+
+test('50 points of damage ends the new session and freezes the engine at zero HP',()=>{
+ const game=new HomeDefender(3);game.start();game.player.dodge=0;assert.ok(game.hurt(50));assert.equal(game.player.hp,0);assert.equal(game.state,'over');const tick=game.tick;game.step();assert.equal(game.tick,tick);assert.equal(game.events.filter(e=>e.type==='gameOver').length,1);
+});
 import {ARENA,BOSS_TYPES,ENEMIES,WEAPONS,WAVE_SECONDS} from '../public/home-defender/config.js';
 
 const start=seed=>{const game=new HomeDefender(seed);game.start();return game;};
@@ -55,7 +66,7 @@ test('short swatter waits for nearby prey, zapper pulses in a circle and gun bul
 test('enemy contact uses temporary invulnerability and Game Over freezes simulation',()=>{
  const game=start(3);game.spawnEdge=()=>{};game.weapons=[];game.pet.retreat=Infinity;
  game.spawnEnemy('cockroach',0,0);game.step();const hp=game.player.hp;
- assert.ok(hp<100);for(let i=0;i<12;i++)game.step();assert.equal(game.player.hp,hp);
+ assert.ok(hp<50);for(let i=0;i<12;i++)game.step();assert.equal(game.player.hp,hp);
  game.player.hp=1;game.player.invulnerable=0;game.enemies[0].cooldown=0;game.step();
  assert.equal(game.state,'over');assert.equal(game.player.hp,0);
  const tick=game.tick;game.step();assert.equal(game.tick,tick);
@@ -87,10 +98,10 @@ test('wave 5 introduces one mini boss, wave 8 elites and wave 9 horde warnings',
 test('build upgrades affect combat and rarity changes purchased weapon tier',()=>{
  const game=start(21);game.spawnEdge=()=>{};game.weapons=[];
  game.state='levelup';game.levelChoices=[{id:'attackSpeed'}];assert.equal(game.upgrade(0),true);assert.ok(game.player.attackSpeed>1);
- game.player.dodge=1;assert.equal(game.hurt(10),false);assert.equal(game.player.hp,100);
+ game.player.dodge=1;assert.equal(game.hurt(10),false);assert.equal(game.player.hp,50);
  game.player.dodge=0;game.player.invulnerable=0;assert.equal(game.hurt(20),true);
  game.player.invulnerable=Infinity;game.player.lifeSteal=.5;
- const target=game.spawnEnemy('cockroach',0,0);game.damageEnemy(target,20,'electric');assert.ok(game.player.hp>80);
+ const target=game.spawnEnemy('cockroach',0,0);game.damageEnemy(target,20,'electric');assert.ok(game.player.hp>30);assert.ok(game.player.hp<=50);
  game.state='shop';game.coins=100;game.shop=[{type:'weapon',id:'spray',cost:10,rarity:'rare',locked:false}];
  assert.equal(game.buy(0),true);assert.equal(game.weapons[0].level,2);
 });

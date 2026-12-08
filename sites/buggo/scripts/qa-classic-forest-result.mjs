@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {writeFile} from 'node:fs/promises';
+const{chromium}=await import(pathToFileURL(process.env.BUGGO_PLAYWRIGHT_PATH).href),browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}),results=[];
+try{for(const [width,height]of[[390,844],[844,390]]){
+ const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:4173/classic.html?progression=1&hub=1',{waitUntil:'networkidle'});await page.locator('#start').click();await page.waitForFunction(()=>state==='playing');await page.evaluate(()=>update(80));await page.locator('.forest-result-card[data-game-result]').waitFor();await page.locator('#result .forest-result-art img').evaluate(img=>img.decode());assert.equal(await page.locator('#result a[href="/#/"]').count(),0);
+ const ui=await page.locator('.forest-result-card[data-game-result]').evaluate(c=>{const r=c.getBoundingClientRect(),a=c.querySelector('img').getBoundingClientRect();return{score:c.querySelector('[data-result-score]').textContent,buttons:[...c.querySelectorAll('button')].map(b=>b.dataset.resultAction),inside:r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&a.top>=0,rect:{top:r.top,bottom:r.bottom,artTop:a.top}};});
+ assert.equal(ui.score,'0');assert.deepEqual(ui.buttons,['restart','exit','extra']);assert.ok(ui.inside,JSON.stringify({width,height,ui}));await page.screenshot({path:`reports/forest-game-over/classic-${width}x${height}.png`});await page.locator('[data-result-action=restart]').click();await page.waitForFunction(()=>state==='playing');assert.deepEqual(errors,[]);results.push({width,height,...ui,replay:true,errors});await page.close();
+}await writeFile('reports/forest-game-over/classic-results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));}finally{await browser.close();}

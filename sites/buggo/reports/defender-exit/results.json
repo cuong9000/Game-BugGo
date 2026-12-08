@@ -1,0 +1,394 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "reduced": false,
+    "cycles": 5,
+    "replay": true,
+    "otherGameHomeVisible": true,
+    "uiSamples": [
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      }
+    ],
+    "scorePosts": 6,
+    "uniqueScorePosts": 6,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "reduced": false,
+    "cycles": 5,
+    "replay": true,
+    "otherGameHomeVisible": true,
+    "uiSamples": [
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 67,
+          "triangles": 22808,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 71,
+          "triangles": 25404,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 71,
+          "triangles": 25404,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 71,
+          "triangles": 25404,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 71,
+          "triangles": 25404,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      }
+    ],
+    "scorePosts": 6,
+    "uniqueScorePosts": 6,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "reduced": true,
+    "cycles": 5,
+    "replay": true,
+    "otherGameHomeVisible": true,
+    "uiSamples": [
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 67,
+          "triangles": 22808,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 71,
+          "triangles": 25404,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 71,
+          "triangles": 25404,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 71,
+          "triangles": 25404,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 70,
+          "triangles": 24696,
+          "geometries": 505,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      }
+    ],
+    "scorePosts": 6,
+    "uniqueScorePosts": 6,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "reduced": false,
+    "cycles": 5,
+    "replay": true,
+    "otherGameHomeVisible": true,
+    "uiSamples": [
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 508,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 508,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 508,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 508,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      },
+      {
+        "retiredStopped": true,
+        "house": "HOUSE_OVERVIEW",
+        "gameGone": true,
+        "oldDetached": true,
+        "contexts": 1,
+        "closedAudio": true,
+        "best": "2450",
+        "popupCount": 0,
+        "readyRender": {
+          "calls": 76,
+          "triangles": 26728,
+          "geometries": 508,
+          "textures": 7,
+          "pixelRatio": 1
+        }
+      }
+    ],
+    "scorePosts": 6,
+    "uniqueScorePosts": 6,
+    "errors": []
+  }
+]

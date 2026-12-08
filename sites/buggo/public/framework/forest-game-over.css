@@ -1,0 +1,56 @@
+@import url('./game-popup.css');
+/* Shared Game Over shell; opt-in only through data-game-result. */
+.forest-result-card:is([data-game-result],[data-game-panel]){width:min(460px,100%);margin-top:80px;padding:0;overflow:visible;border:0;border-radius:32px;background:none;box-shadow:none;animation:none}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-header h2{margin:0 0 24px;font-size:clamp(24px,4vw,32px)}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-actions .button{margin:0;min-width:0}
+@media(max-height:500px){.forest-result-card:is([data-game-result],[data-game-panel]){margin-top:42px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-header h2{margin-bottom:16px;font-size:24px}}
+
+/* Forest theme is scoped to active result cards. */
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-3d--forest{--forest-primary:#5c8f3a;--forest-dark:#3f6528;--forest-leaf:#8dcb5a;--panel-cream:#f4e7c3;--panel-highlight:#fff4d8;--result-ink:#5a3b22;--button-primary:#7ed957;--button-secondary:#e7a93b;--popup-ink:var(--result-ink);--popup-blue-dark:var(--forest-dark);--popup-shadow:#102e1973;border-color:var(--forest-leaf);background:linear-gradient(135deg,#b4e877,var(--forest-primary) 40%,var(--forest-dark));box-shadow:inset 0 3px 1px #fff9,inset 0 -4px 0 #25421c55,0 8px 0 var(--forest-dark),0 20px 40px var(--popup-shadow)}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-3d--forest::before,.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-3d--forest::after{background:var(--forest-leaf);box-shadow:inset 0 1px 1px #fff9,0 2px 1px var(--forest-dark)}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-inner{border-color:var(--panel-highlight);background:linear-gradient(145deg,var(--panel-highlight),var(--panel-cream));box-shadow:inset 0 3px 1px #fff,0 2px 3px #314a2850;padding:20px 24px 24px}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-header h2{font-size:clamp(22px,4vw,30px);color:var(--panel-highlight);-webkit-text-stroke:1px #98602f;paint-order:stroke fill;text-shadow:0 2px 0 #ad6b2b,0 4px 0 var(--result-ink),0 6px 5px #5a3b2233;margin-bottom:20px}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-content{display:block;margin-bottom:20px}
+.forest-result-summary{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:24px;background:linear-gradient(135deg,#f2d297,#f8e3b3);border:1px solid var(--panel-highlight);box-shadow:inset 0 3px 8px #ad793622;color:var(--result-ink);font-weight:1000;text-align:center}
+.forest-result-summary>span{font-size:16px}.forest-result-summary>b{font-size:clamp(38px,8vw,58px);line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%;-webkit-text-stroke:1px #ffd76a;paint-order:stroke fill;text-shadow:0 2px 0 #d89b47,0 4px 3px #8e591c26}
+.forest-result-waves{display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px}.forest-result-waves svg{width:30px;height:34px}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-actions{grid-template-columns:minmax(0,1fr);gap:14px;border:0;padding:0;background:none}.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d{--button-bottom:#a76520;border-radius:32px;min-height:52px;font-size:19px;gap:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--button-face) 60%,#fff4b2),var(--button-face) 55%,color-mix(in srgb,var(--button-face) 80%,#9a5e1e));-webkit-text-stroke:.6px #8b521f;paint-order:stroke fill;text-shadow:0 2px 0 #754616;transition-timing-function:cubic-bezier(.22,1.4,.4,1)}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d--primary{--button-bottom:#3f7928;-webkit-text-stroke:.6px #3f6528;text-shadow:0 2px 0 #3f6528}.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d svg{width:28px;height:28px;filter:drop-shadow(0 2px 0 #5a3b2244)}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d::before{right:auto;left:7%;width:30px;top:5px;height:9px;transform:rotate(-16deg);background:#fff9;border-radius:50%}
+.forest-result-overlay{background:#102e19b8;backdrop-filter:blur(3px)}
+@media(max-width:380px){.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-inner{padding:16px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-header h2{font-size:22px;margin-bottom:16px}.forest-result-summary{padding:12px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d{font-size:17px;min-height:48px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-actions{gap:12px}}
+@media(max-height:600px){.forest-result-card:is([data-game-result],[data-game-panel]){margin-top:40px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-mascot{width:108px;height:108px;margin-top:-82px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-inner{padding:12px 20px 16px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-header h2{font-size:22px;margin-bottom:12px}.forest-result-summary{padding:8px;gap:4px}.forest-result-summary>b{font-size:36px}.forest-result-waves{font-size:16px}.forest-result-waves svg{width:24px;height:26px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-content{margin-bottom:12px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-actions{gap:10px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d{min-height:44px;font-size:16px;padding-block:8px}}
+@media(max-height:430px){.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-mascot{width:90px;height:90px;margin-top:-74px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-header h2{font-size:20px;margin-bottom:8px}.forest-result-summary{padding:4px 8px}.forest-result-summary>b{font-size:30px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d svg{width:24px;height:24px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-inner{padding-bottom:12px}.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-content{margin-bottom:8px}}
+
+/* Reference-art revision: generated transparent crown, vivid toy materials. */
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-3d--forest{--forest-primary:#68b615;--forest-dark:#346e0b;--forest-leaf:#a5ea42;--panel-cream:#ffe4a4;--panel-highlight:#fff3ca;--button-primary:#7bd000;--button-secondary:#ffb800;padding:12px;border:3px solid #b7ed70;background:linear-gradient(125deg,#b9ef69 0%,#77bf17 20%,#4a9509 70%,#72b821);box-shadow:inset 3px 4px 3px #f0ffc399,inset -4px -6px 3px #2d650b88,0 8px 0 #315f16,0 23px 38px #0b2d2273}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-inner{background:linear-gradient(135deg,#fff0c5 0%,#ffe0a0 55%,#f5d494);box-shadow:inset 0 3px 1px #ffffdf,inset 0 -3px 1px #d7ae6a55,0 2px 4px #284f1544}
+.forest-result-art{position:relative;margin:-154px auto 16px;width:min(100%,340px);pointer-events:none;animation:game-mascot-enter .5s cubic-bezier(.2,.8,.3,1.15) both}
+.forest-result-art img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 2px #6d431b30)}
+.forest-result-summary{background:radial-gradient(ellipse at 50% 20%,#ffe6b0,#f1ca85);box-shadow:inset 0 3px 9px #bd8e4222;border-color:#fff3ce}
+.forest-result-summary>b{color:#743405;text-shadow:0 2px 0 #ffcf63,0 4px 0 #ad631f,0 6px 3px #87501733;-webkit-text-stroke:1.2px #ffce65}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d{--button-bottom:#be6d05;background:linear-gradient(180deg,#ffe75b 0%,#ffb900 48%,#f59a00 100%);border-color:#ffec99;box-shadow:inset 0 3px 1px #fff5b899,inset 0 -3px 1px #f78a0066,0 6px 0 var(--button-bottom),0 10px 9px #6e46163b}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d--primary{--button-bottom:#397c07;background:linear-gradient(180deg,#b2f432 0%,#76ce00 48%,#58ab00 100%);border-color:#c9fa6d}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d:active:not(:disabled){box-shadow:inset 0 2px 1px #fff8,0 1px 0 var(--button-bottom),0 2px 4px #68492e20}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d:disabled{filter:saturate(.5);cursor:wait}
+@media(max-width:380px){.forest-result-art{margin-top:-118px;width:min(100%,280px)}}
+@media(max-height:600px){.forest-result-art{width:190px;margin-top:-96px;margin-bottom:10px}}
+@media(max-height:430px){.forest-result-art{width:150px;margin-top:-74px;margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.forest-result-art{animation:none}}
+
+.forest-result-card:is([data-game-result],[data-game-panel]){position:relative;max-height:none!important;box-sizing:border-box;flex:none;font-family:Nunito,Arial,sans-serif;outline:none}
+.forest-result-overlay{z-index:20}
+.forest-result-card:is([data-game-result],[data-game-panel]) .forest-result-summary>span{color:#5a3b22;letter-spacing:0;font-weight:1000;line-height:1.5}
+.forest-result-card:is([data-game-result],[data-game-panel]) .forest-result-waves{color:#5a3b22;line-height:1.3}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-popup-inner{overflow:visible}
+.forest-result-card[data-result-extra] .game-popup-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.forest-result-card[data-result-extra] .game-button-3d--primary{grid-column:1/-1}
+.forest-result-card[data-result-extra] .game-button-3d:not(.game-button-3d--primary){font-size:14px;gap:6px;padding-inline:8px}
+.forest-result-card[data-result-extra] .game-button-3d:not(.game-button-3d--primary) svg{width:22px;height:22px}
+.forest-result-card:is([data-game-result],[data-game-panel]) .game-button-3d--neutral{--button-bottom:#b78f43;background:linear-gradient(#fff4c9,#efd18c);border-color:#fff1c4;color:#5a3b22;-webkit-text-stroke:0;text-shadow:0 1px 0 #fff8}
+.forest-result-dialog{width:min(460px,calc(100vw - 32px));max-width:none;max-height:none;padding:0;border:0;overflow:visible;background:transparent;color:#5a3b22;box-shadow:none;pointer-events:auto}
+.forest-result-dialog::backdrop{background:#102e19b8;backdrop-filter:blur(3px)}
+.forest-result-dialog .forest-result-card:is([data-game-result],[data-game-panel]){width:100%;margin-top:80px}
+@media(max-height:600px){.forest-result-dialog .forest-result-card:is([data-game-result],[data-game-panel]){margin-top:64px}}
+.forest-share-status,.forest-share-copy{position:relative;box-sizing:border-box;width:100%;padding:8px 16px;border-radius:16px;background:#fff0c5;color:#5a3b22;font:700 14px Nunito,Arial,sans-serif;text-align:center}
+@media(max-width:500px){.forest-result-card[data-result-extra] .game-button-3d:not(.game-button-3d--primary){font-size:13px;white-space:nowrap;gap:0;padding-inline:5px}.forest-result-card[data-result-extra] .game-button-3d:not(.game-button-3d--primary) svg{display:none}}

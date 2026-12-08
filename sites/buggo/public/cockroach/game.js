@@ -1,3 +1,5 @@
+import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
+import {createForestResult} from '../framework/forest-game-over.js';
 import {BoxGeometry,CircleGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,Vector3} from '../house/vendor.js';
 import {RoachRunner,RUNNER_CONFIG,ROACH_RUNNER_RULES} from './runner-engine.js';
 import {ROACH_GAME} from './engine.js';
@@ -49,6 +51,7 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
  root.querySelector('[data-defender-resource="distance"] .defender-resource-number').setAttribute('data-distance','');
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
+ const resultUI=createForestResult({root,card,overlay,gameKey:'roach',signal:abort.signal,reduced:()=>reducedMotion.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onExtra:()=>{resultUI.hide();void ranking();},beforeAction:action=>action==='exit'?savePromise:undefined});
  let audioContext,g,seed,owner=null,round=null,savePromise=null,last=0,accumulator=0,lastHud='',rafTime=0,pointerStart=null,impactTime=0;
  const look=new Vector3(room.x,room.y+.4,-.5);
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;
@@ -58,11 +61,11 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
  }catch{}}
  function phase(value){g.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,g.level);}
  function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];g=new RoachRunner(seed);owner=null;round=null;savePromise=null;last=0;accumulator=0;lastHud='';impactTime=0;for(const particle of particles){particle.life=0;particle.mesh.visible=false;}gameHud.reset({score:0,life:RUNNER_CONFIG.life,distance:0,food:0});phase('ready');showCard();}
- function showCard(){overlay.hidden=false;const best=Number(setting('buggo.roach.runner.best')||0);
+ function showCard(){clearForestPanel(card,overlay);resultUI.hide();overlay.hidden=false;const best=Number(setting('buggo.roach.runner.best')||0);
   if(g.state==='ready')card.innerHTML=`<p class="roach-kicker">BUGGO HOUSE · GIÁN SINH TỒN V2</p><img src="/assets/rooms/ninja-cat.webp" alt="Gián BugGO"><h1>Gián sinh tồn</h1><p>Chạy không ngừng qua nhà bếp! Thu thập thức ăn, né dép và sống sót để lập kỷ lục.</p><p class="roach-help">A/D hoặc ←/→ đổi làn · W/↑/Space nhảy · S/↓ trượt · Shift Dash.<br>Trên điện thoại, vuốt theo hướng tương ứng.</p><button class="button button-primary" data-roach="start">${icon('play')} Chơi ngay</button>`;
   if(g.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>${Math.floor(g.distance)}m · ${g.score} điểm</p><button class="button button-primary" data-roach="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-roach="restart">${icon('replay')} Chơi lại</button>`;
-  if(g.state==='over')card.innerHTML=`<p class="roach-kicker">HẾT MẠNG RỒI!</p><img src="/assets/rooms/ninja-cat.webp" alt="Gián BugGO"><h2>${g.score.toLocaleString('vi-VN')} điểm</h2><p>${Math.floor(g.distance)}m · Lv.${g.level} · ${Math.floor(g.time)}s sinh tồn</p><p>${g.collected} thức ăn · ${g.perfectDodge} Perfect Dodge · Combo cao nhất ${g.bestCombo}</p><p>Kỷ lục V2 trên máy: ${best}</p><p data-save role="status">${owner?'Đang lưu điểm…':'Chơi khách · điểm lưu trên thiết bị'}</p><div class="roach-actions"><button class="button button-quiet" data-roach="home" aria-label="Về ngôi nhà">${icon('home')}</button><button class="button button-primary" data-roach="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-roach="ranking" aria-label="Bảng xếp hạng Gián V2">${icon('trophy')}</button></div>`;
-  card.focus({preventScroll:true});
+  if(g.state==='over')resultUI.show({score:g.score,metricText:Math.floor(g.distance)+' MÉT',extra:{text:'XẾP HẠNG',icon:'trophy'}});
+  skinForestPanel(card,overlay,{gameKey:'roach',mode:g.state});card.focus({preventScroll:true});
  }
  async function start(){try{audioContext??=new AudioContext();void audioContext.resume();}catch{}phase('starting');card.innerHTML='<p>Đang chuẩn bị đường chạy…</p>';owner=getUser()?.id??null;
   try{if(owner){const result=await api('rounds','POST',{gameId:ROACH_GAME,rules:ROACH_RUNNER_RULES,seed});round=result.id;seed=result.seed;g=new RoachRunner(seed);}}catch{owner=null;round=null;}

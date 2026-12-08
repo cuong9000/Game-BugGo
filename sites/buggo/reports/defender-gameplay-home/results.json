@@ -1,0 +1,28 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "sameRow": true,
+    "adjacent": true,
+    "inside": true,
+    "popupHomeHidden": true,
+    "pauseResume": true,
+    "homeExit": true,
+    "retiredLoopStopped": true,
+    "reentryHP": 50,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "sameRow": true,
+    "adjacent": true,
+    "inside": true,
+    "popupHomeHidden": true,
+    "pauseResume": true,
+    "homeExit": true,
+    "retiredLoopStopped": true,
+    "reentryHP": 50,
+    "errors": []
+  }
+]

@@ -63,9 +63,8 @@ export function createDefenderPresentation(){
   for(const n of nodes)n.removeFromParent();return root;
  }
  function character(){
-  const root=new Group(),body=new Group();root.add(body);
+  const root=new Group(),body=new Group();root.name='defender-player';body.name='defender-player-body';root.add(body);
   mesh(body,'body',0x71aaca,0,.69,0,1,1,.85);
-  const hitShell=mesh(body,'body',0xf07e62,0,.69,0,1.035,1.025,.88,'shadow');hitShell.visible=false;
   mesh(body,'round',0x4d6e9b,0,.6,0,.7,.35,.52);
   const head=new Group();head.position.y=1.83;body.add(head);
   const headGeometry=ownGeometry('head',()=>new LatheGeometry([[0,-.45],[.24,-.42],[.42,-.22],[.49,.12],[.43,.36],[.2,.47],[0,.48]].map(([x,y])=>new Vector2(x,y)),20));const face=new Mesh(headGeometry,mat(0xf1be98));face.position.z=.02;head.add(face);
@@ -87,13 +86,13 @@ export function createDefenderPresentation(){
    else if(type==='gun'){mesh(g,'round',0xdaab59,0,.2,.12,.22,.18,.47);mesh(g,'cylinder',0x526778,0,.2,.42,.055,.3,.055).rotation.x=Math.PI/2;}
    else{mesh(g,'round',0xa9a2ca,0,.18,0,.28,.42,.22);mesh(g,'torus',0xd5e8ed,0,.45,0,.17,.17,.17);}
   }
-  let type='electric',level=0,pulse=0,hit=0,critical=false;
+  let type='electric',level=0,pulse=0,critical=false;
   function equip(next,stage=1){if(type===next&&level===stage)return;type=next;level=stage;const v=weaponVisual(stage);for(const [name,g] of weapons){g.visible=name===next;if(!g.visible)continue;g.traverse(n=>{if(n.isMesh)n.material=v.outline?outline:mat(v.webglColor,'metal');});}}
   const outline=own(new MeshBasicMaterial({color:0x171717,wireframe:true}));equip('electric',1);
-  return{root,reset(){pulse=0;hit=0;equip('electric',1);root.rotation.set(0,0,0);},attack(e){pulse=.34;critical=!!e.critical;equip(e.weapon,e.visualLevel??1);},hit(){hit=.25;},update(dt,time,p,state,reduced){
-   pulse=Math.max(0,pulse-dt);hit=Math.max(0,hit-dt);const moving=Math.min(1,Math.hypot(p.vx,p.vz)/3.2),walk=reduced?0:Math.sin(time*11)*moving;
+  return{root,reset(){pulse=0;equip('electric',1);root.rotation.set(0,0,0);},attack(e){pulse=.34;critical=!!e.critical;equip(e.weapon,e.visualLevel??1);},update(dt,time,p,state,reduced){
+   pulse=Math.max(0,pulse-dt);const moving=Math.min(1,Math.hypot(p.vx,p.vz)/3.2),walk=reduced?0:Math.sin(time*11)*moving;
    legs.forEach((l,i)=>l.rotation.x=walk*(i?-1:1)*.55);arms.forEach((a,i)=>a.rotation.x=(i?-1:1)*walk*.32+(i&&pulse>0?-Math.sin(pulse/.34*Math.PI)*1.1:0));
-   hitShell.visible=hit>0;body.scale.y=1+(reduced?0:Math.sin(time*3.5)*.018);body.rotation.z=hit>0&&!reduced?Math.sin(hit*55)*.08:0;hair.rotation.z=reduced?0:walk*.035;
+   body.scale.y=1+(reduced?0:Math.sin(time*3.5)*.018);body.rotation.z=0;hair.rotation.z=reduced?0:walk*.035;
    const blink=time%4.7>4.53;for(const eye of eyes)eye.scale.y=blink?.012:.09;
    held.scale.setScalar(critical&&pulse>0?1+Math.sin(pulse/.34*Math.PI)*.3:1);
    if(state==='victory'&&!reduced){arms[0].rotation.z=-2.4;arms[1].rotation.z=2.4;body.position.y=Math.abs(Math.sin(time*5))*.13;}

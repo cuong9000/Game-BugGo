@@ -1,4 +1,26 @@
-# Cartoon 3D Game Over pilot - 2026-12-08
+# Home Defender Game Over — Forest revision, 2026-12-08
+
+## Shared framework revision
+
+Home Defender now composes `framework/forest-game-over.js`; result CSS is extracted to `framework/forest-game-over.css` and class names use the `forest-result-` prefix. Its approved artwork, score count-up, save guard, Replay and Exit behavior are retained. Other active games now opt into the same framework with their own generated crowns and actual metrics. See `docs/game-over-ui.md` and `reports/forest-game-over/README.md` for the current cross-game implementation. Earlier standalone notes below document the preceding revisions.
+
+## Latest: reference image artwork and House navigation
+
+The latest PO request supersedes the Ready destination below: **Exit now calls the exact existing `onReturnHome` handler**, returning to House overview. The upper-right House button is hidden only while Home Defender is mounted; it remains usable in other games.
+
+The title, sad green mascot and leaves now use generated transparent artwork at `public/assets/home-defender/game-over-header-v1.webp` (338 KB), with the source PNG retained beside it. The crown is generated with the built-in imagegen tool using the supplied glossy image as its style reference. No live portrait canvas/target is needed. Dynamic score, completed-wave count and real buttons remain HTML; reference colors are applied with scoped CSS. `reports/defender-exit/image-prompt.md` records the prompt and deliverable paths.
+
+Build PASS, popup tests 5/5, full suite 212/213 (existing Windows CRLF hash mismatch); twenty exit/re-entry cycles on four viewport sizes pass with no duplicate score requests/page errors and stable GPU counts. The current `qa-defender-game-over.mjs` delegates to the updated Home-exit coverage. Earlier revision notes below are historical.
+
+## Previous Ready revision
+
+The latest request supersedes the blue pilot and the former ranking/continue action. Defeat now displays the green/cream theme, a popup-owned Three.js gecko, the exact Vietnamese heading, one result block with score and **completed** waves, green Replay and orange Exit. Other game popups and the victory layout remain scoped out.
+
+Exit awaits the already-started score-save promise (one promise per engine instance), blocks repeated clicks, animates out, disposes the full active session and mounts a fresh **Ready** session without calling Start. The outer mount handle delegates pause/dispose to the current session, including after repeated exits. Existing abort handlers are removed during disposal; portrait-owned model assets, render target, scene effects, rig, audio context and scoped renderer state are released. API/rules/score computation are unchanged.
+
+`reports/defender-exit/README.md` contains validation. `scripts/qa-defender-game-over.mjs` delegates to the current exit/replay coverage. Historical pilot notes follow.
+
+## Previous blue pilot
 
 The latest Product Owner brief supersedes the earlier minimal/no-mascot revisions. This implementation changes only the Home Defender defeat popup: layered blue frame, cream inset, existing 3D player above the frame, large score/completed-wave values and two glossy buttons. Replay is green, rankings blue. Other popups and victory UI remain unchanged.
 

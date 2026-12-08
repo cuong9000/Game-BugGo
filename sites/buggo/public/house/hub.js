@@ -92,6 +92,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     stage.dataset.houseState = value;
     onHousePhase?.(value);
     if (value !== state.gameplay) pauseButton.hidden = true;
+    returnButton.hidden = value === state.gameplay && chosen?.game.id === 'crazy-fly';
     const atGate = value === state.gate;
     surface.tabIndex = (atGate || value === state.overview) && !fallback ? 0 : -1;
     surface.setAttribute("aria-label", atGate ? "Mở cổng chào BugGO" : "Chọn phòng trong ngôi nhà 3D");
@@ -176,7 +177,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     gameSession = session;
     gameScreen.classList.toggle("hub-game-fallback", !view);
     gameScreen.hidden = false;
-    returnButton.focus({ preventScroll: true });
+    if (!returnButton.hidden) returnButton.focus({ preventScroll: true });
     const slot = document.createElement("div");
     slot.className = "hub-game-slot";
     slot.innerHTML = '<p role="status">Đang mở màn chơi…</p>';
@@ -184,6 +185,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     try {
       const onGamePhase = value => {
         if (session.signal.aborted || phase !== state.gameplay) return;
+        returnButton.hidden = (chosen.game.id === 'crazy-fly' && value !== 'playing') || ['ready','menu','paused','starting','ended','GAME_OVER','over','lost','result'].includes(value);
         // Home Defender uses the same external House pause control as the
         // other games. Its in-game HUD remains compact and does not duplicate
         // the control.

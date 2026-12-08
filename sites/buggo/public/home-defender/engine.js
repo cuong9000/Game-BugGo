@@ -4,7 +4,7 @@ import {GameplayBalanceConfig,enemyExperience,enemyScore,spawnInterval,spawnPace
 import {geckoStage} from './gecko-evolution-config.js';
 
 export const DEFENDER_GAME='home-defender';
-export const DEFENDER_RULES='home-defender-v4';
+export const DEFENDER_RULES='home-defender-v5';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const range=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -14,7 +14,7 @@ const weaponPower=level=>1+(level-1)*.55;
 export class HomeDefender{
  constructor(seed=1){
   this.seed=seed>>>0;this.state='ready';this.resumeState='playing';this.tick=0;this.wave=1;this.waveTick=0;this.waveRemaining=WAVE_SECONDS[0];
-  this.player={x:0,z:0,hp:100,maxHp:100,vx:0,vz:0,heading:0,invulnerable:0,slow:0,damage:1,speed:4,armor:0,range:1,magnet:.8,
+  this.player={x:0,z:0,hp:GameplayBalanceConfig.playerHealth,maxHp:GameplayBalanceConfig.playerHealth,vx:0,vz:0,heading:0,invulnerable:0,slow:0,damage:1,speed:4,armor:0,range:1,magnet:.8,
    attackSpeed:1,dodge:0,critChance:.05,critDamage:1.5,regen:0,regenBank:0,lifeSteal:0,lifeBank:0,knockback:0,luck:0};
   this.input={x:0,z:0};this.book=new ScoreBook();this.xp=0;this.level=1;this.levelChoices=[];this.afterLevel='playing';
   this.pet={owned:false,x:-.8,z:.5,hp:35,maxHp:35,level:1,xp:0,damage:6,range:3.5,cooldown:0,retreat:0,target:null,attackSpeed:1,xpMultiplier:1,

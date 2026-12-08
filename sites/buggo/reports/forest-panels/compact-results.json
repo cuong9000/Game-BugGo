@@ -1,0 +1,618 @@
+[
+  {
+    "key": "mouse",
+    "mode": "ready",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/mouse-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 18,
+      "right": 302,
+      "top": 186.171875,
+      "bottom": 533.828125,
+      "artTop": 101.171875
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Đua ngay",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "mouse",
+    "mode": "paused",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/mouse-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 18,
+      "right": 302,
+      "top": 187.25,
+      "bottom": 532.734375,
+      "artTop": 102.25
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Đua tiếp",
+        "height": 54
+      },
+      {
+        "text": "Đua lại",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "gecko",
+    "mode": "ready",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/gecko-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 0,
+      "right": 320,
+      "top": 175.984375,
+      "bottom": 544.015625,
+      "artTop": 90.984375
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 54
+      },
+      {
+        "text": "Cách chơi",
+        "height": 48
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "gecko",
+    "mode": "paused",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/gecko-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 16,
+      "right": 304,
+      "top": 227.4375,
+      "bottom": 492.5625,
+      "artTop": 142.4375
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 54
+      },
+      {
+        "text": "Chơi lại",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "ant",
+    "mode": "ready",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/ant-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 18,
+      "right": 302,
+      "top": 183.671875,
+      "bottom": 536.328125,
+      "artTop": 98.671875
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay · 120 giây",
+        "height": 59
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "ant",
+    "mode": "paused",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/ant-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 18,
+      "right": 302,
+      "top": 196.34375,
+      "bottom": 523.640625,
+      "artTop": 111.34375
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 54
+      },
+      {
+        "text": "Chơi lại",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "spider",
+    "mode": "ready",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/spider-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 16,
+      "right": 304,
+      "top": 160.0625,
+      "bottom": 559.9375,
+      "artTop": 75.0625
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 54
+      },
+      {
+        "text": "Bản đồ màn chơi",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "spider",
+    "mode": "paused",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/spider-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 16,
+      "right": 304,
+      "top": 186.3125,
+      "bottom": 533.6875,
+      "artTop": 101.3125
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 54
+      },
+      {
+        "text": "Chơi lại",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "defender",
+    "mode": "ready",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/defender-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 16,
+      "right": 304,
+      "top": 184.5,
+      "bottom": 535.5,
+      "artTop": 99.5
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "defender",
+    "mode": "paused",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/defender-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 16,
+      "right": 304,
+      "top": 180.640625,
+      "bottom": 539.34375,
+      "artTop": 95.640625
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 54
+      },
+      {
+        "text": "Chơi lại",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "roach",
+    "mode": "ready",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/roach-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 18,
+      "right": 302,
+      "top": 186.171875,
+      "bottom": 533.828125,
+      "artTop": 101.171875
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "roach",
+    "mode": "paused",
+    "width": 320,
+    "height": 640,
+    "art": "/assets/game-panels/roach-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 18,
+      "right": 302,
+      "top": 196.34375,
+      "bottom": 523.640625,
+      "artTop": 111.34375
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 54
+      },
+      {
+        "text": "Chơi lại",
+        "height": 54
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "mouse",
+    "mode": "ready",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/mouse-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 102.5,
+      "bottom": 327.5,
+      "artTop": 57.5
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Đua ngay",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "mouse",
+    "mode": "paused",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/mouse-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 85.765625,
+      "bottom": 344.234375,
+      "artTop": 40.765625
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Đua tiếp",
+        "height": 44
+      },
+      {
+        "text": "Đua lại",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "gecko",
+    "mode": "ready",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/gecko-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 90.1015625,
+      "bottom": 347.8984375,
+      "artTop": 45.1015625
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 44
+      },
+      {
+        "text": "Cách chơi",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "gecko",
+    "mode": "paused",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/gecko-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 119.453125,
+      "bottom": 334.53125,
+      "artTop": 74.453125
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 44
+      },
+      {
+        "text": "Chơi lại",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "ant",
+    "mode": "ready",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/ant-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 102.5,
+      "bottom": 327.5,
+      "artTop": 57.5
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay · 120 giây",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "ant",
+    "mode": "paused",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/ant-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 85.453125,
+      "bottom": 344.53125,
+      "artTop": 40.453125
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 44
+      },
+      {
+        "text": "Chơi lại",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "spider",
+    "mode": "ready",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/spider-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 75.453125,
+      "bottom": 354.53125,
+      "artTop": 30.453125
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 44
+      },
+      {
+        "text": "Bản đồ màn chơi",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "spider",
+    "mode": "paused",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/spider-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 86.09375,
+      "bottom": 343.890625,
+      "artTop": 41.09375
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 44
+      },
+      {
+        "text": "Chơi lại",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "defender",
+    "mode": "ready",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/defender-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 102.5,
+      "bottom": 327.5,
+      "artTop": 57.5
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "defender",
+    "mode": "paused",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/defender-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 75.453125,
+      "bottom": 354.53125,
+      "artTop": 30.453125
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 44
+      },
+      {
+        "text": "Chơi lại",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "roach",
+    "mode": "ready",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/roach-ready-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 102.5,
+      "bottom": 327.5,
+      "artTop": 57.5
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi ngay",
+        "height": 44
+      }
+    ],
+    "home": 0
+  },
+  {
+    "key": "roach",
+    "mode": "paused",
+    "width": 844,
+    "height": 390,
+    "art": "/assets/game-panels/roach-paused-v1.webp",
+    "loaded": true,
+    "rect": {
+      "left": 192,
+      "right": 652,
+      "top": 85.453125,
+      "bottom": 344.53125,
+      "artTop": 40.453125
+    },
+    "inside": true,
+    "buttons": [
+      {
+        "text": "Chơi tiếp",
+        "height": 44
+      },
+      {
+        "text": "Chơi lại",
+        "height": 44
+      }
+    ],
+    "home": 0
+  }
+]

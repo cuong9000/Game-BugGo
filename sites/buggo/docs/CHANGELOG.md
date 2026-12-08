@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-08 - Forest Game Over shared across all active games
+
+- Chuẩn hóa popup Game Over của sáu game theo Home Defender; tách component/style Forest dùng chung, dữ liệu kết quả thật và callback riêng. Giữ Bản đồ của Nhện, Xếp hạng Kiến/Gián và Chia sẻ Tắc kè.
+- Imagegen tạo năm ảnh nền trong suốt riêng cho Tắc kè/Chuột/Kiến/Nhện/Gián theo style đã duyệt. Lưu PNG nguồn và WebP runtime tại `public/assets/game-over/`; prompt đầy đủ trong `reports/forest-game-over/image-prompts.json`.
+- Bỏ Home trong popup, ẩn Home góc trên ở mọi Game Over, dùng THOÁT GAME để về ngôi nhà. Tắc kè canvas fallback cũng dùng popup chung. Không đổi engine/scoring/API/DB; Exit tái sử dụng promise lưu điểm, chống nhấn đúp và navigation muộn sau unmount.
+- Build PASS; 14/14 test component, full suite 223/224 (hash CRLF game gốc có sẵn). Sáu game/bốn viewport, chơi lại/thoát và các nút riêng PASS, không lỗi JS/overflow hoặc gửi trùng điểm; canvas fallback hai viewport PASS. `reports/forest-game-over/README.md`.
+
+## 2026-12-08 - Home Defender starts at 50 HP
+
+- Máu ban đầu và max HP ban đầu giảm từ 100 xuống 50, dùng chung balance config cho client/server. Khởi tạo lại bộ theo dõi sát thương từ HP thực; thanh máu vẫn tính theo hp/maxHp. Hồi máu bị chặn ở maxHp thực, nâng cấp máu giữ +20 như cũ.
+- Luật lượt mới v5; snapshot engine/config/balance v4 giữ replay 100 HP cho lượt cũ. Server vẫn nhận v1–v4; bảng xếp hạng hiện hành đồng bộ v5. Không đổi schema/database.
+- 18/18 test engine/API/balance PASS; full suite 214/215 (hash CRLF game gốc có sẵn). Chrome desktop/mobile: bắt đầu 50/50, bốn hit còn 30, thua và chơi lại về 50/50; không lỗi JS. Bằng chứng `reports/defender-player-hit/results.json`.
+
+## 2026-12-08 - Home Defender: image header and shared Home exit
+
+- Nút THOÁT GAME gọi chính `onReturnHome` của House sau khi chờ lưu kết quả và đóng popup; thay thế yêu cầu về Ready trước đó. Ẩn Home góc phải trong Home Defender, tự khôi phục khi qua game khác.
+- Tạo ảnh nền trong suốt bằng imagegen theo ảnh mẫu: ếch/tắc kè, lá và chữ nổi “TRÒ CHƠI / KẾT THÚC”. Dùng WebP 338 KB thay portrait Three.js; chỉnh frame xanh lime, panel kem vàng, nút xanh/cam bóng. Điểm và số màn vẫn là dữ liệu động.
+- Build PASS; test popup 5/5; full suite 212/213 (lỗi hash CRLF game gốc có sẵn). QA 20 vòng thoát/vào lại trên bốn viewport, Home ẩn đúng phạm vi, Home của Nhện hoạt động, không gửi trùng/lỗi JS; geometry/texture ổn định. Bằng chứng `reports/defender-exit/`.
+
+## 2026-12-08 - Home Defender: stable player after damage
+
+- Bỏ rung camera do nhân vật mất máu, lắc thân/co giãn nhân vật và nháy đỏ viền màn hình. Gỡ lớp hit-shell trong suốt phủ sát thân để tránh chồng bề mặt khi render.
+- Giữ HP, thời gian miễn sát thương, số sát thương nổi, thanh máu, di chuyển/tấn công và phản hồi chí mạng/Boss hiện có. Không thay engine, replay hoặc API.
+- 24/24 test engine/presentation/VFX PASS; browser desktop/mobile kiểm tra nhận sát thương liên tiếp, nhân vật luôn hiện, scale ổn định, thân không lắc. Bằng chứng `reports/defender-player-hit/`.
+
+## 2026-12-08 - Home Defender Forest Game Over and exit to Ready
+
+- Popup thua dùng Forest Green/kem, mascot tắc kè Three.js, tiêu đề “TRÒ CHƠI KẾT THÚC”, một khối điểm/số màn đã hoàn thành và hai nút dọc “CHƠI LẠI”/“THOÁT GAME”. Nút thoát màu vàng cam, icon cửa/mũi tên; không thêm nút X, tiếp tục hoặc về nhà trong popup.
+- Thoát chờ promise lưu kết quả hiện có, chống gửi trùng/nhấn đúp, đóng popup rồi dispose phiên cũ và remount về Ready. Không tự start. Cleanup loop, listener, audio, VFX, portrait target, geometry/material/rig và scope renderer. Chơi lại giữ hành vi cũ.
+- Build PASS; 13/13 test liên quan PASS; full suite 210/211 (hash game-original CRLF/LF có sẵn trên Windows). Bằng chứng browser và giới hạn tại `reports/defender-exit/README.md`.
+
 ## 2026-12-08 - Cartoon 3D popup components and Home Defender pilot
 
 - New opt-in framework components and design tokens for layered blue/cream popups, glossy green/blue buttons, stat icons and mascot portraits. Applied only to Home Defender defeat per the latest brief.
@@ -467,3 +498,20 @@
 - Tổng hợp Master Prompt, AGENTS, yêu cầu sản phẩm, architecture proposal và backlog.
 - Đặc tả gameplay 6 game; mẫu audit, module map, baseline, risk register và checklist.
 - Chưa audit repository, chưa chạy build/test, chưa triển khai framework.
+
+## 2026-12-09 — Forest Green ready/pause UI
+
+- Đồng bộ popup chờ/tạm dừng của Tắc kè, Chuột, Kiến, Nhện, Gián và Home Defender với khung Forest Green, panel kem và button glossy của Game Over.
+- Thêm 12 crown title/mascot bằng imagegen và biến thể WebP trong assets/game-panels; module forest-panels chỉ bọc lại DOM, giữ chức năng hiện tại.
+- Bỏ nút Home ở popup và ẩn Home phía trên trong các trạng thái popup. Cài đặt đồ họa Defender ẩn ở ready, vẫn dùng được khi pause.
+- Build và browser QA desktop/mobile/landscape PASS; full suite vẫn có lỗi hash CRLF có sẵn của game-original.js (không sửa file bảo vệ). Báo cáo: reports/forest-panels/README.md.
+
+### 2026-12-09 — Mouse ready title v2
+
+- Thay crown màn chờ Chuột trộm phô mai bằng ảnh imagegen mới, hai tay tách khỏi title và không che chữ/dấu. Asset assets/game-panels/mouse-ready-v2.{png,webp}; giữ ảnh v1.
+- QA ảnh trong popup ở desktop/mobile/landscape: reports/mouse-ready-art; asset tests 13/13 PASS.
+
+### 2026-12-09 — Home Defender gameplay Home
+
+- Hiện nút Home bên trái nút Pause khi đang chơi Home Defender, tái sử dụng navigation/cleanup hiện có. Home vẫn ẩn ở popup.
+- Kiểm tra Chrome desktop/mobile, pause/resume, thoát và vào lại: PASS; reports/defender-gameplay-home.

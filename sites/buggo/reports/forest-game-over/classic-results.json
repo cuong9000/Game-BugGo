@@ -1,0 +1,38 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "score": "0",
+    "buttons": [
+      "restart",
+      "exit",
+      "extra"
+    ],
+    "inside": true,
+    "rect": {
+      "top": 228.578125,
+      "bottom": 695.40625,
+      "artTop": 111.578125
+    },
+    "replay": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "score": "0",
+    "buttons": [
+      "restart",
+      "exit",
+      "extra"
+    ],
+    "inside": true,
+    "rect": {
+      "top": 52.90625,
+      "bottom": 377.09375,
+      "artTop": 7.90625
+    },
+    "replay": true,
+    "errors": []
+  }
+]

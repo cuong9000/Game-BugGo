@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HomeDefender,DEFENDER_RULES,replayHomeDefender} from '../public/home-defender/engine.js';
+import {HomeDefender,DEFENDER_RULES,replayHomeDefender} from '../public/home-defender/engine-v4.js';
 import {HomeDefender as DefenderV3,DEFENDER_RULES as V3_RULES,replayHomeDefender as replayV3} from '../public/home-defender/engine-v3.js';
-import {GameplayBalanceConfig,enemyScore,spawnInterval} from '../public/home-defender/gameplay-balance-config.js';
+import {GameplayBalanceConfig,enemyScore,spawnInterval} from '../public/home-defender/gameplay-balance-config-v4.js';
 
 function countWaveSpawns(Engine,wave){
  const game=new Engine(35);game.start();game.player.invulnerable=Infinity;

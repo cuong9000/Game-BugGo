@@ -1,0 +1,28 @@
+[
+  {
+    "mobile": false,
+    "frames": 38,
+    "initialHP": 50,
+    "maxHP": 50,
+    "finalHP": 30,
+    "restartHP": 50,
+    "playerVisible": true,
+    "opaqueBody": true,
+    "stableScale": true,
+    "noBodyRoll": true,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "frames": 62,
+    "initialHP": 50,
+    "maxHP": 50,
+    "finalHP": 30,
+    "restartHP": 50,
+    "playerVisible": true,
+    "opaqueBody": true,
+    "stableScale": true,
+    "noBodyRoll": true,
+    "errors": []
+  }
+]

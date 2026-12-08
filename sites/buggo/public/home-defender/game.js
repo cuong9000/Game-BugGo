@@ -1,3 +1,4 @@
+import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
 import {BackSide,BoxGeometry,CircleGeometry,Color,CylinderGeometry,GLTFLoader,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,RingGeometry,SphereGeometry,Vector3} from '../house/vendor.js';
 import {DEFENDER_STEP,ENEMIES,SHOP_RARITY,WAVE_SECONDS,WEAPONS} from './config.js';
 import {DEFENDER_GAME,DEFENDER_RULES,HomeDefender} from './engine.js';
@@ -20,6 +21,7 @@ import {CameraFeedback} from './camera-feedback.js';
 import {CrystalFeedback} from './crystal-feedback.js';
 import {EffectObjectPool} from './effect-object-pool.js';
 import {createGameOverPresentation,gameOverMarkup} from './game-over.js';
+import {applyForestResult} from '../framework/forest-game-over.js';
 import {ActorBatchRenderer} from './actor-batch-renderer.js';
 import {ACESFilmicToneMapping,CatmullRomCurve3,TubeGeometry} from '../house/vendor.js';
 import {HemisphereLight} from '../house/vendor.js';
@@ -32,7 +34,7 @@ const unlockedIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stro
 export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api,getUser}){
  if(!view){host.textContent='Home Defender cần WebGL. Hãy bật tăng tốc đồ họa rồi thử lại.';return ()=>{};}
  const abort=new AbortController(),options={signal:abort.signal},motionPreference=matchMedia('(prefers-reduced-motion: reduce)');let disposed=false;
- signal.addEventListener('abort',()=>dispose(),{once:true});
+ signal.addEventListener('abort',dispose,{once:true});
  const room=houseRooms.find(item=>item.id==='crazy-fly'),world=new Group();world.position.set(room.x,room.y+.2,0);world.scale.setScalar(.18);
  const geometry={sphere:new SphereGeometry(1,14,10),gem:new SphereGeometry(1,4,2),box:new BoxGeometry(1,1,1),cylinder:new CylinderGeometry(1,1,1,10),beam:new CylinderGeometry(.03,.045,1,7),disc:new CircleGeometry(1,20),ring:new RingGeometry(.83,1,40),swingArc:new RingGeometry(.8,1,32,1,-.95,Math.PI*1.35)};
  const materials=new Map();
@@ -211,12 +213,12 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
 
  host.innerHTML=`<section class="defender-game" aria-label="BugGO Home Defender"><div class="defender-input" tabindex="0" aria-label="Di chuyển bằng WASD, phím mũi tên hoặc cần điều khiển cảm ứng"></div><div class="defender-damage-layer" aria-hidden="true"></div><div class="defender-top-resources">${ResourceCounter({kind:'crystal'})}${ResourceCounter({kind:'score'})}</div><div class="defender-hud">${WaveTimerBar({currentWave:1,totalWaves:WAVE_SECONDS.length,timeRemaining:WAVE_SECONDS[0],waveDuration:WAVE_SECONDS[0]})}</div><div class="defender-boss" hidden><strong></strong><meter min="0" max="100" value="100"></meter></div><p class="defender-tip" role="status"></p><div class="defender-pet-badge" data-defender-pet hidden>🦎 Lv.1</div><div class="defender-loadout"></div><div class="defender-joystick" aria-label="Di chuyển nhân vật"><span></span></div><div class="defender-overlay"><div class="defender-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
  const root=host.firstElementChild,input=root.querySelector('.defender-input'),overlay=root.querySelector('.defender-overlay'),card=root.querySelector('.defender-card'),tip=root.querySelector('.defender-tip'),joystick=root.querySelector('.defender-joystick'),thumb=joystick.firstElementChild,waveTimer=root.querySelector('[data-defender-wave-timer]');
- const gameOverPresentation=createGameOverPresentation(presentation,{reduced:()=>motionPreference.matches});
+ const gameOverPresentation=createGameOverPresentation({reduced:()=>motionPreference.matches});
  const resourceCounters={crystal:createResourceCounter(root.querySelector('[data-defender-resource="crystal"]'),{reducedMotion:()=>motionPreference.matches}),score:createResourceCounter(root.querySelector('[data-defender-resource="score"]'),{reducedMotion:()=>motionPreference.matches})};
  const floatingDamage=new FloatingDamageText(root.querySelector('.defender-damage-layer'),{reducedMotion:()=>motionPreference.matches});
  const damagePoint=new Vector3();
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner),keys=new Set();
- let displayHealth=1,observedHp=100,game,slots,selectedSlot=-1,inspectedSlot=-1,pendingSaleSlot=-1,seed,last=0,accumulator=0,animation=0,previousState='',lastHud='',lastInput='',stickPointer=null,stick={x:0,z:0},audioContext,attackPulse=0,hitPulse=0,round=null,owner=null,starting=false,onlineUnavailable=false;
+ let displayHealth=1,observedHp=0,game,slots,selectedSlot=-1,inspectedSlot=-1,pendingSaleSlot=-1,seed,last=0,accumulator=0,animation=0,previousState='',lastHud='',lastInput='',stickPointer=null,stick={x:0,z:0},audioContext,attackPulse=0,round=null,owner=null,starting=false,onlineUnavailable=false;
  const cameraPosition=new Vector3(room.x,room.y+3,2),cameraLook=new Vector3(room.x,room.y,0);
  function tone(kind){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;
   const osc=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime;
@@ -224,7 +226,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   gain.gain.setValueAtTime(.021,t);gain.gain.exponentialRampToValueAtTime(.001,t+.16);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(t+.17);
  }catch{}}
  function phase(){const value=game.state;onGamePhase(value==='over'||value==='victory'?'ended':value==='playing'?'playing':value==='ready'?'ready':'paused');audioSession.update(value==='ready'?'menu':value==='playing'?'playing':'paused',null,game.level);}
- function reset(){actorBatches.reset();combatVFX.reset();for(const item of dyingActors)presentation.releaseEnemy(item.actor);dyingActors.length=0;hero.reset();cameraFeedback.reset();crystalFeedback.reset();displayHealth=1;observedHp=100;seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new HomeDefender(seed);slots=createEquipmentSlots(game.weapons);selectedSlot=-1;inspectedSlot=-1;pendingSaleSlot=-1;round=null;owner=null;starting=false;onlineUnavailable=false;last=0;accumulator=0;lastHud='';lastInput='';resourceCounters.crystal.reset(0);resourceCounters.score.reset(0);keys.clear();stick={x:0,z:0};thumb.style.transform='';previousState='';attackPulse=0;hitPulse=0;tongueTimer=0;petMouthTimer=0;petLunge=0;tailReturn=0;tailReturnFrom=null;attackHeading=0;petTintLevel=1;petTintFrom.copy(petStageColors[0]);petTintTo.copy(petStageColors[0]);petTintCurrent.copy(petStageColors[0]);tailEnergy.visible=false;for(const item of [...petRings,...bloodDrops,...criticalSparks]){item.ttl=0;item.mesh.visible=false;}pendingTongues.length=0;evolutionTimeline.reset(1);
+ function reset(){actorBatches.reset();combatVFX.reset();for(const item of dyingActors)presentation.releaseEnemy(item.actor);dyingActors.length=0;hero.reset();cameraFeedback.reset();crystalFeedback.reset();displayHealth=1;observedHp=0;seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new HomeDefender(seed);observedHp=game.player.hp;slots=createEquipmentSlots(game.weapons);selectedSlot=-1;inspectedSlot=-1;pendingSaleSlot=-1;round=null;owner=null;starting=false;onlineUnavailable=false;last=0;accumulator=0;lastHud='';lastInput='';resourceCounters.crystal.reset(0);resourceCounters.score.reset(0);keys.clear();stick={x:0,z:0};thumb.style.transform='';previousState='';attackPulse=0;tongueTimer=0;petMouthTimer=0;petLunge=0;tailReturn=0;tailReturnFrom=null;attackHeading=0;petTintLevel=1;petTintFrom.copy(petStageColors[0]);petTintTo.copy(petStageColors[0]);petTintCurrent.copy(petStageColors[0]);tailEnergy.visible=false;for(const item of [...petRings,...bloodDrops,...criticalSparks]){item.ttl=0;item.mesh.visible=false;}pendingTongues.length=0;evolutionTimeline.reset(1);
   floatingDamage.clear();
   for(const map of [enemyVisuals,projectileVisuals,crystalVisuals,warningVisuals]){for(const mesh of map.values()){if(map===enemyVisuals)presentation.releaseEnemy(mesh);else world.remove(mesh);}map.clear();}for(const effect of effects){world.remove(effect.mesh);if(!weaponEffectPool.release(effect))effect.ownMaterial?.dispose();}effects.length=0;if(bossVisual)bossVisual.visible=false;phase();showCard();}
  function saveBest(){if(game.state==='over'||game.state==='victory')setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),game.score));}
@@ -255,7 +257,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  }
  function visualSettings(){return `<details class="defender-visual-settings"><summary>Cài đặt đồ họa</summary><label>Chất lượng <select data-defender-quality aria-label="Chất lượng đồ họa">${[['auto','Tự động'],['low','Thấp'],['medium','Vừa'],['high','Cao']].map(([value,label])=>`<option value="${value}" ${qualityPreference===value?'selected':''}>${label}</option>`).join('')}</select></label><label><input type="checkbox" data-defender-camera ${cameraEffects?'checked':''}> Phản hồi camera</label></details>`;}
  root.addEventListener('change',event=>{if(event.target.matches('[data-defender-quality]')){qualityPreference=event.target.value;setting('buggo.home-defender.graphics',qualityPreference);if(qualityPreference==='auto'){combatVFX.quality=innerWidth<650?'medium':'high';combatVFX.slow=0;}}else if(event.target.matches('[data-defender-camera]')){cameraEffects=event.target.checked;setting('buggo.home-defender.camera',String(cameraEffects));}},{signal:abort.signal});
- function showCard({refreshing=false}={}){gameOverPresentation.close();overlay.hidden=false;card.classList.toggle('defender-card--result',game.state==='over');overlay.classList.toggle('is-result',game.state==='over');card.classList.toggle('defender-card--shop',game.state==='shop');card.classList.toggle('defender-card--upgrade',game.state==='levelup');overlay.classList.toggle('is-levelup',game.state==='levelup');if(starting){card.innerHTML='<h2>Đang chuẩn bị lượt chơi…</h2><p>Kết nối phiên chơi của bạn.</p>';return;}
+ function showCard({refreshing=false}={}){clearForestPanel(card,overlay);gameOverPresentation.close();applyForestResult(card,overlay,game.state==='over');overlay.hidden=false;card.classList.toggle('defender-card--result',game.state==='over');overlay.classList.toggle('is-result',game.state==='over');card.classList.toggle('defender-card--shop',game.state==='shop');card.classList.toggle('defender-card--upgrade',game.state==='levelup');overlay.classList.toggle('is-levelup',game.state==='levelup');if(starting){card.innerHTML='<h2>Đang chuẩn bị lượt chơi…</h2><p>Kết nối phiên chơi của bạn.</p>';return;}
   if(game.state==='ready')card.innerHTML=`<div class="defender-hero">🧍</div><h1>BugGO Home Defender</h1><p>Di chuyển, né đòn; vũ khí tự dùng khi côn trùng vào tầm. Mua Pet Tắc kè trong Shop để được hỗ trợ.</p><p>10 Wave · Cửa hàng sau mỗi Wave · 5 Boss có thể xuất hiện ở Wave 10.</p><p>Desktop: WASD hoặc phím mũi tên · Mobile: cần điều khiển bên trái.</p><button class="button button-primary" data-defender="start">${icon('play')} Chơi ngay</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Wave và tất cả kẻ thù đã dừng.</p><button class="button button-primary" data-defender="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-defender="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-defender="home">${icon('home')} Về ngôi nhà</button>`;
   if(game.state==='levelup')card.innerHTML=`<h2>Lên cấp ${game.level}!</h2><p>Chọn một nâng cấp cho người bảo vệ.</p><div class="defender-upgrade-grid" role="group" aria-label="Chọn một trong ba nâng cấp">${game.levelChoices.map(UpgradeCard).join('')}</div>`;
@@ -270,7 +272,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   if(game.state==='over'||game.state==='victory')card.innerHTML=`<div class="defender-hero">${game.state==='victory'?'🏆':'🧍'}</div><h2>${game.state==='victory'?'Ngôi nhà an toàn!':'Lượt chơi kết thúc'}</h2><p><strong>${game.score.toLocaleString('vi-VN')} điểm</strong> · Kỷ lục trên máy: ${Number(setting(BEST_KEY)||0).toLocaleString('vi-VN')}</p><p>Qua ${game.completed}/10 Wave · ${game.kills} kẻ địch · Người cấp ${game.level} · ${game.pet.owned?`Pet cấp ${game.pet.level}`:'Chưa có Pet'}</p><p>${Math.floor(game.time)} giây sinh tồn · ${game.totalDamage} sát thương vũ khí · ${game.petDamage} sát thương Pet</p><p data-save role="status">${round?'Đang lưu điểm online…':onlineUnavailable?'Bảng xếp hạng online chưa sẵn sàng · kỷ lục chỉ lưu trên máy':'Chơi trên thiết bị · điểm chưa được ghi lên bảng xếp hạng'}</p><button class="button button-primary" data-defender="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-defender="home">${icon('home')} Về ngôi nhà</button><button class="button button-quiet" data-defender="ranking">${icon('trophy')} Xếp hạng</button>`;
   if(['ready','paused'].includes(game.state))card.insertAdjacentHTML('beforeend',visualSettings());
   if(game.state==='over'){card.innerHTML=gameOverMarkup(game,WAVE_SECONDS.length);gameOverPresentation.open(card,game.score);}
-  card.focus({preventScroll:true});
+  skinForestPanel(card,overlay,{gameKey:'defender',mode:game.state});card.focus({preventScroll:true});
   if(game.state==='levelup')card.querySelector('.defender-upgrade-card')?.focus({preventScroll:true});
  }
  function animateShopPurchase(source,from,target){
@@ -308,13 +310,15 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   crossfade.finished.then(()=>oldArt.remove(),()=>oldArt.remove());
  }
  async function start(){if(starting||game.state!=='ready')return;try{audioContext??=new AudioContext();void audioContext.resume();}catch{}starting=true;showCard();const current=game;owner=getUser?.()?.id??null;
-  try{if(owner&&api){const result=await api('rounds','POST',{gameId:DEFENDER_GAME,rules:DEFENDER_RULES});if(disposed||game!==current)return;round=result.id;seed=result.seed;game=new HomeDefender(seed);slots=createEquipmentSlots(game.weapons);}}
+  try{if(owner&&api){const result=await api('rounds','POST',{gameId:DEFENDER_GAME,rules:DEFENDER_RULES});if(disposed||game!==current)return;round=result.id;seed=result.seed;game=new HomeDefender(seed);observedHp=game.player.hp;slots=createEquipmentSlots(game.weapons);}}
   catch{onlineUnavailable=!!owner;owner=null;round=null;}
   if(disposed)return;starting=false;game.start();previousState='playing';phase();overlay.hidden=true;input.focus();last=0;tip.textContent=round?'Thu thập tinh thể để lưu thành tích online':onlineUnavailable?'Điểm online chưa sẵn sàng · bạn vẫn chơi bình thường':'Lượt chơi trên thiết bị · di chuyển để né và thu thập tinh thể';
  }
  function restart(){reset();void start();}
- async function saveScore(current){if(!round||owner!==getUser?.()?.id||!api)return;try{const saved=await api('scores','POST',{id:round,trace:current.trace});if(disposed||game!==current)return;const label=card.querySelector('[data-save]');if(label)label.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}
-  catch(error){if(disposed||game!==current)return;const label=card.querySelector('[data-save]');if(label)label.textContent=`Chưa lưu được: ${error.message}`;}}
+ const scoreSaves=new WeakMap();
+ function saveScore(current){if(scoreSaves.has(current))return scoreSaves.get(current);if(!round||owner!==getUser?.()?.id||!api)return Promise.resolve();const roundId=round;
+  const pending=(async()=>{try{const saved=await api('scores','POST',{id:roundId,trace:current.trace});if(disposed||game!==current)return;const label=card.querySelector('[data-save]');if(label)label.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}
+  catch(error){if(disposed||game!==current)return;const label=card.querySelector('[data-save]');if(label)label.textContent=`Chưa lưu được: ${error.message}`;}})();scoreSaves.set(current,pending);return pending;}
  async function ranking(){gameOverPresentation.close();card.classList.remove('defender-card--result');card.innerHTML='<h2>Bảng xếp hạng Home Defender</h2><p data-rank>Đang tải…</p><button class="button button-primary" data-defender="result">Quay lại kết quả</button>';const target=card.querySelector('[data-rank]');
   try{const result=await api(`leaderboard?game=${DEFENDER_GAME}&rules=${DEFENDER_RULES}&period=all`);if(!target.isConnected)return;
    target.innerHTML=result.entries.length?`<ol class="defender-ranking">${result.entries.map(entry=>`<li><b>${entry.rank}</b>${avatar(entry.name,entry.avatar,entry.avatarUrl)}<span>${safe(entry.name)}</span><strong>${entry.score}</strong></li>`).join('')}</ol>`:'Chưa có điểm online cho Home Defender.';
@@ -326,6 +330,12 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  function pause(){if(game.state!=='playing')return;releaseControls();game.pause();phase();showCard();}
  root.addEventListener('click',async event=>{const button=event.target.closest('[data-defender]'),action=button?.dataset.defender,index=Number(button?.dataset.index),slot=Number(button?.dataset.slot);
   if(button?.disabled||gameOverPresentation.busy)return;
+  if(action==='exit'&&game.state==='over'){
+   card.setAttribute('aria-busy','true');for(const control of card.querySelectorAll('button'))control.disabled=true;
+   saveBest();await saveScore(game);if(disposed||signal.aborted)return;
+   if(!await gameOverPresentation.exit(card.querySelector('.game-popup-3d'),abort.signal)||disposed)return;
+   onReturnHome();return;
+  }
   if(game.state==='over'&&card.classList.contains('defender-card--result')&&['restart','ranking'].includes(action)){if(!await gameOverPresentation.exit(card.querySelector('.game-popup-3d'),abort.signal)||disposed)return;}
   if(action==='start')void start();else if(action==='resume'){game.resume();phase();overlay.hidden=true;last=0;input.focus();}
   else if(action==='restart')restart();else if(action==='home')onReturnHome();else if(action==='pause')pause();
@@ -370,7 +380,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   if(event.type==='damage'&&event.lethal){const actor=event.boss?bossVisual:enemyVisuals.get(event.enemyId);if(actor){if(event.boss)bossVisual=null;else enemyVisuals.delete(event.enemyId);actor.userData.healthFill.parent.visible=false;if(dyingActors.length<20)dyingActors.push({actor,ttl:.35});else presentation.releaseEnemy(actor);}}
   if(event.type==='wave'&&event.wave===1){combatVFX.reset();for(const item of dyingActors)presentation.releaseEnemy(item.actor);dyingActors.length=0;}
   if(['hit','victory','bossEnter','tongue','attack','collect','levelup','shop'].includes(event.type))tone(event.type);
-  if(event.type==='hit'){hero.hit();tip.textContent=`Cẩn thận! Còn ${event.hp} HP`;hitPulse=.23;}
+  if(event.type==='hit'){tip.textContent=`Cẩn thận! Còn ${event.hp} HP`;}
   else if(event.type==='miniBoss')tip.textContent=`Mini Boss ${event.name} xuất hiện!`;
   else if(event.type==='bossEnter')tip.textContent=`Boss ${event.name} xuất hiện!`;
   else if(event.type==='bossWarning')tip.textContent=`Boss chuẩn bị ${event.kind}!`;
@@ -399,8 +409,8 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   const targetHealth=clamp(p.hp/p.maxHp,0,1);displayHealth+=(targetHealth-displayHealth)*(dt?1-Math.exp(-dt*18):1);const healthRatio=displayHealth;playerHealth.position.set(p.x,2.69+Math.sin(animation*7)*.025,p.z+.04);
   playerHealthFill.scale.x=1.02*healthRatio;playerHealthFill.position.x=-1.02*(1-healthRatio)/2;
   playerHealthFill.material=material(healthRatio>.55?0x76cf75:healthRatio>.25?0xf2c36a:0xed7975,true);
-  attackPulse=Math.max(0,attackPulse-dt);hitPulse=Math.max(0,hitPulse-dt);const stride=motionPreference.matches?0:Math.min(1,Math.hypot(p.vx,p.vz)/3.2)*Math.sin(animation*10);
-  hero.update(dt,animation,p,game.state,motionPreference.matches);human.scale.setScalar(hitPulse>0?1+Math.sin(hitPulse*38)*.045:1);
+  attackPulse=Math.max(0,attackPulse-dt);
+  hero.update(dt,animation,p,game.state,motionPreference.matches);human.scale.setScalar(1);
   petVisual.visible=game.pet.owned&&game.pet.retreat<=0;petVisual.position.set(game.pet.x,Math.sin(animation*4)*.025,game.pet.z);petVisual.scale.setScalar(1+Math.min(.35,(game.pet.level-1)*.04));
   if(game.pet.state==='prepare'&&game.pet.level===3&&!motionPreference.matches)petVisual.scale.y*=.9;
   petLunge=Math.max(0,petLunge-dt);if(petLunge>0&&petLungeTarget&&!motionPreference.matches){const pull=Math.sin(Math.PI*petLunge/.2)*.26;petVisual.position.x+=(petLungeTarget.x-game.pet.x)*pull;petVisual.position.z+=(petLungeTarget.z-game.pet.z)*pull;}
@@ -474,7 +484,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   if(game.state==='playing'){accumulator+=dt;while(accumulator>=DEFENDER_STEP&&game.state==='playing'){game.step();accumulator-=DEFENDER_STEP;}}
   processEvents();if(game.state!==previousState){previousState=game.state;if(game.state==='over'||game.state==='victory')saveBest();phase();if(game.state!=='playing')showCard();else overlay.hidden=true;if(game.state==='over'||game.state==='victory')void saveScore(game);}
   const visualDt=game.state==='playing'?dt:0;if(qualityPreference==='auto')combatVFX.sampleFrame(visualDt);else if(['low','medium','high'].includes(qualityPreference))combatVFX.quality=qualityPreference;combatVFX.update(visualDt);lighting?.update(0,{low:0,medium:1,high:2}[combatVFX.quality],now/1000);
-  if(combatVFX.hitStop<=0){animation+=visualDt;syncVisuals(visualDt);}actorBatches.sync([...enemyVisuals.values(),...dyingActors.map(item=>item.actor),...(bossVisual?.visible?[bossVisual]:[])],{shadows:combatVFX.quality==='high',lowGeometry:combatVFX.quality==='low'?presentation.lowGeometry:null});crystalFeedback.update(visualDt,game.player,motionPreference.matches);updateHud(now);root.style.setProperty('--defender-hit',motionPreference.matches?'0':String(Math.min(.22,hitPulse)));
+  if(combatVFX.hitStop<=0){animation+=visualDt;syncVisuals(visualDt);}actorBatches.sync([...enemyVisuals.values(),...dyingActors.map(item=>item.actor),...(bossVisual?.visible?[bossVisual]:[])],{shadows:combatVFX.quality==='high',lowGeometry:combatVFX.quality==='low'?presentation.lowGeometry:null});crystalFeedback.update(visualDt,game.player,motionPreference.matches);updateHud(now);
   for(const node of root.querySelectorAll('[data-weapon-cooldown]')){const weapon=slots[Number(node.dataset.weaponCooldown)],spec=weapon&&WEAPONS[weapon.type];node.style.transform=`scaleY(${spec?Math.min(1,weapon.cooldown/(spec.cooldown/(game.player.attackSpeed*Math.max(1,1+(weapon.level-1)*.18)))):0})`;}
   const p=game.player,mobile=canvas.clientWidth<650,aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight),distance=Math.max(17,14/aspect),desired=new Vector3(room.x,room.y+distance*.18, distance*.18*.72),target=new Vector3(room.x,room.y+.35,0);
   cameraPosition.lerp(desired,1-Math.exp(-dt*5));cameraLook.lerp(target,1-Math.exp(-dt*5));camera.position.copy(cameraPosition);camera.lookAt(cameraLook);
@@ -489,7 +499,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  const lighting=view.beginSpiderEnvironment?.({fog:0xe9ded0,density:.004,hemi:0xeaf5ff,ground:0xb5a591,ambient:.85,sun:0xfff0d8,sunIntensity:2.5,exposure:1,toneMapping:ACESFilmicToneMapping,environment:presentation.environment,shadowExtent:4.3,origin:[room.x,room.y,0],dynamicShadows:true});
  root.defenderDiagnostics=()=>({quality:combatVFX.quality,particles:combatVFX.pool.filter(p=>p.ttl>0).length,enemies:enemyVisuals.size,dying:dyingActors.length,actorDraws:actorBatches.batches.size,actorParts:actorBatches.visibleParts,...presentation.stats(),render:lighting?.stats()});
  reset();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameOverPresentation.dispose();actorBatches.dispose();weaponEffectPool.dispose();crystalFeedback.dispose();presentation.dispose();combatVFX.dispose();contactMaterial.dispose();floatingDamage.dispose();resourceCounters.crystal.dispose();resourceCounters.score.dispose();for(const effect of effects)effect.ownMaterial?.dispose();for(const ring of petRings)ring.mesh.material.dispose();Object.values(geometry).forEach(item=>item.dispose());materials.forEach(item=>item.dispose());basicWeaponMaterial.dispose();bloodMaterial.dispose();petOutlineMaterial.dispose();
+ function dispose(){if(disposed)return;disposed=true;signal.removeEventListener('abort',dispose);abort.abort();stop();lighting?.dispose();gameOverPresentation.dispose();actorBatches.dispose();weaponEffectPool.dispose();crystalFeedback.dispose();presentation.dispose();combatVFX.dispose();contactMaterial.dispose();floatingDamage.dispose();resourceCounters.crystal.dispose();resourceCounters.score.dispose();for(const effect of effects)effect.ownMaterial?.dispose();for(const ring of petRings)ring.mesh.material.dispose();Object.values(geometry).forEach(item=>item.dispose());materials.forEach(item=>item.dispose());basicWeaponMaterial.dispose();bloodMaterial.dispose();petOutlineMaterial.dispose();
   if(loadedRig)disposeRig(loadedRig);void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
  return Object.assign(dispose,{pause});
 }

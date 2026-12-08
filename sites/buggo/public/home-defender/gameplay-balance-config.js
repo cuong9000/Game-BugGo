@@ -1,6 +1,7 @@
-// Home Defender V4 economy and spawn tuning. Integer crystal pips keep drops
+// Home Defender V5 health, retaining V4 economy and spawn tuning. Integer pips keep drops
 // deterministic for replay while avoiding fractional currency in the HUD.
 export const GameplayBalanceConfig=Object.freeze({
+ playerHealth:50,
  waveSeconds:60,
  previousWaveSeconds:Object.freeze([20,25,30,35,40,45,50,55,60,90]),
  spawnMultiplier:2,

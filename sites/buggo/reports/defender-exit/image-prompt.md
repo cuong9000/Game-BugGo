@@ -1,0 +1,13 @@
+# Generated popup artwork
+
+Tool: built-in `image_gen.imagegen`, transparent background enabled, two user-supplied reference images. Image 1: existing implementation. Image 2: desired glossy Forest Green concept. No CLI fallback or external API key used.
+
+Workspace deliverables:
+
+- Source PNG: `public/assets/home-defender/game-over-header-v1.png`.
+- Runtime WebP: `public/assets/home-defender/game-over-header-v1.webp` — 1374×1145, 337,946 bytes; converted at original dimensions/94% WebP quality with alpha retained. The integrated crown contains both the mascot/leaves and Vietnamese title.
+- Original generated PNG retained at `C:/Users/cuong'pc/.codex/generated_images/01a25138-ede3-7d53-89e1-904b25fe61c8/exec-553d69e3-6b43-4968-a1a8-70bba0c9a089.png`.
+
+## Final generation prompt
+
+Use case: stylized-concept. Create ONE production game UI transparent PNG header asset for BugGO Home Defender. Reference image 1 is the current low-detail implemented popup. Reference image 2 (the glossy green GAME OVER popup) is the desired artistic standard. Use image 2 as the style, material, shape and color reference, not image 1. Output only a standalone integrated header crown: a very cute lime-green sad chibi frog/gecko mascot with oversized glossy amber-brown eyes, cream-yellow chin, tiny orange head spots, curved tail behind its head, both rounded yellow forepaws resting on an invisible horizontal frame edge, and lush large glossy lime-green leaves fanning out behind it on both sides. Directly BELOW the paws, with clear separation from its face, add oversized dimensional rounded cartoon lettering reading EXACTLY in Vietnamese on two centered lines: first line 'TRÒ CHƠI', second line 'KẾT THÚC'. Preserve every Vietnamese diacritic perfectly. Typography must look like the GAME OVER lettering in reference 2: warm ivory/yellow face, golden bevel, burnt orange outline, thick chocolate-brown extruded bottom edges, gentle contact shadow. It must read sharply at small game-popup sizes. Mascot occupies upper 60 percent, title occupies lower 40 percent. Glossy premium casual toy 3D art, soft upper-left key light, polished curves, vivid lime greens, rich golden highlights. Front-on composition, symmetrical balanced silhouette. High resolution roughly 1200x1000. Entire silhouette in frame with small safe transparent margins. Actual fully transparent background. NO popup frame, NO panel, NO score, NO buttons, NO landscape background, NO opaque rectangular fill, NO watermark, NO other text. This is a single integrated header asset, not an asset sheet. Match the emotional face, leaf shapes and polished materials of reference 2 closely.

@@ -16,6 +16,6 @@ export function createGamePopupMascot({createActor,updateActor,reduced=()=>false
    renderer.getViewport(viewport);renderer.getScissor(scissor);renderer.getClearColor(clearColor);
    try{renderer.setRenderTarget(target);renderer.setScissorTest(false);renderer.autoClear=true;renderer.setClearColor(0x000000,0);renderer.render(scene,camera);renderer.readRenderTargetPixels(target,0,0,size,size,pixels);frame.data.set(pixels);bufferContext.putImageData(frame,0,0);context.setTransform(1,0,0,-1,0,size);context.clearRect(0,0,size,size);context.drawImage(buffer,0,0);}
    finally{renderer.setRenderTarget(previous);renderer.setViewport(viewport);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);renderer.autoClear=autoClear;renderer.setClearColor(clearColor,alpha);}
-  },dispose(){close();scene.clear();actor=null;buffer.width=buffer.height=0;}
+  },dispose(){close();actor?.dispose?.();scene.clear();actor=null;buffer.width=buffer.height=0;}
  };
 }

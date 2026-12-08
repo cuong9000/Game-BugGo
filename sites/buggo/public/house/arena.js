@@ -1,3 +1,4 @@
+import {skinForestPanel} from '../framework/forest-panels.js';
 import { connectClassic } from "../game.js";
 import { icon } from "../ui.js";
 import { PROGRESSION_RULES } from "../gameplay/levels.js";
@@ -13,7 +14,7 @@ import { bindPauseDialog, pauseDialogMarkup } from "./pause-dialog.js";
 import { createGameOver, GAME_OVER, gameOverMarkup } from "./game-over.js";
 
 function interfaceMarkup() {
-  return `<div class="arena-fx" aria-hidden="true">${'<span hidden></span>'.repeat(6)}</div>
+  return `<div class="forest-panel-backdrop" aria-hidden="true"></div><div class="arena-fx" aria-hidden="true">${'<span hidden></span>'.repeat(6)}</div>
     ${SharedGameHUD({score:0,timer:{timeRemaining:START_SECONDS,waveDuration:START_SECONDS},actions:progressionHudMarkup(),className:'arena-hud',hidden:true})}
     <section class="arena-card arena-intro" data-arena-screen="menu" aria-labelledby="arena-title">
       <h1 id="arena-title">Tắc kè <em>săn mồi</em></h1>
@@ -38,8 +39,9 @@ export async function mountArena(host, view, options) {
   const paintProgression = createProgressionHud(host.querySelector("[data-progression]"));
   const paintRain = createInsectRainEffects(host);
   const levelBadge = createLevelBadge(host.querySelector("[data-evolution-badge]"));
-  const gameOver = createGameOver(host.querySelector("[data-game-over]"), view.createResultPortrait, signal);
+  const gameOver = createGameOver(host.querySelector("[data-game-over]"), view.createResultPortrait, signal, {restart:()=>start('restart'),exit:options.onReturnHome});
   const introCard = host.querySelector(".arena-intro");
+  skinForestPanel(introCard,null,{gameKey:'gecko',mode:'ready'});
   const intro = createArenaIntro(introCard, view.redrawArena);
   const showPause = bindPauseDialog(host.querySelector("[data-pause-dialog]"), {
     resume: () => start("resume"),
@@ -80,7 +82,7 @@ export async function mountArena(host, view, options) {
     options.onGamePhase?.(phase);
     if (phase === GAME_OVER) {
       last = 0;
-      gameOver.show(engine.result, now);
+      gameOver.show({...engine.result,level:engine.level}, now);
     } else {
       if (wasOver) gameOver.hide();
       if (phase === "menu" && !document.querySelector("dialog[open]")) button("start").focus({ preventScroll: true });

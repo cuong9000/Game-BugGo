@@ -6,7 +6,7 @@ const expected=new Map([
   ['hungry-gecko','progression-v3'],
   ['ant-colony','ant-colony-v1'],
   ['cockroach-survival','cockroach-runner-v2'],
-  ['home-defender','home-defender-v4']
+  ['home-defender','home-defender-v5']
 ]);
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 const results=[];

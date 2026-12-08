@@ -1,0 +1,414 @@
+[
+  {
+    "width": 320,
+    "height": 640,
+    "key": "mouse",
+    "score": "1.432",
+    "expected": "1.432",
+    "image": "/assets/game-over/mouse-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 54
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 146.265625,
+      "bottom": 573.71875,
+      "artTop": 61.265625
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "key": "gecko",
+    "score": "0",
+    "expected": "0",
+    "image": "/assets/game-over/gecko-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 56.78125
+      },
+      {
+        "text": "CHIA SẺ",
+        "action": "extra",
+        "height": 56.78125
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 143.0625,
+      "bottom": 576.921875,
+      "artTop": 58.0625
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "key": "ant",
+    "score": "432",
+    "expected": "432",
+    "image": "/assets/game-over/ant-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 56.78125
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "extra",
+        "height": 56.78125
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 144.875,
+      "bottom": 575.109375,
+      "artTop": 59.875
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "key": "spider",
+    "score": "0/3",
+    "expected": "0/3",
+    "image": "/assets/game-over/spider-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 56.78125
+      },
+      {
+        "text": "BẢN ĐỒ",
+        "action": "extra",
+        "height": 56.78125
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 143.203125,
+      "bottom": 576.78125,
+      "artTop": 58.203125
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "key": "defender",
+    "score": "432",
+    "expected": "432",
+    "image": "/assets/home-defender/game-over-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 54
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 144.59375,
+      "bottom": 575.390625,
+      "artTop": 59.59375
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "key": "roach",
+    "score": "432",
+    "expected": "432",
+    "image": "/assets/game-over/roach-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 56.78125
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "extra",
+        "height": 56.78125
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 144.875,
+      "bottom": 575.109375,
+      "artTop": 59.875
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "mouse",
+    "score": "1.432",
+    "expected": "1.432",
+    "image": "/assets/game-over/mouse-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 44
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 44
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 58,
+      "bottom": 382,
+      "artTop": 13
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "gecko",
+    "score": "0",
+    "expected": "0",
+    "image": "/assets/game-over/gecko-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 44
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 44
+      },
+      {
+        "text": "CHIA SẺ",
+        "action": "extra",
+        "height": 44
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 64.90625,
+      "bottom": 389.09375,
+      "artTop": 19.90625
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "ant",
+    "score": "432",
+    "expected": "432",
+    "image": "/assets/game-over/ant-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 44
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 44
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "extra",
+        "height": 44
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 58,
+      "bottom": 382,
+      "artTop": 13
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "spider",
+    "score": "0/3",
+    "expected": "0/3",
+    "image": "/assets/game-over/spider-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 44
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 44
+      },
+      {
+        "text": "BẢN ĐỒ",
+        "action": "extra",
+        "height": 44
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 56,
+      "bottom": 380,
+      "artTop": 11
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "defender",
+    "score": "432",
+    "expected": "432",
+    "image": "/assets/home-defender/game-over-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 44
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 44
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 56,
+      "bottom": 380,
+      "artTop": 11
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "roach",
+    "score": "432",
+    "expected": "432",
+    "image": "/assets/game-over/roach-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 44
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 44
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "extra",
+        "height": 44
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 58,
+      "bottom": 382,
+      "artTop": 13
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  }
+]

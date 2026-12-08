@@ -1,0 +1,34 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "src": "/assets/game-panels/mouse-ready-v2.webp",
+    "naturalWidth": 1374,
+    "inside": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "src": "/assets/game-panels/mouse-ready-v2.webp",
+    "naturalWidth": 1374,
+    "inside": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "src": "/assets/game-panels/mouse-ready-v2.webp",
+    "naturalWidth": 1374,
+    "inside": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "src": "/assets/game-panels/mouse-ready-v2.webp",
+    "naturalWidth": 1374,
+    "inside": true,
+    "errors": []
+  }
+]

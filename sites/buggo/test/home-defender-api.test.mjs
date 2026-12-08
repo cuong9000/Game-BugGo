@@ -8,6 +8,7 @@ import {DEFENDER_GAME,DEFENDER_RULES,HomeDefender} from '../public/home-defender
 import {DEFENDER_RULES as PREVIOUS_RULES,HomeDefender as PreviousHomeDefender} from '../public/home-defender/engine-v1.js';
 import {DEFENDER_RULES as V2_RULES,HomeDefender as DefenderV2} from '../public/home-defender/engine-v2.js';
 import {DEFENDER_RULES as V3_RULES,HomeDefender as DefenderV3} from '../public/home-defender/engine-v3.js';
+import {DEFENDER_RULES as V4_RULES,HomeDefender as DefenderV4} from '../public/home-defender/engine-v4.js';
 
 test('Home Defender Google player score is replayed server-side and appears once on its leaderboard',async t=>{
  let now=Date.parse('2026-12-03T06:00:00Z');const provider=fakeSupabase(),database=await createTestDatabase();
@@ -23,6 +24,7 @@ test('Home Defender Google player score is replayed server-side and appears once
  assert.equal(callback.status,302);for(const value of callback.headers.getSetCookie()){const pair=value.split(';')[0];cookies.set(pair.split('=')[0],pair);}
  const opened=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:DEFENDER_RULES});assert.equal(opened.status,200);
  const game=new HomeDefender(opened.data.seed);game.start();
+ assert.equal(game.player.hp,50);assert.equal(game.player.maxHp,50);
  for(let i=0;i<20000&&game.state!=='over'&&game.state!=='victory';i++){
   if(game.state==='playing')game.step();else if(game.state==='levelup')game.upgrade(0);else if(game.state==='shop')game.nextWave();game.events.length=0;
  }
@@ -46,6 +48,11 @@ test('Home Defender Google player score is replayed server-side and appears once
  const oldScore=await request('scores','POST',{id:previousRound.data.id,trace:previous.trace});assert.equal(oldScore.status,200);assert.equal(oldScore.data.score,previous.score);
  assert.equal((await request(`leaderboard?game=${DEFENDER_GAME}&rules=${PREVIOUS_RULES}&period=all`)).data.entries.length,1);
  assert.equal((await request(`leaderboard?game=${DEFENDER_GAME}&rules=${DEFENDER_RULES}&period=all`)).data.entries.length,1);
+ const v4Round=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:V4_RULES});assert.equal(v4Round.status,200);
+ const v4=new DefenderV4(v4Round.data.seed);v4.start();assert.equal(v4.player.hp,100);
+ for(let i=0;i<20000&&!['over','victory'].includes(v4.state);i++){if(v4.state==='playing')v4.step();else if(v4.state==='levelup')v4.upgrade(0);else if(v4.state==='shop')v4.nextWave();v4.events.length=0;}
+ now+=Math.ceil(v4.time*1000)+1000;
+ const v4Score=await request('scores','POST',{id:v4Round.data.id,trace:v4.trace});assert.equal(v4Score.status,200);assert.equal(v4Score.data.score,v4.score);
  const v2Round=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:V2_RULES});assert.equal(v2Round.status,200);
  const v2=new DefenderV2(v2Round.data.seed);v2.start();
  for(let i=0;i<16000&&v2.state!=='over'&&v2.state!=='victory';i++){

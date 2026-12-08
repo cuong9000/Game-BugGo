@@ -1,3 +1,4 @@
+import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
 import {Group,Vector3} from '../house/vendor.js';
 import {adventureMap} from './adventure-map.js';
 import {SpiderPuzzle,SPIDER_GAME,SPIDER_RULES} from './engine.js';
@@ -8,6 +9,7 @@ import {icon,setting,safe} from '../ui.js';
 import {getSiteAudio} from '../audio/audio-manager.js';
 import {houseRooms} from '../house/rooms.js';
 import {SharedGameHUD,createSharedGameHUD} from '../framework/shared-game-hud.js';
+import {createForestResult} from '../framework/forest-game-over.js';
 
 const SAVE_KEY='buggo.spider.50-level.progress',PLAYED_KEY='buggo.spider.played';
 const readProgress=()=>{try{const data=JSON.parse(setting(SAVE_KEY)||'{}'),stars=Array.from({length:50},(_,i)=>Math.max(0,Math.min(3,Number(data.stars?.[i])||0))),best=Array.from({length:50},(_,i)=>Number(data.best?.[i])||0);return {unlocked:Math.max(1,Math.min(50,Math.floor(Number(data.unlocked)||1))),best,stars,completed:Boolean(data.completed||best[49]>0)};}catch{return {unlocked:1,best:Array(50).fill(0),stars:Array(50).fill(0),completed:false};}};
@@ -24,8 +26,10 @@ export async function mountSpider(host,view,{signal,onReturnHome,onGamePhase,api
  let game=new SpiderPuzzle(1),last=0,accumulator=0,animation=0,cameraRef,canvasRef,walkedFrom,transition=null,reference=false,devRun=false,lastSceneStats=-1;
  const phase=value=>{onGamePhase(value==='won'||value==='lost'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,game.level);sound.update(value,game.spec.world);root.dataset.spiderState=value;root.dataset.spiderLevel=String(game.level);};
  const trail=adventureMap(map,scene.mascot,progress,{...options,beginEnvironment:()=>view.beginMapEnvironment()},level=>{void load(level);});stage.add(trail.group);
- const showMap=()=>{if(loading||starting)return;transition=null;banner.hidden=true;overlay.hidden=true;map.hidden=false;trail.open(walkedFrom);walkedFrom=undefined;sound.update('menu',game.spec.world);};
- function cardContent(){
+ const showMap=()=>{if(loading||starting)return;clearForestPanel(card,overlay);resultUI.hide();onGamePhase('map');transition=null;banner.hidden=true;overlay.hidden=true;map.hidden=false;trail.open(walkedFrom);walkedFrom=undefined;sound.update('menu',game.spec.world);};
+ const resultUI=createForestResult({root,card,overlay,gameKey:'spider',signal:abort.signal,reduced:()=>reduced.matches,onRestart:restart,onExit:onReturnHome,onExtra:showMap});
+ function cardContent(){clearForestPanel(card,overlay);
+  resultUI.hide();
   overlay.hidden=false;map.hidden=true;const emblem=glyph=>`<div class="spider-level-emblem" aria-hidden="true">${icon(glyph,38)}</div>`;
   if(game.state==='ready')card.innerHTML=`${emblem('target')}<h1>Nhện giăng tơ</h1><p>Màn ${game.level} · ${safe(game.spec.name)}</p><p>${safe(game.spec.hint)}</p><p class="spider-ready-time">3 sao · 20 giây</p><button class="button button-primary" data-spider="start">${icon('play')} Chơi ngay</button><button class="button button-quiet" data-spider="map">${icon('map')} Bản đồ màn chơi</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Ruồi, vật thể và thời gian đang đứng yên.</p><button class="button button-primary" data-spider="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-spider="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-spider="home">${icon('home')} Về ngôi nhà</button>`;
@@ -33,8 +37,8 @@ export async function mountSpider(host,view,{signal,onReturnHome,onGamePhase,api
    const chapterComplete=game.level%10===0,total=progress.stars.reduce((a,b)=>a+b,0);
    card.innerHTML=`${emblem('trophy')}<h2>Đã hoàn thành lever ${game.level}</h2><div class="spider-stars">${'★'.repeat(game.result.stars)}${'☆'.repeat(3-game.result.stars)}</div><p>${game.result.perfect?'Perfect Web!':'Chơi lại để lấy đủ ba sao nhé!'} · ${game.cuts} lần cắt</p>${chapterComplete?`<p class="spider-chapter-complete">${game.level===50?'Đã hoàn thành hành trình!':'Hoàn thành Chapter '+game.spec.world+' · '+SPIDER_WORLDS[game.spec.world-1].name}</p>`:''}${game.level===50?`<p>Tổng sao đã thu thập: <strong>${total}/150</strong></p><p>Vào bản đồ để chơi lại các màn và tìm đủ 150 sao.</p>`:''}${devRun?'<p class="spider-dev-note">Lượt thử Developer · không lưu tiến trình</p>':`<p data-save>${onlineRound?'Đang lưu thành tích online…':onlineUnavailable?`Chưa lưu online: ${safe(onlineError)}`:owner?'Lượt này chưa có phiên online.':'Đăng nhập để lưu thành tích online.'}</p>`}<div class="spider-win-actions">${game.level<50?`<button class="button button-primary" data-spider="next">${icon('arrow')} Tiếp tục</button>`:''}<button class="button ${game.level<50?'button-quiet':'button-primary'}" data-spider="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-spider="map">${icon('map')} Bản đồ</button></div>`;
   }
-  if(game.state==='lost'){const reason={timeout:'Hết giờ rồi!',order:'Ruồi vàng cần đến trước!',hazard:'Hãy tránh vật cản nguy hiểm!',rock:'Cẩn thận đá rơi!',floor:'Ruồi bay mất rồi!'}[game.lossReason]??'Thử lại nhé!';card.innerHTML=`${emblem('replay')}<h2>${reason}</h2><p>${safe(game.spec.hint)}</p><button class="button button-primary" data-spider="restart">${icon('replay')} Thử lại</button><button class="button button-quiet" data-spider="map">${icon('map')} Bản đồ</button>`;}
-  card.focus({preventScroll:true});
+  if(game.state==='lost')resultUI.show({score:game.stars.filter(star=>star.collected).length,label:'SAO THU THẬP',value:game.stars.filter(star=>star.collected).length+'/3',metricText:'MÀN '+game.level,extra:{text:'BẢN ĐỒ',icon:'map'}});
+  skinForestPanel(card,overlay,{gameKey:'spider',mode:game.state});card.focus({preventScroll:true});
  }
  async function load(level,autoStart=false,trial=false){
   const request=++generation;loading=true;starting=false;onlineRound=null;owner=null;onlineUnavailable=false;onlineError='';reference=false;devRun=false;transition=null;banner.hidden=true;trail.close();map.hidden=true;overlay.hidden=false;card.innerHTML='<p>Đang mở màn chơi…</p>';

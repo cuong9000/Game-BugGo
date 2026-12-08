@@ -1,3 +1,4 @@
+import {skinForestPanel} from './framework/forest-panels.js';
 // Both modes reuse the original canvas and round controls. The progression
 // simulation replaces only the classic update and input functions.
 import { createProgression } from "./gameplay/progression.js";
@@ -12,6 +13,7 @@ import { createInsectRainEffects, insectRainMarkup } from "./gameplay/insect-rai
 import { drawInsectShield } from "./gameplay/shield-2d.js";
 import { createLevelBadge, levelBadgeMarkup } from "./gameplay/level-badge.js";
 import { createArenaIntro, introFlyPose, introStep, paintIntroCard } from "./house/arena-intro.js";
+import {createForestResult} from './framework/forest-game-over.js';
 
 const host = window.parent;
 const origin = location.origin;
@@ -49,6 +51,14 @@ let round;
 let frameFraction = 0;
 let announcedLevel = 1;
 let lastShieldSound;
+let fallbackResult=null;
+if(!inArena){
+ for(const[id,mode]of [['menu','ready'],['paused','paused']]){const overlay=document.getElementById(id);skinForestPanel(overlay.querySelector('.game-panel'),overlay,{gameKey:'gecko',mode});}
+ const root=document.querySelector('#result'),legacy=root.querySelector('.game-panel'),card=document.createElement('div'),resultAbort=new AbortController();
+ legacy.hidden=true;legacy.style.display='none';root.append(card);
+ fallbackResult=createForestResult({root,card,overlay:root,gameKey:'gecko',signal:resultAbort.signal,reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches,onRestart:()=>restartButton.click(),onExit:()=>{if(inHub)send({type:'home'});else location.assign('/#/');},onExtra:()=>{if(inHub)send({type:'panel',name:'leaderboard'});else location.assign('/#/leaderboard');}});
+ window.addEventListener('pagehide',()=>resultAbort.abort(),{once:true});
+}
 
 function syncAudio() {
   gameAudio?.update(state, round?.insectRain ?? null, round?.level ?? 1);
@@ -59,6 +69,7 @@ finish = () => {
   if (state !== "playing") return;
   resultSnapshot = { score, newRecord: score > best };
   finishOriginal();
+  fallbackResult?.show({score,metricText:'CẤP '+(round?.level??1),extra:{text:'XẾP HẠNG',icon:'trophy'}});
   syncAudio();
   reportPhase();
   status.textContent = host === window ? "" : "Đang kiểm tra lượt săn…";
@@ -88,7 +99,7 @@ if (inHub) {
     ["/#/leaderboard", { type: "panel", name: "leaderboard" }],
     ["/#/profile", { type: "panel", name: "profile" }]
   ]) {
-    document.querySelector('a[href="' + path + '"]').addEventListener("click", event => {
+    document.querySelector('a[href="' + path + '"]')?.addEventListener("click", event => {
       event.preventDefault();
       send(message);
     });

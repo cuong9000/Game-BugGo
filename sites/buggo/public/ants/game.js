@@ -1,3 +1,5 @@
+import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
+import {createForestResult} from '../framework/forest-game-over.js';
 import {Group,Mesh,SphereGeometry,BoxGeometry,CylinderGeometry,CircleGeometry,MeshStandardMaterial,Raycaster,Vector2,Vector3} from '../house/vendor.js';
 import {Colony,CONFIG,ANT_RULES,ANT_GAME} from './engine.js';
 import {avatar,icon,safe,setting} from '../ui.js';
@@ -51,14 +53,15 @@ export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUs
  root.querySelector('[data-defender-time]').setAttribute('data-time','');
  const foodLabels=Array.from({length:48},()=>{const e=document.createElement('span');e.className='ant-food-label';labels.append(e);return e;});
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
+ const resultUI=createForestResult({root,card,overlay,gameKey:'ant',signal:abort.signal,reduced:()=>reducedMotion.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onExtra:()=>{resultUI.hide();void ranking();},beforeAction:action=>action==='exit'?savePromise:undefined});
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;const o=audioContext.createOscillator(),v=audioContext.createGain();o.connect(v);v.connect(audioContext.destination);o.frequency.setValueAtTime(type==='hit'?140:type==='warning'?280:680,audioContext.currentTime);o.frequency.exponentialRampToValueAtTime(type==='hit'?70:1100,audioContext.currentTime+.12);v.gain.setValueAtTime(.035,audioContext.currentTime);v.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+.17);o.start();o.stop(audioContext.currentTime+.18);}catch{}}
  function state(s){g.state=s;onGamePhase(s==='over'?'ended':s);audioSession.update(s==='ready'?'menu':s,null,1);}
  function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];g=new Colony(seed);round=null;owner=null;savePromise=null;accumulator=0;last=0;lastState='';lastHud='';gameHud.reset({score:0,life:3,colony:1});keys.clear();state('ready');showCard();}
- function showCard(){overlay.hidden=false;const best=Number(setting('buggo.ants.best')||0);
+ function showCard(){clearForestPanel(card,overlay);resultUI.hide();overlay.hidden=false;const best=Number(setting('buggo.ants.best')||0);
   if(g.state==='ready')card.innerHTML=`<p class="ant-kicker">PHÒNG KHO · ANT COLONY ADVENTURE</p><img class="ant-mascot" src="/assets/ants/ant-portrait.png" alt="Kiến vận chuyển"><h1>Kiến vận chuyển</h1><p>Tìm thức ăn, mang về tổ và xây dựng đế chế kiến!</p><p class="ant-help">WASD / phím mũi tên hoặc chạm mặt đất.<br>Mang thức ăn về vòng tổ ở phía dưới.<br>Space dùng kỹ năng đầu tiên sẵn sàng.</p><button class="button button-primary" data-ant="start">${icon('play')} Chơi ngay · ${CONFIG.seconds} giây</button>`;
   if(g.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Đàn kiến đang đợi bạn.</p><button class="button button-primary" data-ant="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-ant="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-ant="home">${icon('home')} Về ngôi nhà</button>`;
-  if(g.state==='over')card.innerHTML=`<p class="ant-kicker">${g.life?'HOÀN THÀNH CHUYẾN ĐI':'ĐÀN KIẾN CẦN NGHỈ NGƠI'}</p><img class="ant-mascot" src="/assets/ants/ant-portrait.png" alt="Kiến vận chuyển"><h2>${g.score.toLocaleString('vi-VN')} điểm</h2><p>Kỷ lục trên máy: ${best}</p><p>Lv.${g.level} · ${g.ants.length} kiến · ${g.delivered} thức ăn · Combo ×${g.bestCombo}</p><p data-save role="status">${owner?'Đang lưu điểm…':'Chơi khách · điểm lưu trên thiết bị'}</p><div class="ant-actions"><button class="button button-quiet" data-ant="home" aria-label="Về ngôi nhà">${icon('home')}</button><button class="button button-primary" data-ant="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-ant="ranking" aria-label="Bảng xếp hạng kiến">${icon('trophy')}</button></div>`;
-  card.focus({preventScroll:true});
+  if(g.state==='over')resultUI.show({score:g.score,metricText:g.delivered+' THỨC ĂN',extra:{text:'XẾP HẠNG',icon:'trophy'}});
+  skinForestPanel(card,overlay,{gameKey:'ant',mode:g.state});card.focus({preventScroll:true});
  }
  async function start(){try{audioContext??=new AudioContext();void audioContext.resume();}catch{}state('starting');card.innerHTML='<p>Đang chuẩn bị đàn kiến…</p>';const current=g;owner=getUser()?.id??null;
   try{if(owner){const result=await api('rounds','POST',{gameId:ANT_GAME,rules:ANT_RULES,seed});round=result.id;seed=result.seed;g=new Colony(seed);}}catch{owner=null;round=null;}

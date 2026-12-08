@@ -9,6 +9,20 @@ import {CombatVFX} from '../public/home-defender/combat-vfx.js';
 import {HomeDefender} from '../public/home-defender/engine.js';
 import {ENEMIES} from '../public/home-defender/config.js';
 
+test('player damage does not shake the camera; critical and Boss feedback remain available',()=>{
+ const fx=new CameraFeedback(),camera=new PerspectiveCamera(51,1,.1,100);camera.position.set(0,4,5);
+ const position=camera.position.clone();
+ for(let i=0;i<30;i++){fx.event({type:'hit',hp:100-i});fx.update(1/60,i/60,camera);assert.deepEqual(camera.position,position);assert.equal(camera.fov,51);}
+ assert.equal(fx.shake,0);fx.event({type:'damage',critical:true});assert.ok(fx.shake>0);fx.reset();fx.event({type:'bossEnter'});assert.ok(fx.arrival>0);
+});
+
+test('player body renders with opaque surfaces and stable size without a damage shell',()=>{
+ const art=createDefenderPresentation(),actor=art.character(),body=actor.root.getObjectByName('defender-player-body');
+ assert.ok(body);assert.ok(body.children.filter(n=>n.isMesh).every(n=>!n.material.transparent));
+ for(let i=0;i<90;i++){actor.update(1/60,i/60,{vx:0,vz:0},'playing',false);assert.ok(actor.root.visible&&body.visible);assert.deepEqual(actor.root.scale.toArray(),[1,1,1]);assert.equal(body.rotation.z,0);}
+ art.dispose();
+});
+
 test('pooled insects respawn upright after repeated death rolls, including their health bars',()=>{
  const art=createDefenderPresentation();
  for(const [type,spec] of Object.entries(ENEMIES))for(const reduced of [false,true]){

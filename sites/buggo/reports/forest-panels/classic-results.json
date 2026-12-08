@@ -1,0 +1,20 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "ready": true,
+    "pause": true,
+    "resume": true,
+    "inside": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "ready": true,
+    "pause": true,
+    "resume": true,
+    "inside": true,
+    "errors": []
+  }
+]

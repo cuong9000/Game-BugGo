@@ -1,0 +1,8 @@
+{
+  "tool": "built-in imagegen",
+  "mode": "transparent image edit",
+  "prompt": "Use case: precise-object-edit. Asset: BugGO mouse ready-popup transparent title crown. Edit the reference into a new polished variant in EXACT same premium glossy cartoon 3D Forest Green style, same cute mouse with orange racing helmet and goggles, cheese, green leaves, warm cream/gold letters and chocolate-orange extruded outlines. CRITICAL fix: the mouse's paws must not touch, overlap, rest on, or obscure ANY lettering or Vietnamese accents. Place both paws up at the sides of the cheese within the character area, well above the typography, leaving a clear transparent gap between paws/cheese/character and the topmost accents of the title. Keep whole mouse face clearly visible. Title must be completely unobstructed and legible: first line exactly 'CHUỘT TRỘM', second line exactly 'PHÔ MAI'. All letters and diacritics fully visible with no leaves, paws, tail, cheese or character crossing their silhouettes. Mouse and leaves in upper 55%, typography lower 45%. Front view, centered balanced silhouette, full ears, helmet and text safely inside canvas, no cropping. Transparent background with real alpha. No panel, no buttons, no additional text, no watermark. Maintain approximate original aspect ratio and compatible popup crown proportions.",
+  "nativeOutput": "C:\\Users\\cuong'pc\\.codex\\generated_images\\01a25138-ede3-7d53-89e1-904b25fe61c8\\exec-67ea6ee8-6559-42b4-8d17-5bd8e10d29f3.png",
+  "png": "public/assets/game-panels/mouse-ready-v2.png",
+  "runtime": "public/assets/game-panels/mouse-ready-v2.webp"
+}
