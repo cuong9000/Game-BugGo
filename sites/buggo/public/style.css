@@ -193,6 +193,8 @@ footer { border-top: 1px solid #dce0cb; }
 .ranking-list, .history-list { padding: 0; margin-top: 16px; list-style: none; }
 .ranking-row { display: grid; grid-template-columns: 34px 42px minmax(0, 1fr) auto; gap: 11px; align-items: center; min-height: 64px; border-bottom: 1px solid #e7e8d8; }
 .ranking-row strong { overflow-wrap: anywhere; }
+.ranking-score { display: grid; text-align: right; white-space: nowrap; }
+.ranking-score .ranking-detail { margin-top: 3px; color: var(--quiet); font-size: .68rem; font-weight: 700; }
 .ranking-row:last-child { border-bottom: none; }
 .rank-number, .avatar { display: grid; place-items: center; border-radius: 12px; width: 34px; height: 34px; background: #eff0e4; font-weight: 950; }
 .rank-number.podium-1 { background: #f4da83; }

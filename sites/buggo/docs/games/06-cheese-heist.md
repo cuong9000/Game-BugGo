@@ -2125,6 +2125,6 @@ Không chỉ dừng lại ở việc phân tích hoặc đề xuất giải phá
 
 Đã có MVP một đường đua Cheese Racing trong `public/mouse/`: xe chuột, 3 AI, camera bám sau, điều khiển desktop/mobile, Drift, Nitro, checkpoint, 2 vòng, nhặt phô mai, khoang chứa pending, giao tại đích, thứ hạng và Race Result. Luồng House dùng room ID `mouse-smash` và game ID `cheese-heist`; không phát triển thêm game Đập chuột V1.
 
-Luật game có replay xác định nhưng điểm online chưa bật. `migrations/008-cheese-racing.sql` chỉ là đề xuất chưa áp dụng; auto-review từ chối phương án tự chạy migration khi server khởi động vì có thể ghi dữ liệu production. Cần Product Owner duyệt phần database trước khi đăng ký online leaderboard.
+Cheese Racing now has server-side replay validation, account-bound score submission and a dedicated online leaderboard rule group. Apply the additive database registration in `migrations/010-spider-web-master.sql` manually after database-owner approval; production runtime never auto-applies migrations and production remains unchanged until then.
 
 Kiểm thử hiện có: `npm test` 58/58 và build House PASS; Chrome desktop đua hai vòng mặc định, mobile QA rút xuống một vòng và countdown 1 giây chỉ trong browser. Cả hai có bằng chứng Ready → Drive/Drift/Nitro → Pause/Resume → Finish → Restart → House trong `reports/mouse/`, không lỗi JS hoặc tràn viewport. House marker và các game Tắc kè/Kiến/Gián/Muỗi cũng PASS ở desktop/mobile. Sáu tay đua, mèo, vật phẩm, Garage, 30 đường đua, các chế độ bổ sung và đo hiệu năng thiết bị thật còn mở.

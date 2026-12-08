@@ -18,6 +18,9 @@ import { DEFENDER_GAME, DEFENDER_RULES, replayHomeDefender } from "./public/home
 import { DEFENDER_RULES as DEFENDER_V3_RULES, replayHomeDefender as replayDefenderV3 } from "./public/home-defender/engine-v3.js";
 import { DEFENDER_RULES as DEFENDER_V2_RULES, replayHomeDefender as replayDefenderV2 } from "./public/home-defender/engine-v2.js";
 import { DEFENDER_RULES as DEFENDER_PREVIOUS_RULES, replayHomeDefender as replayPreviousDefender } from "./public/home-defender/engine-v1.js";
+import { MOUSE_GAME, CHEESE_RACING_RULES } from "./public/mouse/engine.js";
+import { replayCombatRacing } from "./public/mouse/combat-racing.js";
+import { SPIDER_GAME, SPIDER_RULES, replaySpider } from "./public/spider/engine.js";
 
 const root = fileURLToPath(new URL("./public", import.meta.url));
 const hash = value => createHash("sha256").update(value).digest("hex");
@@ -33,7 +36,18 @@ const replayGames = new Map([
   [DEFENDER_RULES, {gameId:DEFENDER_GAME,replay:replayHomeDefender}],
   [DEFENDER_V3_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV3}],
   [DEFENDER_V2_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV2}],
-  [DEFENDER_PREVIOUS_RULES, {gameId:DEFENDER_GAME,replay:replayPreviousDefender}]
+  [DEFENDER_PREVIOUS_RULES, {gameId:DEFENDER_GAME,replay:replayPreviousDefender}],
+  [CHEESE_RACING_RULES, {gameId:MOUSE_GAME,replay:replayCombatRacing}],
+  [SPIDER_RULES, {
+    gameId:SPIDER_GAME,
+    replay:replaySpider,
+    getSeed:data=>{
+      if(!Number.isInteger(data.level)||data.level<1||data.level>50) {
+        throw new RequestError(400,"Màn chơi Nhện không hợp lệ.");
+      }
+      return data.level;
+    }
+  }]
 ]);
 const groupFor = rules => replayGames.has(rules) ? rules : isProgressionRules(rules) ? "progression" : "classic";
 const types = {
@@ -132,7 +146,7 @@ export async function createBuggo({
   // Hosted databases are migrated explicitly by the owner. The runtime role has no DDL privileges.
   const db = database ?? (databaseUrl ? connectPostgres(databaseUrl) : null);
   if (database) {
-    for (const file of ["003-postgres.sql", "004-supabase.sql", "005-ant-colony.sql", "006-cockroach-survival.sql", "007-mosquito-mission.sql", "009-home-defender.sql"]) {
+    for (const file of ["003-postgres.sql", "004-supabase.sql", "005-ant-colony.sql", "006-cockroach-survival.sql", "007-mosquito-mission.sql", "008-cheese-racing.sql", "009-home-defender.sql", "010-spider-web-master.sql"]) {
       await db.exec(readFileSync(new URL("./migrations/" + file, import.meta.url), "utf8"));
     }
   }
@@ -143,6 +157,26 @@ export async function createBuggo({
       ROW_NUMBER() OVER (ORDER BY best.score DESC, best.played_at, users.id)::int AS rank
     FROM best JOIN users ON users.id = best.user_id`;
   async function rankedRounds(start, rules, game, userId) {
+    if(game===SPIDER_GAME&&rules===SPIDER_RULES){
+      const periodFilter=start===0?"":"AND s.played_at >= $3";
+      const binding=start===0?[game,rules,userId]:[game,rules,start,userId];
+      return query(`WITH best_per_level AS (
+          SELECT s.user_id,s.level,MAX(s.score)::int AS stars,BOOL_OR(s.perfect) AS perfect
+          FROM scores s JOIN rounds r ON r.id=s.round_id
+          WHERE s.game_id=$1 AND r.rules=$2 AND s.level BETWEEN 1 AND 50
+            AND s.score BETWEEN 0 AND 3 ${periodFilter}
+          GROUP BY s.user_id,s.level
+        ), totals AS (
+          SELECT user_id,SUM(stars)::int AS score,COUNT(*)::int AS levels,
+            SUM(CASE WHEN perfect THEN 1 ELSE 0 END)::int AS perfects
+          FROM best_per_level GROUP BY user_id
+        ), ranked AS (
+          SELECT users.id,users.name,users.avatar,users.avatar_url,totals.score,totals.levels,totals.perfects,
+            ROW_NUMBER() OVER (ORDER BY totals.score DESC,totals.levels DESC,totals.perfects DESC,users.id)::int AS rank
+          FROM totals JOIN users ON users.id=totals.user_id
+        )
+        SELECT * FROM ranked WHERE rank<=25 OR id=$${binding.length} ORDER BY rank`,...binding);
+    }
     const window = start === 0 ? `
       SELECT user_id, score, played_at FROM high_scores WHERE game_id = $1 AND rule_group = $2
     ` : `
@@ -283,7 +317,8 @@ export async function createBuggo({
         const game = url.searchParams.get("game") ?? gameId;
         if (!/^[a-z][a-z0-9-]{0,47}$/.test(game)) throw new RequestError(400, "Mã trò chơi không hợp lệ.");
         const rows = (await rankedRounds(periodStart(period, now), rules, game, user?.id ?? -1))
-          .map(row => ({ ...publicUser(row), score: row.score, rank: row.rank }));
+          .map(row => ({ ...publicUser(row), score: row.score, rank: row.rank,
+            ...(game===SPIDER_GAME&&rules===SPIDER_RULES?{levels:row.levels,perfects:row.perfects}:{}) }));
         return { entries: rows.filter(row => row.rank <= 25), me: rows.find(row => row.id === user?.id) ?? null };
       }
       case "POST /api/rounds": {
@@ -293,7 +328,8 @@ export async function createBuggo({
         const rules = data.rules ?? "classic";
         const special = replayGames.get(rules);
         const roundGame = special?.gameId ?? gameId;
-        const seed = special ? randomBytes(4).readUInt32LE() : isProgressionRules(rules) ? data.seed : 0;
+        const seed = special ? special.getSeed?.(data) ?? randomBytes(4).readUInt32LE() :
+          isProgressionRules(rules) ? data.seed : 0;
         if ((data.gameId !== undefined && data.gameId !== roundGame) || (special && data.gameId !== roundGame)) throw new RequestError(400, "Trò chơi chưa hỗ trợ lưu điểm.");
         if ((rules !== "classic" && !special && !isProgressionRules(rules)) ||
             !Number.isSafeInteger(seed) || seed < 0 || seed > 0xffffffff) {
@@ -324,7 +360,8 @@ export async function createBuggo({
         }
         const ranking = async () => (await rankedRounds(0, round.rules, round.game_id, user.id)).find(row => row.id === user.id)?.rank ?? null;
         const readScore = async () => (await query(`
-          SELECT user_id, game_id AS "gameId", score, caught, level, duration_ms AS "durationMs",
+          SELECT user_id, game_id AS "gameId", score, caught, level, duration_ms AS "durationMs"
+            ${round.rules===SPIDER_RULES?", perfect":""},
             played_at::double precision AS "playedAt" FROM scores WHERE round_id = $1
         `, round.id))[0];
         let saved = await readScore();
@@ -333,16 +370,19 @@ export async function createBuggo({
           if (duration > roundLifetime || (round.rules === "classic" && duration < 44_750)) {
             throw new RequestError(422, "Phiên chơi chưa kết thúc hoặc đã hết hạn.");
           }
-          const result = replayGames.has(round.rules) ? replayGames.get(round.rules).replay(data.trace, round.seed) : isProgressionRules(round.rules)
+          const result = replayGames.has(round.rules) ? await replayGames.get(round.rules).replay(data.trace, round.seed) : isProgressionRules(round.rules)
             ? replayProgression(data.trace, round.seed, { insectRain: round.rules !== PREVIOUS_PROGRESSION_RULES, modernInsects: round.rules === PROGRESSION_RULES })
             : replayClassic(data.trace);
           if (!result) throw new RequestError(422, "Dữ liệu lượt chơi không hợp lệ.");
           const durationMs = Math.round(result.seconds * 1000);
           if (duration < durationMs - 750) throw new RequestError(422, "Phiên chơi chưa kết thúc.");
+          const spiderScore=round.rules===SPIDER_RULES;
+          const scoreValues=[round.id,user.id,result.score,result.caught,now,round.game_id,result.level??1,durationMs,groupFor(round.rules)];
+          if(spiderScore)scoreValues.push(Boolean(result.perfect));
           await query(`
             WITH inserted AS (
-              INSERT INTO scores(round_id, user_id, score, caught, played_at, game_id, level, duration_ms)
-              VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT (round_id) DO NOTHING
+              INSERT INTO scores(round_id, user_id, score, caught, played_at, game_id, level, duration_ms${spiderScore?", perfect":""})
+              VALUES ($1, $2, $3, $4, $5, $6, $7, $8${spiderScore?", $10":""}) ON CONFLICT (round_id) DO NOTHING
               RETURNING round_id, user_id, score, played_at, game_id
             )
             INSERT INTO high_scores (round_id, user_id, score, played_at, game_id, rule_group)
@@ -351,7 +391,7 @@ export async function createBuggo({
               round_id = EXCLUDED.round_id, score = EXCLUDED.score, played_at = EXCLUDED.played_at
             WHERE EXCLUDED.score > high_scores.score OR (EXCLUDED.score = high_scores.score AND
               (EXCLUDED.played_at, EXCLUDED.round_id) < (high_scores.played_at, high_scores.round_id))
-          `, round.id, user.id, result.score, result.caught, now, round.game_id, result.level ?? 1, durationMs, groupFor(round.rules));
+          `, ...scoreValues);
           saved = await readScore();
         }
         if (!saved || saved.user_id !== user.id) throw new RequestError(409, "Lượt chơi đã được lưu vào tài khoản khác.");

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {SpiderPuzzle} from '../public/spider/engine.js';
+import {SpiderPuzzle,replaySpider,SPIDER_GAME,SPIDER_RULES} from '../public/spider/engine.js';
 import {SPIDER_LEVELS,SPIDER_ROUND_SECONDS,SPIDER_WORLDS,loadAllChapters} from '../public/spider/levels.js';
 import {SpiderSimulation,replaySolution,validateLevel} from '../public/spider/physics.js';
 import {Group} from '../public/house/vendor.js';
@@ -22,6 +22,14 @@ for(const spec of SPIDER_LEVELS)test(`level ${spec.id}: reference inputs solve r
  assert.equal(game.events.filter(event=>event.type==='star').length,3);
 });
 test('all fifty physical solutions provide all 150 stars',()=>assert.equal(SPIDER_LEVELS.reduce((total,spec)=>total+replaySolution(spec).game.result.stars,0),150));
+test('online Spider replay verifies a level result and rejects invalid levels or actions',async()=>{
+ const solution=replaySolution(SPIDER_LEVELS[0]).game;
+ assert.equal(SPIDER_GAME,'spider-web-master');assert.equal(SPIDER_RULES,'spider-web-master-v1');
+ const result=await replaySpider(solution.trace,1);
+ assert.deepEqual(result,{score:solution.result.stars,level:1,caught:solution.captureOrder.length,seconds:solution.time,perfect:solution.result.perfect});
+ assert.equal(await replaySpider(solution.trace,51),null);
+ assert.equal(await replaySpider([...solution.trace,{tick:solution.tick,kind:'cut',id:'unknown'}],1),null);
+});
 test('one swipe cuts intersected live constraints once and keeps current momentum',()=>{
  const game=new SpiderPuzzle(3);game.start();const velocity=[game.vx,game.vy];assert.deepEqual(game.cutStroke([-3,5.5],[3,5.5]),['a','b']);assert.deepEqual([game.vx,game.vy],velocity);assert.deepEqual(game.cutStroke([-3,5.5],[3,5.5]),[]);assert.equal(game.cuts,2);
 });

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {CombatRacing,ITEMS,TRACK_LENGTH,trackPosition} from '../public/mouse/combat-racing.js';
+import {CombatRacing,ITEMS,TRACK_LENGTH,trackPosition,replayCombatRacing} from '../public/mouse/combat-racing.js';
 import {advanceRacerSpeed} from '../public/mouse/speed-rules.js';
 import {RACE_CONFIG} from '../public/mouse/combat-racing.js';
 const start=()=>{const g=new CombatRacing(42);g.start();while(g.countdown>0)g.step();return g;};
@@ -14,6 +14,15 @@ test('all combat racers start at rest and share an identical acceleration curve 
 test('both borders cap every racer at sixty percent, including boosts; centre permits acceleration again',()=>{const c=RACE_CONFIG;for(const lane of [-c.edgeStart,c.edgeStart,-c.roadHalfWidth,c.roadHalfWidth]){const speed=advanceRacerSpeed(20,{lane,boost:true,driftBoost:true},c);assert.equal(speed,c.maxSpeed*.6);assert.ok(advanceRacerSpeed(speed,{lane:0},c)>speed);}assert.ok(advanceRacerSpeed(c.maxSpeed,{lane:c.edgeStart-.01},c)>c.maxSpeed*.6);});
 test('combat kart accelerates without throttle, resumes automatically and respects stun',()=>{const g=start(),gridProgress=g.progress;for(let i=0;i<30;i++)g.step();assert.ok(g.progress>gridProgress);assert.ok(g.speed>0);g.state='paused';const progress=g.progress;g.step();assert.equal(g.progress,progress);g.state='playing';g.command({kind:'drive',throttle:0,steer:1,drift:false});g.step();assert.ok(g.progress>progress);assert.ok(Number.isFinite(g.lateralSpeed));g.stun=1;const speed=g.speed;g.step();assert.ok(g.speed<speed);});
 test('combat race has six racers, five laps and a single validated finish',()=>{const g=start();assert.equal(g.ai.length,5);assert.equal(g.cheese.length,70);g.command({kind:'drive',throttle:1,steer:0,drift:false});for(let i=0;i<6000&&g.state==='playing';i++){steerCentre(g);g.step();}assert.equal(g.state,'over');assert.equal(g.progress,5*TRACK_LENGTH);assert.equal(g.lap,5);assert.ok(g.finishRank>=1&&g.finishRank<=6);const score=g.score;g.finish();assert.equal(g.score,score);});
+test('combat race replay verifies the five-lap score and rejects forged commands',()=>{
+ const game=new CombatRacing(42);game.start();while(game.countdown>0)game.step();
+ for(let i=0;i<6000&&game.state==='playing';i++){steerCentre(game);game.step();}
+ assert.equal(game.state,'over');
+ const replay=replayCombatRacing(game.trace,42);
+ assert.deepEqual(replay,{score:game.score,level:game.level,caught:game.picked,seconds:game.time});
+ assert.equal(replayCombatRacing([...game.trace,{tick:game.tick,kind:'drive',throttle:999,steer:0,drift:false}],42),null);
+ assert.equal(replayCombatRacing(game.trace,43),null);
+});
 test('combat shield blocks a hit, damage loses cargo once and invulnerability prevents chains',()=>{const g=start();g.cargoWeight=10;g.pendingCheese=100;g.shield=2;g.hit(g,'tomato');assert.equal(g.cargoWeight,10);assert.equal(g.shield,0);g.hit(g,'tomato');assert.equal(g.cargoWeight,7);g.hit(g,'tomato');assert.equal(g.cargoWeight,7);assert.ok(g.stun>0);});
 test('all eight items execute with bounded projectiles and traps; pause freezes combat',()=>{const g=start();for(const item of Object.keys(ITEMS)){g.item=item;g.command({kind:'item'});assert.equal(g.item,null);}assert.ok(g.projectiles.length<=18);assert.ok(g.traps.length<=12);g.state='paused';const snapshot=[g.tick,g.progress,g.shield,g.projectiles.map(p=>p.ttl).join(',')];g.step();assert.deepEqual([g.tick,g.progress,g.shield,g.projectiles.map(p=>p.ttl).join(',')],snapshot);});
 test('cheese turbo consumes ten energy; rocket start rewards late throttle; fresh race clears combat',()=>{const g=start();g.energy=9;g.command({kind:'cheeseTurbo'});assert.equal(g.energy,9);g.energy=10;g.command({kind:'cheeseTurbo'});assert.equal(g.energy,0);assert.equal(g.nitroTime,3);const fresh=new CombatRacing(42);fresh.start();while(fresh.countdown>0.65)fresh.step();fresh.command({kind:'drive',throttle:1,steer:0,drift:false});while(fresh.countdown>0)fresh.step();assert.ok(fresh.nitroTime>0);assert.equal(new CombatRacing(42).projectiles.length,0);});

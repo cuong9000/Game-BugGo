@@ -12,9 +12,9 @@
 | Mosquito V1 | `public/mosquito/engine.js`, `game-v1.js`, `game-v1.css` | Preserved reference implementation and separate `mosquito-mission-v1` replay/leaderboard |
 | Mosquito V2 | `public/mosquito/heist-engine.js`, `game.js`, `game.css` | Preserved historical 3D flight/feeding/escape MVP and replay rule `mosquito-heist-v2`; no longer default in the bedroom |
 | Home Defender | `public/home-defender/config.js`, `engine.js`, `game.js`, `game.css`, `engine-v1.js`, `config-v1.js`, `framework/adapters/home-defender.js` | Default bedroom 3D arena survival; V2 Pet purchase and range-based weapons; V1 replay retained; online production pending manual migration `009` |
-| Mouse V2 | `public/mouse/engine.js`, `game.js`, `game.css`, `framework/adapters/mouse.js` | Local Cheese Racing MVP with one 3D track, 3 AI rivals, drift, nitro, checkpoint/laps and cargo delivery; online saving pending database approval |
-| Spider V2 | `public/spider/levels.js`, `engine.js`, `game.js`, `game.css`, `framework/adapters/spider.js` | First Web 5-level local physics puzzle MVP; online and remaining 45 levels pending |
-| Services | `server.mjs`, `migrations/`, `public/auth/` | Session, auth, replay for approved games; proposed `008-cheese-racing.sql` is not auto-applied |
+| Mouse V2 | `public/mouse/engine.js`, `game.js`, `game.css`, `framework/adapters/mouse.js` | Cheese Racing with server-validated replay and account-bound score submissions; production awaits manual database migration |
+| Spider V2 | `public/spider/levels.js`, `engine.js`, `game.js`, `game.css`, `framework/adapters/spider.js` | 50-level physics puzzle with server-validated replay; ranks each player's best stars per level, production awaits manual migration |
+| Services | `server.mjs`, `migrations/`, `public/auth/` | Session, auth, replay and per-game leaderboards; migrations remain manual and are never auto-applied |
 | Verification | `test/`, `scripts/qa-*.mjs` | Automated tests and Chrome desktop/mobile smoke flows; see TASKS for current counts |
 
 Architecture remains composition/adapters and incremental extraction. The `src/` tree in `ARCHITECTURE.md` is a reference, not a mandate to move working modules.

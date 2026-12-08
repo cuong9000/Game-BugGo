@@ -69,3 +69,24 @@ export class CombatRacing extends CheeseRacing {
   this.rank=1+this.ai.filter(r=>r.progress>this.progress).length;
  }
 }
+
+export function replayCombatRacing(trace,seed){
+ if(!Array.isArray(trace)||trace.length>12000)return null;
+ let previous=-1;
+ for(const command of trace){
+  if(!command||!Number.isInteger(command.tick)||command.tick<previous||command.tick>=18000||
+   !['drive','nitro','reset','item','cheeseTurbo','trick'].includes(command.kind))return null;
+  const keys=command.kind==='drive'?['tick','kind','throttle','steer','drift']:['tick','kind'];
+  if(Object.keys(command).some(key=>!keys.includes(key)))return null;
+  if(command.kind==='drive'&&(!Number.isFinite(command.throttle)||Math.abs(command.throttle)>1||
+   !Number.isFinite(command.steer)||Math.abs(command.steer)>1||typeof command.drift!=='boolean'))return null;
+  previous=command.tick;
+ }
+ const game=new CombatRacing(seed);game.start();let index=0;
+ while(game.state==='playing'&&game.tick<18000){
+  while(trace[index]?.tick===game.tick)game.command(trace[index++],false);
+  game.step();game.events.length=0;
+ }
+ if(game.state!=='over'||index!==trace.length)return null;
+ return {score:game.score,level:game.level,caught:game.picked,seconds:game.time};
+}

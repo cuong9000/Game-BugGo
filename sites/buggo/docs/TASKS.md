@@ -1,5 +1,13 @@
 # BugGO — Backlog & Phase Gates
 
+## Online leaderboards for Cheese Racing and Spider (2026-12-08)
+
+- [x] Add server replay validation, account-bound score submission and individual leaderboard rules for Cheese Racing and Spider.
+- [x] Aggregate Spider's best stars per level (no replay stacking), with completed levels and Perfect Web as tie-breakers; show those metrics in the leaderboard.
+- [x] Add online save feedback while preserving local play when signed out or when the API is unavailable.
+- [x] Cover forged traces, invalid Spider levels, score persistence and non-stacking Spider ranks with focused unit/API tests.
+- [ ] Production remains unchanged: obtain database-owner approval and apply migration `010-spider-web-master.sql` before deploying/testing online scores.
+
 ## Upright insect respawn fix (2026-12-08)
 
 - [x] Reset death roll on the enemy root as well as body pose, scale, health bar and hit flash when reusing a pooled insect.
@@ -182,7 +190,8 @@
 
 - [x] Thay lựa chọn Tuần/Tháng/Tất cả bằng sáu tab game có ảnh nhân vật và tên. Các game có điểm online truy vấn `period=all` với `gameId` và rules riêng; đổi tab nhanh không để kết quả cũ ghi đè tab mới.
 - [x] Chrome QA desktop/mobile và popup House: sáu tab, icon tải được, điều khiển bằng chuột/bàn phím, không tràn ngang hoặc lỗi JavaScript. `npm test` 108/108 PASS.
-- [ ] Chuột trộm phô mai và Nhện giăng tơ chưa có luồng lưu điểm online đã xác thực. Tab riêng hiển thị trạng thái chưa hỗ trợ; cần thiết kế replay/migration và phê duyệt trước khi bật bảng điểm trực tuyến cho hai game này. Không đổi production DB.
+- [x] Source now supports validated online score submission and per-game leaderboards for Cheese Racing and Spider; Spider ranks best stars per level without stacking replays.
+- [ ] Production stays unchanged until the database owner approves and applies `010-spider-web-master.sql`; run production verification only after migration and deployment.
 
 ## House viewport sau khi thoát game (2026-12-07)
 
@@ -374,7 +383,8 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 - [x] Một đường đua 3D hai vòng, xe chuột procedural, ba đối thủ AI, camera bám sau, tăng tốc/phanh/đánh lái, Drift ba cấp, Nitro, checkpoint, xếp hạng, khoang chứa phô mai, giao hàng tại đích và popup Race Result.
 - [x] Bàn phím desktop và nút cảm ứng mobile, Pause/Resume/Restart/Home, local best; gameplay dùng renderer/loop/lifecycle và `ScoreBook`/`levelForXp` có sẵn.
 - [x] `npm test` 58/58 và `npm run build:house` PASS. Chrome desktop đua đủ hai vòng mặc định; mobile bản QA một vòng: nhặt/giao phô mai, Drift, Nitro, Pause/Resume, về đích, đua lại và về House. Không lỗi JS/tràn viewport; nút Ga mobile đạt tốc độ 53 trong HUD. House marker, Tắc kè, Kiến, Gián, Muỗi đều PASS ở Chrome desktop/mobile.
-- [ ] Bảng xếp hạng online chưa kích hoạt. Auto-review từ chối việc tự thêm row game vào PostgreSQL khi server khởi động vì có thể ghi production data. `migrations/008-cheese-racing.sql` là đề xuất chưa áp dụng; server và UI không gửi điểm online cho game này. Cần PO duyệt riêng trước khi bật.
+- [x] Online score support is implemented with server-side replay validation and account-bound submissions; leaderboard registration is included in additive migration `010-spider-web-master.sql`.
+- [ ] Production leaderboard remains disabled until the database owner approves and applies the migration. Runtime never auto-applies it; production DB was not changed.
 - [ ] Sau khi core ổn định: nâng lên sáu tay đua, mèo, vật phẩm, Garage, 30 đường đua/10 chương, các chế độ khác, 10 hình thái, performance/device QA và full acceptance.
 
 ## Nhện giăng tơ V2 — First Web local MVP (2026-12-03)
@@ -384,7 +394,8 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 - [x] Unit kiểm tra cả năm đường giải 3 sao bằng mô phỏng vật lý, cắt một lần, pause/restart và phương án cắt sai thất bại. Chrome desktop/mobile kiểm tra Ready → cắt tơ → 3 sao → màn tiếp → restart → House, không lỗi JS/tràn viewport; ảnh tại `reports/spider/`.
 - [x] `npm test` 67/67 PASS và `npm run build:house` PASS sau khi cập nhật registry.
 - [ ] 45 màn còn lại của 9 chương, hệ tơ/vật thể nâng cao, 10 hình thái, cân bằng và QA thiết bị thật chưa triển khai. Không tạo màn giả.
-- [ ] Bảng xếp hạng online chưa bật: chưa có quy tắc xác thực kết quả và migration được PO duyệt. Local save không được trình bày là điểm online.
+- [x] Online score support validates each level's action trace server-side, persists stars/Perfect Web, and ranks each player's best result per level without stacking replays.
+- [ ] Production leaderboard remains disabled until the database owner approves and applies migration `010-spider-web-master.sql`; runtime never auto-applies it.
 
 ## BugGO Home Defender — local playable MVP (2026-12-03)
 

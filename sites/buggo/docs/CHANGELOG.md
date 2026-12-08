@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 - Online leaderboards for Cheese Racing and Spider
+
+- Added server-verified replay and score submissions for Cheese Racing and all 50 Spider levels. Spider ranking totals each player's best stars per level, then ranks by completed levels and Perfect Web count.
+- Added per-level Perfect Web persistence, online save feedback in both games and Spider-specific leaderboard metrics.
+- Added additive migration `010-spider-web-master.sql`; it is not applied automatically and production remains unchanged until the database owner approves and applies it.
+- Validation: focused combat racing, Spider physics and API integration tests.
+
 ## 2026-12-08 - Fix tilted Home Defender insect respawns
 
 - Death animation rolls the enemy root; pooled respawns previously reset only the body child. Reset root/body transforms, HP bar and hit flash on reuse so insects and health bars respawn upright.

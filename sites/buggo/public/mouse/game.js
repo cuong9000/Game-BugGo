@@ -1,7 +1,8 @@
 import {BoxGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,Vector3} from '../house/vendor.js';
 import {CombatRacing as CheeseRacing,RACE_CONFIG,TRACK_LENGTH,trackPosition,RACERS,ITEMS} from './combat-racing.js';
+import {MOUSE_GAME,CHEESE_RACING_RULES} from './engine.js';
 import {createCombatVisuals} from './combat-visuals.js';
-import {icon,setting} from '../ui.js';
+import {icon,setting,safe} from '../ui.js';
 import {getSiteAudio,SOUND_KEY} from '../audio/audio-manager.js';
 import {houseRooms} from '../house/rooms.js';
 import {SharedGameHUD,createSharedGameHUD} from '../framework/shared-game-hud.js';
@@ -16,7 +17,7 @@ import {createRaceHUD} from './race-hud.js';
 const BEST_KEY='buggo.mouse.combat-racing.best';
 const round=value=>Math.round(value);
 
-export function mountMouse(host,view,{signal,onReturnHome,onGamePhase}){
+export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,api,getUser}){
  if(!view){host.textContent='Game Chuột cần WebGL. Hãy bật tăng tốc đồ họa rồi thử lại.';return ()=>{};}
  const abort=new AbortController(),options={signal:abort.signal};let disposed=false;
  signal.addEventListener('abort',()=>dispose(),{once:true});
@@ -53,25 +54,30 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase}){
  root.querySelector('[data-defender-resource="elapsed"] .defender-resource-number').setAttribute('data-mouse-time','');
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
  const keys=new Set(),touch=new Map(),cameraPosition=new Vector3(),cameraLook=new Vector3();
- let game,seed,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext;
+ let game,seed,onlineRound=null,owner=null,onlineUnavailable=false,onlineError='',startRequest=0,starting=false,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext;
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;
   const osc=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime;
   osc.frequency.setValueAtTime(type==='finish'?880:type==='cheese'?680:420,t);osc.frequency.exponentialRampToValueAtTime(type==='finish'?1200:type==='cheese'?960:640,t+.13);
   gain.gain.setValueAtTime(.025,t);gain.gain.exponentialRampToValueAtTime(.001,t+.18);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(t+.18);
  }catch{}}
  function phase(value){if(value==='ready'){art.reset();combatVisuals.reset();raceCamera.reset();}game.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,game.level);}
- function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new CheeseRacing(seed);last=0;accumulator=0;animationTime=0;lastHud='';lastInput='';finished=false;gameHud.reset({score:0,speed:0});keys.clear();touch.clear();phase('ready');showCard();}
+ function reset(){startRequest++;starting=false;onlineRound=null;owner=null;onlineUnavailable=false;onlineError='';seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new CheeseRacing(seed);last=0;accumulator=0;animationTime=0;lastHud='';lastInput='';finished=false;gameHud.reset({score:0,speed:0});keys.clear();touch.clear();phase('ready');showCard();}
  function showCard(){overlay.hidden=false;tip.hidden=true;const best=Number(setting(BEST_KEY)||0);
   if(game.state==='ready')card.innerHTML=`<p class="mouse-kicker">BUGGO HOUSE · PHÒNG BẾP</p><h1>Cheese Combat Racing</h1><p>6 tay đua · ${RACE_CONFIG.laps} vòng · vật phẩm chiến đấu và phô mai!</p><p class="mouse-help">Xe tự ga và giữ hướng thẳng, không tự ôm cua. A/D, ←/→ hoặc nút trái/phải để tránh thanh chắn.<br>Giữ S/↓ hoặc nút Lùi để giảm tốc rồi lùi; thả ra để tự chạy tới.<br>Space Drift · Shift Nitro · E dùng vật phẩm · Q Cheese Turbo khi đủ 10 năng lượng · F Trick khi nhảy.</p><button class="button button-primary" data-mouse="start">${icon('play')} Đua ngay</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Vị trí xe, đối thủ và thời gian được giữ nguyên.</p><button class="button button-primary" data-mouse="resume">${icon('play')} Đua tiếp</button><button class="button button-quiet" data-mouse="restart">${icon('replay')} Đua lại</button><button class="button button-quiet" data-mouse="home">${icon('home')} Về ngôi nhà</button>`;
-  if(game.state==='over')card.innerHTML=`<p class="mouse-kicker">VỀ ĐÍCH!</p><div class="mouse-hero">🏁🐭🧀</div><h2>Hạng ${game.finishRank}/4</h2><p class="mouse-score">${game.score.toLocaleString('vi-VN')} điểm · ${'★'.repeat(game.stars)}${'☆'.repeat(3-game.stars)}</p><p>${game.deliveredCheese} điểm phô mai đã giao · ${game.picked} miếng · ${game.time.toFixed(1)} giây</p><p>${game.perfectDelivery?'Perfect Delivery!':'Kỷ lục trên thiết bị: '+best}</p><p class="mouse-help">Điểm được lưu trên thiết bị. Bảng xếp hạng online sẽ bật sau khi cấu hình dữ liệu được duyệt.</p><div class="mouse-results"><button class="button button-quiet" data-mouse="home" aria-label="Về ngôi nhà">${icon('home')}</button><button class="button button-primary" data-mouse="restart">${icon('replay')} Đua lại</button></div>`;
+  if(game.state==='over')card.innerHTML=`<p class="mouse-kicker">VỀ ĐÍCH!</p><div class="mouse-hero">🏁🐭🧀</div><h2>Hạng ${game.finishRank}/4</h2><p class="mouse-score">${game.score.toLocaleString('vi-VN')} điểm · ${'★'.repeat(game.stars)}${'☆'.repeat(3-game.stars)}</p><p>${game.deliveredCheese} điểm phô mai đã giao · ${game.picked} miếng · ${game.time.toFixed(1)} giây</p><p>${game.perfectDelivery?'Perfect Delivery!':'Kỷ lục trên thiết bị: '+best}</p><p class="mouse-help" data-save>${onlineRound?'Đang lưu thành tích online…':onlineUnavailable?`Chưa lưu online: ${safe(onlineError)}`:owner?'Lượt này chưa có phiên online.':'Đăng nhập để lưu thành tích online.'}</p><div class="mouse-results"><button class="button button-quiet" data-mouse="home" aria-label="Về ngôi nhà">${icon('home')}</button><button class="button button-primary" data-mouse="restart">${icon('replay')} Đua lại</button></div>`;
   if(game.state==='over')card.querySelector('h2').textContent=`Hạng ${game.finishRank}/6`;
   card.focus({preventScroll:true});
  }
- async function start(){try{audioContext??=new AudioContext();void audioContext.resume();}catch{}game.start();raceCamera.reset();phase('playing');overlay.hidden=true;tip.hidden=false;input.focus();last=0;tip.textContent='3 · 2 · 1 · GO!';}
+ async function start(){if(starting||game.state!=='ready')return;try{audioContext??=new AudioContext();void audioContext.resume();}catch{}const current=game,request=++startRequest;owner=getUser?.()?.id??null;onlineRound=null;onlineUnavailable=false;onlineError='';
+  if(owner&&api){starting=true;card.innerHTML='<p>Đang chuẩn bị lượt đua…</p>';try{const result=await api('rounds','POST',{gameId:MOUSE_GAME,rules:CHEESE_RACING_RULES});if(disposed||request!==startRequest||game!==current)return;onlineRound=result.id;seed=result.seed;game=new CheeseRacing(seed);}catch(error){if(disposed||request!==startRequest||game!==current)return;onlineUnavailable=true;onlineError=error.message;}finally{if(request===startRequest)starting=false;}}
+  if(disposed||request!==startRequest)return;game.start();raceCamera.reset();phase('playing');overlay.hidden=true;tip.hidden=false;input.focus();last=0;tip.textContent='3 · 2 · 1 · GO!';}
  function releaseControls(){keys.clear();touch.clear();lastInput='';}
  function pause(){if(game.state!=='playing')return;releaseControls();phase('paused');showCard();}
- function finish(){if(finished)return;finished=true;setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),game.score));phase('over');showCard();tone('finish');}
+ async function finish(){if(finished)return;finished=true;const current=game;setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),game.score));phase('over');showCard();tone('finish');
+  if(!onlineRound||owner!==getUser?.()?.id||!api)return;try{const saved=await api('scores','POST',{id:onlineRound,trace:current.trace});if(!disposed&&game===current){const label=card.querySelector('[data-save]');if(label)label.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}}
+  catch(error){if(!disposed&&game===current){const label=card.querySelector('[data-save]');if(label)label.textContent=`Chưa lưu online: ${error.message}`;}}
+ }
  function control(){if(game.state!=='playing')return;const active=name=>Object.entries(keyMap).some(([code,action])=>action===name&&keys.has(code))||[...touch.values()].includes(name);
   const throttle=active('brake')||active('reverse')?-1:active('accelerate')?1:0,steer=(active('right')?1:0)-(active('left')?1:0),drift=active('drift');
   const key=[throttle,steer,drift].join('|');if(key!==lastInput){lastInput=key;game.command({kind:'drive',throttle,steer,drift});}

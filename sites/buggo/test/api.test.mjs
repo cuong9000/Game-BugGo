@@ -14,6 +14,10 @@ import { ROACH_GAME, ROACH_RULES, replayRoach } from "../public/cockroach/engine
 import { ROACH_RUNNER_RULES, RoachRunner } from "../public/cockroach/runner-engine.js";
 import { MOSQUITO_GAME, MOSQUITO_RULES, MosquitoGame } from "../public/mosquito/engine.js";
 import { MOSQUITO_HEIST_RULES, MosquitoHeist } from "../public/mosquito/heist-engine.js";
+import { MOUSE_GAME, CHEESE_RACING_RULES } from "../public/mouse/engine.js";
+import { CombatRacing, trackPosition } from "../public/mouse/combat-racing.js";
+import { SPIDER_GAME, SPIDER_RULES, replaySpider } from "../public/spider/engine.js";
+import { loadChapter, SPIDER_LEVELS } from "../public/spider/levels.js";
 
 const player = {
   id: "9c79bd00-45ac-4f64-b9e1-ec2874531e11", sub: "tacke01",
@@ -300,6 +304,44 @@ test("Supabase Google accounts, guest exclusion, replay, high score and calendar
   assert.deepEqual((await otherDevice('scores','POST',{id:heistRound.data.id,trace:heist.trace})).data,storedHeist.data);
   assert.equal((await otherDevice(`leaderboard?game=${MOSQUITO_GAME}&rules=${MOSQUITO_HEIST_RULES}&period=all`)).data.entries.length,1);
   assert.equal((await otherDevice(`leaderboard?game=${MOSQUITO_GAME}&rules=${MOSQUITO_RULES}&period=all`)).data.entries.length,1);
+
+  const cheeseRound=await otherDevice('rounds','POST',{gameId:MOUSE_GAME,rules:CHEESE_RACING_RULES});
+  assert.equal(cheeseRound.status,200);
+  const race=new CombatRacing(cheeseRound.data.seed);race.start();
+  for(let i=0;i<6000&&race.state==='playing';i++){
+    const desired=trackPosition(race.progress+2).heading-Math.atan(race.lane*.7),angle=desired-race.position.heading;
+    race.command({kind:'drive',throttle:0,steer:Math.max(-1,Math.min(1,-Math.atan2(Math.sin(angle),Math.cos(angle))*3)),drift:false});
+    race.step();
+  }
+  assert.equal(race.state,'over');
+  now+=Math.ceil(race.time*1000)+1000;
+  assert.equal((await otherDevice('scores','POST',{id:cheeseRound.data.id,trace:[...race.trace,{tick:race.tick,kind:'drive',throttle:99,steer:0,drift:false}]})).status,422);
+  const savedCheese=await otherDevice('scores','POST',{id:cheeseRound.data.id,trace:race.trace});
+  assert.equal(savedCheese.status,200);
+  assert.equal(savedCheese.data.score,race.score);
+  assert.equal(savedCheese.data.gameId,MOUSE_GAME);
+  assert.equal((await otherDevice(`leaderboard?game=${MOUSE_GAME}&rules=${CHEESE_RACING_RULES}&period=all`)).data.entries[0].score,race.score);
+
+  await loadChapter(1);
+  const spiderTrace=SPIDER_LEVELS[0].solution.actions;
+  const spiderResult=await replaySpider(spiderTrace,1);
+  assert.ok(spiderResult);
+  assert.equal((await otherDevice('rounds','POST',{gameId:SPIDER_GAME,rules:SPIDER_RULES,level:51})).status,400);
+  const spiderRound=await otherDevice('rounds','POST',{gameId:SPIDER_GAME,rules:SPIDER_RULES,level:1});
+  assert.equal(spiderRound.status,200);
+  now+=Math.ceil(spiderResult.seconds*1000)+1000;
+  const savedSpider=await otherDevice('scores','POST',{id:spiderRound.data.id,trace:spiderTrace});
+  assert.equal(savedSpider.status,200);
+  assert.equal(savedSpider.data.score,spiderResult.score);
+  assert.equal(savedSpider.data.perfect,spiderResult.perfect);
+  assert.equal(savedSpider.data.gameId,SPIDER_GAME);
+  const spiderReplay=await otherDevice('rounds','POST',{gameId:SPIDER_GAME,rules:SPIDER_RULES,level:1});
+  now+=Math.ceil(spiderResult.seconds*1000)+1000;
+  assert.equal((await otherDevice('scores','POST',{id:spiderReplay.data.id,trace:spiderTrace})).status,200);
+  const spiderBoard=(await otherDevice(`leaderboard?game=${SPIDER_GAME}&rules=${SPIDER_RULES}&period=all`)).data;
+  assert.equal(spiderBoard.entries[0].score,spiderResult.score);
+  assert.equal(spiderBoard.entries[0].levels,1);
+  assert.equal(spiderBoard.entries[0].perfects,spiderResult.perfect?1:0);
 });
 
 test("Supabase login is browser-bound, requires a Google identity, and reuses legacy account scores", async t => {

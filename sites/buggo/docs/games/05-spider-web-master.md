@@ -1767,7 +1767,7 @@ Không báo cáo hoàn thành nếu chưa kiểm thử đủ các màn chơi.
 
 ## 52. Yêu cầu bắt đầu triển khai
 
-**Trạng thái triển khai 2026-12-03:** First Web 5 màn đã có bản chơi local và bài test nghiệm thu đường giải 3 sao; ảnh Chrome desktop/mobile tại `reports/spider/`. Các chương 2–10 và leaderboard online còn mở. Không coi MVP này là hoàn thành toàn bộ 50 màn.
+**Trạng thái triển khai 2026-12-08:** Đã có 50 level vật lý, kiểm thử lời giải 3 sao cho toàn bộ level và bản đồ 10 chương. Online score replay validates actions server-side and ranks each player's best stars per level, then completed levels and Perfect Web count. Production leaderboard awaits manual approval/application of `migrations/010-spider-web-master.sql`; no production database change has been made.
 
 Kiểm tra source code để xác định Nhện giăng tơ V1 đã được triển khai đến đâu.
 

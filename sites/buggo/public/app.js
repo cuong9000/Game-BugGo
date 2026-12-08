@@ -245,19 +245,21 @@ function pageIntro(glyph, title, copy, panel = false) {
 }
 
 // These are the currently server-validated rule groups for online scores.
-// Mouse and Spider retain their own tabs but do not submit online scores yet.
 const rankingRules = Object.freeze({
   "hungry-gecko": PROGRESSION_RULES,
   "ant-colony": "ant-colony-v1",
   "cockroach-survival": "cockroach-runner-v2",
-  "home-defender": "home-defender-v4"
+  "home-defender": "home-defender-v4",
+  "cheese-heist": "cheese-racing-v2",
+  "spider-web-master": "spider-web-master-v1"
 });
-function rankingRow(entry) {
+function rankingRow(entry, gameId) {
+  const isSpider = gameId === "spider-web-master";
   return `<li class="ranking-row">
     <span class="rank-number ${entry.rank <= 3 ? "podium-" + entry.rank : ""}">${entry.rank}</span>
     ${avatar(entry.name, entry.avatar, entry.avatarUrl)}
     <strong>${safe(entry.name)}${entry.id === user?.id ? ' <small class="tag">Bạn</small>' : ""}</strong>
-    <b>${entry.score} <small>điểm</small></b></li>`;
+    <b class="ranking-score">${entry.score} <small>${isSpider ? "sao" : "điểm"}</small>${isSpider ? `<small class="ranking-detail">${entry.levels}/50 màn · ${entry.perfects} Perfect Web</small>` : ""}</b></li>`;
 }
 
 async function updateRanking(root = main) {
@@ -288,8 +290,8 @@ async function updateRanking(root = main) {
     const query = new URLSearchParams({ period: "all", game: game.gameId, rules });
     const { entries, me } = await api("leaderboard?" + query);
     if (!target.isConnected || request !== rankingRequest) return;
-    show(entries.length ? `<ol class="ranking-list">${entries.map(rankingRow).join("")}</ol>
-      ${me && me.rank > 25 ? `<h2 class="your-rank">Vị trí của bạn</h2><ol class="ranking-list">${rankingRow(me)}</ol>` : ""}` :
+    show(entries.length ? `<ol class="ranking-list">${entries.map(entry => rankingRow(entry, game.gameId)).join("")}</ol>
+      ${me && me.rank > 25 ? `<h2 class="your-rank">Vị trí của bạn</h2><ol class="ranking-list">${rankingRow(me, game.gameId)}</ol>` : ""}` :
       `<div class="empty">${icon("trophy", 38)}<h2>Chưa có điểm online${popup ? "" : ` cho ${safe(game.name)}`}</h2>
       <p>Đăng nhập rồi chơi một lượt để ghi tên trên bảng xếp hạng.</p></div>`);
   } catch (error) {
