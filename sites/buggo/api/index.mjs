@@ -14,7 +14,23 @@ export function createVercelHandler(getServer) {
     request.url = `/api/${route}${url.search}`;
     try {
       const server = await getServer();
-      server.emit("request", request, response);
+      // EventEmitter does not await async request listeners. Keep the serverless
+      // invocation alive until the database-backed response has actually finished.
+      await new Promise((resolve, reject) => {
+        const cleanup = () => {
+          response.off("finish", finished);
+          response.off("close", finished);
+          response.off("error", failed);
+        };
+        const finished = () => { cleanup(); resolve(); };
+        const failed = error => { cleanup(); reject(error); };
+        if (response.destroyed || response.writableFinished) return resolve();
+        response.once("finish", finished);
+        response.once("close", finished);
+        response.once("error", failed);
+        try { server.emit("request", request, response); }
+        catch (error) { failed(error); }
+      });
     } catch (error) {
       console.error("Could not initialize BugGO API.", error.code ?? error.name);
       if (!response.headersSent) {

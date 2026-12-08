@@ -1,5 +1,10 @@
 # BugGO — Backlog & Phase Gates
 
+## Leaderboard release API lifecycle (2026-12-08)
+
+- [x] Await async response completion in the Vercel adapter; add a regression that detects early handler resolution.
+- [x] 202 tests and build passed before release.
+
 ## Spider stars spacing (2026-12-08)
 
 - [x] Keep star icon after count; move the cluster closer beneath the player name.

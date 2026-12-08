@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 - Await asynchronous Vercel API responses
+
+- Keep the serverless handler pending until response finish/close instead of returning immediately after EventEmitter dispatch. Database-backed leaderboard requests can finish before the invocation suspends.
+- Added an asynchronous-response regression test; 202/202 tests and build passed. No score, account, schema or ranking-rule changes.
+
 ## 2026-12-08 - Compact Spider player stars
 
 - Keep the star icon after its number and tighten the earned-star row directly under the player name by removing its top margin and reducing line height.
