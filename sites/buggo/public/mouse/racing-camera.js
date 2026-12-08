@@ -1,0 +1,16 @@
+import {Vector3} from '../house/vendor.js';
+import {trackPosition} from './combat-racing.js';
+export function createRacingCamera(){
+ const position=new Vector3(),velocity=new Vector3(),target=new Vector3(),targetVelocity=new Vector3(),desired=new Vector3(),look=new Vector3();let initialized=false;
+ function spring(value,speed,end,dt,omega){const f=Math.exp(-omega*dt);for(const axis of ['x','y','z']){const delta=value[axis]-end[axis],c=speed[axis]+omega*delta;value[axis]=end[axis]+(delta+c*dt)*f;speed[axis]=(speed[axis]-omega*c*dt)*f;}}
+ return{reset(){initialized=false;velocity.set(0,0,0);targetVelocity.set(0,0,0);},update(camera,game,room,width,height,dt,reduced,blockers=[]){
+  const scale=.12,p=game.position,mobile=width/height<1,boost=!reduced&&(game.nitroTime>0||game.driftBoost>0),behind=trackPosition(game.progress-(mobile?12:11.5),game.lane*.35),ahead=trackPosition(game.progress+8.5,game.lane*.25);
+  const dx=p.x-ahead.x,dz=p.z-ahead.z,length=Math.hypot(dx,dz)||1,distance=(mobile?11.5:10.8)+(boost?.7:0);
+  desired.set(room.x+(p.x+dx/length*distance)*scale,room.y+.18+(p.y+(mobile?6.2:5.8))*scale,(p.z+dz/length*distance)*scale);
+  look.set(room.x+ahead.x*scale,room.y+.18+(ahead.y+2.5)*scale,ahead.z*scale);
+  if(!initialized){position.copy(desired);target.copy(look);initialized=true;}else{spring(position,velocity,desired,Math.min(dt,.1),6);spring(target,targetVelocity,look,Math.min(dt,.1),8);}
+  for(const b of blockers){const x=(position.x-room.x)/scale,z=position.z/scale,y=(position.y-room.y-.18)/scale,dx=x-b.x,dz=z-b.z,d=Math.hypot(dx,dz),radius=b.r+.25;if(y<b.height+.25&&d<radius){position.x=room.x+(b.x+(d?dx/d:1)*radius)*scale;position.z=(b.z+(d?dz/d:0)*radius)*scale;velocity.x=velocity.z=0;}}
+  camera.position.copy(position);camera.lookAt(target);camera.near=.035;camera.far=80;
+  const fov=(mobile?65:67)+(boost?12:0);camera.fov+=(fov-camera.fov)*(initialized?1-Math.exp(-Math.max(dt,.016)*7):1);camera.updateProjectionMatrix();
+ }};
+}

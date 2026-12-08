@@ -73,6 +73,7 @@ body.hub-route {
   background: #fbdf8e;
   color: #4d3a21;
 }
+.hub-stage[data-house-state="HOUSE_OVERVIEW"] .hub-home { display: none; }
 .hub-stage[data-house-state="GAMEPLAY"] .hub-tools { display: none; }
 .hub-stage[data-house-state="GAMEPLAY"] .hub-home {
   top: var(--hud-top);

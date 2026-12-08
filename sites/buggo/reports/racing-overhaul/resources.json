@@ -1,0 +1,487 @@
+{
+  "cycles": 20,
+  "stableGPUResourceTail": true,
+  "errors": [],
+  "samples": [
+    {
+      "cycle": 1,
+      "canvases": 1,
+      "during": {
+        "calls": 604,
+        "triangles": 567688,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 2,
+      "canvases": 1,
+      "during": {
+        "calls": 605,
+        "triangles": 568372,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 3,
+      "canvases": 1,
+      "during": {
+        "calls": 606,
+        "triangles": 568392,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 4,
+      "canvases": 1,
+      "during": {
+        "calls": 606,
+        "triangles": 568392,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 5,
+      "canvases": 1,
+      "during": {
+        "calls": 606,
+        "triangles": 568392,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 6,
+      "canvases": 1,
+      "during": {
+        "calls": 607,
+        "triangles": 568744,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 7,
+      "canvases": 1,
+      "during": {
+        "calls": 603,
+        "triangles": 567668,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 8,
+      "canvases": 1,
+      "during": {
+        "calls": 613,
+        "triangles": 570524,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 9,
+      "canvases": 1,
+      "during": {
+        "calls": 612,
+        "triangles": 570172,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 10,
+      "canvases": 1,
+      "during": {
+        "calls": 607,
+        "triangles": 568744,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 11,
+      "canvases": 1,
+      "during": {
+        "calls": 604,
+        "triangles": 567688,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 12,
+      "canvases": 1,
+      "during": {
+        "calls": 605,
+        "triangles": 568040,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 13,
+      "canvases": 1,
+      "during": {
+        "calls": 605,
+        "triangles": 568040,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 14,
+      "canvases": 1,
+      "during": {
+        "calls": 610,
+        "triangles": 569468,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 15,
+      "canvases": 1,
+      "during": {
+        "calls": 607,
+        "triangles": 568744,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 16,
+      "canvases": 1,
+      "during": {
+        "calls": 607,
+        "triangles": 568744,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 17,
+      "canvases": 1,
+      "during": {
+        "calls": 603,
+        "triangles": 567668,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 18,
+      "canvases": 1,
+      "during": {
+        "calls": 606,
+        "triangles": 568724,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 19,
+      "canvases": 1,
+      "during": {
+        "calls": 611,
+        "triangles": 569820,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    },
+    {
+      "cycle": 20,
+      "canvases": 1,
+      "during": {
+        "calls": 607,
+        "triangles": 569076,
+        "geometries": 616,
+        "textures": 7,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      },
+      "after": {
+        "calls": 393,
+        "triangles": 255932,
+        "geometries": 497,
+        "textures": 3,
+        "pixelRatio": 1,
+        "quality": "high",
+        "active": 0,
+        "budget": 80
+      }
+    }
+  ]
+}

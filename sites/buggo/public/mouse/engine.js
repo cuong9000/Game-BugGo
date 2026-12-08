@@ -89,7 +89,7 @@ export class CheeseRacing{
   }
   const grip=drifting?c.driftGrip:c.lateralGrip;
   this.lateralSpeed+=(this.input.steer*c.steering*(.45+.55*Math.abs(this.speed)/c.maxSpeed)-this.lateralSpeed*grip-this.lane*.65)*dt;
-  this.lane=clamp(this.lane+this.lateralSpeed*dt,-c.recoveryDistance,c.recoveryDistance);
+  this.lane=clamp(this.lane+this.lateralSpeed*dt,-(c.maxLane??c.recoveryDistance),c.maxLane??c.recoveryDistance);
   if(Math.abs(this.lane)>=c.recoveryDistance){this.lane=Math.sign(this.lane)*c.roadHalfWidth;this.lateralSpeed=0;this.speed=Math.min(this.speed,3);this.events.push({type:'recover'});}
   const onEdge=c.uniformAcceleration&&Math.abs(this.lane)>=c.edgeStart;if(onEdge)this.speed=Math.min(this.speed,c.maxSpeed*c.edgeSpeedFactor);
   this.progress=Math.max(0,Math.min(this.finishDistance,this.progress+this.speed*dt*(this.driftBoost>0&&!onEdge?1.13:1)));

@@ -31,6 +31,8 @@ test('closing a map preserves an originally disabled shadow configuration',()=>{
  try{const data=fixture();data.renderer.shadowMap.enabled=false;const session=createMapRenderSession(data);session.update(0,2,1);assert.equal(data.renderer.shadowMap.enabled,true);session.dispose();assert.equal(data.renderer.shadowMap.enabled,false);}
  finally{if(previous===undefined)delete globalThis.devicePixelRatio;else globalThis.devicePixelRatio=previous;}
 });
+test('racing tone mapping and close shadow extent restore the original renderer settings',()=>{const data=fixture();data.renderer.toneMapping=7;const previous=data.sun.shadow.camera.clone();const session=createMapRenderSession({...data,settings:{toneMapping:4,shadowExtent:4.5}});assert.equal(data.renderer.toneMapping,4);assert.equal(data.sun.shadow.camera.left,-4.5);session.dispose();assert.equal(data.renderer.toneMapping,7);assert.equal(data.sun.shadow.camera.left,previous.left);});
+test('racing environment map is temporary and does not replace the House environment on return',()=>{const data=fixture(),original={house:true},race={race:true};data.scene.environment=original;data.scene.environmentIntensity=.7;const session=createMapRenderSession({...data,settings:{environment:race}});assert.equal(data.scene.environment,race);assert.equal(data.scene.environmentIntensity,.35);session.dispose();assert.equal(data.scene.environment,original);assert.equal(data.scene.environmentIntensity,.7);});
 test('map instancing preserves local transforms and leaves custom shader transforms intact',()=>{
  const art=createMapArt(),root=new Group();root.position.set(3,0,1);root.rotation.y=.2;
  art.mesh(root,'box',0xff0000,2,.5,0);art.mesh(root,'box',0xff0000,-1,.5,0);

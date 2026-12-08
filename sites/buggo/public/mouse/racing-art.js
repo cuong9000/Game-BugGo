@@ -1,17 +1,18 @@
 import {CanvasTexture,CircleGeometry,Color,Group,HemisphereLight,InstancedMesh,Mesh,MeshBasicMaterial,MeshStandardMaterial,Object3D,SRGBColorSpace} from '../house/vendor.js';
 
-export function createRacingArt(world,{shape,geo}){
+export function createRacingArt(world,{shape,geo,environment=true}){
  const owned=[],textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=512;const ctx=textureCanvas.getContext('2d');
  ctx.fillStyle='#dab17b';ctx.fillRect(0,0,512,512);
  for(let i=0;i<8;i++){const y=i*64;ctx.fillStyle=i%2?'#d5a66f':'#dfb987';ctx.fillRect(0,y,512,62);for(let j=0;j<18;j++){ctx.strokeStyle='#98643725';ctx.beginPath();for(let x=0;x<=512;x+=16){const yy=y+j*3+Math.sin(x*.03+j)*1.5;x?ctx.lineTo(x,yy):ctx.moveTo(x,yy);}ctx.stroke();}}
  const texture=new CanvasTexture(textureCanvas);texture.colorSpace=SRGBColorSpace;const wood=new MeshStandardMaterial({map:texture,roughness:.8});owned.push(texture,wood);
- const floor=shape(world,'box',0xffffff,0,-.32,0,50,.35,50);floor.material=wood;
- world.add(new HemisphereLight(0xfff4dd,0x9ba9ad,.5));
+ if(environment){const floor=shape(world,'box',0xffffff,0,-.32,0,50,.35,50);floor.material=wood;world.add(new HemisphereLight(0xfff4dd,0x9ba9ad,.5));}
  const disc=new CircleGeometry(1,24),shadowMaterial=new MeshBasicMaterial({color:0x514033,transparent:true,opacity:.18,depthWrite:false});owned.push(disc,shadowMaterial);
  function shadow(parent,r=1){const mesh=new Mesh(disc,shadowMaterial);mesh.rotation.x=-Math.PI/2;mesh.position.y=.018;mesh.scale.set(r,r*.8,1);parent.add(mesh);return mesh;}
  // Decorative kitchen props are outside the existing racing line.
+ if(environment){
  for(const [x,z] of [[-8,-5],[7,6]]){const plate=shape(world,'wheel',0xf1e9d3,x,.03,z,2,.12,2);shape(world,'wheel',0xe0d9c7,x,.1,z,1.8,.04,1.8);for(let i=0;i<4;i++){const a=i*2;shape(world,'sphere',0xcaa16b,x+Math.cos(a),.2,z+Math.sin(a),.4,.13,.4);}}
  for(const x of [-5,5])for(const z of [-6,6]){shape(world,'box',0xb28b61,x,2,z,.7,4,.7);shape(world,'box',0xe0b985,x,4,z,1,.3,1);}
+ }
  function enrichMouse(kart){const root=kart.group,tail=[],ears=[],whiskers=[];
   for(const side of [-1,1]){const ear=shape(root,'sphere',0xadacb9,side*.32,1.6,.29,.25,.27,.14);shape(ear,'sphere',0xe9adb7,0,0,.7,.64,.68,.23);ears.push(ear);
    shape(root,'sphere',0xffffff,side*.16,1.4,.893,.025,.035,.022);

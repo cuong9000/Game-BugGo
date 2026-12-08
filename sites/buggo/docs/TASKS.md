@@ -1,5 +1,16 @@
 # BugGO — Backlog & Phase Gates
 
+## Cheese Racing visual overhaul (2026-12-08)
+
+- [x] Isolated branch, original source baseline and before/after camera comparison.
+- [x] Replacement sculpted/lathed/tube mice, six kart shells/accessories, tyre/rim/suspension/engine/exhaust details and procedural reactions.
+- [x] Spring look-ahead camera, player footprint test, prop avoidance, adaptive portrait layout.
+- [x] Shared spline/racing-line sampler, continuous widened road/collider bounds, grid, bridge height samples, minimap and kitchen environment.
+- [x] Temporary ACES/environment/daylight/shadows with renderer restoration tests; instanced static props and merged kart parts.
+- [x] Game HUD, pooled trails/flames, item boxes and pickup/banners.
+- [x] Desktop/mobile full five-lap flow; twenty actual navigation cycles with stable GPU-resource tail; production build and regression suite.
+- [ ] Physical target-device FPS certification and worst-case simultaneous-combat benchmark. Heavy AO/Bloom intentionally disabled; bespoke ribbon coverage is limited. See games/cheese-visual-overhaul.md.
+
 ## Cheese Combat Racing (2026-12-08)
 
 - [x] Separate branch; isolated Pixel VFX Codex checkout and concrete effect audit with MIT attribution.

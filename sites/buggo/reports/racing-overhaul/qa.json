@@ -1,0 +1,40 @@
+[
+  {
+    "width": 1440,
+    "errors": [],
+    "frames": {
+      "medianMs": 13.5,
+      "p95Ms": 26.800000000000182
+    },
+    "render": {
+      "calls": 705,
+      "triangles": 590596,
+      "geometries": 618,
+      "textures": 7,
+      "pixelRatio": 1,
+      "quality": "high",
+      "active": 3,
+      "budget": 80
+    },
+    "overflow": false
+  },
+  {
+    "width": 390,
+    "errors": [],
+    "frames": {
+      "medianMs": 13.300000000000182,
+      "p95Ms": 13.699999999999818
+    },
+    "render": {
+      "calls": 541,
+      "triangles": 550304,
+      "geometries": 617,
+      "textures": 7,
+      "pixelRatio": 1,
+      "quality": "medium",
+      "active": 0,
+      "budget": 48
+    },
+    "overflow": false
+  }
+]

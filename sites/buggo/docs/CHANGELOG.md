@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 - Cheese Racing visual overhaul
+
+- Replaced prototype mouse/kart construction with six sculpted/lathed/bevelled vehicle rigs, articulated accessories and native procedural reactions.
+- Added spring camera, spline road with shared placement/elevation, widened lane bounds, non-overlapping starting rows, kitchen props, minimap and race-oriented HUD. Five laps, auto acceleration and 60% border speed cap retained.
+- Added temporary ACES/environment map and shadow extent via optional render-session settings, fully restored on return; no other game opts in. Added instanced environment batches, merged kart parts, question boxes, exhaust shader and pooled skid marks.
+- New QA includes fixed-camera Git-baseline comparison, real desktop/mobile five-lap flow and twenty actual GPU-resource/navigation cycles. Detailed evidence and performance limits: games/cheese-visual-overhaul.md. Not deployed.
+
 ## 2026-12-08 - Racing lap counter in primary HUD
 
 - Replaced the top score counter with the existing lap counter, avoiding duplicate lap displays. Uses configured five-lap total; score calculation and results remain unchanged.

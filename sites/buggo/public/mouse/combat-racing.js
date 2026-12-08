@@ -1,5 +1,7 @@
-import {CheeseRacing,RACE_CONFIG as BASE,TRACK_LENGTH,trackPosition} from './engine.js';
-export {TRACK_LENGTH,trackPosition};
+import {CheeseRacing,RACE_CONFIG as BASE,TRACK_LENGTH} from './engine.js';
+import {sampleRacingTrack} from './track-layout.js';
+export {TRACK_LENGTH};
+export const trackPosition=sampleRacingTrack;
 export const RACERS=Object.freeze([
  {name:'Xám',color:0xa6adb8,speed:1,handling:1,kart:'cheese'},
  {name:'Nâu',color:0x9e735b,speed:1.05,handling:.96,kart:'milk'},
@@ -9,10 +11,12 @@ export const RACERS=Object.freeze([
  {name:'Kem',color:0xe6ceb1,speed:.99,handling:1.15,kart:'toy'}
 ]);
 export const ITEMS=Object.freeze({rocket:{name:'Cheese Rocket',color:0xffbf43},acorn:{name:'Acorn Missile',color:0xbd8856},beetle:{name:'Homing Beetle',color:0x67c5b2},tomato:{name:'Tomato Bomb',color:0xf26f5a},shield:{name:'Soap Shield',color:0x9be6ed},honey:{name:'Honey Trap',color:0xeeb646},electric:{name:'Electric Bug',color:0x86beff},golden:{name:'Golden Cheese',color:0xffde75}});
-export const RACE_CONFIG=Object.freeze({...BASE,laps:5,uniformAcceleration:true,edgeStart:2.25,edgeSpeedFactor:.6,positionBonus:[1000,800,650,500,350,200],ai:RACERS.slice(1).map((r,i)=>({...r,speed:BASE.maxSpeed,lane:(i%3-1)*1.1}))});
+export const RACE_CONFIG=Object.freeze({...BASE,laps:5,roadHalfWidth:4.2,maxLane:3.35,recoveryDistance:5.6,uniformAcceleration:true,edgeStart:3,edgeSpeedFactor:.6,positionBonus:[1000,800,650,500,350,200],ai:RACERS.slice(1).map((r,i)=>({...r,speed:BASE.maxSpeed,lane:(i%3-1)*2.4}))});
 const wrap=d=>((d+TRACK_LENGTH/2)%TRACK_LENGTH+TRACK_LENGTH)%TRACK_LENGTH-TRACK_LENGTH/2;
 export class CombatRacing extends CheeseRacing {
+ get position(){return trackPosition(this.progress,this.lane);}
  constructor(seed=1){super(seed,RACE_CONFIG);this.rank=6;this.item=null;this.energy=0;this.shield=0;this.invulnerable=0;this.stun=0;this.jump=0;this.trick=false;this.rocketCharge=0;this.launched=false;this.serial=0;this.projectiles=[];this.traps=[];this.itemBoxes=Array.from({length:18},(_,i)=>({id:i,progress:(i+1)*TRACK_LENGTH/6,lane:(i%3-1)*1.2,taken:false}));this.ai.forEach(r=>Object.assign(r,{stun:0,shield:0,invulnerable:0,nextItem:8+this.random()*6}));this.nextRamp=TRACK_LENGTH*.23;this.bumpCooldown=0;}
+ start(){if(this.state!=='ready')return;this.ai.forEach((r,i)=>{r.progress=5.2*(1+Math.floor(i/3));r.lane=[-2.4,0,2.4][i%3];});super.start();}
  command(c,record=true){if(this.state!=='playing')return;
   if(c.kind==='item'){this.useItem(this,this.item);this.item=null;if(record)this.trace.push({tick:this.tick,...c});}
   else if(c.kind==='cheeseTurbo'){if(this.energy>=10){this.energy-=10;this.nitroTime=3;this.shield=3;this.events.push({type:'combatBoost',color:0xffdc62});}if(record)this.trace.push({tick:this.tick,...c});}
