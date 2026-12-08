@@ -1,5 +1,10 @@
 # BugGO — Backlog & Phase Gates
 
+## Vercel database connection lifecycle (2026-12-08)
+
+- [x] Use request-scoped database pools on Vercel and await cleanup; retain shared abuse limits.
+- [x] 203/203 tests and build passed, with explicit per-request connection disposal regression.
+
 ## Leaderboard release API lifecycle (2026-12-08)
 
 - [x] Await async response completion in the Vercel adapter; add a regression that detects early handler resolution.

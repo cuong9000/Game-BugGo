@@ -6,6 +6,15 @@ import { createVercelHandler } from "../api/index.mjs";
 import { createBuggo } from "../server.mjs";
 import { createTestDatabase } from "../test-support/database.mjs";
 
+test("request-scoped Vercel servers close after each response and never reuse an earlier request",async t=>{
+  const active=new Set(),disposed=[];
+  const handler=createVercelHandler(()=>{const inner=new EventEmitter(),id=disposed.length;active.add(inner);inner.on('request',(_req,res)=>{res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({id}));});return inner;},{disposeServer:async inner=>{assert.ok(active.has(inner));active.delete(inner);disposed.push(inner);}});
+  const server=createServer(handler);server.listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const base=`http://127.0.0.1:${server.address().port}/api/index?_route=leaderboard`;
+  for(let i=0;i<4;i++){assert.equal((await (await fetch(base)).json()).id,i);await new Promise(setImmediate);assert.equal(active.size,0);}
+  assert.equal(new Set(disposed).size,4);
+});
+
 test("Vercel invocation stays pending until an asynchronous database response finishes", async t => {
   const entered=Promise.withResolvers(),release=Promise.withResolvers(),apiServer=new EventEmitter();
   apiServer.on("request",async(_request,response)=>{entered.resolve();await release.promise;response.writeHead(200,{"Content-Type":"application/json"});response.end('{"entries":[]}');});

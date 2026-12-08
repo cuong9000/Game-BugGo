@@ -142,7 +142,8 @@ export async function createBuggo({
   database,
   clock = Date.now,
   secure = false,
-  supabaseAuth = createSupabaseAuth()
+  supabaseAuth = createSupabaseAuth(),
+  rateLimits = new Map()
 } = {}) {
   // Hosted databases are migrated explicitly by the owner. The runtime role has no DDL privileges.
   const db = database ?? (databaseUrl ? connectPostgres(databaseUrl) : null);
@@ -175,7 +176,7 @@ export async function createBuggo({
     return query(`WITH best AS (${window}), ranked AS (${placement})
       SELECT * FROM ranked WHERE rank <= 25 OR id = $${binding.length} ORDER BY rank`, ...binding);
   }
-  const attempts = new Map();
+  const attempts = rateLimits;
 
   function limit(key, maximum, now) {
     if (attempts.size > 1000) {
@@ -425,7 +426,9 @@ export async function createBuggo({
       if (!response.headersSent) json(response, status, { error: status === 500 ? "Có lỗi máy chủ. Vui lòng thử lại." : error.message });
     }
   });
-  server.on("close", () => { void db?.close(); });
+  let databaseClosed=false;
+  server.closeDatabase=async()=>{if(databaseClosed)return;databaseClosed=true;await db?.close();};
+  server.on("close", () => { void server.closeDatabase(); });
   return server;
 }
 

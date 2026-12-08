@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 - Scope Vercel database connections to each request
+
+- Create and close a database pool per serverless invocation; reuse the pool only within that request, avoiding sockets retained across suspended invocations.
+- Keep the existing per-instance rate limiter shared and preserve score/auth/query logic. Local long-running server behavior is unchanged.
+- Added disposal/reuse regression; 203/203 tests and build passed.
+
 ## 2026-12-08 - Await asynchronous Vercel API responses
 
 - Keep the serverless handler pending until response finish/close instead of returning immediately after EventEmitter dispatch. Database-backed leaderboard requests can finish before the invocation suspends.
