@@ -1,6 +1,6 @@
 # Home Defender — nâng cấp trình diễn 3D, 2026-12-08
 
-Triển khai và kiểm thử trên local; phát hành Git/Vercel theo yêu cầu Product Owner. Bản phát hành gồm nâng cấp đồ họa, bỏ hai khối trên biển cổng chào và sửa model côn trùng tái sử dụng bị nghiêng.
+Đã triển khai trên local. Chưa commit, push hoặc deploy production cho hạng mục này.
 
 ## Kết quả
 
