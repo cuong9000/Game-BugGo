@@ -1,0 +1,82 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "key": "mouse",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 258.375,
+    "bottom": 721.609375,
+    "viewport": 900
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "key": "defender",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 261.765625,
+    "bottom": 718.21875,
+    "viewport": 900
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "key": "mouse",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 230.453125,
+    "bottom": 693.546875,
+    "viewport": 844
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "key": "defender",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 251.34375,
+    "bottom": 672.65625,
+    "viewport": 844
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "key": "mouse",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 120.109375,
+    "bottom": 599.890625,
+    "viewport": 640
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "key": "defender",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 132.5625,
+    "bottom": 587.4375,
+    "viewport": 640
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "mouse",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 65.328125,
+    "bottom": 364.671875,
+    "viewport": 390
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "key": "defender",
+    "scroll": false,
+    "overflow": "visible",
+    "top": 67.5,
+    "bottom": 362.484375,
+    "viewport": 390
+  }
+]

@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.mjs",
     "test": "node --test --test-isolation=none",
-    "build:house": "node scripts/build-house-model.mjs && esbuild scripts/house-vendor.mjs --bundle --format=esm --minify --legal-comments=eof --outfile=public/house/vendor.js"
+    "build:house": "node scripts/build-house-model.mjs && esbuild scripts/house-vendor.mjs --bundle --format=esm --minify --legal-comments=eof --outfile=public/house/vendor.js && node scripts/build-arena-engine.mjs"
   },
   "dependencies": {
     "postgres": "^4.2.0"

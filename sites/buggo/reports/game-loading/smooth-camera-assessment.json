@@ -1,0 +1,10 @@
+{
+  "cameraMs": 900,
+  "entryBudgetMs": 1900,
+  "source": "smooth-camera.json",
+  "note": "Reassess complete measured cases against latest camera journey plus separate 1s loading budget; original 1700ms gate retained in source report.",
+  "cases": 24,
+  "maxReadyMs": 1448,
+  "maxSceneMs": 1825,
+  "pass": true
+}

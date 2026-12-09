@@ -208,6 +208,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       marker.quaternion.copy(camera.quaternion);
     }
     renderer.render(scene, camera);
+    if(mode===state.gameplay&&!surface.hasAttribute('data-game-scene-ready'))surface.dataset.gameSceneReady=String(performance.now());
     if (mode === state.overview && highlighted) {
       anchor.set(highlighted.x, highlighted.y + 1.94, .74).project(camera);
       const onscreen = anchor.z >= -1 && anchor.z <= 1 && Math.abs(anchor.x) <= 1 && Math.abs(anchor.y) <= 1;
@@ -234,8 +235,18 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   function tick(now) {
     frame = 0;
     if (miniGame) {
-      miniGame.frame(now, camera, canvas, renderer);
-      draw();
+      const current=miniGame;
+      if(!current.compiling)current.frame(now, camera, canvas, renderer);
+      if(!current.compileStarted&&typeof renderer.compileAsync==='function'){
+        current.compileStarted=true;current.compiling=true;
+        // Compile the actual scene's programs off the blocking first render path.
+        // Keep the last valid room frame while the real ready UI remains responsive.
+        renderer.compileAsync(current.group,camera,scene).catch(()=>{}).finally(()=>{
+          if(destroyed||miniGame!==current)return;
+          current.compiling=false;invalidate();
+        });
+      }
+      if(!current.compiling)draw();
       schedule();
       return;
     }
@@ -398,7 +409,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       setPose({ position, target: look, fov });
       fadeWalls(room, Math.min(1, Math.max(0, (t - .57) / .35)));
     };
-    animateProgress(progress, returning ? 0 : 1, returning ? 1.37 : 1.62, update, () => {
+    animateProgress(progress, returning ? 0 : 1, returning ? .65 : .9, update, () => {
       if (returning) {
         setPose(restoredAspect === aspect ? start : defaultPose);
         controls.enabled = true;
@@ -637,7 +648,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       model.visible = false;
       scene.add(group);
       mode = state.gameplay;
-      miniGame = { frame };
+      miniGame = { frame,group };
       invalidate();
       return () => {
         miniGame = null;
@@ -691,6 +702,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       });
     },
     enter(room, onInterior, onDone) {
+      surface.removeAttribute('data-game-scene-ready');
       activeRoom = room;
       highlight(room);
       const start = { position: camera.position.clone(), target: controls.target.clone(), fov: camera.fov };

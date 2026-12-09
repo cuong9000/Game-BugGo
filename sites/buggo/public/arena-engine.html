@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tắc kè săn mồi</title>
+  <script src="/arena-base.js" defer></script>
+
+  <script src="/arena-engine.js" type="module"></script>
+</head>
+<body class="classic-body">
+  <main class="playfield classic-field" aria-label="Tắc kè săn mồi">
+    <canvas width="375" height="812" aria-label="Phòng tắm và vùng bắt ruồi"></canvas>
+    <div class="hud" hidden>
+      <strong class="score" hidden>0</strong><output class="timer" hidden>45s</output>
+      <div data-classic-hud></div>
+      <div class="hud-controls">
+        <button id="sound" class="icon-button" type="button" aria-label="Tắt âm thanh" aria-pressed="false">♪</button>
+        <button id="pause" class="icon-button" type="button" aria-label="Tạm dừng">Ⅱ</button>
+      </div>
+    </div>
+    <section class="game-layer" id="menu" aria-labelledby="game-title">
+      <div class="game-panel">
+        <h1 id="game-title">Tắc kè săn mồi</h1>
+        <p>Chạm hoặc bấm vào ruồi đang bay để bắt!</p>
+        <button id="start" class="button button-primary" type="button" disabled>Chơi ngay</button>
+      </div>
+    </section>
+    <section class="game-layer" id="paused" aria-labelledby="paused-title" hidden>
+      <div class="game-panel">
+        <h2 id="paused-title">Tạm dừng</h2>
+        <button id="resume" class="button button-primary" type="button">Chơi tiếp</button>
+      </div>
+    </section>
+    <section class="game-layer" id="result" aria-labelledby="result-title" hidden>
+      <div class="game-panel">
+        <h2 id="result-title">Hết giờ!</h2>
+        <strong class="result-score"><span id="final-score">0</span><small>điểm</small></strong>
+        <p class="classic-best">Kỷ lục trên máy <strong id="best-score">0</strong></p>
+        <p id="rank-result" hidden></p>
+        <button id="restart" class="button button-primary" type="button">Chơi lại</button>
+        <div class="result-links">
+          <a class="button button-quiet" href="/#/leaderboard" target="_parent">Xếp hạng</a>
+        </div>
+        <p id="save-status" role="status"></p>
+        <a class="button button-quiet" href="/#/profile" target="_parent" id="game-account" hidden>Đăng nhập để lưu điểm</a>
+        <button class="button button-quiet" type="button" id="retry-score" hidden>Thử lưu lại</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

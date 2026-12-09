@@ -2,6 +2,7 @@
 export const PANEL_GAMES = Object.freeze(['defender','gecko','mouse','ant','spider','roach']);
 export function panelArt(game, mode) {
   if (!PANEL_GAMES.includes(game) || !['ready','paused'].includes(mode)) throw new TypeError('Unknown forest panel');
+  if(mode==='ready')return `/assets/game-panels/${game}-ready-fast-v1.webp`;
   const version=['mouse','defender'].includes(game)&&mode==='ready'?'v2':'v1';
   return `/assets/game-panels/${game}-${mode}-${version}.webp`;
 }

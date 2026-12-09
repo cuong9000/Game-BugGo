@@ -507,7 +507,7 @@ window.addEventListener("hashchange", () => {
 });
 
 render({ focus: false });
-const initialAccount = api("me").then(async data => {
+const initialAccount = api("me").then(data => {
   user = data.user;
   googleEnabled = data.googleEnabled === true;
   if (pending?.ownerId !== user?.id) setPending(null);
@@ -515,7 +515,7 @@ const initialAccount = api("me").then(async data => {
   const ranking = visiblePage("leaderboard");
   if (user && ranking) void updateRanking(ranking);
   if (user && pending?.ownerId === user.id) {
-    try { await savePending(); } catch { /* Keep the account retry action on a temporary failure. */ }
+    void savePending().catch(()=>{}); // Score retry must not block entering a game after identity is restored.
   }
 }).catch(() => {
   googleEnabled = false;

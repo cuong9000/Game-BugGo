@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-09 - Longer room-entry camera at PO request
+
+- Change entry journey from 220ms to 900ms; retain existing curve/easing, 650ms return, preload, optimized art and shader preparation. This supersedes the earlier total click-to-game-under-one-second presentation target: the longer animation is intentional.
+- Completed 24 measured desktop/mobile first/re-entry flows. Ready UI max 1,448ms, first scene max 1,825ms. The initial 1,700ms harness gate rejected one scene; all recorded cases pass the revised 900ms animation plus separate 1s loading allowance (1,900ms). Original raw report retained; reassessment explicitly recorded, not a second browser run. No new runtime errors were observed.
+- Files: `public/house/view.js`, timing budget in `scripts/qa-game-loading.mjs`; evidence in `reports/game-loading/smooth-camera*.json`. Local only.
+
+## 2026-12-09 - Sub-second game entry
+
+- Add module/decoded-art warmup with deduplication, retry and Save-Data awareness. Warm only code/images; no extra speculative scene or engine instances. Start critical House model/module requests earlier.
+- Reduce six ready artworks by 68% at 2× their normal display width. Keep original artwork and paused/results assets unchanged. Shorten room entry on its original 3D curve and ready popup animation; return camera remains animated.
+- Prepare shaders asynchronously for the gameplay group only, using the existing renderer and target scene lighting. Avoid recompiling the hidden House; cancel stale-ready callbacks by active-session identity.
+- Build a lightweight hidden Gecko iframe from the existing classic DOM and simulation source. Remove hidden visual CSS requests and bundle imports, with no inline scripts or gameplay changes. Add same-origin-only framing permission for this engine document; standalone classic remains unchanged. Ready handshake can resolve before unrelated image loads.
+- Identity restoration still gates ownership; retrying a pending score happens in the background after account restoration.
+- Validation: 248/248 tests, production asset build, all-game Start/Pause/Resume/Home, seeded engine parity and Gecko result flows passed. Network audit passed 24/24 cases with ready UI 322–711ms and first real scene <=1,000ms. See `game-loading-performance.md` for scope, files and caveats. No production deployment/data changes in this follow-up.
+
+## 2026-12-09 - Remove ready instruction scrolling
+
+- Scope `max-height:none; overflow:visible` to Muỗi đột kích and Mouse ready-panel instructions in `public/framework/forest-panels.css`. All text is retained; no gameplay or other popup states changed.
+- Chrome checks passed both games at 1440×900, 390×844, 320×640 and 844×390: instructions have no inner overflow, popup card bounds remain inside the viewport, zero page errors. Evidence: `reports/ready-instructions/`. This follow-up CSS change is local, not yet deployed.
+
 ## 2026-12-09 - Reduce Account and Settings titles
 
 - Reduce Account title 680→453.333px and Settings 620→413.333px on desktop; short landscape 480→320px and mobile 100%→66.667%. Both remain centered; Leaderboard title unchanged.

@@ -8,3 +8,9 @@
 @media(max-width:380px){.forest-menu-card .game-button-3d{font-size:15px!important;padding-inline:8px!important}.forest-menu-card .game-popup-actions{gap:8px!important}}
 @media(max-height:600px){.forest-menu-card .forest-panel-copy{max-height:72px;padding:8px;font-size:12px}.arena-intro.forest-menu-card{margin-top:24px}}
 @media(max-height:430px){.forest-menu-card .forest-panel-copy{max-height:56px}.forest-menu-card .forest-result-art{margin-bottom:8px}}
+/* Ready instructions for these two games flow in full, without an inner scroller. */
+.forest-menu-card[data-game-panel="ready"]:is([data-panel-game="defender"],[data-panel-game="mouse"]) .forest-panel-copy{max-height:none;overflow:visible;overscroll-behavior:auto}
+/* Entrance stays animated without delaying the first actionable ready screen. */
+.forest-menu-card[data-game-panel="ready"] .game-popup-3d{--popup-duration:160ms}
+.forest-menu-card[data-game-panel="ready"] .game-button-3d{animation-duration:160ms;animation-delay:0s}
+.forest-menu-card[data-game-panel="ready"] .forest-result-art{animation-duration:200ms}

@@ -49,7 +49,7 @@ export async function mountArena(host, view, options) {
   const effects = [...host.querySelectorAll(".arena-fx span")];
   const button = key => host.querySelector('[data-arena-action="' + key + '"]');
   const frame = document.createElement("iframe");
-  frame.src = "/classic.html?arena=1&progression=1";
+  frame.src = "/arena-engine.html?arena=1&progression=1";
   frame.title = "Bộ điều khiển Tắc kè săn mồi";
   frame.hidden = true;
   frame.tabIndex = -1;
@@ -63,6 +63,9 @@ export async function mountArena(host, view, options) {
 
   const rounds = connectClassic(frame, { ...options, rules: PROGRESSION_RULES, onOutcome: gameOver.announceSave });
   const engineReady = new Promise(resolve => {
+    window.addEventListener('message',event=>{
+      if(event.origin===location.origin&&event.source===frame.contentWindow&&event.data?.type==='ready'&&frame.contentWindow.buggoArena)resolve(frame.contentWindow.buggoArena);
+    },{signal});
     frame.addEventListener("load", () => resolve(frame.contentWindow.buggoArena), { once: true });
   });
   host.append(frame);

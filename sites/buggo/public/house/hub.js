@@ -1,6 +1,7 @@
 import { games, icon, setting } from "../ui.js";
 import { houseRooms } from "./rooms.js";
 import { houseState as state } from "./states.js";
+import {preloadGame} from '../framework/game-preload.js';
 
 const rooms = houseRooms.map(room => ({ ...room, game: games.find(game => game.id === room.id) }));
 const byId = new Map(rooms.map(room => [room.id, room]));
@@ -88,6 +89,9 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     clearTimeout(welcomeTimer);
     welcomeTimer = undefined;
     phase = value;
+    if(value===state.gate||value===state.enteringGate||value===state.overview){
+      if(!navigator.connection?.saveData)for(const game of games)void preloadGame(game).catch(()=>{});
+    }
     if (value === state.gate) welcomeTimer = setTimeout(openWelcome, 5000);
     stage.dataset.houseState = value;
     onHousePhase?.(value);
@@ -223,6 +227,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   function select(room) {
     if (phase !== state.overview || !room) return;
     chosen = room;
+    void preloadGame(room.game).catch(()=>{});
     interiorReady = false;
     keyboardRoom = room;
     surface.removeAttribute("data-room-hit");

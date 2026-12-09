@@ -1,5 +1,19 @@
 # BugGO — Backlog & Phase Gates
 
+- [x] Latest PO override: increase room-entry camera from 220ms to 900ms for a visibly smoother journey. Keep curve/easing, return duration, preload and GPU optimizations. All 24 game/viewport first/re-entry flows rendered; camera delay is now intentional. Evidence: `reports/game-loading/smooth-camera.json` and `smooth-camera-assessment.json` (2026-12-09).
+
+## Sub-second game entry audit (2026-12-09)
+
+- [x] Measure all six games, first entry/re-entry, with normal camera animation. Initial desktop ready-screen measurements were 1.92–2.38s; identify the fixed 1.62s camera journey plus deferred imports/artwork and first shader compilation.
+- [x] Preload game modules and decoded ready art after House/gate readiness, respecting Save-Data; no speculative game/engine mounts. Selected game still warms on demand. Preserve identity-restoration gate; pending-score retry no longer blocks it.
+- [x] Optimize six ready WebPs to 680px (1,968,410→636,248 bytes), retain source artwork. Shorten entry camera to 220ms along the same curve and ready UI entrance animations; return camera 650ms.
+- [x] Compile only the actual gameplay group asynchronously against the existing scene, avoiding hidden House shader preparation. Keep last valid room frame and guard stale completion after cleanup.
+- [x] Package unchanged classic engine for hidden House iframe with a 65,589-byte bridge bundle, 14,044-byte base script and 2,592-byte HTML. No hidden UI CSS/font graph; scripts remain external under CSP, same-origin framing only. Original standalone classic is preserved.
+- [x] Final network audit: 24/24 desktop/mobile first/re-entry cases pass both actionable ready UI and first real 3D frame <=1s (10Mbps/80ms). UI 322–711ms, first scene <=1,000ms. Normal local UI max 659ms.
+- [x] 248 tests/build passed; old/new seeded engine equivalent across seven checkpoints; Gecko Game Over/Replay/Ranking/Home and all six games Start/Pause/Resume/Home browser checks passed. Evidence and limits: `game-loading-performance.md`. Local changes only, not deployed.
+
+- [x] Remove the nested instruction scroller from Muỗi đột kích and Mouse ready popups only. Full instruction text flows naturally; pause/other games remain unchanged. Eight game/viewport browser cases passed with no inner scrolling or page errors; cards stay in viewport. Evidence: `reports/ready-instructions/` (2026-12-09).
+
 - [x] Reduce Account and Settings title artwork by one third, keeping centered alignment and Leaderboard unchanged; all eight desktop/mobile popup QA combinations passed (2026-12-09).
 
 - [x] Latest title adjustment: reduce Leaderboard art by one third only; preserve Account/Settings. Desktop/mobile browser regression passed all eight fixture combinations (2026-12-09).

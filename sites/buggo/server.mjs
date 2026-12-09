@@ -396,7 +396,7 @@ export async function createBuggo({
     response.setHeader("Referrer-Policy", "same-origin");
     try {
       const url = new URL(request.url, "http://localhost");
-      const frameAncestors = url.pathname === "/classic.html" ? "'self'" : "'none'";
+      const frameAncestors = ["/classic.html","/arena-engine.html"].includes(url.pathname) ? "'self'" : "'none'";
       response.setHeader("Content-Security-Policy", `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://*.googleusercontent.com; object-src 'none'; frame-ancestors ${frameAncestors}; base-uri 'none'; form-action 'self'`);
       if (url.pathname.startsWith("/api/")) {
         const result = await api(request, response, url);

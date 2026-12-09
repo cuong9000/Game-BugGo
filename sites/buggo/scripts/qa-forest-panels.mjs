@@ -23,7 +23,7 @@ if(key==='spider'){await page.locator('[data-spider=map]').click();await page.lo
 await page.locator(start).click();
 async function playing(){await page.waitForFunction(key=>key==='gecko'?document.querySelector('[data-arena-state]')?.dataset.arenaState==='playing':window.__games[key]?.state==='playing',key);}
 await playing();await page.locator('.hub-game-pause').click();await inspect('paused');
-const frame=key==='gecko'?page.frames().find(f=>f.url().includes('classic.html')):null;
+const frame=key==='gecko'?page.frames().find(f=>/\/(classic|arena-engine)\.html/.test(f.url())):null;
 const read=()=>frame?frame.evaluate(()=>window.buggoArena.time??window.buggoArena.remaining):page.evaluate(key=>{const g=window.__games[key];return g.tick??g.time??g.remaining;},key);
 const before=await read();await page.waitForTimeout(250);assert.equal(await read(),before);
 if(key==='defender')assert.equal(await page.locator('.defender-visual-settings').isVisible(),true);
