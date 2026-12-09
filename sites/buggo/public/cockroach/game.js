@@ -51,7 +51,7 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
  root.querySelector('[data-defender-resource="distance"] .defender-resource-number').setAttribute('data-distance','');
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
- const resultUI=createForestResult({root,card,overlay,gameKey:'roach',signal:abort.signal,reduced:()=>reducedMotion.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onExtra:()=>{resultUI.hide();void ranking();},beforeAction:action=>action==='exit'?savePromise:undefined});
+ const resultUI=createForestResult({root,card,overlay,gameKey:'roach',signal:abort.signal,reduced:()=>reducedMotion.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onRanking:()=>{resultUI.hide();void ranking();},onExtra:()=>{resultUI.hide();void ranking();},beforeAction:action=>action==='exit'?savePromise:undefined});
  let audioContext,g,seed,owner=null,round=null,savePromise=null,last=0,accumulator=0,lastHud='',rafTime=0,pointerStart=null,impactTime=0;
  const look=new Vector3(room.x,room.y+.4,-.5);
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;

@@ -15,18 +15,13 @@ test('five weapon visual stages share the requested colors without changing the 
  assert.equal(game.merge(),false);
 });
 
-test('all eight weapon silhouettes render black unfilled Basic art and colored surfaces at higher levels',()=>{
- for(const id of weapons){
-  const basic=itemArt(id,1);
-  assert.match(basic,/data-weapon-level="1"/);
-  assert.match(basic,/<svg[^>]+fill="none" stroke="#000000"/);
-  assert.doesNotMatch(basic,/defender-weapon-surface/);
-  for(const level of [2,3,4,5]){
-   const art=itemArt(id,level),stage=WeaponVisualConfig[level];
-   assert.match(art,new RegExp(`data-weapon-level="${level}"`));
-   assert.ok(art.includes(`fill="${stage.fill}"`));
-   assert.ok(art.includes(`stroke="${stage.stroke}"`));
-  }
+test('all eight weapons use a Three.js icon matching their visual level',()=>{
+ for(const id of weapons)for(const level of [1,2,3,4,5]){
+  const html=itemArt(id,level),stage=WeaponVisualConfig[level];
+  assert.match(html,new RegExp(`data-weapon-level="${level}"`));
+  assert.match(html,/data-renderer="threejs"/);
+  assert.ok(html.includes(`/weapons/${id}-${level}.webp`));
+  assert.ok(html.includes(`data-weapon-fill="${stage.fill}"`));
  }
  assert.doesNotMatch(itemArt('heal',5),/data-weapon-level/);
  assert.doesNotMatch(itemArt('pet',5),/data-weapon-level/);

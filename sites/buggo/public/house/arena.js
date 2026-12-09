@@ -18,9 +18,8 @@ function interfaceMarkup() {
     ${SharedGameHUD({score:0,timer:{timeRemaining:START_SECONDS,waveDuration:START_SECONDS},actions:progressionHudMarkup(),className:'arena-hud',hidden:true})}
     <section class="arena-card arena-intro" data-arena-screen="menu" aria-labelledby="arena-title">
       <h1 id="arena-title">Tắc kè <em>săn mồi</em></h1>
-      <p>Chạm hoặc bấm vào ruồi đang bay để bắt.</p>
+      <p>Chạm hoặc bấm vào vùng săn để phóng lưỡi.<br>Bắt ruồi liên tiếp để tăng combo.<br>Bắt nhầm ong khi săn thường sẽ mất 5 giây.</p>
       <button type="button" class="button button-primary" data-arena-action="start" disabled>${icon("play", 18)} Chơi ngay</button>
-      <button type="button" class="arena-rules" data-arena-action="rules">Cách chơi</button>
     </section>
     ${insectRainMarkup()}
     ${pauseDialogMarkup()}
@@ -39,7 +38,7 @@ export async function mountArena(host, view, options) {
   const paintProgression = createProgressionHud(host.querySelector("[data-progression]"));
   const paintRain = createInsectRainEffects(host);
   const levelBadge = createLevelBadge(host.querySelector("[data-evolution-badge]"));
-  const gameOver = createGameOver(host.querySelector("[data-game-over]"), view.createResultPortrait, signal, {restart:()=>start('restart'),exit:options.onReturnHome});
+  const gameOver = createGameOver(host.querySelector("[data-game-over]"), view.createResultPortrait, signal, {restart:()=>start('restart'),exit:options.onReturnHome,ranking:()=>options.onPanel?.('leaderboard','hungry-gecko')});
   const introCard = host.querySelector(".arena-intro");
   skinForestPanel(introCard,null,{gameKey:'gecko',mode:'ready'});
   const intro = createArenaIntro(introCard, view.redrawArena);

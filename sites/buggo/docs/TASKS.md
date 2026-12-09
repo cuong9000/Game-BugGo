@@ -1,46 +1,133 @@
 # BugGO — Backlog & Phase Gates
 
+- [x] Reduce Account and Settings title artwork by one third, keeping centered alignment and Leaderboard unchanged; all eight desktop/mobile popup QA combinations passed (2026-12-09).
+
+- [x] Latest title adjustment: reduce Leaderboard art by one third only; preserve Account/Settings. Desktop/mobile browser regression passed all eight fixture combinations (2026-12-09).
+
+## Larger platform artwork and bare ranking tabs (2026-12-09)
+
+- [x] Remove the global footer border from all three platform Exit footers.
+- [x] Double desktop title targets: 340→680px for ranking/account, 310→620px for Settings; retain cream panel/content widths. Short landscape uses 480px and narrow mobile caps to available content width.
+- [x] Remove the ranking tabs' shared wood background and foliage, preserving individual character tiles, selected styling and interactions.
+- [x] Final browser check passed all eight viewport/account fixture combinations: title/frame visibility, no horizontal overflow, Exit actions, six tabs, no shared backing/underline and zero console errors. CSS-only change; no engine/API/database changes.
+
+## Forest character game tabs (2026-12-09)
+
+- [x] Extract controlled `BugGoGameTabs` / `updateGameTabs`, preserving six-game order, IDs, labels, roving focus, existing click/keyboard handlers and ranking API behavior.
+- [x] Add a shared rounded wood backing with vines/leaves/white flowers; cream clay tabs and gold selected glow. Remove every per-tab underline/base; icons retain natural color.
+- [x] Add hover/press/pop/rays and subtle selected-character idle; honor reduced motion. Reuse offline Three.js character renders, with CSS wood/decor so the selector needs no WebGL context or render loop.
+- [x] Eight viewport/account fixture combinations passed, plus 20 open/change/close cycles with normal motion: one canvas before/after, no page/console/WebGL errors. 245 tests passed. Evidence: `reports/cozy-platform-popups/`.
+
+## Raised platform titles and footer Exit (2026-12-09)
+
+- [x] Center and raise the three platform title images over the top frame, matching the game-ready presentation; responsive width and reduced height for short viewports.
+- [x] Remove top X controls from Leaderboard/Account/Settings; add centered glossy cream Exit buttons below the existing content. Reuse existing close handlers and native dialog Escape behavior.
+- [x] Four viewports × guest/member fixtures passed: title overlaps frame without clipping, footer Exit closes all three dialogs, no X remains, no horizontal overflow or browser errors. 245/245 regression tests passed; no gameplay/database changes.
+
+## Reference-colored ranking tabs and generated popup titles (2026-12-09)
+
+- [x] Replace green ranking tabs with the PO reference's pearl-white/taupe defaults and orange-gold selected state; retain six transparent 3D characters and keyboard behavior.
+- [x] Use built-in imagegen with Gecko ready artwork as style reference to create three transparent Vietnamese titles: BẢNG XẾP HẠNG, TÀI KHOẢN, CÀI ĐẶT. Preserve heading accessibility and optimize runtime WebP.
+- [x] Fix mobile Settings title intercepting its close button. Final eight browser combinations (four viewports × guest/member fixtures) pass title decoding, tab colors/selection, arrow keys, account state, Settings close and reduced-motion behavior, bounds and zero browser errors.
+- [x] 245/245 tests passed. Existing auth, ranking data and gameplay unchanged; no production deployment.
+
+## Cozy platform popups and character ranking tabs (2026-12-09)
+
+- [x] Match Leaderboard, Account and Settings to the shared green/cream raised popup style; remove excess account height and preserve content, authentication, settings and ranking handlers.
+- [x] Six icon-only ranking tabs use transparent portraits rendered from the existing Three.js House character models. Selected tab rises above the others with a cream surface/gold rim; preserve keyboard navigation and game IDs.
+- [x] Final browser QA: four viewports × guest/member fixtures passed, six tab selections, arrow-key focus, account actions visible, settings honors reduced motion, no horizontal overflow or browser errors. No live authentication/database mutation performed.
+- [x] 245/245 regression tests passed. Evidence: `reports/cozy-platform-popups/`; generator: `scripts/render-ranking-characters.mjs`.
+
+## Cozy utility buttons across BugGO (2026-12-09)
+
+- [x] Apply the reference cream/gold glossy raised style to House utilities, Home/Pause in all six games and classic HUD controls; preserve positions, icon labels and handlers.
+- [x] Shared CSS includes hover, pressed, keyboard focus, disabled and reduced-motion states. No gameplay changes.
+- [x] Final Chrome run passed at 1440×900, 390×844 and 320×640, six games each: Pause/Resume/Home and sound/ranking/account/settings. Zero browser errors. The initial QA selector for Gecko Resume was corrected to `data-pause-action=resume`; the final rerun exited 0. Evidence: `reports/cozy-hud-buttons/results.json` and screenshots.
+
+## Muỗi đột kích: completion UI and Three.js weapons (2026-12-09)
+
+- [x] Reuse the shared forest popup for Wave Shop and final victory; retain original action nodes, values and handlers.
+- [x] Place Merge next to the crystal-cost reroll control, including narrow mobile layouts; keep Next Wave in the footer.
+- [x] Build eight reusable procedural Three.js weapon models with five visual levels and cached geometry/materials. Use the same models for held weapons, attack props and forty offline-rendered transparent WebP UI icons.
+- [x] Preserve level-one black outline, higher-level colors, costs, damage, cooldowns, merge limits and engine rules.
+- [x] 245/245 tests and production asset build passed. Browser checks at 1440×900, 390×844, 320×640 and 844×390 passed buy/lock/reroll/merge/sell/next/victory/replay; zero page/console errors and no online score writes.
+- [x] Lifecycle regression: 20 cycles, zero active loops after disposal, one canvas, no WebGL errors. Evidence and limitations in `mosquito-completion-weapons.md`.
+
+## Rename game to Muỗi đột kích (2026-12-09)
+
+- [x] Update all human-readable product names in active UI, accessibility labels, leaderboard labels/messages, source comments, QA labels and project documentation.
+- [x] Keep canonical `home-defender`, room `crazy-fly`, rules, storage keys, source paths and database rows unchanged.
+- [x] Replace the ready-title artwork with a transparent Vietnamese version; use versioned PNG/WebP and update `panelArt` to the new runtime asset.
+- [x] 243/243 tests passed. Desktop/mobile Chrome verified the ready title, region label, ranking tab/title and new WebP with alpha, with zero page errors.
+
+## Spider level-complete popup (2026-12-09)
+
+- [x] Restyle won levels with the existing forest result shell and glossy controls, without changing the lost/Game Over screen.
+- [x] Render a three-star SVG crown from actual result stars: earned gold, remaining silver, larger raised center star.
+- [x] Move existing content/buttons into the new shell while retaining node identity, action attributes, save-status node, chapter/final-level messages and developer notices.
+- [x] 243/243 automated tests and production build passed; star counts 0–3 covered. Real-solution browser checks cover Replay/Next/Map and final-level action availability.
+- [x] All four viewports passed at levels 1 and 50; Replay/Next/Map and unchanged trial progress verified with zero console errors. Evidence in `reports/spider-victory-popup/`. Level 50 selection used existing keyboard interaction in short landscape; overlapping map pointer areas were not changed.
+
+## Gecko result sharing (2026-12-09)
+
+- [x] Hide the Share button from the Gecko result popup per latest PO request; retain the three standard actions.
+- [x] Desktop/mobile browser regression passed for Replay, Exit, Ranking and absence of Share; scoring remains unchanged.
+
+## Gecko ready instructions (2026-12-09)
+
+- [x] Replace the ready-screen hint with three requested lines about aiming anywhere in the hunting area, combo catches and the normal-hunt bee penalty of five seconds.
+- [x] Remove the visible How to Play button from arena/standalone wrappers; retain rules logic and gameplay unchanged.
+- [x] Chrome check at 1440px and 390px: all three lines present, no rules button, card inside viewport, zero page errors.
+
+## Game Over action consistency (2026-12-09)
+
+- [x] Gecko, Mouse, Ant, Muỗi đột kích and Roach: full-width Replay, then Exit/Ranking with their icons, matching the Ant reference.
+- [x] Spider exception requested by PO: keep Replay, Exit and Map exactly; no Ranking button or extra action added.
+- [x] Mouse/Gecko rankings open the existing leaderboard with the correct canonical game selected; Ant/Roach/Defender reuse existing ranking callbacks. Preserve Gecko Share as an auxiliary action.
+- [x] 239/239 tests and production build passed. Desktop/mobile browser checks cover ranking, return to result, replay, duplicate exit protection and existing save callbacks.
+- [x] All 24 game/viewport combinations passed (1440×900, 390×844, 320×640, 844×390); correct Ranking tab, Replay/Exit, no overflow, no console errors. Compact Gecko spacing fixed while preserving Share. Spider markup matches the previous Git version byte for byte.
+
 ## Game Over dùng chung sáu game (2026-12-08)
 
-- [x] Tách component/style Forest từ Home Defender, áp dụng cho Tắc kè, Chuột, Kiến, Gián, Nhện và giữ Home Defender trên cùng component.
+- [x] Tách component/style Forest từ Muỗi đột kích, áp dụng cho Tắc kè, Chuột, Kiến, Gián, Nhện và giữ Muỗi đột kích trên cùng component.
 - [x] Tạo năm ảnh title/mascot bằng imagegen, lưu PNG và WebP đã tối ưu; prompt/paths trong `reports/forest-game-over/image-prompts.json`.
 - [x] Bỏ Home trong popup và ẩn Home góc trên khi Game Over; thoát về House, giữ Replay/Ranking/Share/Map và cơ chế lưu kết quả. Bao gồm Tắc kè canvas fallback.
 - [x] Build; component 14/14; suite 223/224 (hash CRLF game gốc cũ); sáu game × bốn viewport + canvas fallback hai viewport PASS. Bằng chứng `reports/forest-game-over/`.
 
-## Home Defender — máu ban đầu 50 HP (2026-12-08)
+## Muỗi đột kích — máu ban đầu 50 HP (2026-12-08)
 
 - [x] HP/maxHp khởi tạo 50, hồi máu và nâng cấp dùng giới hạn thực, bộ theo dõi số sát thương lấy HP từ engine.
 - [x] Version luật mới v5; giữ snapshot v4 và đăng ký replay server cho lượt 100 HP cũ. Client ranking dùng đúng v5, dữ liệu cũ được giữ.
 - [x] 18/18 test engine/API/balance; full suite 214/215 (hash CRLF cũ). Desktop/mobile khởi tạo/chơi lại 50 HP, mất máu/hết máu không rung/nhấp nháy; `reports/defender-player-hit/`.
 
-## Home Defender — đồng bộ ảnh tham chiếu và Home (2026-12-08)
+## Muỗi đột kích — đồng bộ ảnh tham chiếu và Home (2026-12-08)
 
-- [x] Yêu cầu mới thay thế luồng về Ready: THOÁT GAME gọi Home handler hiện có và về toàn cảnh ngôi nhà; ẩn Home góc phải riêng Home Defender.
+- [x] Yêu cầu mới thay thế luồng về Ready: THOÁT GAME gọi Home handler hiện có và về toàn cảnh ngôi nhà; ẩn Home góc phải riêng Muỗi đột kích.
 - [x] Tích hợp ảnh tạo bằng imagegen cho nhân vật/lá/chữ Việt 3D, PNG nguồn và WebP runtime 338 KB, preload khi vào game; bỏ portrait renderer của popup này.
 - [x] Đồng bộ màu xanh lime/kem/vàng cam, responsive và reduced motion. Build PASS, 212/213 test (hash CRLF có sẵn), QA bốn kích thước/20 vòng thoát-vào lại và kiểm tra Home của Nhện PASS. `reports/defender-exit/`.
 
-## Home Defender — bỏ rung/nhấp nháy khi mất máu (2026-12-08)
+## Muỗi đột kích — bỏ rung/nhấp nháy khi mất máu (2026-12-08)
 
 - [x] Bỏ camera shake từ hit của người chơi, body roll, scale pulse và vignette đỏ.
 - [x] Gỡ hit-shell trong suốt chồng thân; giữ phản hồi thanh HP/số sát thương và gameplay.
 - [x] 24/24 test engine/presentation/VFX PASS; QA nhận sát thương liên tiếp trên desktop/mobile, bằng chứng `reports/defender-player-hit/`.
 
-## Forest Game Over — nút thoát Home Defender (2026-12-08)
+## Forest Game Over — nút thoát Muỗi đột kích (2026-12-08)
 
 - [x] Áp dụng yêu cầu mới thay thế bản pilot xanh dương: Forest Green, mascot tắc kè, khối điểm/màn chung, nút chơi lại xanh và thoát vàng cam với icon cửa/mũi tên.
-- [x] Kết thúc và dispose phiên hiện tại, trở về màn chờ Home Defender; không start mới, không popup xác nhận, không gửi trùng kết quả khi nhấn đúp.
+- [x] Kết thúc và dispose phiên hiện tại, trở về màn chờ Muỗi đột kích; không start mới, không popup xác nhận, không gửi trùng kết quả khi nhấn đúp.
 - [x] Giữ cơ chế điểm/Wave/trace/API; memoize promise lưu điểm theo phiên, cleanup renderer/audio/listeners và chuyển quyền sở hữu session qua wrapper.
 - [x] Build PASS; test liên quan 13/13 PASS. Full suite 210/211: lỗi byte hash CRLF game-original có sẵn. Browser QA/report tại `reports/defender-exit/`.
 
 ## Cartoon 3D Game Over pilot (2026-12-08)
 
-- [x] Apply the new approved brief to Home Defender defeat only: blue beveled frame, cream inset, protruding 3D mascot, green replay and blue ranking buttons.
+- [x] Apply the new approved brief to Muỗi đột kích defeat only: blue beveled frame, cream inset, protruding 3D mascot, green replay and blue ranking buttons.
 - [x] Extract opt-in popup/header/mascot/button/icon/close/stat/reward/animation components and CSS tokens; do not restyle other popups.
 - [x] Reuse existing model/materials and renderer; restore render state and release portrait target on close; prevent duplicate exit actions.
 - [x] 211/211 tests and build passed. Browser QA covers four sizes, 20 restart cycles, reduced motion, one WebGL context and stable seven textures after closing.
 - [x] Release requested by PO; package only popup-related source, documentation and QA evidence.
 
-## Home Defender minimal Game Over UI (2026-12-08)
+## Muỗi đột kích minimal Game Over UI (2026-12-08)
 
 - [x] Updated defeat popup: no portrait or result-card backgrounds; icons beside the two-line label/value cluster with matching height; replay/ranking only.
 - [x] Removed portrait renderer resources; count-up uses the existing game loop without a separate scene or render target.
@@ -108,7 +195,7 @@
 
 - [x] Remove only the two supports protruding above the BugGO welcome sign; rebuild model and verify camera/entry on desktop/mobile.
 
-## Home Defender presentation upgrade (2026-12-08)
+## Muỗi đột kích presentation upgrade (2026-12-08)
 
 - [x] Procedural cutaway room, chibi rig, seven articulated insect species; unchanged engine/config/hitboxes and Game Over.
 - [x] Weapon mesh pool, instanced enemy rendering and LOD, directed combat particles, crystal feedback, camera settings and cooldown UI.
@@ -169,7 +256,7 @@
 - [x] Tests 168/168; desktop/mobile shortened-round E2E, return to House and switch game; production build.
 - [ ] Full-duration visual acceptance, measured FPS/GPU lifecycle, advanced skill trails, floating scores and death animation polish.
 
-## Home Defender combat presentation (2026-12-08)
+## Muỗi đột kích combat presentation (2026-12-08)
 
 - [x] Instanced particle pool, pooled shockwaves, critical and lethal feedback, spray mist; adaptive VFX quality.
 - [x] Contact shadows, floor detail, hemisphere fill, smooth turns, insect limb motion, death shrink/tumble and rarity equipment borders.
@@ -257,7 +344,7 @@
 - [x] Cheese Racing tests 4/4 PASS. Giữ nguyên luật chơi và các nút điều khiển.
 - [x] Chrome 1440/390/320px: chỉ ba bộ đếm điểm/hạng/phô mai hiển thị, sáu nút lái xe còn hoạt động, Pause/Resume góc trên PASS, không lỗi JavaScript. Ảnh ở `reports/mouse-hud/`.
 
-## HUD trên cùng theo Home Defender (2026-12-07)
+## HUD trên cùng theo Muỗi đột kích (2026-12-07)
 
 - [x] Điểm/mạng ở hàng cạnh logo; thanh tiến trình ngay bên dưới; chỉ số phụ ở hàng tiếp theo. Áp dụng shared HUD cho Tắc kè, Kiến, Gián, Chuột, Nhện, Muỗi và Classic theo thông tin từng game.
 - [x] Chrome desktop/tablet/mobile: 24 luồng PASS; timer tiếp tục giảm, không overflow hay lỗi JavaScript; hàng điểm/mạng không chồng logo/Home/Pause trong sáu game tại House. Ảnh kiểm tra ở `reports/hud-top/`.
@@ -295,9 +382,9 @@
 - [x] Thêm màu nền fallback và sky gradient không depth-test để tránh clear color đen khi canvas vừa tải, resize hoặc khôi phục WebGL.
 - [x] Warm-up shadow map trong các frame đầu sau khi GLB tải xong; QA viewport 976x768 và House marker desktop/mobile không còn mảng đen, không có lỗi console.
 
-## Home Defender - Pause button in House HUD (2026-12-07)
+## Muỗi đột kích - Pause button in House HUD (2026-12-07)
 
-- [x] Hiển thị nút Pause cạnh Home ở góc phải trên khi Home Defender đang chơi; tái sử dụng `stopGame.pause()` và popup Pause/Resume hiện có.
+- [x] Hiển thị nút Pause cạnh Home ở góc phải trên khi Muỗi đột kích đang chơi; tái sử dụng `stopGame.pause()` và popup Pause/Resume hiện có.
 - [x] Điều chỉnh khoảng trống HUD trên mobile để nút Home, Pause, tinh thể và điểm không chồng nhau.
 - [x] Chrome desktop/mobile: Pause mở đúng popup, Resume tiếp tục game; không có lỗi console hoặc overflow.
 
@@ -339,13 +426,13 @@ Theo dõi từ 2026-12-03. P0 = nền tảng bắt buộc; P1 = gameplay/progres
 
 ## Shared Gameplay HUD (2026-12-07)
 
-- [x] Tách `ResourceCounter` và `WaveTimerBar` của Home Defender vào `public/framework/`; giữ export cũ để Home Defender tiếp tục chạy. Tạo `SharedGameHUD`, `CountdownProgressBar`, `ScoreCounter`, `LevelIndicator`, `WaveIndicator` và theme CSS chung.
-- [x] Chuyển HUD Tắc kè 3D/cổ điển, Chuột trộm phô mai, Kiến vận chuyển, Gián sinh tồn, Nhện giăng tơ sang component chung. Home Defender dùng cùng nguồn component. Module Muỗi hút máu đã chuyển HUD, nhưng hiện không nằm trong registry 6 phòng nên chưa có luồng mở từ BugGO House.
-- [x] Giữ thời lượng gốc: Tắc kè 45 giây, Kiến 120 giây, Home Defender 60 giây/Wave, Muỗi 120 giây. Không thêm countdown cho Chuột và Gián. Nhện được bổ sung 20 giây theo yêu cầu sau đó.
-- [x] `npm test` 106/106 PASS; Chrome desktop/tablet/mobile: 6 game trong House, Tắc kè cổ điển và module Muỗi (registry override chỉ trong QA), đồng hồ giảm đúng, không tràn viewport hoặc lỗi JavaScript. QA chuyên biệt Kiến, Chuột, Nhện, Home Defender đạt.
+- [x] Tách `ResourceCounter` và `WaveTimerBar` của Muỗi đột kích vào `public/framework/`; giữ export cũ để Muỗi đột kích tiếp tục chạy. Tạo `SharedGameHUD`, `CountdownProgressBar`, `ScoreCounter`, `LevelIndicator`, `WaveIndicator` và theme CSS chung.
+- [x] Chuyển HUD Tắc kè 3D/cổ điển, Chuột trộm phô mai, Kiến vận chuyển, Gián sinh tồn, Nhện giăng tơ sang component chung. Muỗi đột kích dùng cùng nguồn component. Module Muỗi hút máu đã chuyển HUD, nhưng hiện không nằm trong registry 6 phòng nên chưa có luồng mở từ BugGO House.
+- [x] Giữ thời lượng gốc: Tắc kè 45 giây, Kiến 120 giây, Muỗi đột kích 60 giây/Wave, Muỗi 120 giây. Không thêm countdown cho Chuột và Gián. Nhện được bổ sung 20 giây theo yêu cầu sau đó.
+- [x] `npm test` 106/106 PASS; Chrome desktop/tablet/mobile: 6 game trong House, Tắc kè cổ điển và module Muỗi (registry override chỉ trong QA), đồng hồ giảm đúng, không tràn viewport hoặc lỗi JavaScript. QA chuyên biệt Kiến, Chuột, Nhện, Muỗi đột kích đạt.
 - [ ] Khi Muỗi được đưa trở lại registry thật, kiểm tra thêm luồng điều hướng và ghi điểm production. Script QA Gián cũ dừng vì nút Dash bị vô hiệu sau va chạm trong kịch bản rút gọn; kiểm thử HUD riêng và unit gameplay vẫn đạt.
 
-## Home Defender — Nhịp sinh và kinh tế V4 (2026-12-07)
+## Muỗi đột kích — Nhịp sinh và kinh tế V4 (2026-12-07)
 
 - [x] Tăng tần suất thử sinh côn trùng gấp đôi ở cả 10 Wave, gồm đợt đầu và sau Shop; giữ Wave 60 giây, cảnh báo sinh và trần 75 địch để bảo vệ hiệu năng.
 - [x] Điểm hạ địch còn 40% giá trị trước, làm tròn số nguyên. Tinh thể thường trả theo nhịp xác định 2 viên/5 địch (lần đầu có rơi); địch tinh anh trả 2 viên thay 4. Điểm Wave/Boss, giá Shop và sát thương giữ nguyên. EXP vẫn tính từ tinh thể thực rơi, nên tiến độ chậm hơn khi mật độ địch tăng.
@@ -353,7 +440,7 @@ Theo dõi từ 2026-12-03. P0 = nền tảng bắt buộc; P1 = gameplay/progres
 - [x] `npm test` 103/103 PASS; kiểm tra tỷ lệ lần sinh ở Wave 1/5/9, điểm/tinh thể nguyên, replay V3/V4, leaderboard và Shop. Chrome desktop/mobile kiểm tra Ready → Play → Pause → Restart → Home, Shop → mua Pet → Wave tiếp, sáu slot, không lỗi JS hoặc tràn viewport.
 - [ ] Playtest độ khó với người chơi thật và đo FPS trên điện thoại vật lý. Mô phỏng năm seed dùng nhân vật bất tử: trước Boss có sáu trang bị, tinh thể còn 341–451 so với 549–697 của V3; ba trong năm seed thắng Boss, hai seed hết giờ.
 
-## Home Defender — Balance, Critical Hit & Gecko Evolution V3 (2026-12-04)
+## Muỗi đột kích — Balance, Critical Hit & Gecko Evolution V3 (2026-12-04)
 
 - [x] Mỗi Wave 60 giây, giữ 10 Wave; tốc độ sinh côn trùng chia tỷ lệ theo thời lượng Wave cũ để giữ tổng số lần sinh gần mức cũ. Thanh HUD bắt đầu đầy, giảm theo giây và reset ở Wave mới. Replay tăng giới hạn tick lên 20.000 để đủ cho 600 giây gameplay.
 - [x] `GameplayBalanceConfig` đặt hệ số EXP 0,6; tinh thể và điểm giữ giá trị cũ. Côn trùng mạnh nhận trọng số EXP cao hơn; Boss nhận EXP riêng. Kiểm tra năm seed tự động: tới Wave 10 đều có sáu trang bị và Pet cấp 4; đây là mô phỏng nhân vật bất tử, còn cần playtest độ khó thực tế.
@@ -362,7 +449,7 @@ Theo dõi từ 2026-12-03. P0 = nền tảng bắt buộc; P1 = gameplay/progres
 - [x] Lưu `engine-v2.js` và `config-v2.js`, đăng ký replay V2 song song với V1/V3 ở server. Bảng xếp hạng V3 tách theo rules mới; dữ liệu V1/V2 giữ nguyên, không sửa production DB.
 - [x] `npm test` 100/100 PASS; kiểm thử unit cả bốn kỹ năng, 10 hit không trùng, ít hơn sáu mục tiêu, Pet crit, slot cap, EXP, timer và replay V2. Chrome desktop/mobile kiểm tra Critical, Pet cấp 4, 10 hit duy nhất, Shop, 6 slot, không lỗi JS/tràn viewport. Chrome desktop Wave 60 giây → Shop → Pet → Wave 2 PASS; desktop/mobile kiểm tra bar qua ngưỡng 35%/15%, về 0 và reset 100%. Ảnh `reports/home-defender/*-weapon-critical-v3.png`, `*-gecko-tail-v3.png`, `*-gecko-evolved-v3.png`.
 
-## Home Defender — Floating Damage Numbers (2026-12-04)
+## Muỗi đột kích — Floating Damage Numbers (2026-12-04)
 
 - [x] Sự kiện damage mang lượng HP thực bị trừ sau giáp và giới hạn HP còn lại, kèm nguồn, chí mạng, đòn kết liễu và vị trí côn trùng. Không đổi công thức HP, sát thương, Pet, điểm hay Wave.
 - [x] `FloatingDamageText` dùng pool cố định 28 node; số âm neo vào tọa độ 3D, phân màu thường/chí mạng/Pet/DOT/kết liễu, biến mất sau 0,7–0,8 giây và vẫn hiện sau khi model bị tiêu diệt. Hỗ trợ reduced motion, clear khi restart và dispose khi rời game.
@@ -383,27 +470,27 @@ Theo dõi từ 2026-12-03. P0 = nền tảng bắt buộc; P1 = gameplay/progres
 | 9 | P2 | Achievement, analytics, daily/weekly/global ranking, template/debug tools | PO duyệt mở rộng |
 | 10 | P0 | Full QA/security/performance, docs, rollback, release | PO duyệt deploy |
 
-## Home Defender — HUD hai hàng (2026-12-04)
+## Muỗi đột kích — HUD hai hàng (2026-12-04)
 
 - [x] Tinh thể và Điểm nằm trên hàng với logo và Home; WaveTimerBar nằm ở hàng dưới, căn giữa. Giữ nguyên hình ảnh, animation và logic chỉ số.
 - [x] Desktop/mobile/320px với 970 tinh thể và 120000 điểm không chồng logo/Home, các counter hoặc thanh Wave; không tràn viewport.
 - [x] `npm test` 91/91 PASS; Chrome desktop/mobile Wave 1 → 0 → Wave 2, Ready/Play/Pause/Restart/Home PASS, không lỗi JS. Ảnh tại `reports/home-defender/{desktop,mobile}-resource-counters*.png`.
 
-## Home Defender — Resource Counter HUD (2026-12-04)
+## Muỗi đột kích — Resource Counter HUD (2026-12-04)
 
 - [x] Tạo component `ResourceCounter` dùng cho Tinh thể và Điểm: thanh ngang kem bo góc, SVG pha lê tím và sao vàng nhô ngoài mép, số đậm tự nới chiều rộng; bỏ nhãn chữ và không có nút `+`.
 - [x] Tinh thể tăng có bounce, tiêu tinh thể đếm xuống, điểm tăng có glow và đếm lên. Animation số dùng frame hiện có, hỗ trợ reduced motion và hủy khi reset/dispose; không sửa điểm/tinh thể hoặc luật chơi trong engine.
 - [x] Chrome desktop/mobile: hai thanh cùng chiều cao, hiệu ứng tăng/giảm, reduced motion, số 6 chữ số và viewport 320px không chồng/tràn, không lỗi JS. Visual QA dùng giá trị kiểm thử trong browser; gameplay thực kiểm tra riêng.
 - [x] `npm test` 91/91 PASS; Chrome Wave 1 → Shop → đổi hàng/mua → Wave 2, mua/bán trang bị, Ready/Play/Pause/Restart/Home PASS. Ảnh tại `reports/home-defender/*-resource-counters*.png`.
 
-## Home Defender — Wave Timer HUD (2026-12-04)
+## Muỗi đột kích — Wave Timer HUD (2026-12-04)
 
 - [x] Tạo component `WaveTimerBar` nhận Wave hiện tại, tổng Wave, thời gian còn lại và thời lượng Wave; render badge, thanh đếm ngược và số giây nhỏ, chuyển màu theo mức cảnh báo.
-- [x] Bỏ ô HP, ô thời gian cũ và nút Pause khỏi HUD; ẩn nút Pause ở Game Hub riêng cho Home Defender. Giữ HP nội bộ, thanh máu trên nhân vật, phím Escape, điểm, tinh thể và toàn bộ timer/luật Wave.
+- [x] Bỏ ô HP, ô thời gian cũ và nút Pause khỏi HUD; ẩn nút Pause ở Game Hub riêng cho Muỗi đột kích. Giữ HP nội bộ, thanh máu trên nhân vật, phím Escape, điểm, tinh thể và toàn bộ timer/luật Wave.
 - [x] Desktop/mobile: Chrome kiểm tra bar gần 100% đầu Wave, giảm đều, cam ở 35%, đỏ ở 15%, về 0 cuối Wave, reset đầy ở Wave 2; viewport 320px không chồng ô, không tràn màn hình hay lỗi JS. Browser timer QA tắt sinh kẻ địch chỉ trong phiên kiểm thử; gameplay thực Wave 1 → Shop → Wave 2 và Pause/Resume/Restart/Home kiểm tra riêng đều PASS.
 - [x] `npm test` 89/89 PASS; Level Up desktop/mobile và House marker regression PASS. Ảnh tại `reports/home-defender/*-hud-{start,critical,wave2}.png`.
 
-## Home Defender — Level Up Upgrade Card Grid (2026-12-04)
+## Muỗi đột kích — Level Up Upgrade Card Grid (2026-12-04)
 
 - [x] Thay giao diện Level Up bằng ba card chọn trực tiếp trên một hàng, popup giữa màn hình và responsive desktop/mobile; giữ nguyên tiêu đề, mô tả và cách lấy ba lựa chọn.
 - [x] Tạo `UpgradeCard` và `UpgradeIconConfig`: 17 SVG màu có độ nổi khối riêng cho đúng 17 thuộc tính đang có; card hỗ trợ chuột, chạm, Enter, Space, focus rõ ràng và reduced motion.
@@ -423,7 +510,7 @@ Theo dõi từ 2026-12-03. P0 = nền tảng bắt buộc; P1 = gameplay/progres
 ## Trạng thái game
 - [x] Tắc kè: 38 bài test gồm replay/luật chơi PASS, marker Chrome PASS; không sửa gameplay Tắc kè.
 - [ ] Gián: Runner V2 MVP chạy được, còn các phase nâng cao và nghiệm thu thiết bị thật
-- [ ] Phòng ngủ: Home Defender MVP chạy local; Mosquito Heist V2 được giữ làm bản tham chiếu, không còn là game mặc định
+- [ ] Phòng ngủ: Muỗi đột kích MVP chạy local; Mosquito Heist V2 được giữ làm bản tham chiếu, không còn là game mặc định
 - [ ] Chuột: Cheese Racing V2 MVP chạy local; cat AI và các phase mở rộng chưa hoàn tất
 - [x] Kiến: core transport/swarm đã có từ working tree đầu lượt; Chrome desktop/mobile và unit PASS.
 - [ ] Nhện: First Web 5 màn Physics Puzzle chạy local; 45 màn còn lại, online và QA thiết bị thật chưa hoàn tất
@@ -458,7 +545,7 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 
 ## Muỗi hút máu V2 — Mosquito Heist MVP (2026-12-03)
 
-> Lịch sử: các mục dưới đây mô tả bản V2 trước khi đặc tả `04-mosquito-mission.md` chuyển sang Home Defender. Bản V2 còn trong source để đối chiếu, nhưng phòng ngủ hiện mở Home Defender.
+> Lịch sử: các mục dưới đây mô tả bản V2 trước khi đặc tả `04-mosquito-mission.md` chuyển sang Muỗi đột kích. Bản V2 còn trong source để đối chiếu, nhưng phòng ngủ hiện mở Muỗi đột kích.
 
 - [x] Giữ V1 trong `engine.js`, `game-v1.js`, `game-v1.css`; bật V2 mặc định ở phòng ngủ với Game ID `mosquito-mission` không đổi.
 - [x] Một phòng ngủ Three.js và nhân vật muỗi; bay tự do ba trục, hover, Dash, va chạm giới hạn phòng/giường; camera bám theo và đổi cự ly khi đậu/hút/thoát.
@@ -488,7 +575,7 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 - [x] Online score support validates each level's action trace server-side, persists stars/Perfect Web, and ranks each player's best result per level without stacking replays.
 - [ ] Production leaderboard remains disabled until the database owner approves and applies migration `010-spider-web-master.sql`; runtime never auto-applies it.
 
-## BugGO Home Defender — local playable MVP (2026-12-03)
+## Muỗi đột kích — local playable MVP (2026-12-03)
 
 - [x] Đặc tả hiện tại `docs/games/04-mosquito-mission.md` thay Mosquito Heist bằng 3D arena survival. Giữ room ID `crazy-fly`, đổi game ID và tên trên registry thành `home-defender`; giữ nguyên source và replay Mosquito V1/V2 để tham chiếu.
 - [x] Engine fixed timestep: di chuyển 360 độ, vũ khí tự đánh, bảy loại kẻ địch, tinh thể/EXP/tiền shop, 10 Wave theo thời lượng đặc tả, Level Up ba lựa chọn từ 17 chỉ số, shop bốn món với bốn độ hiếm, mua/bán/ghép/khóa/đổi hàng, sáu ô vũ khí và Pause/Resume/Restart.
@@ -499,45 +586,45 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 - [ ] Điểm online đã nối trong source và đạt kiểm thử DB local, nhưng production chưa bật: `migrations/009-home-defender.sql` chỉ là đăng ký game đề xuất, chưa áp dụng vào production. Cần migration owner duyệt và chạy migration trước khi kiểm thử Google Login/leaderboard thực tế trên môi trường triển khai. Không thay đổi production DB.
 - [ ] Vẫn cần hoàn thiện asset/model chất lượng cao cho từng Boss/kẻ địch, chiều sâu riêng của tám vũ khí và các build chiến thuật, Pet skill/AI chi tiết, animation/VFX/audio, cân bằng độ khó, đo FPS/memory trên thiết bị thật và thử thắng Boss toàn luồng trong browser. Đánh dấu Partial, chưa nghiệm thu full spec.
 
-## Home Defender — Pet và vũ khí theo tầm đánh (2026-12-03)
+## Muỗi đột kích — Pet và vũ khí theo tầm đánh (2026-12-03)
 
 - [x] Tắc kè không xuất hiện hay săn mồi trước khi mua. Shop luôn có lựa chọn nhận nuôi khi chưa sở hữu; mua xong Pet hiện trong cảnh, bắt đầu ở cấp 1, có badge riêng và tham gia chiến đấu từ Wave tiếp theo.
 - [x] Vũ khí chỉ xuất hiện khi có côn trùng trong tầm. Vợt điện/vỉ đập đánh gần; đèn bắt côn trùng đánh mọi mục tiêu trong vòng tròn và có sóng 3D; thêm súng có viên đạn bay xa, sát thương chỉ tính khi đạn va chạm. Các vũ khí khác giữ tầm riêng; hiệu ứng/model 3D theo loại và vòng sáng va chạm trên côn trùng.
 - [x] Đổi luật replay mới sang `home-defender-v2`; bảo toàn chính xác engine/config V1 và leaderboard rule group V1. Không sửa dữ liệu production.
 - [x] `npm test` 80/80 PASS; build House PASS. Chrome desktop/mobile xác nhận Pet ẩn trước mua, Play/Pause/Restart/Home; Chrome Wave 1 → mua Pet → Wave 2 thấy Pet → Restart thì Pet lại ẩn. House marker, Kiến và Nhện browser regression PASS; ảnh `reports/home-defender/desktop-with-pet.png`. QA Kiến đã sửa điều kiện kiểm tra ảnh để đợi giải mã trước khi xác nhận.
 
-## Home Defender — hiệu ứng vợt rõ ràng hơn (2026-12-03)
+## Muỗi đột kích — hiệu ứng vợt rõ ràng hơn (2026-12-03)
 
 - [x] Vợt điện và vỉ đập dùng mặt vợt 3D lớn, cán hướng về người chơi, chi tiết lưới/lỗ và bảng màu riêng. Khi đánh, mặt vợt nằm tại điểm tiếp xúc, có cung quét, giật lùi và tia va chạm ngắn. Bỏ tia thẳng giống súng khỏi hai vũ khí này.
 - [x] Chỉ đổi renderer/VFX trong `public/home-defender/game.js`; tầm đánh, thời điểm gây sát thương, điểm số và replay không đổi. Ảnh kiểm thử desktop/mobile tại `reports/home-defender/*-swatter-impact.png`.
-- [x] `npm test` 80/80 PASS; Chrome Home Defender desktop/mobile Ready → Play → Pause/Resume → Restart → Home PASS, lượt Wave 1 → Shop → mua Pet → Wave 2 PASS; QA chụp đúng lúc vợt điện đánh trên desktop/mobile không có lỗi JavaScript hoặc tràn viewport.
+- [x] `npm test` 80/80 PASS; Chrome Muỗi đột kích desktop/mobile Ready → Play → Pause/Resume → Restart → Home PASS, lượt Wave 1 → Shop → mua Pet → Wave 2 PASS; QA chụp đúng lúc vợt điện đánh trên desktop/mobile không có lỗi JavaScript hoặc tràn viewport.
 
-## Home Defender — Weapon Visual Evolution (2026-12-04)
+## Muỗi đột kích — Weapon Visual Evolution (2026-12-04)
 
 - [x] Thêm `WeaponVisualConfig` cấp 1–5 theo đúng màu yêu cầu; cả 8 SVG vũ khí dùng chung hình dáng, Level 1 chỉ nét đen `fill="none"` không nền/glow/shadow; Level 2–5 có fill, glow và hạt theo cấp. Shop, ô trang bị, tooltip, HUD trang bị và popup ghép lấy màu/hình từ cùng cấu hình.
 - [x] Model 3D tạm thời khi tấn công, đạn và tác động lên côn trùng dùng đúng `visualLevel` của từng vũ khí; cấp 1 vẽ viền hình khối thay vì wireframe mặt vợt dày. Hiệu ứng ghép 650ms chuyển màu/scale/hạt; `prefers-reduced-motion` cập nhật ngay. Metadata vẽ không tham gia tính sát thương, điểm, giá, nhịp đánh hay replay.
 - [x] `npm test` 85/85 PASS; Chrome desktop/mobile: Shop, mua/bán/tooltip, ghép lên cấp 2, đòn đánh cấp 1–2, không lỗi JavaScript hoặc overflow. Chrome xác nhận 40 preview (8 vũ khí × 5 cấp), Level 1 không fill/nền/shadow/filter. Ảnh tại `reports/home-defender/weapon-evolution-sheet.png`, `desktop-weapon-evolving.png`, `*-weapon-level2-attack.png`, `*-swatter-impact.png`.
 - [ ] Cấp 5 chưa thể đạt bằng gameplay: engine và đặc tả hiện giới hạn ghép ở cấp 4. Cấu hình hình ảnh cấp 5 đã sẵn sàng; cần Product Owner phê duyệt riêng nếu muốn mở khóa cấp 5. FPS/draw calls trên thiết bị thật chưa đo; particle được giới hạn và dùng geometry/material chung.
 
-## Home Defender — Wave Shop Card Grid (2026-12-04)
+## Muỗi đột kích — Wave Shop Card Grid (2026-12-04)
 
 - [x] Shop dùng 4 card đứng: desktop một hàng, mobile 2×2; hình vật phẩm SVG hiện có là trọng tâm, icon loại và khóa ở góc, nút giá chỉ hiện tinh thể × số. Màu nền/viền/glow thể hiện rarity; màu Epic đã chuẩn bị trong UI, engine hiện chỉ sinh 4 rarity.
 - [x] Đổi hàng nằm dưới grid, giữ vật phẩm khóa và cập nhật tinh thể ngay; animation xoay/fade-scale khi đổi, hiệu ứng bay vào ô trang bị khi mua vũ khí, hỗ trợ giảm chuyển động. Footer chỉ còn Ghép vũ khí và Wave tiếp. Sáu ô trang bị, chọn ô, tooltip, bán có xác nhận và ghép giữ nguyên.
 - [x] `npm test` 82/82 PASS. Chrome desktop/mobile: Wave 1 → Shop → khóa → đổi hàng → mua Pet → Wave 2, tooltip, giá/viền/4 card/6 ô, animation và reduced motion PASS; Chrome desktop/mobile mua vũ khí vào ô chọn, bán/hủy bán/hoàn tinh thể/không dịch ô PASS; ghép vũ khí cấp 2 PASS. Không lỗi JavaScript hoặc overflow ngoài viewport. Ảnh tại `reports/home-defender/*-shop.png`, `*-shop-after-buy.png`, `*-inventory-*.png`.
 
-## Home Defender — Shop icon phân loại và giá (2026-12-04)
+## Muỗi đột kích — Shop icon phân loại và giá (2026-12-04)
 
 - [x] Bỏ dòng chữ cấp độ/phân loại và dòng giá tinh thể cũ dưới tên vật phẩm. Dùng icon kiếm/khiên/bình thuốc cùng định dạng `× giá`; cấp vật phẩm thể hiện bằng màu viền card.
 - [x] Giữ nguyên giá mua, thao tác mua/giữ lại, số ô trang bị và gameplay. `npm test` 82/82 PASS; Chrome desktop/mobile qua Wave 1 → Shop → mua Pet → Wave 2, kiểm tra bốn offer, icon, định dạng giá, viền card và không có lỗi JavaScript. Ảnh: `reports/home-defender/desktop-shop.png`, `reports/home-defender/mobile-shop.png`.
 
-## Home Defender — vật phẩm, thanh máu và góc nhìn (2026-12-04)
+## Muỗi đột kích — vật phẩm, thanh máu và góc nhìn (2026-12-04)
 
 - [x] Tinh thể thường thành viên ngọc xanh; tinh thể Elite thành cụm ngọc vàng, cùng vòng sáng và chuyển động nhẹ. Shop và sáu ô trang bị dùng icon SVG riêng cho từng vũ khí, Pet và hồi máu, giữ viền theo độ hiếm và giá mua cũ.
 - [x] Mỗi côn trùng/Boss có thanh máu 3D nhỏ phía trên, màu xanh → vàng → đỏ theo HP thực. Mô hình côn trùng xoay ba phần tư về phía camera và người chơi, mắt/điểm sáng rõ hơn, cánh có chuyển động nhẹ. Góc camera trong arena thấp hơn để nhìn thấy mặt nhân vật; Pet lớn hơn một chút, nhìn về mục tiêu khi phóng lưỡi rồi quay lại tư thế chờ.
-- [x] Chỉ đổi renderer, CSS và hình ảnh UI của Home Defender; không đổi engine, damage, loot, giá Shop, hitbox hoặc replay. `npm test` 80/80 PASS; Chrome desktop/mobile Ready → Play → Pause/Restart/Home PASS, Wave 1 → Shop → mua Pet → Wave 2 PASS, không lỗi JavaScript/tràn viewport. Browser regression House marker PASS. Ảnh `reports/home-defender/{desktop,mobile}-{combat,shop,with-pet}.png`.
+- [x] Chỉ đổi renderer, CSS và hình ảnh UI của Muỗi đột kích; không đổi engine, damage, loot, giá Shop, hitbox hoặc replay. `npm test` 80/80 PASS; Chrome desktop/mobile Ready → Play → Pause/Restart/Home PASS, Wave 1 → Shop → mua Pet → Wave 2 PASS, không lỗi JavaScript/tràn viewport. Browser regression House marker PASS. Ảnh `reports/home-defender/{desktop,mobile}-{combat,shop,with-pet}.png`.
 - [ ] Chưa đo FPS và draw calls ở Wave 9/10 trên thiết bị thật sau khi thêm thanh máu; cần QA hiệu năng riêng trước khi nghiệm thu toàn bộ MVP.
 
-## Home Defender — thanh HP nhân vật và Inventory Slot (2026-12-04)
+## Muỗi đột kích — thanh HP nhân vật và Inventory Slot (2026-12-04)
 
 - [x] Chuyển thanh HP dài phía trên HUD thành thanh 3D nhỏ trên đầu nhân vật, cùng ngôn ngữ hiển thị với thanh HP côn trùng; giữ số HP trong HUD.
 - [x] Shop luôn hiện sáu ô vuông một hàng trên PC/mobile. Vật phẩm ở giữa ô, ô trống có dấu cộng và viền nét đứt; màu ô theo cấp dùng bảng trắng, xanh lá, xanh dương, đỏ, tím, vàng kim, có chấm màu dự báo trên món bán trong Shop. Tooltip desktop và bảng thông tin khi chạm mobile hiển thị tên, cấp, sát thương, tầm, nhịp đánh và hiệu ứng.
@@ -547,7 +634,7 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 
 ## Forest Green — popup chờ và tạm dừng (2026-12-09)
 
-- [x] Áp dụng UI Forest Green của Home Defender cho ready/pause của 6 game; giữ nguyên button nodes, action attributes và callback hiện có.
+- [x] Áp dụng UI Forest Green của Muỗi đột kích cho ready/pause của 6 game; giữ nguyên button nodes, action attributes và callback hiện có.
 - [x] Tạo 12 ảnh title/mascot riêng bằng imagegen, lưu PNG nguồn và WebP runtime tại public/assets/game-panels; prompt và native paths trong reports/forest-panels/image-prompts.json.
 - [x] Bỏ Home trong popup, ẩn Home trên cùng khi ready/pause/result; giữ Home ở bản đồ Nhện. Ẩn cài đặt đồ họa Defender ở ready, giữ lựa chọn và phần cài đặt khi pause.
 - [x] QA cả 6 game trên 4 viewport, canvas fallback, Game Over/replay/save và Defender hit regression PASS. Build PASS. Chi tiết và giới hạn kiểm tra: reports/forest-panels/README.md.
@@ -557,7 +644,7 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 - [x] Imagegen tạo mouse-ready-v2, hai tay giơ cao trong vùng nhân vật, tách khỏi chữ CHUỘT TRỘM / PHÔ MAI và dấu tiếng Việt. Giữ mascot/style/nền trong suốt.
 - [x] Runtime trỏ WebP v2 để tránh cache ảnh cũ; PNG nguồn và prompt lưu trong reports/mouse-ready-art/imagegen.json. Chỉ thay hình ảnh, không đổi gameplay.
 
-## Home Defender — Home cạnh Pause trong gameplay (2026-12-09)
+## Muỗi đột kích — Home cạnh Pause trong gameplay (2026-12-09)
 
-- [x] Hiện lại nút Home chung khi Home Defender ở trạng thái playing, dùng vị trí cạnh Pause và handler về House hiện có. Tiếp tục ẩn Home trên ready/pause/result và các popup khác.
+- [x] Hiện lại nút Home chung khi Muỗi đột kích ở trạng thái playing, dùng vị trí cạnh Pause và handler về House hiện có. Tiếp tục ẩn Home trên ready/pause/result và các popup khác.
 - [x] Chrome desktop 1440x900 và mobile 390x844 PASS: Home/Pause cùng hàng, không chồng lấn, pause/resume, Home về House, loop cũ dừng, vào lại HP50, không lỗi JS. Evidence: reports/defender-gameplay-home/results.json.

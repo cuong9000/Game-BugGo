@@ -1,0 +1,416 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "game": "mouse",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "game": "gecko",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "game": "roach",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "game": "spider",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "game": "defender",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "game": "ant",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "game": "mouse",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "game": "gecko",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "game": "roach",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "game": "spider",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "game": "defender",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "game": "ant",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "game": "mouse",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "game": "gecko",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "game": "roach",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "game": "spider",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "game": "defender",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "game": "ant",
+    "controls": [
+      {
+        "action": "home",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      },
+      {
+        "action": "pause",
+        "bg": "linear-gradient(rgb(255, 249, 226) 0%, rgb(255, 240, 198) 45%, rgb(239, 209, 140) 100%)",
+        "radius": "999px",
+        "shadow": "rgb(255, 251, 220) 0px 3px 1px 0px inset, rgba(223, 181, 92, 0.333) 0px -3px 1px 0px inset, rgb(183, 143, 67) 0px 4px 0px 0px, rgba(110, 70, 22, 0.2) 0px 7px 7px 0px",
+        "inside": true
+      }
+    ],
+    "pauseClicked": true,
+    "home": true
+  }
+]

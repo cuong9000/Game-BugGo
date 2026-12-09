@@ -1,0 +1,158 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "shop": {
+      "forest": true,
+      "slots": 6,
+      "weaponImages": 12,
+      "sameToolbar": true,
+      "sameRow": true,
+      "footerOnlyNext": [
+        "next"
+      ],
+      "inside": true,
+      "overflow": false
+    },
+    "victory": {
+      "forest": true,
+      "actions": [
+        "restart",
+        "ranking"
+      ],
+      "inside": true
+    },
+    "buy": true,
+    "lock": true,
+    "reroll": true,
+    "merge": true,
+    "sell": true,
+    "next": true,
+    "weaponTypesRendered": 8,
+    "contexts": 1,
+    "weaponResources": {
+      "geometries": 8,
+      "materials": 8
+    },
+    "textures": 7,
+    "scorePosts": 0,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "shop": {
+      "forest": true,
+      "slots": 6,
+      "weaponImages": 12,
+      "sameToolbar": true,
+      "sameRow": true,
+      "footerOnlyNext": [
+        "next"
+      ],
+      "inside": true,
+      "overflow": false
+    },
+    "victory": {
+      "forest": true,
+      "actions": [
+        "restart",
+        "ranking"
+      ],
+      "inside": true
+    },
+    "buy": true,
+    "lock": true,
+    "reroll": true,
+    "merge": true,
+    "sell": true,
+    "next": true,
+    "weaponTypesRendered": 8,
+    "contexts": 1,
+    "weaponResources": {
+      "geometries": 8,
+      "materials": 8
+    },
+    "textures": 7,
+    "scorePosts": 0,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "shop": {
+      "forest": true,
+      "slots": 6,
+      "weaponImages": 12,
+      "sameToolbar": true,
+      "sameRow": true,
+      "footerOnlyNext": [
+        "next"
+      ],
+      "inside": true,
+      "overflow": false
+    },
+    "victory": {
+      "forest": true,
+      "actions": [
+        "restart",
+        "ranking"
+      ],
+      "inside": true
+    },
+    "buy": true,
+    "lock": true,
+    "reroll": true,
+    "merge": true,
+    "sell": true,
+    "next": true,
+    "weaponTypesRendered": 8,
+    "contexts": 1,
+    "weaponResources": {
+      "geometries": 8,
+      "materials": 8
+    },
+    "textures": 7,
+    "scorePosts": 0,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "shop": {
+      "forest": true,
+      "slots": 6,
+      "weaponImages": 12,
+      "sameToolbar": true,
+      "sameRow": true,
+      "footerOnlyNext": [
+        "next"
+      ],
+      "inside": true,
+      "overflow": false
+    },
+    "victory": {
+      "forest": true,
+      "actions": [
+        "restart",
+        "ranking"
+      ],
+      "inside": true
+    },
+    "buy": true,
+    "lock": true,
+    "reroll": true,
+    "merge": true,
+    "sell": true,
+    "next": true,
+    "weaponTypesRendered": 8,
+    "contexts": 1,
+    "weaponResources": {
+      "geometries": 8,
+      "materials": 8
+    },
+    "textures": 7,
+    "scorePosts": 0,
+    "errors": []
+  }
+]

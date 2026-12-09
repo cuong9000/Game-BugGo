@@ -3,7 +3,7 @@
   "activeLoopsAfter": 0,
   "peakLoops": 1,
   "canvasCount": 1,
-  "updateP95Ms": 0.30000000447034836,
+  "updateP95Ms": 0.29999998211860657,
   "vfx": {
     "calls": 3,
     "triangles": 2064,

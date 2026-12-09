@@ -19,7 +19,7 @@ import {createRaceHUD} from './race-hud.js';
 const BEST_KEY='buggo.mouse.combat-racing.best';
 const round=value=>Math.round(value);
 
-export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,api,getUser}){
+export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,api,getUser}){
  if(!view){host.textContent='Game Chuột cần WebGL. Hãy bật tăng tốc đồ họa rồi thử lại.';return ()=>{};}
  const abort=new AbortController(),options={signal:abort.signal};let disposed=false;
  signal.addEventListener('abort',()=>dispose(),{once:true});
@@ -55,7 +55,7 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,api,getUse
  root.querySelector('[data-defender-resource="speed"] .defender-resource-number').setAttribute('data-mouse-speed','');
  root.querySelector('[data-defender-resource="elapsed"] .defender-resource-number').setAttribute('data-mouse-time','');
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
- const resultUI=createForestResult({root,card,overlay,gameKey:'mouse',signal:abort.signal,reduced:()=>reduced.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onExtra:null,beforeAction:action=>action==='exit'?resultSave:undefined});
+ const resultUI=createForestResult({root,card,overlay,gameKey:'mouse',signal:abort.signal,reduced:()=>reduced.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onRanking:()=>onPanel?.('leaderboard',MOUSE_GAME),onExtra:null,beforeAction:action=>action==='exit'?resultSave:undefined});
  const keys=new Set(),touch=new Map(),cameraPosition=new Vector3(),cameraLook=new Vector3();
  let game,seed,onlineRound=null,owner=null,onlineUnavailable=false,onlineError='',startRequest=0,starting=false,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext,resultSave=null;
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;

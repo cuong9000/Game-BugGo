@@ -1,0 +1,24 @@
+/* Shared utility controls: preserve HUD positions, sizes and action handlers. */
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button){
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border:2px solid #fff1c4;
+  border-radius:999px;
+  background:linear-gradient(180deg,#fff9e2 0%,#fff0c6 45%,#efd18c 100%);
+  color:#65432e;
+  box-shadow:inset 0 3px 1px #fffbdc,inset 0 -3px 1px #dfb55c55,0 4px 0 #b78f43,0 7px 7px #6e461633;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease;
+}
+/* Positioned House controls must retain their existing absolute positioning. */
+.hub-tool:is(.hub-home,.hub-game-pause,.hub-popup-close){position:absolute}
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button)::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;left:12%;top:5px;width:42%;height:20%;border-radius:50%;transform:rotate(-18deg);background:#ffffffb8;
+}
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button) svg{position:relative;filter:drop-shadow(0 1px 0 #fff8);stroke-width:2.2}
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button):hover:not(:disabled){background:linear-gradient(180deg,#fffbea,#fff0c6 45%,#efd18c);filter:brightness(1.04);transform:translateY(-2px)}
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button):active:not(:disabled){transform:translateY(3px);box-shadow:inset 0 2px 1px #fff8,0 1px 0 #b78f43,0 2px 4px #68492e20}
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button)[aria-pressed="true"]{background:linear-gradient(#f6deb0,#e9c67f);box-shadow:inset 0 2px 3px #ab7c3533,0 4px 0 #b78f43,0 7px 7px #6e461633}
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button):focus-visible{outline:3px solid #579740;outline-offset:5px}
+:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button):disabled{opacity:.55;filter:saturate(.6);cursor:default}
+@media(prefers-reduced-motion:reduce){:is(.hub-tool,.hud-controls .icon-button,.header-actions .icon-button){transition:none}}

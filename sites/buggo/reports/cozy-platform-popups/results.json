@@ -1,0 +1,290 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "signedIn": false,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "signedIn": true,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "signedIn": false,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "signedIn": true,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "signedIn": false,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "signedIn": true,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 9,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "signedIn": false,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "signedIn": true,
+    "ranking": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "account": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "settings": {
+      "inside": true,
+      "overflow": false,
+      "frame": true,
+      "border": 11,
+      "titleRaised": true,
+      "exit": true,
+      "noCloseX": true
+    },
+    "tabs": 6,
+    "keyboard": true,
+    "settingsRespectsReducedMotion": true,
+    "errors": []
+  }
+]

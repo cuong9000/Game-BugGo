@@ -39,14 +39,14 @@ function content() {
     <div class="sr-only" role="status" data-house-feedback></div>
     <dialog class="hub-room-popup" data-room-popup aria-labelledby="hub-popup-title" aria-describedby="hub-popup-status"></dialog>
     <dialog class="hub-settings" data-hub-settings aria-labelledby="hub-settings-title">
-      <button type="button" class="hub-tool hub-popup-close" data-hud="close-settings" aria-label="Đóng cài đặt">${icon("close")}</button>
-      <h2 id="hub-settings-title">Cài đặt</h2>
+      <h2 id="hub-settings-title" class="platform-title-art"><img src="/assets/platform-titles/settings-v1.webp" alt="Cài đặt" width="1080" height="360"></h2>
       <button class="hub-setting" type="button" role="switch" aria-checked="true" data-hud="ambient">
         <span>Chuyển động môi trường</span><span class="hub-switch" aria-hidden="true"></span>
       </button>
       <h3>Điều khiển</h3>
       <p>Kéo để xoay, cuộn hoặc chụm hai ngón tay để thu phóng. Chạm hoặc bấm vào phòng để vào.</p>
       <p>Dùng phím mũi tên để chọn phòng và Enter để mở.</p>
+      <footer class="platform-popup-footer"><button type="button" class="button platform-exit" data-hud="close-settings">${icon('exit',22)}<span>Thoát</span></button></footer>
     </dialog>
   </section>`;
 }
@@ -163,11 +163,11 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     stopGame?.pause?.();
   }
 
-  function showPanel(name) {
+  function showPanel(name, gameId) {
     pauseFrame();
     openPanel(name, () => {
       if (phase === state.overview) select(playable);
-    });
+    }, gameId);
   }
 
   async function play() {
@@ -186,7 +186,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
       const onGamePhase = value => {
         if (session.signal.aborted || phase !== state.gameplay) return;
         returnButton.hidden = (chosen.game.id === 'crazy-fly' && value !== 'playing') || ['ready','menu','paused','starting','ended','GAME_OVER','over','lost','result'].includes(value);
-        // Home Defender uses the same external House pause control as the
+        // Muỗi đột kích uses the same external House pause control as the
         // other games. Its in-game HUD remains compact and does not duplicate
         // the control.
         pauseButton.hidden = value !== "playing" && value !== "paused";

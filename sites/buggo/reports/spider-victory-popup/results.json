@@ -1,0 +1,138 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "first": {
+      "level": 1,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "next",
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 1\n\nPerfect Web! · 1 lần cắt\n\nLượt thử Developer · không lưu tiến trình\n\nTIẾP TỤC\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "last": {
+      "level": 50,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 50\n\nPerfect Web! · 2 lần cắt\n\nĐã hoàn thành hành trình!\n\nTổng sao đã thu thập: 0/150\n\nVào bản đồ để chơi lại các màn và tìm đủ 150 sao.\n\nLượt thử Developer · không lưu tiến trình\n\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "replay": true,
+    "next": true,
+    "map": true,
+    "trialProgressUnchanged": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "first": {
+      "level": 1,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "next",
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 1\n\nPerfect Web! · 1 lần cắt\n\nLượt thử Developer · không lưu tiến trình\n\nTIẾP TỤC\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "last": {
+      "level": 50,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 50\n\nPerfect Web! · 2 lần cắt\n\nĐã hoàn thành hành trình!\n\nTổng sao đã thu thập: 0/150\n\nVào bản đồ để chơi lại các màn và tìm đủ 150 sao.\n\nLượt thử Developer · không lưu tiến trình\n\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "replay": true,
+    "next": true,
+    "map": true,
+    "trialProgressUnchanged": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "first": {
+      "level": 1,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "next",
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 1\n\nPerfect Web! · 1 lần cắt\n\nLượt thử Developer · không lưu tiến trình\n\nTIẾP TỤC\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "last": {
+      "level": 50,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 50\n\nPerfect Web! · 2 lần cắt\n\nĐã hoàn thành hành trình!\n\nTổng sao đã thu thập: 0/150\n\nVào bản đồ để chơi lại các màn và tìm đủ 150 sao.\n\nLượt thử Developer · không lưu tiến trình\n\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "replay": true,
+    "next": true,
+    "map": true,
+    "trialProgressUnchanged": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "first": {
+      "level": 1,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "next",
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 1\n\nPerfect Web! · 1 lần cắt\n\nLượt thử Developer · không lưu tiến trình\n\nTIẾP TỤC\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "last": {
+      "level": 50,
+      "earned": 3,
+      "empty": 0,
+      "actions": [
+        "restart",
+        "map"
+      ],
+      "inside": true,
+      "overflow": false,
+      "html": "Đã hoàn thành lever 50\n\nPerfect Web! · 2 lần cắt\n\nĐã hoàn thành hành trình!\n\nTổng sao đã thu thập: 0/150\n\nVào bản đồ để chơi lại các màn và tìm đủ 150 sao.\n\nLượt thử Developer · không lưu tiến trình\n\nCHƠI LẠI\nBẢN ĐỒ"
+    },
+    "replay": true,
+    "next": true,
+    "map": true,
+    "trialProgressUnchanged": true,
+    "errors": []
+  }
+]

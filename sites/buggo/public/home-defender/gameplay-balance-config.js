@@ -1,4 +1,4 @@
-// Home Defender V5 health, retaining V4 economy and spawn tuning. Integer pips keep drops
+// Muỗi đột kích V5 health, retaining V4 economy and spawn tuning. Integer pips keep drops
 // deterministic for replay while avoiding fractional currency in the HUD.
 export const GameplayBalanceConfig=Object.freeze({
  playerHealth:50,

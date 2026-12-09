@@ -1,6 +1,6 @@
 import http from 'node:http';import {execFileSync} from 'node:child_process';
 import {chromium} from '../.taste-skill/playwright-core/index.mjs';import {mkdir,writeFile} from 'node:fs/promises';
-// Read-only baseline proxy: old Home Defender sources from HEAD, all other assets
+// Read-only baseline proxy: old Muỗi đột kích sources from HEAD, all other assets
 // from the existing local server. No checkout/reset or production data changes.
 const cached=new Map(),server=http.createServer(async(req,res)=>{try{const path=new URL(req.url,'http://localhost').pathname;
  if(/^\/home-defender\/[a-z0-9-]+\.(js|css)$/.test(path)){if(!cached.has(path))cached.set(path,execFileSync('git',['show','HEAD:sites/buggo/public'+path],{cwd:'../..',encoding:'utf8'}));res.writeHead(200,{'Content-Type':path.endsWith('.css')?'text/css':'text/javascript'});res.end(cached.get(path));}

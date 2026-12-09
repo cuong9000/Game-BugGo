@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ResourceCounter,interpolateCounter} from '../public/home-defender/resource-counter.js';
 
-test('Home Defender crystal and score counters use distinct filled art and numeric capsules',()=>{
+test('Muỗi đột kích crystal and score counters use distinct filled art and numeric capsules',()=>{
  const crystal=ResourceCounter({kind:'crystal',value:45}),score=ResourceCounter({kind:'score',value:1200});
  assert.match(crystal,/data-defender-coins>45<\/b>/);
  assert.match(score,/data-defender-score>1200<\/b>/);

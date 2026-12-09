@@ -56,7 +56,7 @@ if(!inArena){
  for(const[id,mode]of [['menu','ready'],['paused','paused']]){const overlay=document.getElementById(id);skinForestPanel(overlay.querySelector('.game-panel'),overlay,{gameKey:'gecko',mode});}
  const root=document.querySelector('#result'),legacy=root.querySelector('.game-panel'),card=document.createElement('div'),resultAbort=new AbortController();
  legacy.hidden=true;legacy.style.display='none';root.append(card);
- fallbackResult=createForestResult({root,card,overlay:root,gameKey:'gecko',signal:resultAbort.signal,reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches,onRestart:()=>restartButton.click(),onExit:()=>{if(inHub)send({type:'home'});else location.assign('/#/');},onExtra:()=>{if(inHub)send({type:'panel',name:'leaderboard'});else location.assign('/#/leaderboard');}});
+ fallbackResult=createForestResult({root,card,overlay:root,gameKey:'gecko',signal:resultAbort.signal,reduced:()=>matchMedia('(prefers-reduced-motion: reduce)').matches,onRestart:()=>restartButton.click(),onExit:()=>{if(inHub)send({type:'home'});else location.assign('/#/');},onRanking:()=>{if(inHub)send({type:'panel',name:'leaderboard',gameId:'hungry-gecko'});else location.assign('/#/leaderboard');},onExtra:()=>{if(inHub)send({type:'panel',name:'leaderboard'});else location.assign('/#/leaderboard');}});
  window.addEventListener('pagehide',()=>resultAbort.abort(),{once:true});
 }
 

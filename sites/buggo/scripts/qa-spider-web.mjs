@@ -47,7 +47,7 @@ try{
   }
   if(!cut)throw new Error(`Swipe did not cut a rope on ${mobile?'mobile':'desktop'}`);
   await page.locator('[data-spider=map]').waitFor({timeout:7000});
-  const starText=await page.locator('.spider-stars').textContent();
+  const starText=await page.locator('.spider-victory-stars').getAttribute('aria-label');
   await page.screenshot({path:`reports/spider/${mobile?'mobile':'desktop'}-win.png`});
   await page.locator('[data-spider=map]').click();await page.locator('[data-spider-level="2"]').click();await page.locator('[data-spider=start]').waitFor();
   const nextLevel=await page.locator('[data-spider-level="2"]').count();

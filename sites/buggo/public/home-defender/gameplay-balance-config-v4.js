@@ -1,4 +1,4 @@
-// Home Defender V4 economy and spawn tuning. Integer crystal pips keep drops
+// Muỗi đột kích V4 economy and spawn tuning. Integer crystal pips keep drops
 // deterministic for replay while avoiding fractional currency in the HUD.
 export const GameplayBalanceConfig=Object.freeze({
  waveSeconds:60,

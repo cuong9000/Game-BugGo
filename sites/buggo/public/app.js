@@ -8,6 +8,7 @@ import { BEE_PENALTY_SECONDS, BONUS_BEE_PENALTY } from "./gameplay/round-state.j
 import { gameForRoom } from "./framework/registry.js";
 import { mountRegisteredGame } from "./framework/session.js";
 import { withRestoredAccount } from "./framework/account-ready.js";
+import {BugGoGameTabs,updateGameTabs} from './framework/buggo-game-tabs.js';
 
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#dialog");
@@ -191,8 +192,9 @@ const gameOptions = {
   }
 };
 
-function openHubPanel(name, play) {
-  openDialog(closeButton() + '<div data-hub-panel="' + name + '"></div>');
+function openHubPanel(name, play, gameId) {
+  if(name==='leaderboard'&&games.some(game=>game.gameId===gameId))rankingGameId=gameId;
+  openDialog('<div data-hub-panel="' + name + '"></div><footer class="platform-popup-footer"><button type="button" class="button platform-exit" data-close>' + icon('exit',22) + '<span>Thoát</span></button></footer>');
   const panel = dialog.querySelector("[data-hub-panel]");
   (name === "leaderboard" ? leaderboard : profile)(panel);
   panel.addEventListener("click", event => {
@@ -244,6 +246,8 @@ function detail() {
 }
 
 function pageIntro(glyph, title, copy, panel = false) {
+  const art=panel?({trophy:'leaderboard',user:'account'})[glyph]:null;
+  if(art)return `<div class="page-intro platform-art-intro"><h1 id="dialog-title" class="platform-title-art"><img src="/assets/platform-titles/${art}-v1.webp" alt="${safe(title)}" width="1080" height="360"></h1><p>${copy}</p></div>`;
   return `<div class="page-intro"><div class="dialog-symbol lime">${icon(glyph, 38)}</div><h1${panel ? ' id="dialog-title"' : ""}>${title}</h1><p>${copy}</p></div>`;
 }
 
@@ -278,11 +282,7 @@ async function updateRanking(root = main) {
       : content;
   };
   target.setAttribute("aria-labelledby", "ranking-tab-" + game.id);
-  root.querySelectorAll("[data-ranking-game]").forEach(button => {
-    const selected = button.dataset.rankingGame === game.gameId;
-    button.setAttribute("aria-selected", String(selected));
-    button.tabIndex = selected ? 0 : -1;
-  });
+  updateGameTabs(root,game.gameId);
   if (!rules) {
     show(`<div class="empty">${icon("trophy", 38)}${popup ? "" : `<h2>${safe(game.name)}</h2>`}
       <p>Game này chưa hỗ trợ bảng xếp hạng trực tuyến. Thành tích vẫn được lưu trên thiết bị.</p></div>`);
@@ -307,9 +307,7 @@ function leaderboard(root = main) {
   const popup = root !== main;
   root.innerHTML = `<section class="wrap narrow page${popup ? " ranking-popup-page" : ""}">
     ${pageIntro("trophy", "Bảng xếp hạng", "Kỷ lục trực tuyến riêng cho từng game BugGO.", root !== main)}
-    <div class="sheet"><div class="ranking-game-tabs" role="tablist" aria-label="Chọn game">
-    ${games.map(game => `<button type="button" id="ranking-tab-${game.id}" role="tab" data-ranking-game="${game.gameId}" aria-controls="ranking-content" aria-label="${safe(game.name)}" title="${safe(game.name)}" aria-selected="false">
-      <img src="/assets/rooms/${game.id}.webp" alt="" width="${popup ? 56 : 34}" height="${popup ? 56 : 34}" loading="lazy">${popup ? "" : `<span>${safe(game.name)}</span>`}</button>`).join("")}</div>
+    <div class="sheet">${BugGoGameTabs({games,activeTab:rankingGameId})}
     <div id="ranking-content" role="tabpanel"></div></div></section>`;
   void updateRanking(root);
 }

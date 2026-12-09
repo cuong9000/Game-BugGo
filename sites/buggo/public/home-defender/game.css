@@ -63,7 +63,7 @@
 @media(max-width:360px){.defender-shop-item{min-height:178px}.defender-shop-art{min-height:76px}.defender-shop-art .defender-item-art{width:67px;height:67px}.defender-card--shop .defender-actions .button{min-width:108px}}
 @media(prefers-reduced-motion:reduce){.defender-shop-item,.defender-shop-tooltip{transition:none}.defender-shop-grid.is-refreshing .defender-shop-item,.defender-shop-refresh.is-refreshing>svg:first-child{animation:none}}
 
-/* The same weapon silhouette receives its level treatment in every Home Defender UI. */
+/* The same weapon silhouette receives its level treatment in every Muỗi đột kích UI. */
 .defender-weapon-art{position:relative;isolation:isolate;overflow:visible}
 .defender-weapon-art svg{position:relative;z-index:1}
 .defender-weapon-art[data-weapon-level="1"],.defender-shop-art .defender-weapon-art[data-weapon-level="1"],.defender-shop-flyer.defender-weapon-art[data-weapon-level="1"]{border:0;background:none;box-shadow:none;filter:none;color:#000}
@@ -180,3 +180,33 @@
 .defender-visual-settings{margin:12px auto 0;max-width:310px;text-align:left;color:#73563f;font-size:12px}.defender-visual-settings summary{cursor:pointer;text-align:center;font-weight:800}.defender-visual-settings label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}.defender-visual-settings select{border:1px solid #bb956c;border-radius:8px;padding:5px;background:#fff9ec;color:#624932;font:inherit}.defender-slot{overflow:hidden}.defender-slot-cooldown{position:absolute;inset:0;pointer-events:none;background:#42352740;transform:scaleY(0);transform-origin:bottom;border-radius:9px}.defender-damage-number.is-crystal{color:#d5a3ff;-webkit-text-stroke-color:#5f367e}.defender-damage-number.is-player{color:#ff8c64;-webkit-text-stroke-color:#763c2c}
 /* Keep feedback legible without hiding the small silhouettes in the full-arena view. */
 .defender-damage-number{font-size:clamp(14px,1.55vw,21px);text-shadow:-1px -1px 0 #513627,1px -1px 0 #513627,-1px 1px 0 #513627,1px 1px 0 #513627,0 2px 2px #32201888}.defender-damage-number.is-critical{font-size:clamp(20px,2.2vw,30px)}
+
+/* Muỗi đột kích: completion / Wave Shop uses the shared forest shell. */
+.defender-card.defender-completion-card{padding:0;border:0;background:none;box-shadow:none;overflow:visible;margin-top:32px;max-height:none}
+.defender-card.defender-card--shop.defender-completion-card{width:min(850px,100%);margin-top:0}
+.defender-completion-header{text-align:center}
+.defender-completion-header h2{margin:0 0 8px;font-size:clamp(23px,4vw,31px);color:#684527;text-shadow:0 2px 0 #fff1c5}
+.defender-completion-card .game-popup-content{display:block;margin-bottom:12px}
+.defender-card--shop.defender-completion-card .game-popup-content{max-height:calc(100dvh - 225px);min-height:100px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:4px 6px 6px}
+.defender-completion-card .game-popup-actions{border:0;padding:0;margin:0}
+.defender-completion-card .game-popup-actions .button{margin:0;text-transform:uppercase}
+.defender-completion-card:not(.defender-card--shop)[data-game-result="defender"] .game-popup-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.defender-completion-card:not(.defender-card--shop)[data-game-result="defender"] .game-popup-actions .game-button-3d{grid-column:auto}
+.defender-shop-toolbar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:nowrap;margin:12px 0 16px}
+.defender-completion-card[data-game-panel="shop"] .defender-shop-toolbar .game-button-3d{flex:0 1 auto;min-width:0;max-width:60%;font-size:14px;gap:6px;white-space:nowrap;padding-inline:12px}
+@media(max-width:720px){.defender-completion-card[data-game-panel="shop"] .defender-shop-toolbar .game-button-3d{font-size:12px;padding-inline:8px;gap:4px}}
+.defender-shop-toolbar .game-button-3d{min-height:42px;margin:0;font-size:14px;border-radius:16px;animation:none}
+.defender-shop-toolbar .defender-shop-refresh{display:flex;gap:8px}
+.defender-shop-toolbar .defender-shop-refresh-cost{display:flex;align-items:center;gap:4px}
+.defender-shop-toolbar .defender-crystal-icon{width:20px;height:20px;color:#9565d3}
+.defender-weapon-art img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.defender-shop-art .defender-weapon-art{width:112px;height:112px;padding:0}
+.defender-slot-main .defender-weapon-art img{width:100%;height:100%;transform:scale(1.12)}
+.defender-weapon-details-art{width:48px;height:48px}
+.defender-weapon-details-art .defender-item-art{width:100%;height:100%}
+.defender-completion-cup{width:100px;height:100px;margin:-65px auto 9px;filter:drop-shadow(0 4px 2px #88602440)}
+.defender-completion-cup svg{width:100%;height:100%}
+.defender-completion-content>p{font-size:13px;margin:6px 0;color:#74563b}
+.defender-completion-content>p:first-child strong{font-size:24px;color:#9c671e}
+@media(max-width:720px){.defender-shop-art .defender-weapon-art{width:88px;height:88px}.defender-card--shop.defender-completion-card .game-popup-inner{padding:14px 8px 18px}.defender-shop-toolbar{gap:8px;margin-block:9px 14px}.defender-shop-toolbar .game-button-3d{font-size:12px;padding-inline:10px}.defender-completion-header h2{font-size:23px}}
+@media(max-height:500px){.defender-card--shop.defender-completion-card .game-popup-content{max-height:calc(100dvh - 215px)}.defender-completion-card .game-popup-inner{padding:12px 14px 16px}.defender-completion-cup{width:74px;height:74px;margin-top:-48px}.defender-completion-content>p{font-size:11px}.defender-card.defender-completion-card{margin-top:20px}.defender-card.defender-card--shop.defender-completion-card{margin-top:0}}

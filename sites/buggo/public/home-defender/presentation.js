@@ -1,10 +1,10 @@
 import {AdditiveBlending,BoxGeometry,CanvasTexture,CircleGeometry,CubeTexture,CylinderGeometry,ExtrudeGeometry,Group,InstancedMesh,LatheGeometry,Mesh,MeshBasicMaterial,MeshStandardMaterial,RingGeometry,ShaderMaterial,Shape,SphereGeometry,SRGBColorSpace,TorusGeometry,Vector2} from '../house/vendor.js';
 import {ENEMIES} from './config.js';
-import {weaponVisual} from './weapon-visual-config.js';
+import {createWeaponModels} from './weapon-models.js';
 
 // Owned presentation resources. No engine imports, collision objects or game RNG.
 export function createDefenderPresentation(){
- const owned=new Set(),materials=new Map(),geometry=new Map(),enemyPool=new Map();
+ const owned=new Set(),materials=new Map(),geometry=new Map(),enemyPool=new Map(),weaponModels=createWeaponModels();
  const own=r=>(owned.add(r),r);
  const rounded=new Shape();rounded.moveTo(-.36,-.5);rounded.lineTo(.36,-.5);rounded.quadraticCurveTo(.5,-.5,.5,-.36);rounded.lineTo(.5,.36);rounded.quadraticCurveTo(.5,.5,.36,.5);rounded.lineTo(-.36,.5);rounded.quadraticCurveTo(-.5,.5,-.5,.36);rounded.lineTo(-.5,-.36);rounded.quadraticCurveTo(-.5,-.5,-.36,-.5);
  const bevel=own(new ExtrudeGeometry(rounded,{depth:.8,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.1,bevelThickness:.1,curveSegments:4}));bevel.translate(0,0,-.4);
@@ -79,16 +79,9 @@ export function createDefenderPresentation(){
    const leg=new Group();leg.position.set(side*.23,.65,0);root.add(leg);mesh(leg,'round',0x476b99,0,-.21,0,.25,.49,.29);mesh(leg,'round',0x554a44,0,-.51,.11,.31,.22,.48);mesh(leg,'round',0xd5c7b1,0,-.62,.12,.33,.055,.47);legs.push(leg);
   }
   const held=new Group();held.position.set(0,-.51,.06);held.rotation.x=-.5;arms[1].add(held);
-  const weapons=new Map();for(const type of ['electric','swatter','spray','vacuum','zapper','wind','trap','gun']){
-   const g=new Group();held.add(g);g.visible=false;weapons.set(type,g);
-   if(type==='electric'||type==='swatter'){mesh(g,'cylinder',0x424e58,0,.2,0,.045,.42,.045);const rim=mesh(g,'torus',0x3a606c,0,.6,0,.25,.3,.18);for(const v of [-.15,0,.15]){mesh(g,'box',0xa8cdd0,v,.6,0,.014,.48,.025);mesh(g,'box',0xa8cdd0,0,.6+v,0,.4,.014,.025);}}
-   else if(type==='spray'||type==='vacuum'){mesh(g,'cylinder',0x9ac8ad,0,.17,0,.13,.4,.13);mesh(g,'round',0x537a83,0,.4,.03,.15,.1,.25);}
-   else if(type==='gun'){mesh(g,'round',0xdaab59,0,.2,.12,.22,.18,.47);mesh(g,'cylinder',0x526778,0,.2,.42,.055,.3,.055).rotation.x=Math.PI/2;}
-   else{mesh(g,'round',0xa9a2ca,0,.18,0,.28,.42,.22);mesh(g,'torus',0xd5e8ed,0,.45,0,.17,.17,.17);}
-  }
-  let type='electric',level=0,pulse=0,critical=false;
-  function equip(next,stage=1){if(type===next&&level===stage)return;type=next;level=stage;const v=weaponVisual(stage);for(const [name,g] of weapons){g.visible=name===next;if(!g.visible)continue;g.traverse(n=>{if(n.isMesh)n.material=v.outline?outline:mat(v.webglColor,'metal');});}}
-  const outline=own(new MeshBasicMaterial({color:0x171717,wireframe:true}));equip('electric',1);
+  const weapons=new Map();let type=null,level=0,pulse=0,critical=false;
+  function equip(next,stage=1){if(type===next&&level===stage)return;type=next;level=stage;for(const g of weapons.values())g.visible=false;const key=next+':'+stage;let model=weapons.get(key);if(!model){model=weaponModels.create(next,stage);model.scale.setScalar(.76);if(next==='spray')model.rotation.y=-Math.PI/2;held.add(model);weapons.set(key,model);}model.visible=true;}
+  equip('electric',1);
   return{root,reset(){pulse=0;equip('electric',1);root.rotation.set(0,0,0);},attack(e){pulse=.34;critical=!!e.critical;equip(e.weapon,e.visualLevel??1);},update(dt,time,p,state,reduced){
    pulse=Math.max(0,pulse-dt);const moving=Math.min(1,Math.hypot(p.vx,p.vz)/3.2),walk=reduced?0:Math.sin(time*11)*moving;
    legs.forEach((l,i)=>l.rotation.x=walk*(i?-1:1)*.55);arms.forEach((a,i)=>a.rotation.x=(i?-1:1)*walk*.32+(i&&pulse>0?-Math.sin(pulse/.34*Math.PI)*1.1:0));
@@ -149,5 +142,5 @@ export function createDefenderPresentation(){
   const halo=new Mesh(geometry.get('disc'),glowMaterial);halo.rotation.x=-Math.PI/2;halo.position.y=.035;halo.scale.setScalar(value>1?.55:.43);root.add(halo);root.userData.cluster=cluster;return root;
  }
  function ownGeometry(key,make){if(!geometry.has(key))geometry.set(key,own(make()));return geometry.get(key);}
- return{environment,lowGeometry,room,character,enemy,animateEnemy,releaseEnemy,crystal,stats:()=>({geometries:geometry.size,materials:materials.size,pooledEnemies:[...enemyPool.values()].reduce((n,p)=>n+p.length,0)}),dispose(){for(const r of owned)r.dispose();owned.clear();enemyPool.clear();materials.clear();geometry.clear();}};
+ return{environment,lowGeometry,room,character,enemy,animateEnemy,releaseEnemy,crystal,weapon:(type,level)=>weaponModels.create(type,level),stats:()=>({geometries:geometry.size,materials:materials.size,weaponResources:weaponModels.stats(),pooledEnemies:[...enemyPool.values()].reduce((n,p)=>n+p.length,0)}),dispose(){weaponModels.dispose();for(const r of owned)r.dispose();owned.clear();enemyPool.clear();materials.clear();geometry.clear();}};
 }

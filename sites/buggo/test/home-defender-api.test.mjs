@@ -10,7 +10,7 @@ import {DEFENDER_RULES as V2_RULES,HomeDefender as DefenderV2} from '../public/h
 import {DEFENDER_RULES as V3_RULES,HomeDefender as DefenderV3} from '../public/home-defender/engine-v3.js';
 import {DEFENDER_RULES as V4_RULES,HomeDefender as DefenderV4} from '../public/home-defender/engine-v4.js';
 
-test('Home Defender Google player score is replayed server-side and appears once on its leaderboard',async t=>{
+test('Muỗi đột kích Google player score is replayed server-side and appears once on its leaderboard',async t=>{
  let now=Date.parse('2026-12-03T06:00:00Z');const provider=fakeSupabase(),database=await createTestDatabase();
  const server=await createBuggo({database,clock:()=>now,supabaseAuth:provider.serverAuth});server.listen(0,'127.0.0.1');await once(server,'listening');
  t.after(()=>new Promise(resolve=>server.close(resolve)));

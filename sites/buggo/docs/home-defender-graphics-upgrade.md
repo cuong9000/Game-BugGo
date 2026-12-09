@@ -1,4 +1,4 @@
-# Home Defender — nâng cấp trình diễn 3D, 2026-12-08
+# Muỗi đột kích — nâng cấp trình diễn 3D, 2026-12-08
 
 Đã triển khai trên local. Chưa commit, push hoặc deploy production cho hạng mục này.
 
@@ -74,4 +74,4 @@ Góc camera cũ/mới khác nhau theo yêu cầu quan sát toàn arena; ảnh tr
 
 Toàn bộ tài nguyên mới là procedural Three.js; không dùng ảnh tĩnh giả môi trường hoặc API tạo asset. Glow dùng shader cục bộ và bóng tiếp xúc, **chưa dùng pass SSAO/bloom hậu kỳ** để tránh thêm chi phí render chung. Chưa xác nhận 60 FPS/30 FPS trên PC/điện thoại vật lý mục tiêu; đặc biệt cần PO xem kích thước nhân vật ở chế độ toàn arena trên mobile.
 
-Chạy local: npm start trong sites/buggo, mở http://127.0.0.1:4173/, chọn Home Defender. Không có migration hay cấu hình secret mới.
+Chạy local: npm start trong sites/buggo, mở http://127.0.0.1:4173/, chọn Muỗi đột kích. Không có migration hay cấu hình secret mới.

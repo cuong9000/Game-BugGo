@@ -21,6 +21,7 @@ import {CameraFeedback} from './camera-feedback.js';
 import {CrystalFeedback} from './crystal-feedback.js';
 import {EffectObjectPool} from './effect-object-pool.js';
 import {createGameOverPresentation,gameOverMarkup} from './game-over.js';
+import {skinDefenderCompletion} from './completion-ui.js';
 import {applyForestResult} from '../framework/forest-game-over.js';
 import {ActorBatchRenderer} from './actor-batch-renderer.js';
 import {ACESFilmicToneMapping,CatmullRomCurve3,TubeGeometry} from '../house/vendor.js';
@@ -32,7 +33,7 @@ const SHOP_CARD_COLORS={common:'#fffdf5',uncommon:'#7bc976',rare:'#6bbce8',epic:
 const unlockedIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/><path d="M12 15v2"/></svg>';
 
 export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api,getUser}){
- if(!view){host.textContent='Home Defender cần WebGL. Hãy bật tăng tốc đồ họa rồi thử lại.';return ()=>{};}
+ if(!view){host.textContent='Muỗi đột kích cần WebGL. Hãy bật tăng tốc đồ họa rồi thử lại.';return ()=>{};}
  const abort=new AbortController(),options={signal:abort.signal},motionPreference=matchMedia('(prefers-reduced-motion: reduce)');let disposed=false;
  signal.addEventListener('abort',dispose,{once:true});
  const room=houseRooms.find(item=>item.id==='crazy-fly'),world=new Group();world.position.set(room.x,room.y+.2,0);world.scale.setScalar(.18);
@@ -47,22 +48,6 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  const petOutlineMaterial=new MeshBasicMaterial({color:0x201f1b,side:BackSide});
  function material(color,basic=false){const key=`${color}:${basic}`;if(!materials.has(key))materials.set(key,basic?new MeshBasicMaterial({color,side:2}):new MeshStandardMaterial({color,roughness:.75}));return materials.get(key);}
  function shape(parent,type,color,x,y,z,sx=1,sy=sx,sz=sx){const mesh=new Mesh(geometry[type],material(color));mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;}
- function stageWeaponMesh(group,visual){
-  const nodes=[];group.traverse(node=>{if(node.isMesh)nodes.push(node);});
-  if(!visual.outline){const stageMaterial=material(visual.webglColor),detailMaterial=material(Number.parseInt(visual.stroke.slice(1),16));
-   for(const node of nodes)node.material=node.geometry===geometry.ring||Math.min(node.scale.x,node.scale.y,node.scale.z)<.04?detailMaterial:stageMaterial;
-   return;}
-  const black=material(visual.webglColor,true);
-  for(const node of nodes){
-   if(node.geometry===geometry.sphere||node.geometry===geometry.disc){
-    node.visible=false;
-    const outline=new Mesh(geometry.ring,black);outline.position.copy(node.position);outline.rotation.copy(node.rotation);
-    if(node.geometry===geometry.sphere&&node.scale.y<.1){outline.rotation.x=-Math.PI/2;outline.position.y+=.065;outline.scale.set(node.scale.x,node.scale.z,1);}
-    else outline.scale.set(node.scale.x,node.scale.y,1);
-    node.parent.add(outline);
-   }else node.material=node.geometry===geometry.ring?black:basicWeaponMaterial;
-  }
- }
  const presentation=createDefenderPresentation(),arenaRoom=presentation.room(),hero=presentation.character();world.add(arenaRoom,hero.root);const human=hero.root,actorBatches=new ActorBatchRenderer(world);const crystalFeedback=new CrystalFeedback(world,value=>presentation.crystal(value));
  const contactMaterial=new MeshBasicMaterial({color:0x514437,transparent:true,opacity:.13,depthWrite:false});
  const playerShadow=new Mesh(geometry.disc,contactMaterial);playerShadow.rotation.x=-Math.PI/2;playerShadow.scale.set(.65,.42,1);world.add(playerShadow);
@@ -120,24 +105,8 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   group.rotation.y=Math.atan2(event.from.x-event.x,event.from.z-event.z);
   world.add(group);
   const headY=.9;
-  // Keep the paddle face on the insect and point the handle back toward the player.
-  const face=shape(group,'sphere',electric?0x365a67:0xffd6ad,0,headY,0,.43,.055,.53);
-  face.rotation.y=electric?.08:0;
-  const rim=shape(group,'ring',electric?0x5ee1df:0xc65348,0,headY+.064,0,.46,.59,1);
-  rim.rotation.x=-Math.PI/2;
-  const shaft=shape(group,'cylinder',electric?0x386273:0x845b48,0,headY,.77,.065,.72,.065);
-  shaft.rotation.x=Math.PI/2;
-  const grip=shape(group,'cylinder',electric?0xf9c45d:0xf1ad85,0,headY,1.09,.092,.31,.092);
-  grip.rotation.x=Math.PI/2;
-  if(electric){
-   for(const x of [-.22,0,.22])shape(group,'box',0xb8fff1,x,headY+.072,0,.022,.012,.77);
-   for(const z of [-.3,-.1,.1,.3])shape(group,'box',0xb8fff1,0,headY+.077,z,.63,.012,.022);
-   shape(group,'sphere',0xfff0a2,0,headY+.12,0,.09,.035,.09);
-  }else{
-   for(const x of [-.2,0,.2])for(const z of [-.27,0,.27])shape(group,'sphere',0x9e5145,x,headY+.065,z,.035,.009,.035);
-   shape(group,'box',0xfff0d6,0,headY+.076,-.43,.23,.015,.035);
-  }
-  stageWeaponMesh(group,visual);
+  // The same detailed model is used in Shop icons and the player's hand.
+  const paddle=presentation.weapon(event.weapon,visual.level);paddle.scale.setScalar(.85);paddle.rotation.x=-Math.PI/2;paddle.position.set(0,headY,1.05*.85);group.add(paddle);
   const trailOpacity=visual.outline?.25:Math.min(.9,.4+visual.glow),trailMaterial=new MeshBasicMaterial({color,transparent:true,opacity:trailOpacity,side:2,depthWrite:false});
   const trail=new Mesh(geometry.swingArc,trailMaterial);trail.rotation.x=-Math.PI/2;trail.position.y=headY+.09;trail.scale.setScalar(.67);group.add(trail);
   const life=motionPreference.matches?.16:.38;
@@ -149,22 +118,10 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   if(type==='electric'||type==='swatter'){swatterModel(event,visual);return;}
   const color=visual.webglColor,group=new Group();group.position.set(event.from.x,0,event.from.z);if(event.critical)group.scale.setScalar(1.42);
   group.rotation.y=Math.atan2(event.from.x-event.x,event.from.z-event.z);world.add(group);
-  if(type==='gun'){
-   shape(group,'box',0x6f8f9d,.58,1.19,-.33,.35,.26,.55);
-   const barrel=shape(group,'cylinder',color,.58,1.22,-.76,.09,.72,.09);barrel.rotation.x=Math.PI/2;
-   const grip=shape(group,'box',0x6f8f9d,.59,.96,-.22,.13,.31,.15);grip.rotation.x=-.2;
-  }else if(type==='spray'||type==='vacuum'){
-   shape(group,'cylinder',type==='spray'?0x91c687:0x8cb2c6,.6,1.05,-.2,.17,.37,.17);
-   const nozzle=shape(group,'cylinder',color,.6,1.24,-.5,.07,.42,.07);nozzle.rotation.x=Math.PI/2;
-   if(type==='vacuum')shape(group,'sphere',0xe6f5f3,.6,1.05,-.2,.2,.22,.2);
-  }else if(type==='zapper'){
-   shape(group,'cylinder',0x6a5c8d,.65,.85,-.2,.17,.62,.17);shape(group,'sphere',color,.65,1.2,-.2,.27,.35,.27);
-  }else if(type==='wind'){
-   shape(group,'cylinder',0x72a8a5,.66,1.02,-.28,.13,.44,.13);shape(group,'disc',color,.66,1.2,-.5,.34,.34,1);
-  }else if(type==='trap'){
-   group.position.set(event.x,0,event.z);const plate=shape(group,'disc',color,0,.06,0,.43,.43,1);plate.rotation.x=-Math.PI/2;
-  }
-  stageWeaponMesh(group,visual);effects.push({mesh:group,ttl:type==='zapper'?.34:.24,life:type==='zapper'?.34:.24,kind:'weaponGroup',poolKey});
+  const model=presentation.weapon(type,visual.level);model.scale.setScalar(.72);model.position.set(.6,.5,-.2);model.rotation.y=type==='spray'?Math.PI/2:Math.PI;group.add(model);
+  if(type==='trap'){group.position.set(event.x,0,event.z);model.position.set(0,.01,0);model.scale.setScalar(.85);}
+  else if(type==='zapper')model.position.y=.05;
+  effects.push({mesh:group,ttl:type==='zapper'?.34:.24,life:type==='zapper'?.34:.24,kind:'weaponGroup',poolKey});
   if(type==='zapper'){const opacity=visual.outline?.2:Math.min(.78,.42+visual.glow),ringMaterial=new MeshBasicMaterial({color,transparent:true,opacity,side:2,depthWrite:false}),ring=new Mesh(geometry.ring,ringMaterial);
    ring.rotation.x=-Math.PI/2;ring.position.set(event.from.x,.065,event.from.z);world.add(ring);effects.push({mesh:ring,ttl:.42,life:.42,range:event.range,kind:'pulse',opacity,ownMaterial:ringMaterial});}
   else if(type==='spray'||type==='vacuum'||type==='wind')beam({x:event.from.x,y:1.2,z:event.from.z},{x:event.x,y:.6,z:event.z},color,.12);
@@ -211,7 +168,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  }
  function removeVisuals(map,active){for(const [id,mesh] of map)if(!active.has(id)){if(map===enemyVisuals)presentation.releaseEnemy(mesh);else world.remove(mesh);map.delete(id);}}
 
- host.innerHTML=`<section class="defender-game" aria-label="BugGO Home Defender"><div class="defender-input" tabindex="0" aria-label="Di chuyển bằng WASD, phím mũi tên hoặc cần điều khiển cảm ứng"></div><div class="defender-damage-layer" aria-hidden="true"></div><div class="defender-top-resources">${ResourceCounter({kind:'crystal'})}${ResourceCounter({kind:'score'})}</div><div class="defender-hud">${WaveTimerBar({currentWave:1,totalWaves:WAVE_SECONDS.length,timeRemaining:WAVE_SECONDS[0],waveDuration:WAVE_SECONDS[0]})}</div><div class="defender-boss" hidden><strong></strong><meter min="0" max="100" value="100"></meter></div><p class="defender-tip" role="status"></p><div class="defender-pet-badge" data-defender-pet hidden>🦎 Lv.1</div><div class="defender-loadout"></div><div class="defender-joystick" aria-label="Di chuyển nhân vật"><span></span></div><div class="defender-overlay"><div class="defender-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
+ host.innerHTML=`<section class="defender-game" aria-label="Muỗi đột kích"><div class="defender-input" tabindex="0" aria-label="Di chuyển bằng WASD, phím mũi tên hoặc cần điều khiển cảm ứng"></div><div class="defender-damage-layer" aria-hidden="true"></div><div class="defender-top-resources">${ResourceCounter({kind:'crystal'})}${ResourceCounter({kind:'score'})}</div><div class="defender-hud">${WaveTimerBar({currentWave:1,totalWaves:WAVE_SECONDS.length,timeRemaining:WAVE_SECONDS[0],waveDuration:WAVE_SECONDS[0]})}</div><div class="defender-boss" hidden><strong></strong><meter min="0" max="100" value="100"></meter></div><p class="defender-tip" role="status"></p><div class="defender-pet-badge" data-defender-pet hidden>🦎 Lv.1</div><div class="defender-loadout"></div><div class="defender-joystick" aria-label="Di chuyển nhân vật"><span></span></div><div class="defender-overlay"><div class="defender-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
  const root=host.firstElementChild,input=root.querySelector('.defender-input'),overlay=root.querySelector('.defender-overlay'),card=root.querySelector('.defender-card'),tip=root.querySelector('.defender-tip'),joystick=root.querySelector('.defender-joystick'),thumb=joystick.firstElementChild,waveTimer=root.querySelector('[data-defender-wave-timer]');
  const gameOverPresentation=createGameOverPresentation({reduced:()=>motionPreference.matches});
  const resourceCounters={crystal:createResourceCounter(root.querySelector('[data-defender-resource="crystal"]'),{reducedMotion:()=>motionPreference.matches}),score:createResourceCounter(root.querySelector('[data-defender-resource="score"]'),{reducedMotion:()=>motionPreference.matches})};
@@ -257,8 +214,8 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  }
  function visualSettings(){return `<details class="defender-visual-settings"><summary>Cài đặt đồ họa</summary><label>Chất lượng <select data-defender-quality aria-label="Chất lượng đồ họa">${[['auto','Tự động'],['low','Thấp'],['medium','Vừa'],['high','Cao']].map(([value,label])=>`<option value="${value}" ${qualityPreference===value?'selected':''}>${label}</option>`).join('')}</select></label><label><input type="checkbox" data-defender-camera ${cameraEffects?'checked':''}> Phản hồi camera</label></details>`;}
  root.addEventListener('change',event=>{if(event.target.matches('[data-defender-quality]')){qualityPreference=event.target.value;setting('buggo.home-defender.graphics',qualityPreference);if(qualityPreference==='auto'){combatVFX.quality=innerWidth<650?'medium':'high';combatVFX.slow=0;}}else if(event.target.matches('[data-defender-camera]')){cameraEffects=event.target.checked;setting('buggo.home-defender.camera',String(cameraEffects));}},{signal:abort.signal});
- function showCard({refreshing=false}={}){clearForestPanel(card,overlay);gameOverPresentation.close();applyForestResult(card,overlay,game.state==='over');overlay.hidden=false;card.classList.toggle('defender-card--result',game.state==='over');overlay.classList.toggle('is-result',game.state==='over');card.classList.toggle('defender-card--shop',game.state==='shop');card.classList.toggle('defender-card--upgrade',game.state==='levelup');overlay.classList.toggle('is-levelup',game.state==='levelup');if(starting){card.innerHTML='<h2>Đang chuẩn bị lượt chơi…</h2><p>Kết nối phiên chơi của bạn.</p>';return;}
-  if(game.state==='ready')card.innerHTML=`<div class="defender-hero">🧍</div><h1>BugGO Home Defender</h1><p>Di chuyển, né đòn; vũ khí tự dùng khi côn trùng vào tầm. Mua Pet Tắc kè trong Shop để được hỗ trợ.</p><p>10 Wave · Cửa hàng sau mỗi Wave · 5 Boss có thể xuất hiện ở Wave 10.</p><p>Desktop: WASD hoặc phím mũi tên · Mobile: cần điều khiển bên trái.</p><button class="button button-primary" data-defender="start">${icon('play')} Chơi ngay</button>`;
+ function showCard({refreshing=false}={}){card.classList.remove('defender-completion-card');clearForestPanel(card,overlay);gameOverPresentation.close();applyForestResult(card,overlay,game.state==='over');overlay.hidden=false;card.classList.toggle('defender-card--result',game.state==='over');overlay.classList.toggle('is-result',game.state==='over');card.classList.toggle('defender-card--shop',game.state==='shop');card.classList.toggle('defender-card--upgrade',game.state==='levelup');overlay.classList.toggle('is-levelup',game.state==='levelup');if(starting){card.innerHTML='<h2>Đang chuẩn bị lượt chơi…</h2><p>Kết nối phiên chơi của bạn.</p>';return;}
+  if(game.state==='ready')card.innerHTML=`<div class="defender-hero">🧍</div><h1>Muỗi đột kích</h1><p>Di chuyển, né đòn; vũ khí tự dùng khi côn trùng vào tầm. Mua Pet Tắc kè trong Shop để được hỗ trợ.</p><p>10 Wave · Cửa hàng sau mỗi Wave · 5 Boss có thể xuất hiện ở Wave 10.</p><p>Desktop: WASD hoặc phím mũi tên · Mobile: cần điều khiển bên trái.</p><button class="button button-primary" data-defender="start">${icon('play')} Chơi ngay</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Wave và tất cả kẻ thù đã dừng.</p><button class="button button-primary" data-defender="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-defender="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-defender="home">${icon('home')} Về ngôi nhà</button>`;
   if(game.state==='levelup')card.innerHTML=`<h2>Lên cấp ${game.level}!</h2><p>Chọn một nâng cấp cho người bảo vệ.</p><div class="defender-upgrade-grid" role="group" aria-label="Chọn một trong ba nâng cấp">${game.levelChoices.map(UpgradeCard).join('')}</div>`;
   if(game.state==='shop'){
@@ -267,12 +224,12 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
    if(inspectedSlot>=0&&!slots[inspectedSlot])inspectedSlot=-1;
    if(pendingSaleSlot>=0&&!slots[pendingSaleSlot])pendingSaleSlot=-1;
    const saleWeapon=slots[pendingSaleSlot],saleIndex=saleWeapon?game.weapons.indexOf(saleWeapon):-1;
-   card.innerHTML=`<h2>Hoàn thành Wave ${game.completed}</h2><p class="defender-shop-summary">${crystalIcon()}<b>${game.coins}</b><span>· ${game.pet.owned?`Pet cấp ${game.pet.level}`:'Chưa có Pet'}</span></p><div class="defender-shop-grid ${refreshing?'is-refreshing':''}">${game.shop.map(offer).join('')}</div><button type="button" class="defender-shop-refresh ${refreshing?'is-refreshing':''}" data-defender="reroll" aria-label="Đổi hàng, tốn 3 tinh thể" ${game.coins<3?'disabled':''}>${icon('replay',19)}<span class="defender-shop-refresh-cost">${crystalIcon()}<span aria-hidden="true">× 3</span></span></button><p class="defender-shop-label">Vũ khí đang trang bị</p><div class="defender-inventory" role="group" aria-label="Sáu ô trang bị">${slots.map(inventorySlot).join('')}</div>${selectedSlot>=0?`<p class="defender-slot-message" role="status">Ô ${selectedSlot+1} đã chọn · Chạm giá trên thẻ vật phẩm để trang bị.</p>`:''}${inspectedSlot>=0?`<div class="defender-slot-details" role="status">${weaponDetails(slots[inspectedSlot])}</div>`:''}${saleIndex>=0?`<div class="defender-sale-confirm" role="group" aria-label="Xác nhận bán"><span>Bán ${saleWeapon.type==='pet'?'Pet Tắc kè':WEAPONS[saleWeapon.type].name} để nhận <strong>${game.resaleValue(saleIndex)} tinh thể</strong>?</span><button data-defender="confirm-sell">Bán</button><button data-defender="cancel-sell">Hủy</button></div>`:''}<div class="defender-actions"><button class="button button-quiet" data-defender="merge">Ghép vũ khí</button><button class="button button-primary" data-defender="next">${icon('play')} Wave tiếp</button></div>`;
+   card.innerHTML=`<h2>Hoàn thành Wave ${game.completed}</h2><p class="defender-shop-summary">${crystalIcon()}<b>${game.coins}</b><span>· ${game.pet.owned?`Pet cấp ${game.pet.level}`:'Chưa có Pet'}</span></p><div class="defender-shop-grid ${refreshing?'is-refreshing':''}">${game.shop.map(offer).join('')}</div><div class="defender-shop-toolbar"><button type="button" class="defender-shop-refresh ${refreshing?'is-refreshing':''}" data-defender="reroll" aria-label="Đổi hàng, tốn 3 tinh thể" ${game.coins<3?'disabled':''}>${icon('replay',19)}<span class="defender-shop-refresh-cost">${crystalIcon()}<span aria-hidden="true">× 3</span></span></button><button class="button button-quiet" data-defender="merge">Ghép vũ khí</button></div><p class="defender-shop-label">Vũ khí đang trang bị</p><div class="defender-inventory" role="group" aria-label="Sáu ô trang bị">${slots.map(inventorySlot).join('')}</div>${selectedSlot>=0?`<p class="defender-slot-message" role="status">Ô ${selectedSlot+1} đã chọn · Chạm giá trên thẻ vật phẩm để trang bị.</p>`:''}${inspectedSlot>=0?`<div class="defender-slot-details" role="status">${weaponDetails(slots[inspectedSlot])}</div>`:''}${saleIndex>=0?`<div class="defender-sale-confirm" role="group" aria-label="Xác nhận bán"><span>Bán ${saleWeapon.type==='pet'?'Pet Tắc kè':WEAPONS[saleWeapon.type].name} để nhận <strong>${game.resaleValue(saleIndex)} tinh thể</strong>?</span><button data-defender="confirm-sell">Bán</button><button data-defender="cancel-sell">Hủy</button></div>`:''}<div class="defender-actions"><button class="button button-primary" data-defender="next">${icon('play')} Wave tiếp</button></div>`;
   }
   if(game.state==='over'||game.state==='victory')card.innerHTML=`<div class="defender-hero">${game.state==='victory'?'🏆':'🧍'}</div><h2>${game.state==='victory'?'Ngôi nhà an toàn!':'Lượt chơi kết thúc'}</h2><p><strong>${game.score.toLocaleString('vi-VN')} điểm</strong> · Kỷ lục trên máy: ${Number(setting(BEST_KEY)||0).toLocaleString('vi-VN')}</p><p>Qua ${game.completed}/10 Wave · ${game.kills} kẻ địch · Người cấp ${game.level} · ${game.pet.owned?`Pet cấp ${game.pet.level}`:'Chưa có Pet'}</p><p>${Math.floor(game.time)} giây sinh tồn · ${game.totalDamage} sát thương vũ khí · ${game.petDamage} sát thương Pet</p><p data-save role="status">${round?'Đang lưu điểm online…':onlineUnavailable?'Bảng xếp hạng online chưa sẵn sàng · kỷ lục chỉ lưu trên máy':'Chơi trên thiết bị · điểm chưa được ghi lên bảng xếp hạng'}</p><button class="button button-primary" data-defender="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-defender="home">${icon('home')} Về ngôi nhà</button><button class="button button-quiet" data-defender="ranking">${icon('trophy')} Xếp hạng</button>`;
   if(['ready','paused'].includes(game.state))card.insertAdjacentHTML('beforeend',visualSettings());
   if(game.state==='over'){card.innerHTML=gameOverMarkup(game,WAVE_SECONDS.length);gameOverPresentation.open(card,game.score);}
-  skinForestPanel(card,overlay,{gameKey:'defender',mode:game.state});card.focus({preventScroll:true});
+  skinForestPanel(card,overlay,{gameKey:'defender',mode:game.state});if(['shop','victory'].includes(game.state))skinDefenderCompletion(card,overlay,game.state);card.focus({preventScroll:true});
   if(game.state==='levelup')card.querySelector('.defender-upgrade-card')?.focus({preventScroll:true});
  }
  function animateShopPurchase(source,from,target){
@@ -319,9 +276,9 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  function saveScore(current){if(scoreSaves.has(current))return scoreSaves.get(current);if(!round||owner!==getUser?.()?.id||!api)return Promise.resolve();const roundId=round;
   const pending=(async()=>{try{const saved=await api('scores','POST',{id:roundId,trace:current.trace});if(disposed||game!==current)return;const label=card.querySelector('[data-save]');if(label)label.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}
   catch(error){if(disposed||game!==current)return;const label=card.querySelector('[data-save]');if(label)label.textContent=`Chưa lưu được: ${error.message}`;}})();scoreSaves.set(current,pending);return pending;}
- async function ranking(){gameOverPresentation.close();card.classList.remove('defender-card--result');card.innerHTML='<h2>Bảng xếp hạng Home Defender</h2><p data-rank>Đang tải…</p><button class="button button-primary" data-defender="result">Quay lại kết quả</button>';const target=card.querySelector('[data-rank]');
+ async function ranking(){gameOverPresentation.close();card.classList.remove('defender-card--result');card.innerHTML='<h2>Bảng xếp hạng Muỗi đột kích</h2><p data-rank>Đang tải…</p><button class="button button-primary" data-defender="result">Quay lại kết quả</button>';const target=card.querySelector('[data-rank]');
   try{const result=await api(`leaderboard?game=${DEFENDER_GAME}&rules=${DEFENDER_RULES}&period=all`);if(!target.isConnected)return;
-   target.innerHTML=result.entries.length?`<ol class="defender-ranking">${result.entries.map(entry=>`<li><b>${entry.rank}</b>${avatar(entry.name,entry.avatar,entry.avatarUrl)}<span>${safe(entry.name)}</span><strong>${entry.score}</strong></li>`).join('')}</ol>`:'Chưa có điểm online cho Home Defender.';
+   target.innerHTML=result.entries.length?`<ol class="defender-ranking">${result.entries.map(entry=>`<li><b>${entry.rank}</b>${avatar(entry.name,entry.avatar,entry.avatarUrl)}<span>${safe(entry.name)}</span><strong>${entry.score}</strong></li>`).join('')}</ol>`:'Chưa có điểm online cho Muỗi đột kích.';
   }catch(error){if(target.isConnected)target.textContent=error.message;}}
  function movement(){if(game.state!=='playing')return;const x=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+stick.x,z=(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0)+stick.z;
   const length=Math.hypot(x,z),move={kind:'move',x:length>1?x/length:x,z:length>1?z/length:z},key=`${move.x.toFixed(2)}|${move.z.toFixed(2)}`;if(key===lastInput)return;lastInput=key;game.command(move);

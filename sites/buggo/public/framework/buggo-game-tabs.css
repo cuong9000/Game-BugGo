@@ -1,0 +1,27 @@
+/* Scoped character selector: shared wood backing, never per-tab underlines/bases. */
+.buggo-tabs-frame{position:relative;isolation:isolate;margin:10px 0 16px;padding:9px 10px 11px;border:3px solid #dfa75f;border-radius:24px;background:repeating-linear-gradient(3deg,transparent 0 13px,#92542115 14px 16px,transparent 17px 25px),linear-gradient(#dca25c,#c88b42 60%,#b57636);box-shadow:inset 0 3px 1px #ffe2a9a0,inset 0 -3px 2px #92542155,0 5px 0 #925421,0 8px 9px #64452526}
+.buggo-tabs-leaves{position:absolute;z-index:2;top:-9px;bottom:-8px;width:27px;pointer-events:none;filter:drop-shadow(0 2px 1px #446c2433)}
+.buggo-tabs-leaves svg{width:100%;height:100%}
+.buggo-tabs-leaves--left{left:-12px;transform:rotate(-9deg)}
+.buggo-tabs-leaves--right{right:-12px;transform:scaleX(-1) rotate(-9deg)}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:center;gap:7px;padding:4px 1px;margin:0;border:0;border-radius:0;background:none;overflow:visible}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button{position:relative;isolation:isolate;display:grid;place-items:center;box-sizing:border-box;width:100%;height:auto;min-height:0;aspect-ratio:1;padding:2px;margin:0;border:2px solid #e4bd80;border-radius:17px;background:linear-gradient(145deg,#fff8e5,#fff0cd 65%,#f0d59f);box-shadow:inset 0 3px 1px #fffdf3,inset 0 -2px 1px #e4bd8070,0 3px 5px #69441d33;transition:transform .18s cubic-bezier(.2,.8,.3,1.3),filter .18s,box-shadow .18s;transform:none;overflow:visible;cursor:pointer}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button::before,:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button::after{content:none;display:none}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs img{position:relative;display:block;width:100%;max-width:none;height:auto;aspect-ratio:1;object-fit:contain;opacity:1;border-radius:0;background:none;filter:drop-shadow(0 2px 1px #69441d33);transform:none;animation:none;transition:transform .2s}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.04)}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button:hover img{transform:rotate(-3deg)}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button[aria-selected="true"]{height:auto;margin:0;padding:2px;border:2px solid #ffdf65;border-radius:17px;background:linear-gradient(145deg,#ffe886,#ffc52e 55%,#f5a51c);box-shadow:inset 0 3px 1px #fff4b9,inset 0 -2px 1px #de922c66,0 0 11px #ffd70099,0 4px 6px #92542144;transform:translateY(-3px) scale(1.06);animation:buggo-tab-pop .3s cubic-bezier(.2,.8,.3,1.2) both}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button[aria-selected="true"] img{animation:buggo-tab-breathe 4s ease-in-out .35s infinite;filter:brightness(1.05) drop-shadow(0 2px 2px #ac6e2438)}
+:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button:active{transform:translateY(1px) scale(.95);animation:none}
+.buggo-tab-rays{position:absolute;pointer-events:none;top:-10px;left:50%;width:24px;height:9px;opacity:0;background:linear-gradient(90deg,transparent 0 10%,#ffe67b 11% 18%,transparent 19% 45%,#fff2a9 46% 54%,transparent 55% 82%,#ffe67b 83% 90%,transparent 91%);transform:translateX(-50%);border-radius:80% 80% 0 0}
+[aria-selected="true"]>.buggo-tab-rays{animation:buggo-tab-rays .32s ease-out both}
+@keyframes buggo-tab-pop{0%{transform:translateY(0) scale(.95)}60%{transform:translateY(-4px) scale(1.1)}100%{transform:translateY(-3px) scale(1.06)}}
+@keyframes buggo-tab-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.025)}}
+@keyframes buggo-tab-rays{0%{opacity:0;transform:translate(-50%,4px) scale(.6)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-5px) scale(1.15)}}
+@media(max-width:540px){.buggo-tabs-frame{padding:8px 7px 10px;border-radius:19px;border-width:2px}.buggo-tabs-leaves{width:22px}.buggo-tabs-leaves--left{left:-10px}.buggo-tabs-leaves--right{right:-10px}:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs{gap:5px}:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button,:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button[aria-selected="true"]{border-radius:12px}}
+@media(max-width:280px){.buggo-tabs-frame{overflow-x:auto}.ranking-game-tabs.buggo-game-tabs{min-width:228px!important}}
+@media(prefers-reduced-motion:reduce){:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs button,:is(dialog,.page) .ranking-game-tabs.buggo-game-tabs img,.buggo-tab-rays{animation:none!important;transition:none!important}}
+
+/* Latest PO revision: retain only character tiles, without the shared backing. */
+.buggo-tabs-frame{padding:4px 0 8px;border:0;border-radius:0;background:none;box-shadow:none}
+.buggo-tabs-leaves{display:none}

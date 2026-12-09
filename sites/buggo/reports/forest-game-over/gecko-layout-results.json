@@ -1,0 +1,74 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "key": "gecko",
+    "score": "0",
+    "expected": "0",
+    "image": "/assets/game-over/gecko-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 52
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 222.203125,
+      "bottom": 757.78125,
+      "artTop": 105.203125
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "key": "gecko",
+    "score": "0",
+    "expected": "0",
+    "image": "/assets/game-over/gecko-header-v1.webp",
+    "imageLoaded": true,
+    "buttons": [
+      {
+        "text": "CHƠI LẠI",
+        "action": "restart",
+        "height": 54
+      },
+      {
+        "text": "THOÁT GAME",
+        "action": "exit",
+        "height": 52
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
+      }
+    ],
+    "homeButtons": 0,
+    "inside": true,
+    "rect": {
+      "top": 231.921875,
+      "bottom": 692.078125,
+      "artTop": 114.921875
+    },
+    "overflow": false,
+    "replay": true,
+    "exitToHouse": true
+  }
+]

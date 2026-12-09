@@ -16,15 +16,20 @@
       {
         "text": "THOÁT GAME",
         "action": "exit",
-        "height": 54
+        "height": 52
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
       }
     ],
     "homeButtons": 0,
     "inside": true,
     "rect": {
-      "top": 221.4375,
-      "bottom": 758.5625,
-      "artTop": 104.4375
+      "top": 222.4375,
+      "bottom": 757.5625,
+      "artTop": 105.4375
     },
     "overflow": false,
     "replay": true,
@@ -50,17 +55,22 @@
         "height": 52
       },
       {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
+      },
+      {
         "text": "CHIA SẺ",
         "action": "extra",
-        "height": 52
+        "height": 44
       }
     ],
     "homeButtons": 0,
     "inside": true,
     "rect": {
-      "top": 222.203125,
-      "bottom": 757.78125,
-      "artTop": 105.203125
+      "top": 201.203125,
+      "bottom": 778.78125,
+      "artTop": 84.203125
     },
     "overflow": false,
     "replay": true,
@@ -87,7 +97,7 @@
       },
       {
         "text": "XẾP HẠNG",
-        "action": "extra",
+        "action": "ranking",
         "height": 52
       }
     ],
@@ -155,15 +165,20 @@
       {
         "text": "THOÁT GAME",
         "action": "exit",
-        "height": 54
+        "height": 52
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
       }
     ],
     "homeButtons": 0,
     "inside": true,
     "rect": {
-      "top": 221.4375,
-      "bottom": 758.5625,
-      "artTop": 104.4375
+      "top": 222.4375,
+      "bottom": 757.5625,
+      "artTop": 105.4375
     },
     "overflow": false,
     "replay": true,
@@ -190,7 +205,7 @@
       },
       {
         "text": "XẾP HẠNG",
-        "action": "extra",
+        "action": "ranking",
         "height": 52
       }
     ],
@@ -222,15 +237,20 @@
       {
         "text": "THOÁT GAME",
         "action": "exit",
-        "height": 54
+        "height": 52
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
       }
     ],
     "homeButtons": 0,
     "inside": true,
     "rect": {
-      "top": 232.765625,
-      "bottom": 691.21875,
-      "artTop": 115.765625
+      "top": 233.765625,
+      "bottom": 690.21875,
+      "artTop": 116.765625
     },
     "overflow": false,
     "replay": true,
@@ -256,17 +276,22 @@
         "height": 52
       },
       {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
+      },
+      {
         "text": "CHIA SẺ",
         "action": "extra",
-        "height": 52
+        "height": 44
       }
     ],
     "homeButtons": 0,
     "inside": true,
     "rect": {
-      "top": 231.921875,
-      "bottom": 692.078125,
-      "artTop": 114.921875
+      "top": 210.921875,
+      "bottom": 713.078125,
+      "artTop": 93.921875
     },
     "overflow": false,
     "replay": true,
@@ -293,7 +318,7 @@
       },
       {
         "text": "XẾP HẠNG",
-        "action": "extra",
+        "action": "ranking",
         "height": 52
       }
     ],
@@ -361,15 +386,20 @@
       {
         "text": "THOÁT GAME",
         "action": "exit",
-        "height": 54
+        "height": 52
+      },
+      {
+        "text": "XẾP HẠNG",
+        "action": "ranking",
+        "height": 52
       }
     ],
     "homeButtons": 0,
     "inside": true,
     "rect": {
-      "top": 231.09375,
-      "bottom": 692.890625,
-      "artTop": 114.09375
+      "top": 232.09375,
+      "bottom": 691.890625,
+      "artTop": 115.09375
     },
     "overflow": false,
     "replay": true,
@@ -396,7 +426,7 @@
       },
       {
         "text": "XẾP HẠNG",
-        "action": "extra",
+        "action": "ranking",
         "height": 52
       }
     ],

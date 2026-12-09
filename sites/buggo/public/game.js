@@ -12,13 +12,12 @@ export function mountGame(main, options) {
       <a class="back-link" href="#${activePath}">${icon("back", 18)} Giới thiệu game</a>
       <p class="eyebrow">${icon("bath", 19)} PHÒNG TẮM</p>
       <h1 id="play-title">Tắc kè<br>săn mồi</h1>
-      <p>Chạm hoặc bấm vào ruồi đang bay để bắt.</p>
+      <p>Chạm hoặc bấm vào vùng săn để phóng lưỡi.<br>Bắt ruồi liên tiếp để tăng combo.<br>Bắt nhầm ong khi săn thường sẽ mất 5 giây.</p>
       <div class="aside-facts">
         <span>${icon("clock")} 45 giây ban đầu</span>
         <span>${icon("star")} Ruồi thường 10 điểm · Ruồi hiếm 30 điểm</span>
         <span>${icon("clock")} Đồng hồ cộng 5 giây</span>
       </div>
-      <button class="button button-quiet" type="button" data-game-rules>${icon("target")} Cách chơi</button>
     </aside>
     <div class="arcade">
       <div class="arcade-top"><a class="back-link" href="#${activePath}">${icon("back", 18)} Giới thiệu game</a><strong>Tắc kè săn mồi</strong></div>
@@ -88,7 +87,7 @@ export function connectClassic(game, options) {
     if (origin !== location.origin || source !== game.contentWindow || !data) return;
     switch (data.type) {
       case "panel":
-        if (data.name === "profile" || data.name === "leaderboard") options.onPanel?.(data.name);
+        if (data.name === "profile" || data.name === "leaderboard") options.onPanel?.(data.name,data.gameId);
         break;
       case "home":
         options.onReturnHome?.();

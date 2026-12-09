@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1440,
+    "name": "Muỗi đột kích",
+    "canonicalGameId": "home-defender",
+    "art": {
+      "src": "/assets/game-panels/defender-ready-v2.webp",
+      "width": 1374,
+      "alpha": 0
+    },
+    "ranking": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "name": "Muỗi đột kích",
+    "canonicalGameId": "home-defender",
+    "art": {
+      "src": "/assets/game-panels/defender-ready-v2.webp",
+      "width": 1374,
+      "alpha": 0
+    },
+    "ranking": true,
+    "errors": []
+  }
+]

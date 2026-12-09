@@ -1,9 +1,9 @@
-# BUGGO – HOME DEFENDER
+# Muỗi đột kích
 ## Gameplay Redesign – Brotato-inspired Arena Survival
 
 ### 1. Mục tiêu
 
-Hãy phân tích toàn bộ source code BugGO hiện tại và thay đổi hoàn toàn gameplay của game Muỗi hút máu thành BugGO – Home Defender.
+Hãy phân tích toàn bộ source code BugGO hiện tại và thay đổi hoàn toàn gameplay của game Muỗi hút máu thành Muỗi đột kích.
 
 Game lấy cảm hứng từ Brotato:
 
@@ -26,7 +26,7 @@ Không sao chép tài nguyên, giao diện hoặc âm thanh của Brotato.
 - Không thay đổi gameplay của các mini game khác.
 - Giữ nguyên trang chủ BugGO House.
 - Giữ nguyên hệ thống Google Login, tài khoản và database.
-- Tạo bảng xếp hạng riêng dành cho Home Defender.
+- Tạo bảng xếp hạng riêng dành cho Muỗi đột kích.
 - Tận dụng UI component và Design System hiện tại.
 
 ### 3. Core Gameplay
@@ -491,7 +491,7 @@ Dữ liệu kết quả:
 - Survival Time.
 - Personal Best.
 
-Lưu điểm vào bảng xếp hạng riêng của Home Defender.
+Lưu điểm vào bảng xếp hạng riêng của Muỗi đột kích.
 
 ### 20. Technical Architecture
 
@@ -576,7 +576,7 @@ Trước khi chỉnh sửa, phân tích toàn bộ source code hiện tại và 
 
 Chủ động triển khai, chạy thử, kiểm tra gameplay, sửa lỗi và cân bằng độ khó.
 
-Không tự ý thay đổi những thành phần nằm ngoài phạm vi game Home Defender.
+Không tự ý thay đổi những thành phần nằm ngoài phạm vi game Muỗi đột kích.
 
 Tận dụng tối đa model động vật và tài nguyên sẵn có trong BugGO.
 

@@ -19,7 +19,7 @@ try{
    await page.locator('[data-spider=reference]').click();await page.waitForFunction(id=>document.querySelector('.spider-game')?.dataset.spiderLevel===String(id)&&document.querySelector('.spider-game')?.dataset.spiderState==='playing',id);
    if([1,11,21,31,41,50].includes(id)){await page.waitForTimeout(100);await page.screenshot({path:`reports/spider-adventure/${mobile?'mobile':'desktop'}-chapter-${Math.ceil(id/10)}-level-${id}.png`});}
    await page.waitForFunction(()=>document.querySelector('.spider-game')?.dataset.spiderState==='won',null,{timeout:15000});
-   assert.equal(await page.locator('.spider-stars').textContent(),'★★★');assert.equal(await page.locator('.spider-game').getAttribute('data-spider-stars'),'3');
+   assert.equal(await page.locator('.spider-victory-star.is-earned').count(),3);assert.equal(await page.locator('.spider-game').getAttribute('data-spider-stars'),'3');
    samples.push({id,stars:3,ticks:Number(await page.locator('.spider-game').getAttribute('data-spider-tick'))});
    if(!mobile&&id<50){await page.locator('[data-spider=next]').click();await page.waitForFunction(id=>document.querySelector('.spider-game')?.dataset.spiderLevel===String(id+1),id);}
   }

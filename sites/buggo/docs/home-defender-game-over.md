@@ -1,12 +1,12 @@
-# Home Defender Game Over — Forest revision, 2026-12-08
+# Muỗi đột kích Game Over — Forest revision, 2026-12-08
 
 ## Shared framework revision
 
-Home Defender now composes `framework/forest-game-over.js`; result CSS is extracted to `framework/forest-game-over.css` and class names use the `forest-result-` prefix. Its approved artwork, score count-up, save guard, Replay and Exit behavior are retained. Other active games now opt into the same framework with their own generated crowns and actual metrics. See `docs/game-over-ui.md` and `reports/forest-game-over/README.md` for the current cross-game implementation. Earlier standalone notes below document the preceding revisions.
+Muỗi đột kích now composes `framework/forest-game-over.js`; result CSS is extracted to `framework/forest-game-over.css` and class names use the `forest-result-` prefix. Its approved artwork, score count-up, save guard, Replay and Exit behavior are retained. Other active games now opt into the same framework with their own generated crowns and actual metrics. See `docs/game-over-ui.md` and `reports/forest-game-over/README.md` for the current cross-game implementation. Earlier standalone notes below document the preceding revisions.
 
 ## Latest: reference image artwork and House navigation
 
-The latest PO request supersedes the Ready destination below: **Exit now calls the exact existing `onReturnHome` handler**, returning to House overview. The upper-right House button is hidden only while Home Defender is mounted; it remains usable in other games.
+The latest PO request supersedes the Ready destination below: **Exit now calls the exact existing `onReturnHome` handler**, returning to House overview. The upper-right House button is hidden only while Muỗi đột kích is mounted; it remains usable in other games.
 
 The title, sad green mascot and leaves now use generated transparent artwork at `public/assets/home-defender/game-over-header-v1.webp` (338 KB), with the source PNG retained beside it. The crown is generated with the built-in imagegen tool using the supplied glossy image as its style reference. No live portrait canvas/target is needed. Dynamic score, completed-wave count and real buttons remain HTML; reference colors are applied with scoped CSS. `reports/defender-exit/image-prompt.md` records the prompt and deliverable paths.
 
@@ -22,7 +22,7 @@ Exit awaits the already-started score-save promise (one promise per engine insta
 
 ## Previous blue pilot
 
-The latest Product Owner brief supersedes the earlier minimal/no-mascot revisions. This implementation changes only the Home Defender defeat popup: layered blue frame, cream inset, existing 3D player above the frame, large score/completed-wave values and two glossy buttons. Replay is green, rankings blue. Other popups and victory UI remain unchanged.
+The latest Product Owner brief supersedes the earlier minimal/no-mascot revisions. This implementation changes only the Muỗi đột kích defeat popup: layered blue frame, cream inset, existing 3D player above the frame, large score/completed-wave values and two glossy buttons. Replay is green, rankings blue. Other popups and victory UI remain unchanged.
 
 ## Source changes
 
