@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-09 - 45-second Defender waves and mosquito titles
+
+- Set the current Muỗi đột kích wave duration to 45s; retain a 60s spawn reference to avoid unintentionally increasing spawn frequency by 33%. Damage, HP, economy, upgrades and rules for Boss phases remain unchanged.
+- New rounds use `home-defender-v6`. Freeze `engine-v5.js`, `config-v5.js` and `gameplay-balance-config-v5.js` for existing 60s replay validation; register both versions server-side and query current v6 leaderboard. Historical scores remain in their existing rules group; no production data is reset or migrated.
+- Generate three transparent mosquito title assets using imagegen: Ready (MUỖI ĐỘT KÍCH), Pause (TẠM DỪNG), Game Over (TRÒ CHƠI KẾT THÚC). Reuse current gold/brown typography and leaf framing; retain source PNGs/previous artwork and version runtime URLs.
+- 250 tests and build passed. Four browser viewports verified timer 45, frozen pause, Shop exactly at tick 1350, Wave 2/reset to 45, Game Over/restart and all title images inside viewport. No console errors or online score writes. Image prompts/provenance and scope: `mosquito-45s-titles.md`; screenshots/results: `reports/defender-45s/`. Local only.
+
+## 2026-12-09 - Hide graphics controls in Defender Pause
+
+- Extend the existing hidden-settings rule in `public/framework/forest-panels.js` to Muỗi đột kích's paused state. Keep the graphics preference logic/storage and other popup controls unchanged; synchronize the generated shared engine bundle.
+- Chrome at 1440×900 and 390×844 passed hidden controls, frozen timer while paused, Resume, Restart to Wave 1 / score 0, unchanged stored graphics/camera preferences and return Home. No page errors. Evidence: `reports/defender-pause-settings/`. Local only.
+
+## 2026-12-09 - Mosquito mascot in House game selection
+
+- Add a procedural cartoon mosquito in `scripts/house-art.mjs`, replacing only the `crazy-fly` room's fly. Reuse existing wing/bob/blink animation hooks and soft materials; preserve the Gecko prey fly and other five room characters.
+- Regenerate `public/assets/house/buggo-house.glb` and `.glb.gz`. No game rules, room IDs, controls, rankings or other images changed.
+- Build and Chrome QA at 1168×781 / 390×844 passed selection and return, mosquito metadata/two wing tracks, identical geometry/material fingerprints for the other five characters, and zero browser/WebGL errors. Script: `scripts/qa-house-mosquito.mjs`; evidence: `reports/house-mosquito/`. Local only, not deployed in this task.
+
 ## 2026-12-09 - Longer room-entry camera at PO request
 
 - Change entry journey from 220ms to 900ms; retain existing curve/easing, 650ms return, preload, optimized art and shader preparation. This supersedes the earlier total click-to-game-under-one-second presentation target: the longer animation is intentional.

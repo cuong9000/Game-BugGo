@@ -4,7 +4,7 @@ import {GameplayBalanceConfig,enemyExperience,enemyScore,spawnInterval,spawnPace
 import {geckoStage} from './gecko-evolution-config.js';
 
 export const DEFENDER_GAME='home-defender';
-export const DEFENDER_RULES='home-defender-v5';
+export const DEFENDER_RULES='home-defender-v6';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const range=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);

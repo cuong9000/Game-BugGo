@@ -2,6 +2,7 @@
 export const PANEL_GAMES = Object.freeze(['defender','gecko','mouse','ant','spider','roach']);
 export function panelArt(game, mode) {
   if (!PANEL_GAMES.includes(game) || !['ready','paused'].includes(mode)) throw new TypeError('Unknown forest panel');
+  if(game==='defender')return `/assets/game-panels/defender-${mode}-mosquito-v1.webp`;
   if(mode==='ready')return `/assets/game-panels/${game}-ready-fast-v1.webp`;
   const version=['mouse','defender'].includes(game)&&mode==='ready'?'v2':'v1';
   return `/assets/game-panels/${game}-${mode}-${version}.webp`;
@@ -22,7 +23,7 @@ export function skinForestPanel(card, overlay, {gameKey, mode}) {
   const title=card.querySelector('h1,h2');
   const buttons=[...card.querySelectorAll('button')];
   const settings=card.querySelector('.defender-visual-settings');
-  if(settings) settings.hidden=gameKey==='defender'&&mode==='ready';
+  if(settings) settings.hidden=gameKey==='defender'&&['ready','paused'].includes(mode);
   card.querySelectorAll('.defender-hero,.spider-level-emblem,.ant-mascot,.ant-kicker,.roach-kicker,.mouse-kicker').forEach(node=>node.remove());
   // Old portrait art is decorative; instructions and all interactive elements survive.
   card.querySelectorAll('img').forEach(node=>node.remove());

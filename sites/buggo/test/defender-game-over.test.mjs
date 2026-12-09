@@ -10,7 +10,7 @@ test('defeat result shows completed waves rather than the active wave',()=>{
  assert.deepEqual([...html.matchAll(/data-defender="([^"]+)"/g)].map(match=>match[1]),['restart','exit','ranking']);
  assert.match(html,/TRÒ CHƠI KẾT THÚC/);assert.match(html,/THOÁT GAME/);assert.match(html,/game-popup-3d--forest/);
  assert.equal((html.match(/forest-result-summary/g)||[]).length,1);
- assert.match(html,/game-over-header-v1\.webp/);assert.doesNotMatch(html,/<canvas|data-popup-mascot/);
+ assert.match(html,/game-over-header-mosquito-v1\.webp/);assert.doesNotMatch(html,/<canvas|data-popup-mascot/);
  assert.doesNotMatch(html,/TIẾP TỤC|Xếp hạng|data-popup-close/);
  assert.doesNotMatch(html,/data-save|Kỷ lục|Pet|sinh tồn|Về ngôi nhà|kẻ địch/);
 });

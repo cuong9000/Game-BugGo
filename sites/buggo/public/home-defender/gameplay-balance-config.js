@@ -1,8 +1,9 @@
-// Muỗi đột kích V5 health, retaining V4 economy and spawn tuning. Integer pips keep drops
+// Muỗi đột kích V6 duration; retain the V5 health, economy and per-second spawn cadence. Integer pips keep drops
 // deterministic for replay while avoiding fractional currency in the HUD.
 export const GameplayBalanceConfig=Object.freeze({
  playerHealth:50,
- waveSeconds:60,
+ waveSeconds:45,
+ spawnReferenceSeconds:60,
  previousWaveSeconds:Object.freeze([20,25,30,35,40,45,50,55,60,90]),
  spawnMultiplier:2,
  scoreFactor:.4,
@@ -17,7 +18,7 @@ export const GameplayBalanceConfig=Object.freeze({
  nextWaveSpawnSeconds:.6
 });
 
-export function spawnPace(wave){return GameplayBalanceConfig.waveSeconds/GameplayBalanceConfig.previousWaveSeconds[wave-1];}
+export function spawnPace(wave){return GameplayBalanceConfig.spawnReferenceSeconds/GameplayBalanceConfig.previousWaveSeconds[wave-1];}
 export function spawnInterval(wave){return Math.max(.38,1.5-wave*.11)*spawnPace(wave)/GameplayBalanceConfig.spawnMultiplier;}
 export function enemyScore(baseScore,elite=false){
  if(!Number.isFinite(baseScore)||baseScore<0)throw new RangeError('Invalid enemy score');

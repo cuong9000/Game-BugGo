@@ -4,17 +4,17 @@ import {WAVE_SECONDS} from '../public/home-defender/config.js';
 import {HomeDefender} from '../public/home-defender/engine.js';
 import {WaveTimerBar,waveTimerState} from '../public/home-defender/wave-timer-bar.js';
 
-test('WaveTimerBar maps each 60-second wave to a reverse meter and warning colors',()=>{
+test('WaveTimerBar maps each 45-second wave to a reverse meter and warning colors',()=>{
  const props={currentWave:2,totalWaves:WAVE_SECONDS.length,waveDuration:WAVE_SECONDS[1]};
- const full=waveTimerState({...props,timeRemaining:60});
- const middle=waveTimerState({...props,timeRemaining:30});
- const warning=waveTimerState({...props,timeRemaining:18});
- const critical=waveTimerState({...props,timeRemaining:3});
+ const full=waveTimerState({...props,timeRemaining:45});
+ const middle=waveTimerState({...props,timeRemaining:22.5});
+ const warning=waveTimerState({...props,timeRemaining:13.5});
+ const critical=waveTimerState({...props,timeRemaining:2.25});
  const empty=waveTimerState({...props,timeRemaining:0});
  assert.deepEqual([full.progress,middle.progress,warning.progress,critical.progress,empty.progress],[1,.5,.3,.05,0]);
  assert.deepEqual([full.urgency,middle.urgency,warning.urgency,critical.urgency,empty.urgency],['normal','normal','warning','critical','critical']);
- assert.match(WaveTimerBar({...props,timeRemaining:60}),/role="progressbar"[^>]*aria-valuemax="60" aria-valuenow="60"/);
- assert.match(WaveTimerBar({...props,timeRemaining:60}),/data-defender-wave>2\/10/);
+ assert.match(WaveTimerBar({...props,timeRemaining:45}),/role="progressbar"[^>]*aria-valuemax="45" aria-valuenow="45"/);
+ assert.match(WaveTimerBar({...props,timeRemaining:45}),/data-defender-wave>2\/10/);
 });
 
 test('the meter starts full, decreases with engine ticks, reaches zero and resets at the next wave',()=>{

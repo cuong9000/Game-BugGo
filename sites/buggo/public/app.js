@@ -256,7 +256,7 @@ const rankingRules = Object.freeze({
   "hungry-gecko": PROGRESSION_RULES,
   "ant-colony": "ant-colony-v1",
   "cockroach-survival": "cockroach-runner-v2",
-  "home-defender": "home-defender-v5",
+  "home-defender": "home-defender-v6",
   "cheese-heist": "cheese-racing-v2",
   "spider-web-master": "spider-web-master-v1"
 });

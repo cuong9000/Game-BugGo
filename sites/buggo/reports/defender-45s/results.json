@@ -1,0 +1,58 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "waveSeconds": 45,
+    "ready": true,
+    "pauseFrozen": true,
+    "shopAt45": true,
+    "nextWave": true,
+    "gameOver": true,
+    "restart": true,
+    "returnHome": true,
+    "scorePosts": 0,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "waveSeconds": 45,
+    "ready": true,
+    "pauseFrozen": true,
+    "shopAt45": true,
+    "nextWave": true,
+    "gameOver": true,
+    "restart": true,
+    "returnHome": true,
+    "scorePosts": 0,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "waveSeconds": 45,
+    "ready": true,
+    "pauseFrozen": true,
+    "shopAt45": true,
+    "nextWave": true,
+    "gameOver": true,
+    "restart": true,
+    "returnHome": true,
+    "scorePosts": 0,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "waveSeconds": 45,
+    "ready": true,
+    "pauseFrozen": true,
+    "shopAt45": true,
+    "nextWave": true,
+    "gameOver": true,
+    "restart": true,
+    "returnHome": true,
+    "scorePosts": 0,
+    "errors": []
+  }
+]

@@ -2,7 +2,7 @@ import {safe,icon} from '../ui.js';
 import {GamePopup3D,GameButton3D,GamePopupAnimation} from './game-popup.js';
 
 export const GAME_OVER_ART=Object.freeze({
- defender:'/assets/home-defender/game-over-header-v1.webp',
+ defender:'/assets/home-defender/game-over-header-mosquito-v1.webp',
  gecko:'/assets/game-over/gecko-header-v1.webp',mouse:'/assets/game-over/mouse-header-v1.webp',
  ant:'/assets/game-over/ant-header-v1.webp',spider:'/assets/game-over/spider-header-v1.webp',roach:'/assets/game-over/roach-header-v1.webp'
 });

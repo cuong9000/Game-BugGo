@@ -1,5 +1,16 @@
 # BugGO — Backlog & Phase Gates
 
+## Muỗi đột kích: 45-second waves and mosquito popup artwork (2026-12-09)
+
+- [x] Change all ten configured wave durations to 45s, with unchanged health/economy/damage and per-second spawn cadence. HUD, pause, Shop transition, next Wave and replay reset use the same duration config.
+- [x] Version new rounds as `home-defender-v6`; freeze V5 engine/config at 60s and register its replay alongside earlier rules. Current leaderboard requests use v6; historical rules/results are preserved, with no migration or production record changes.
+- [x] Use built-in imagegen to replace the Gecko in Ready/Pause/Game Over titles with a coral 3D mosquito, preserving text/layout/style and transparent backgrounds. Keep original artwork; use versioned WebP paths (680px ready/pause, 1374px result).
+- [x] 250/250 tests and production build passed. API fixture validates new v6 and previous v5 score/replay paths. Four browser viewports passed ready/timer/pause/45s→Shop/next Wave/Game Over/restart/Home with no score POSTs or console errors. Evidence: `reports/defender-45s/`.
+
+- [x] Hide graphics settings in Muỗi đột kích's Pause popup, preserving its already-hidden ready state and stored preferences. Desktop/mobile checks passed frozen pause timer, Resume, Restart reset and return Home without errors. Evidence: `reports/defender-pause-settings/` (2026-12-09).
+
+- [x] Replace only the blue fly mascot in the Muỗi đột kích House selection room with a coral cartoon mosquito (long proboscis, slender segmented abdomen, six long legs, antennae and animated wings). Desktop/mobile entry/return passed; geometry/material fingerprints of five other room characters remain identical to Git HEAD. Build passed; evidence: `reports/house-mosquito/` (2026-12-09).
+
 - [x] Latest PO override: increase room-entry camera from 220ms to 900ms for a visibly smoother journey. Keep curve/easing, return duration, preload and GPU optimizations. All 24 game/viewport first/re-entry flows rendered; camera delay is now intentional. Evidence: `reports/game-loading/smooth-camera.json` and `smooth-camera-assessment.json` (2026-12-09).
 
 ## Sub-second game entry audit (2026-12-09)

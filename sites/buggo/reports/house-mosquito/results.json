@@ -1,0 +1,64 @@
+[
+  {
+    "width": 1168,
+    "height": 781,
+    "unchanged": [
+      {
+        "id": "hungry-gecko",
+        "same": true
+      },
+      {
+        "id": "mouse-smash",
+        "same": true
+      },
+      {
+        "id": "ant-smash",
+        "same": true
+      },
+      {
+        "id": "jumping-box",
+        "same": true
+      },
+      {
+        "id": "ninja-cat",
+        "same": true
+      }
+    ],
+    "mosquito": 1,
+    "wings": 2,
+    "gameEntry": true,
+    "returnHome": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "unchanged": [
+      {
+        "id": "hungry-gecko",
+        "same": true
+      },
+      {
+        "id": "mouse-smash",
+        "same": true
+      },
+      {
+        "id": "ant-smash",
+        "same": true
+      },
+      {
+        "id": "jumping-box",
+        "same": true
+      },
+      {
+        "id": "ninja-cat",
+        "same": true
+      }
+    ],
+    "mosquito": 1,
+    "wings": 2,
+    "gameEntry": true,
+    "returnHome": true,
+    "errors": []
+  }
+]

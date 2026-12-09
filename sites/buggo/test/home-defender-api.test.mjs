@@ -9,6 +9,7 @@ import {DEFENDER_RULES as PREVIOUS_RULES,HomeDefender as PreviousHomeDefender} f
 import {DEFENDER_RULES as V2_RULES,HomeDefender as DefenderV2} from '../public/home-defender/engine-v2.js';
 import {DEFENDER_RULES as V3_RULES,HomeDefender as DefenderV3} from '../public/home-defender/engine-v3.js';
 import {DEFENDER_RULES as V4_RULES,HomeDefender as DefenderV4} from '../public/home-defender/engine-v4.js';
+import {DEFENDER_RULES as V5_RULES,HomeDefender as DefenderV5} from '../public/home-defender/engine-v5.js';
 
 test('Muỗi đột kích Google player score is replayed server-side and appears once on its leaderboard',async t=>{
  let now=Date.parse('2026-12-03T06:00:00Z');const provider=fakeSupabase(),database=await createTestDatabase();
@@ -53,6 +54,12 @@ test('Muỗi đột kích Google player score is replayed server-side and appear
  for(let i=0;i<20000&&!['over','victory'].includes(v4.state);i++){if(v4.state==='playing')v4.step();else if(v4.state==='levelup')v4.upgrade(0);else if(v4.state==='shop')v4.nextWave();v4.events.length=0;}
  now+=Math.ceil(v4.time*1000)+1000;
  const v4Score=await request('scores','POST',{id:v4Round.data.id,trace:v4.trace});assert.equal(v4Score.status,200);assert.equal(v4Score.data.score,v4.score);
+ const v5Round=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:V5_RULES});assert.equal(v5Round.status,200);
+ const v5=new DefenderV5(v5Round.data.seed);v5.start();assert.equal(v5.waveRemaining,60);
+ for(let i=0;i<20000&&!['over','victory'].includes(v5.state);i++){if(v5.state==='playing')v5.step();else if(v5.state==='levelup')v5.upgrade(0);else if(v5.state==='shop')v5.nextWave();v5.events.length=0;}
+ now+=Math.ceil(v5.time*1000)+1000;
+ const v5Score=await request('scores','POST',{id:v5Round.data.id,trace:v5.trace});assert.equal(v5Score.status,200);assert.equal(v5Score.data.score,v5.score);
+ assert.equal((await request(`leaderboard?game=${DEFENDER_GAME}&rules=${V5_RULES}&period=all`)).data.entries.length,1);
  const v2Round=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:V2_RULES});assert.equal(v2Round.status,200);
  const v2=new DefenderV2(v2Round.data.seed);v2.start();
  for(let i=0;i<16000&&v2.state!=='over'&&v2.state!=='victory';i++){

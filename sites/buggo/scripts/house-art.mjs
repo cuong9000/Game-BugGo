@@ -515,6 +515,39 @@ function fly(g) {
   ball(snout, .006, .015, .23, .038, .038, .013, 0x17313a, true);
 }
 
+function mosquito(g) {
+  g.userData.species = 'mosquito';
+  const dark = 0x70434b, coral = 0xd87970;
+  // A narrow banded abdomen, long articulated legs and a long proboscis
+  // distinguish this mascot from the round blue fly used by Gecko gameplay.
+  for (const [z, radius, color] of [[-.76,.14,0x854752],[-.58,.19,coral],[-.37,.21,0xa95059],[-.17,.22,coral]]) {
+    ball(g, 0, .47, z, radius, radius*.92, .18, color);
+  }
+  ball(g, 0, .52, .04, .255, .28, .29, 0xad515c);
+  ball(g, 0, .58, .34, .285, .285, .28, 0xe68b7b);
+  for (const side of [-1,1]) {
+    flyWing(g, side);
+    for (const [index,z] of [-.28,-.04,.19].entries()) {
+      const knee=[side*(.64+index*.035), .21, z-.18];
+      const foot=[side*(.77+index*.02), -.13, z+.13];
+      taper(g, [[side*.18,.39,z],knee,foot], [.028,.023,.016],dark,12);
+      ball(g,...knee,.032,.032,.032,coral,true);
+    }
+    const antennaTip=[side*.32,1.1,.46];
+    tube(g,[[side*.12,.78,.35],[side*.21,.98,.37],antennaTip],.019,dark,12);
+    ball(g,...antennaTip,.033,.04,.032,coral,true);
+    for (const y of [.88,.96])tube(g,[[side*.17,y,.37],[side*.29,y+.06,.39]],.009,dark,6);
+  }
+  const blink=motionPivot(g,'blink',[0,.65,.55]);
+  for(const side of [-1,1]){
+    eyeBall(blink,side*.15,.65,.53,.165,.183,.115,'eye');
+    eyeBall(blink,side*.15+.025,.65,.626,.087,.106,.057,'pupil');
+    ball(blink,side*.15+.005,.693,.67,.029,.03,.012,'shine',true);
+  }
+  taper(g,[[0,.48,.55],[0,.4,.91],[0,.24,1.28]],[.048,.029,.013],dark,18);
+  ball(g,0,.24,1.28,.017,.017,.022,0x4d343d,true);
+}
+
 function spider(g) {
   const abdomen = group(g, -.27, .66, -.52);
   abdomen.rotation.x = 1.26;
@@ -628,8 +661,8 @@ export function characterSet(parent, id) {
       break;
     case "crazy-fly": {
       const hover = motionGroup(parent, "fly-bob", .065, .583, -.579, 1.18);
-      hover.rotation.set(.052, .36, -.12);
-      fly(hover);
+      hover.rotation.set(.052, .24, -.035);
+      mosquito(hover);
       break;
     }
     case "jumping-box":
