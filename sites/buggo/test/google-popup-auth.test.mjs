@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {createBuggo} from '../server.mjs';
+import {createTestDatabase} from '../test-support/database.mjs';
+import {fakeSupabase} from '../test-support/supabase-fixture.mjs';
+test('Google popup callback uses browser-bound attempt, keeps PKCE and sets HttpOnly login without returning tokens',async t=>{
+ const database=await createTestDatabase(),provider=fakeSupabase();const server=await createBuggo({database,supabaseAuth:provider.serverAuth});server.listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>new Promise(resolve=>server.close(resolve)));
+ const base='http://127.0.0.1:'+server.address().port;provider.connect(base);const attempt='b'.repeat(64);
+ const begin=await fetch(base+'/api/auth/google?popup='+attempt,{redirect:'manual'}),cookies=begin.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ');
+ assert.ok(cookies.includes('buggo_oauth_popup='+attempt));
+ const grant=provider.grant(begin.headers.get('location'),{id:'773e7137-a17e-484f-bf77-e8a2c44c0062',sub:'popup-player',name:'Popup Player'});
+ const callback=await fetch(grant+'&popup='+('c'.repeat(64)),{redirect:'manual',headers:{cookie:cookies}});
+ assert.equal(callback.status,302);assert.equal(callback.headers.get('location'),'/auth-complete.html#attempt='+attempt+'&success=1');
+ const login=callback.headers.getSetCookie().find(c=>c.startsWith('buggo_login='));assert.match(login,/HttpOnly; SameSite=Lax/);
+ assert.ok(!callback.headers.get('location').includes(login.split('=')[1].split(';')[0]));
+ const replay=await fetch(grant,{redirect:'manual'});assert.equal(replay.headers.get('location'),'/?auth=google#/profile');
+ const invalid=await fetch(base+'/api/auth/google/callback?error=denied',{redirect:'manual',headers:{cookie:'buggo_oauth_popup='+attempt}});assert.equal(invalid.headers.get('location'),'/auth-complete.html#attempt='+attempt+'&success=0');assert.ok(!invalid.headers.getSetCookie().some(c=>c.startsWith('buggo_login=')));
+ const me=await fetch(base+'/api/me',{headers:{cookie:login.split(';')[0]}});assert.equal((await me.json()).user.name,'Popup Player');
+ const page=await fetch(base+'/auth-complete.html');assert.equal(page.status,200);assert.match(page.headers.get('content-security-policy'),/script-src 'self'/);assert.ok(!(await page.text()).includes('access_token'));
+});

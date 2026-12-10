@@ -1,0 +1,25 @@
+{
+  "scope": "Exact authorized Google popup login UI changes",
+  "changes": [
+    {
+      "before": "import { mountRegisteredGame } from \"./framework/session.js\";\nimport { withRestoredAccount } from \"./framework/account-ready.js\";\nimport {BugGoGameTabs,updateGameTabs} from './framework/buggo-game-tabs.js';\n\nconst main = document.querySelector(\"#main\");\nconst dialog = document.querySelector(\"#dialog\");",
+      "after": "import { mountRegisteredGame } from \"./framework/session.js\";\nimport { withRestoredAccount } from \"./framework/account-ready.js\";\nimport {BugGoGameTabs,updateGameTabs} from './framework/buggo-game-tabs.js';\nimport {createGoogleLogin} from './framework/google-login.js';\n\nconst main = document.querySelector(\"#main\");\nconst dialog = document.querySelector(\"#dialog\");"
+    },
+    {
+      "before": "      <p class=\"form-status\" role=\"status\"${notification ? \"\" : \" hidden\"}>${notification}</p>\n      <div class=\"auth-options\">\n        ${googleEnabled\n          ? `<a class=\"auth-option auth-option-google\" href=\"/api/auth/google\" aria-describedby=\"ranking-privacy\">${content}</a>`\n          : `<button class=\"auth-option auth-option-google\" type=\"button\" disabled>${content}</button>`}\n        <p class=\"ranking-privacy\" id=\"ranking-privacy\">Tên và ảnh đại diện Google sẽ hiển thị công khai trên bảng xếp hạng khi bạn có điểm đã lưu.</p>\n        <a class=\"auth-option auth-option-guest\" href=\"#${activePath}/play\">",
+      "after": "      <p class=\"form-status\" role=\"status\"${notification ? \"\" : \" hidden\"}>${notification}</p>\n      <div class=\"auth-options\">\n        ${googleEnabled\n          ? `<a class=\"auth-option auth-option-google\" href=\"/api/auth/google\" data-google-login aria-describedby=\"ranking-privacy\">${content}</a>`\n          : `<button class=\"auth-option auth-option-google\" type=\"button\" disabled>${content}</button>`}\n        <p class=\"ranking-privacy\" id=\"ranking-privacy\">Tên và ảnh đại diện Google sẽ hiển thị công khai trên bảng xếp hạng khi bạn có điểm đã lưu.</p>\n        <a class=\"auth-option auth-option-guest\" href=\"#${activePath}/play\">"
+    },
+    {
+      "before": "\ndocument.addEventListener(\"click\", async event => {\n  if (event.defaultPrevented) return;\n  const root = eventRoot(event.target);\n  if (!root) return;\n  const target = event.target.closest(\"button, a\");",
+      "after": "\ndocument.addEventListener(\"click\", async event => {\n  if (event.defaultPrevented) return;\n  if(event.target.closest('[data-google-login]')){event.preventDefault();googleLogin.start();return;}\n  const root = eventRoot(event.target);\n  if (!root) return;\n  const target = event.target.closest(\"button, a\");"
+    },
+    {
+      "before": "  } else render();\n});\n\nrender({ focus: false });\nconst initialAccount = api(\"me\").then(data => {\n  user = data.user;\n  googleEnabled = data.googleEnabled === true;\n  if (pending?.ownerId !== user?.id) setPending(null);",
+      "after": "  } else render();\n});\n\nfunction applyAccount(data){\n  user = data.user;\n  googleEnabled = data.googleEnabled === true;\n  if (pending?.ownerId !== user?.id) setPending(null);"
+    },
+    {
+      "before": "  if (user && pending?.ownerId === user.id) {\n    void savePending().catch(()=>{}); // Score retry must not block entering a game after identity is restored.\n  }\n}).catch(() => {\n  googleEnabled = false;\n}).finally(() => {\n  const account = visiblePage(\"profile\");",
+      "after": "  if (user && pending?.ownerId === user.id) {\n    void savePending().catch(()=>{}); // Score retry must not block entering a game after identity is restored.\n  }\n}\nconst googleLogin=createGoogleLogin({getAccount:()=>api('me'),onSuccess(data){googleFailed=false;applyAccount(data);const account=visiblePage('profile');if(account)profile(account);},onStatus(message){const status=visiblePage('profile')?.querySelector('.form-status');if(status){status.textContent=message;status.hidden=!message;}}});\nwindow.addEventListener('pagehide',()=>googleLogin.destroy());\nrender({ focus: false });\nconst initialAccount = api(\"me\").then(applyAccount).catch(() => {\n  googleEnabled = false;\n}).finally(() => {\n  const account = visiblePage(\"profile\");"
+    }
+  ]
+}

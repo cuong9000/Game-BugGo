@@ -217,6 +217,12 @@ export async function createBuggo({
     redirect(response, "/?auth=google#/profile");
   }
 
+  function googleResult(response, attempt, success) {
+    if(attempt)redirect(response, `/auth-complete.html#attempt=${attempt}&success=${success?'1':'0'}`);
+    else if(success)redirect(response, '/#/profile');
+    else googleFailure(response);
+  }
+
   async function issueLogin(response, user, old, now) {
     if (old) await query("DELETE FROM logins WHERE token_hash = $1", hash(old));
     await query("DELETE FROM logins WHERE expires_at <= $1", now);
@@ -247,23 +253,28 @@ export async function createBuggo({
 
     switch (route) {
       case "GET /api/auth/google": {
+        const attempt=url.searchParams.get('popup');
+        const popupAttempt=/^[a-f0-9]{64}$/.test(attempt??'')?attempt:null;
         if (!supabaseAuth || supabaseAuth.host !== request.headers.host) {
-          googleFailure(response);
+          googleResult(response,popupAttempt,false);
           return null;
         }
         limit(`auth:${ip}`, 20, now);
         const verifier = randomBytes(32).toString("hex");
         cookie(response, "buggo_oauth_verifier", verifier, 300);
+        cookie(response,'buggo_oauth_popup',popupAttempt??'',popupAttempt?300:0);
         redirect(response, supabaseAuth.authorize(verifier));
         return null;
       }
       case "GET /api/auth/google/callback": {
         const code = url.searchParams.get("code");
         const verifier = readToken(request, "buggo_oauth_verifier");
+        const popupAttempt=readToken(request,'buggo_oauth_popup');
         cookie(response, "buggo_oauth_verifier", "", 0);
+        cookie(response,'buggo_oauth_popup','',0);
         if (!supabaseAuth || supabaseAuth.host !== request.headers.host || !verifier ||
             !code || code.length > 1024 || url.searchParams.has("error")) {
-          googleFailure(response);
+          googleResult(response,popupAttempt,false);
           return null;
         }
         limit(`auth-callback:${ip}`, 20, now);
@@ -271,7 +282,7 @@ export async function createBuggo({
         try {
           verified = await supabaseAuth.verify(code, verifier);
         } catch {
-          googleFailure(response);
+          googleResult(response,popupAttempt,false);
           return null;
         }
         const handle = "g_" + hash(verified.sub).slice(0, 22);
@@ -284,11 +295,11 @@ export async function createBuggo({
           RETURNING id, name, avatar, avatar_url
         `, verified.sub, verified.id, handle, googleName(verified.name), avatarUrl(verified.picture));
         if (!account) {
-          googleFailure(response);
+          googleResult(response,popupAttempt,false);
           return null;
         }
         await issueLogin(response, account, login, now);
-        redirect(response, "/#/profile");
+        googleResult(response,popupAttempt,true);
         return null;
       }
       case "GET /api/me":

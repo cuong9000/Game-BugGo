@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-10 - In-place Google account refresh
+
+- Open Google OAuth from the existing Account action in a secondary window and refresh only account/ranking UI after server session verification. Preserve current House/camera/gameplay/route without main-page navigation or scene remount. Same Supabase PKCE callback and HttpOnly login retained; no schema/provider-console change.
+- Browser-bound attempt, strict message source/origin, BroadcastChannel and bounded session polling cover detached opener; blocked/canceled/closed windows remain retryable. No tokens passed to the main window. Browser6/6 fixture scenarios PASS on desktop/mobile, including live Node callback/PKCE and object identity preservation. Full364/364 regression PASS. Evidence:`../reports/google-popup-login/README.md`. Local only, no deployment.
+
+## 2026-12-10 - Mosquito icon in ranking and history
+
+- Re-render only the shared crazy-fly character WebP from the current Three.js House mosquito. Both leaderboard game tabs and account history now show the mosquito; retain all other icons and UI/logic. Renderer supports optional validated IDs for targeted updates.
+- Desktop/mobile popup fixture checks2/2 PASS, served-image hash and unchanged other5 assets verified; syntax/diff checks PASS. Evidence:`../reports/mosquito-popup-icon/README.md`. Local change, not deployed.
+
 ## 2026-12-10 - Account popup production publication
 
 - Push account layout asc99eede and deploy exact commit to game-bug-go.vercel.app, production READY. Preserve environment, Supabase and gameplay. Pre-release build PASS and359/359 source tests already passed.

@@ -1,5 +1,16 @@
 # BugGO — Backlog & Phase Gates
 
+## Google login without page reload (2026-12-10)
+
+- [x] Secondary-window OAuth with server-bound attempt and existing PKCE/session; refresh current account UI without main-page navigation, House remount or gameplay reset.
+- [x] Desktop/mobile House/gameplay, error/retry, detached opener and blocked popup6/6 browser fixture scenarios PASS;364/364 regression PASS. Exact authorized app diff retained in baseline checks. Report:`../reports/google-popup-login/README.md`.
+- [ ] Verify real Google/provider/browser behavior after a separately authorized production release. No hosted account/data changes in this implementation.
+
+## Mosquito popup icon (2026-12-10)
+
+- [x] Replace the old fly image with the existing3D mosquito in leaderboard tabs and account history through their shared asset. Desktop/mobile2/2 fixture scenarios PASS; other5 icons unchanged. Report:`../reports/mosquito-popup-icon/README.md`.
+- Local only; no gameplay, database or production changes.
+
 ## Logged-in account popup (2026-12-10)
 
 - [x] Owner-requested Git push and Vercel production release:c99eede,READY at main site. Production-asset UI4/4 fixtures PASS; asset hashes/auth protection/6 real leaderboard APIs verified. Report:`../reports/account-popup-release/README.md`.

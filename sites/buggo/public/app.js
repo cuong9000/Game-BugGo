@@ -9,6 +9,7 @@ import { gameForRoom, gameForScore } from "./framework/registry.js";
 import { mountRegisteredGame } from "./framework/session.js";
 import { withRestoredAccount } from "./framework/account-ready.js";
 import {BugGoGameTabs,updateGameTabs} from './framework/buggo-game-tabs.js';
+import {createGoogleLogin} from './framework/google-login.js';
 
 const main = document.querySelector("#main");
 const dialog = document.querySelector("#dialog");
@@ -329,7 +330,7 @@ function auth(root) {
       <p class="form-status" role="status"${notification ? "" : " hidden"}>${notification}</p>
       <div class="auth-options">
         ${googleEnabled
-          ? `<a class="auth-option auth-option-google" href="/api/auth/google" aria-describedby="ranking-privacy">${content}</a>`
+          ? `<a class="auth-option auth-option-google" href="/api/auth/google" data-google-login aria-describedby="ranking-privacy">${content}</a>`
           : `<button class="auth-option auth-option-google" type="button" disabled>${content}</button>`}
         <p class="ranking-privacy" id="ranking-privacy">Tên và ảnh đại diện Google sẽ hiển thị công khai trên bảng xếp hạng khi bạn có điểm đã lưu.</p>
         <a class="auth-option auth-option-guest" href="#${activePath}/play">
@@ -442,6 +443,7 @@ function eventRoot(target) {
 
 document.addEventListener("click", async event => {
   if (event.defaultPrevented) return;
+  if(event.target.closest('[data-google-login]')){event.preventDefault();googleLogin.start();return;}
   const root = eventRoot(event.target);
   if (!root) return;
   const target = event.target.closest("button, a");
@@ -508,8 +510,7 @@ window.addEventListener("hashchange", () => {
   } else render();
 });
 
-render({ focus: false });
-const initialAccount = api("me").then(data => {
+function applyAccount(data){
   user = data.user;
   googleEnabled = data.googleEnabled === true;
   if (pending?.ownerId !== user?.id) setPending(null);
@@ -519,7 +520,11 @@ const initialAccount = api("me").then(data => {
   if (user && pending?.ownerId === user.id) {
     void savePending().catch(()=>{}); // Score retry must not block entering a game after identity is restored.
   }
-}).catch(() => {
+}
+const googleLogin=createGoogleLogin({getAccount:()=>api('me'),onSuccess(data){googleFailed=false;applyAccount(data);const account=visiblePage('profile');if(account)profile(account);},onStatus(message){const status=visiblePage('profile')?.querySelector('.form-status');if(status){status.textContent=message;status.hidden=!message;}}});
+window.addEventListener('pagehide',()=>googleLogin.destroy());
+render({ focus: false });
+const initialAccount = api("me").then(applyAccount).catch(() => {
   googleEnabled = false;
 }).finally(() => {
   const account = visiblePage("profile");
