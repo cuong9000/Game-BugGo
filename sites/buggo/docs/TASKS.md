@@ -2,9 +2,11 @@
 
 ## Logged-in account popup (2026-12-10)
 
+- [x] Owner-requested Git push and Vercel production release:c99eede,READY at main site. Production-asset UI4/4 fixtures PASS; asset hashes/auth protection/6 real leaderboard APIs verified. Report:`../reports/account-popup-release/README.md`.
+
 - [x] Avatar/name/logout single row; remove logged-in privacy copy and account-best box; semantic Game/Time/Score columns50/30/20 with existing game icons and Vietnam date/time.
 - [x] Independent history scrolling, fixed footer, responsive desktop/mobile/landscape. Browser4/4 fixture scenarios and359/359 regression PASS. Evidence:`../reports/account-popup-layout/README.md`.
-- Local implementation only; no account data, Supabase schema or production release changes.
+- UI change is now published; no account data or Supabase schema changes. Logged-in browser validation uses fixtures rather than a real Google session.
 
 ## Shared Home exit confirmation (2026-12-10; direct user request)
 

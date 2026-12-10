@@ -1,0 +1,24 @@
+{
+  "projectId": "prj_6ZIeGtONMZrwIN8krcZeMnpoUJzc",
+  "name": "game-bug-go",
+  "rootDirectory": "sites/buggo",
+  "nodeVersion": "26.x",
+  "repository": {
+    "type": "github",
+    "repoId": 1477697270,
+    "repo": "Game-BugGo",
+    "org": "cuong9000"
+  },
+  "previousProduction": {
+    "id": "dpl_BQsAAbg273LeFXtJKsJtQ4wXt6bX",
+    "url": "game-bug-otu4hjww9-bug-go.vercel.app",
+    "sha": "8da9e7da85dd007499547d454ff27b2aaa81582b"
+  },
+  "environmentKeys": [
+    "BUGGO_ORIGIN",
+    "SUPABASE_URL",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "SUPABASE_DB_URL",
+    "SUPABASE_DB_CA"
+  ]
+}

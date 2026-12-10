@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-10 - Account popup production publication
+
+- Push account layout asc99eede and deploy exact commit to game-bug-go.vercel.app, production READY. Preserve environment, Supabase and gameplay. Pre-release build PASS and359/359 source tests already passed.
+- Production-asset browser UI4/4 viewports PASS with isolated account/history/logout fixtures; real asset hashes match, Google enabled, anonymous history401 and all6 leaderboard APIs200. No private profile/data writes or real Google session claimed. Evidence:`../reports/account-popup-release/README.md`.
+
 ## 2026-12-10 - Compact logged-in account popup
 
 - Align avatar/name/logout on one row. Remove logged-in privacy/subtitle copy and account-best UI. Replace fly count with registered game name/art in a50/30/20 Game/Time/Score table; preserve API data, auth/logout and sign-in disclosure.

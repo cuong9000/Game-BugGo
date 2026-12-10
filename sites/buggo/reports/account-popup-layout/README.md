@@ -1,5 +1,7 @@
 # Logged-in account popup layout
 
+Release update: owner requested Git push and deployment. Sourcec99eede is now production/READY on the main site; post-release4/4 production-asset UI checks PASS. See ../account-popup-release/README.md. The local implementation/testing history below retains its original scope.
+
 2026-12-10. Implemented the owner's reference layout in the existing account popup on local source.
 
 ## Changes

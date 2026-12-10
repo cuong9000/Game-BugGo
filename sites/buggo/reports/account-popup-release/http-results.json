@@ -1,0 +1,17 @@
+{
+  "site": "https://game-bug-go.vercel.app",
+  "assets": [
+    {
+      "file": "app.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "framework/cozy-platform-popups.css",
+      "status": 200,
+      "matchesCommit": true
+    }
+  ],
+  "googleEnabled": true,
+  "unauthenticatedHistory": 401
+}
