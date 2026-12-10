@@ -1,0 +1,176 @@
+[
+  {
+    "mobile": true,
+    "solved": [
+      {
+        "id": 13,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 5,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "loss": null,
+        "tick": 56
+      },
+      {
+        "id": 14,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 5,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 99,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "loss": null,
+        "tick": 137
+      },
+      {
+        "id": 15,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 5,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "a"
+          },
+          {
+            "tick": 128,
+            "kind": "pop",
+            "id": "bubble"
+          }
+        ],
+        "loss": null,
+        "tick": 140
+      },
+      {
+        "id": 16,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 5,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "a"
+          },
+          {
+            "tick": 132,
+            "kind": "pop",
+            "id": "bubble"
+          }
+        ],
+        "loss": null,
+        "tick": 144
+      },
+      {
+        "id": 17,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 5,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "loss": null,
+        "tick": 68
+      },
+      {
+        "id": 18,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 6,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 55,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "loss": null,
+        "tick": 103
+      },
+      {
+        "id": 19,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 5,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "loss": null,
+        "tick": 66
+      },
+      {
+        "id": 20,
+        "state": "won",
+        "stars": 3,
+        "trace": [
+          {
+            "tick": 5,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "a"
+          },
+          {
+            "tick": 105,
+            "kind": "pop",
+            "id": "bubble"
+          }
+        ],
+        "loss": null,
+        "tick": 171
+      }
+    ],
+    "chapterTransition": "20 -> 21",
+    "errors": []
+  }
+]

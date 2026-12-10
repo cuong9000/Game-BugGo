@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 5,
-  "name": "Swing Left",
+  "name": "Vòng qua chiếc lá",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -10,7 +10,7 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
   "bodies": [
     {
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        -1.9147981771091636,
-        1.3551256327165762
-      ]
+        2.266823826234031,
+        1.6822089746800248
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -39,7 +40,7 @@ export default {
         -2,
         6.25
       ],
-      "length": 2.66,
+      "length": 2.6575364531836625,
       "type": "distance"
     },
     {
@@ -49,40 +50,52 @@ export default {
         2,
         6.25
       ],
-      "length": 2.66,
+      "length": 2.6575364531836625,
       "type": "distance"
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "id": "leaf-shield",
+      "type": "LeafPlatform",
+      "position": [
+        0.1,
+        2.7
+      ],
+      "w": 1.7,
+      "h": 0.2,
+      "rotation": 0.05
+    }
+  ],
   "stars": [
     [
-      -0.50752,
-      4.04816
+      0.31717,
+      4.19316
     ],
     [
-      -1.09279,
-      3.34846
+      0.85505,
+      3.86838
     ],
     [
-      -1.50585,
-      2.49677
+      1.70993,
+      2.822
     ]
   ],
-  "hint": "Cắt tơ bên phải để lấy đà sang trái.",
+  "hint": "Tấm lá chắn ở dưới. Lấy đà sang phải để vòng qua mép lá rồi mới thả.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "b",
+        "id": "a",
         "tick": 0
       },
       {
         "kind": "cut",
-        "id": "a",
-        "tick": 25
+        "id": "b",
+        "tick": 45
       }
     ],
-    "durationTicks": 57,
+    "durationTicks": 84,
     "expectedEvents": [],
     "verifiedStars": 3
   },
@@ -91,10 +104,11 @@ export default {
     4.5
   ],
   "target": [
-    -1.9147981771091636,
-    1.3551256327165762
+    2.266823826234031,
+    1.6822089746800248
   ],
   "optimalCuts": 2,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

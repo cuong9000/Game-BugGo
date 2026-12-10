@@ -1,10 +1,10 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Forest v2 authored configuration; actual fixed-step replay verified offline.
 export default {
   "id": 20,
-  "name": "Forest Bounce Chain",
+  "name": "Bản hòa tấu rừng nấm",
   "world": 2,
   "chapter": 2,
-  "worldName": "Rừng nấm",
+  "worldName": "Rừng nấm kỳ bí",
   "worldTone": "#9b7ac9",
   "environment": "forest",
   "roundSeconds": 20,
@@ -17,8 +17,8 @@ export default {
       "id": "fly",
       "type": "Fly",
       "position": [
-        -1.8,
-        5
+        0,
+        4.5
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        2.952673738662929,
-        5.3567338366286394
-      ]
+        1.133429520050882,
+        5.877370554406104
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,93 +37,113 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -1.8,
-        6.8
+        0,
+        6.3
       ],
-      "length": 1.8,
+      "length": 1.7999999999999998,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        6.4
+      ],
+      "length": 2.3615528128088306,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "m1",
-      "type": "MushroomBouncePad",
-      "position": [
-        -1.8,
-        2.1
-      ],
-      "w": 1.3,
-      "h": 0.18,
-      "rotation": -0.1,
-      "boost": 1.2,
-      "restitution": 0.8
-    },
-    {
-      "id": "m2",
-      "type": "MushroomBouncePad",
+      "id": "bubble",
+      "type": "FloatingBubble",
       "position": [
         0,
         3.1
       ],
-      "w": 1.5,
-      "h": 0.18,
-      "rotation": -0.12,
-      "boost": 2,
-      "restitution": 0.8
+      "radius": 0.55,
+      "lift": 18
     },
     {
-      "id": "m3",
+      "id": "fan",
+      "type": "WindFan",
+      "position": [
+        0.8,
+        3.4
+      ],
+      "w": 4,
+      "h": 5.6,
+      "force": [
+        0.8,
+        0
+      ]
+    },
+    {
+      "id": "m1",
       "type": "MushroomBouncePad",
       "position": [
-        2.3,
-        3
+        0.8,
+        2
       ],
-      "w": 1.5,
+      "w": 2.4,
       "h": 0.18,
-      "boost": 6,
-      "restitution": 0.8
+      "boost": 7,
+      "restitution": 0.7
     }
   ],
   "stars": [
     [
-      -1.8,
-      2.48313
+      0.09173,
+      4.15687
     ],
     [
-      -0.48984,
-      4.09736
+      0.3122,
+      2.85934
     ],
     [
-      1.5563,
-      4.5256
+      0.71982,
+      3.35529
     ]
   ],
-  "hint": "Theo dõi đường nối giữa ba cây nấm trước khi thả ruồi.",
+  "hint": "Thả ruồi vào bóng, chạm để mở đường. Gió đưa ruồi đến nấm bật cuối cùng.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 12
+      },
+      {
+        "kind": "pop",
+        "id": "bubble",
+        "tick": 100
       }
     ],
-    "durationTicks": 183,
+    "durationTicks": 172,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "bounce:m1",
-      "bounce:m2",
-      "bounce:m3"
-    ],
-    "verifiedStars": 3
+      "bubble:bubble",
+      "pop:bubble",
+      "wind:fan",
+      "bounce:m1"
+    ]
   },
   "prey": [
-    -1.8,
-    5
+    0,
+    4.5
   ],
   "target": [
-    2.952673738662929,
-    5.3567338366286394
+    1.133429520050882,
+    5.877370554406104
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 2,
   "special": true,
-  "difficulty": "Normal"
+  "difficulty": "Normal",
+  "contentVersion": "forest-v2"
 };

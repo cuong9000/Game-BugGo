@@ -1,0 +1,28 @@
+[
+  {
+    "debugEnabled": true,
+    "resetKey": true,
+    "stats": {
+      "tick": 0,
+      "segments": 82,
+      "bodies": 1,
+      "anchors": 1,
+      "colliders": 0,
+      "trajectoryPoints": 21
+    }
+  },
+  {
+    "query": "?developer=1",
+    "debugDisabled": true,
+    "noDebugDownload": true
+  },
+  {
+    "coalescedLoopSwipe": true,
+    "stars": 3
+  },
+  {
+    "query": "?physics=1",
+    "debugDisabled": true,
+    "noDebugDownload": true
+  }
+]

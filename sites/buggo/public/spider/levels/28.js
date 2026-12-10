@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 28,
-  "name": "Switch and Door",
+  "name": "Băng chuyền lấy đà",
+  "hint": "Thả xuống băng chuyền. Tơ dài giữ ruồi đu ra khỏi mép; cắt tơ sau khi đã lấy đà.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -1.2,
+        5.3
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0,
-        1.341212117334865
-      ]
+        2.442015537620914,
+        1.989756387375911
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,82 +42,85 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        6.5
       ],
-      "length": 1.8,
+      "length": 3.6970562748477143,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -1.2,
+        6.9
+      ],
+      "length": 1.6000000000000005,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "switch",
-      "type": "PressureSwitch",
+      "id": "belt",
+      "type": "ConveyorBelt",
       "position": [
-        0,
-        3.7
+        -1.1,
+        3
       ],
-      "w": 0.8,
-      "h": 0.15,
-      "activates": [
-        "door"
-      ]
+      "w": 2.1,
+      "h": 0.25,
+      "speed": 2.8
     },
     {
-      "id": "door",
-      "type": "MovingDoor",
+      "id": "crate",
+      "type": "WoodenBlock",
       "position": [
-        0,
-        2.7
+        -2.7,
+        2.1
       ],
-      "w": 1.8,
-      "h": 0.2,
-      "requires": "switch",
-      "offset": [
-        2.2,
-        0
-      ],
-      "openSpeed": 3
+      "w": 0.6,
+      "h": 1
     }
   ],
   "stars": [
     [
-      0,
-      3.88929
+      -1.2,
+      4.84478
     ],
     [
-      0,
-      3.14158
+      -1.2,
+      4.23462
     ],
     [
-      0,
-      2.44488
+      1.94613,
+      2.49914
     ]
   ],
-  "hint": "Chạm công tắc trước khi tới cánh cửa.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 120
       }
     ],
-    "durationTicks": 44,
+    "durationTicks": 155,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "switch:switch",
-      "switch:door"
-    ],
-    "verifiedStars": 3
+      "platform:belt"
+    ]
   },
+  "optimalCuts": 2,
   "prey": [
-    0,
-    4.5
+    -1.2,
+    5.3
   ],
   "target": [
-    0,
-    1.341212117334865
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Hard"
+    2.442015537620914,
+    1.989756387375911
+  ]
 };

@@ -1,0 +1,38 @@
+[
+  {
+    "mobile": false,
+    "entry": true,
+    "next": true,
+    "disappearsOnPlay": true,
+    "dimensions": {
+      "x": 539,
+      "y": 269,
+      "width": 362,
+      "height": 362,
+      "viewport": [
+        1440,
+        900
+      ],
+      "image": 362
+    },
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "entry": true,
+    "next": true,
+    "disappearsOnPlay": true,
+    "dimensions": {
+      "x": 46.796875,
+      "y": 273.796875,
+      "width": 296.390625,
+      "height": 296.390625,
+      "viewport": [
+        390,
+        844
+      ],
+      "image": 362
+    },
+    "errors": []
+  }
+]

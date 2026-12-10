@@ -1,0 +1,8662 @@
+[
+  {
+    "id": 1,
+    "name": "First Cut",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 1,
+      "name": "First Cut",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Vuốt ngang qua sợi tơ để ruồi rơi xuống nhện.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "11639263d0903dc20e810ad7103c26f704bb7144ffd6c4a04c486912fa8e449c",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 2,
+    "name": "Three Garden Stars",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 2,
+      "name": "Three Garden Stars",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0.4,
+            5.2
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.4,
+            1.3277020580768117
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0.4,
+            6.8
+          ],
+          "length": 1.6,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.4,
+          4.46316
+        ],
+        [
+          0.4,
+          3.5604
+        ],
+        [
+          0.4,
+          2.68313
+        ]
+      ],
+      "hint": "Ba sao nằm trên đường rơi. Hãy thả ruồi từ phía trên.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 49,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0.4,
+        5.2
+      ],
+      "target": [
+        0.4,
+        1.3277020580768117
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "669514bd13696a4e9ff2db39ed1eb705628b263f5f064cd8927f99521c965a36",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.8166666666666667,
+    "ticks": 49,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 3,
+    "name": "Cut Together",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 3,
+      "name": "Cut Together",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Một lần vuốt ngang có thể cắt cả hai sợi tơ.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.341212117334865
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "311bfbfd592a22e19fdd99fc33526e1c3bc022de124fa98b509bdd92918e2c42",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "actions": 2,
+    "lastInputSeconds": 0,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 4,
+    "name": "Swing Right",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 4,
+      "name": "Swing Right",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.9147981771091636,
+            1.3551256327165762
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.50752,
+          4.04816
+        ],
+        [
+          1.09279,
+          3.34846
+        ],
+        [
+          1.50585,
+          2.49677
+        ]
+      ],
+      "hint": "Cắt tơ bên trái, đợi ruồi đu sang phải rồi cắt tơ còn lại.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 25
+          }
+        ],
+        "durationTicks": 57,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.9147981771091636,
+        1.3551256327165762
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "7a76e37c408b1e6e1bd0cb416021b1e9f0f7580540a91914b471c942c6df8f74",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 25,
+        "seconds": 0.4166666666666667
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.95,
+    "ticks": 57,
+    "actions": 2,
+    "lastInputSeconds": 0.4166666666666667,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 5,
+    "name": "Swing Left",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 5,
+      "name": "Swing Left",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -1.9147981771091636,
+            1.3551256327165762
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          -0.50752,
+          4.04816
+        ],
+        [
+          -1.09279,
+          3.34846
+        ],
+        [
+          -1.50585,
+          2.49677
+        ]
+      ],
+      "hint": "Cắt tơ bên phải để lấy đà sang trái.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 25
+          }
+        ],
+        "durationTicks": 57,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        -1.9147981771091636,
+        1.3551256327165762
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "e866b05aad53c06a5467094b44e054077b4f11a22fc39a82a9d168a8ae161ae8",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 25,
+        "seconds": 0.4166666666666667
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.95,
+    "ticks": 57,
+    "actions": 2,
+    "lastInputSeconds": 0.4166666666666667,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 6,
+    "name": "Leaf Detour",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "LeafPlatform"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 6,
+      "name": "Leaf Detour",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -0.45,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -1.5520629492942826,
+            2.298127557917976
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -0.45,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "leaf",
+          "type": "LeafPlatform",
+          "position": [
+            0,
+            3.1
+          ],
+          "w": 1.8,
+          "h": 0.16,
+          "rotation": 0.42
+        }
+      ],
+      "stars": [
+        [
+          -0.45,
+          4.00365
+        ],
+        [
+          -0.45,
+          3.39658
+        ],
+        [
+          -0.78522,
+          2.99039
+        ]
+      ],
+      "hint": "Chiếc lá nghiêng sẽ dẫn ruồi sang bên trái.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 52,
+        "expectedEvents": [
+          "platform:leaf"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -0.45,
+        4.5
+      ],
+      "target": [
+        -1.5520629492942826,
+        2.298127557917976
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "98adb5e6939cc72ff2fd955317123a82c2f60dc1e7bec4834c7be741f808f67a",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.8666666666666667,
+    "ticks": 52,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 7,
+    "name": "Slippery Branch",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "BranchPlatform"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 7,
+      "name": "Slippery Branch",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -0.7,
+            4.7
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.25817844564134,
+            2.0490498915226727
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -0.7,
+            6.5
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "branch",
+          "type": "BranchPlatform",
+          "position": [
+            0,
+            3
+          ],
+          "w": 2.7,
+          "h": 0.2,
+          "rotation": -0.32
+        }
+      ],
+      "stars": [
+        [
+          -0.7,
+          3.82531
+        ],
+        [
+          0.00208,
+          3.25225
+        ],
+        [
+          1.04337,
+          2.90718
+        ]
+      ],
+      "hint": "Để ruồi trượt trên cành nghiêng rồi rơi tới nhện.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 92,
+        "expectedEvents": [
+          "platform:branch"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -0.7,
+        4.7
+      ],
+      "target": [
+        2.25817844564134,
+        2.0490498915226727
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "5e01d55f331454f88687891370ffafea75d6be5114232a235d052da061b3ea22",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.5333333333333332,
+    "ticks": 92,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 8,
+    "name": "Three Threads",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 3,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 8,
+      "name": "Three Threads",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.128972848093955,
+            1.299082369537844
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "middle",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.55091,
+          4.01937
+        ],
+        [
+          1.1884,
+          3.36061
+        ],
+        [
+          1.63876,
+          2.53851
+        ]
+      ],
+      "hint": "Cắt tơ trái và tơ giữa trước, giữ tơ phải để lấy đà.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "middle",
+            "tick": 8
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 35
+          }
+        ],
+        "durationTicks": 67,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.128972848093955,
+        1.299082369537844
+      ],
+      "optimalCuts": 3,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "4762170f2ab4619a27593a0d5da5c71600cf3b3f6f1d4fde4d6e2af16e166d39",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "middle",
+        "tick": 8,
+        "seconds": 0.13333333333333333
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 35,
+        "seconds": 0.5833333333333334
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.1166666666666667,
+    "ticks": 67,
+    "actions": 3,
+    "lastInputSeconds": 0.5833333333333334,
+    "cutCount": 3,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 6,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 9,
+    "name": "Fence Window",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 2,
+      "types": [
+        "WoodenBlock"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 9,
+      "name": "Fence Window",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "fence-left",
+          "type": "WoodenBlock",
+          "position": [
+            -1.5,
+            2.7
+          ],
+          "w": 2.2,
+          "h": 0.32
+        },
+        {
+          "id": "fence-right",
+          "type": "WoodenBlock",
+          "position": [
+            1.5,
+            2.7
+          ],
+          "w": 2.2,
+          "h": 0.32
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Đưa ruồi đi qua khe giữa hai thanh hàng rào.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "0ca2174c15b7517e0d29374ef78f999b83bb1a1add9974873560dacb2f92b4fb",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 10,
+    "name": "Garden Reversal",
+    "world": 1,
+    "difficulty": "Easy",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 3,
+      "objects": 1,
+      "types": [
+        "WoodenBlock"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 10,
+      "name": "Garden Reversal",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -0.541861022407705,
+            3.074883364375597
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "middle",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "garden-block",
+          "type": "WoodenBlock",
+          "position": [
+            0.3,
+            2.5
+          ],
+          "w": 0.7,
+          "h": 0.32
+        }
+      ],
+      "stars": [
+        [
+          1.61157,
+          3.61851
+        ],
+        [
+          3.759,
+          4.25462
+        ],
+        [
+          1.79233,
+          3.59812
+        ]
+      ],
+      "hint": "Đợi ruồi đu quay lại rồi mới thả xuống.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "middle",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 170
+          }
+        ],
+        "durationTicks": 198,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        -0.541861022407705,
+        3.074883364375597
+      ],
+      "optimalCuts": 3,
+      "special": true,
+      "difficulty": "Easy"
+    },
+    "initialStateSHA256": "a5181a3d77f273542989125a5cbbf5b3873931a2282345bdd219701279fb16a3",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "middle",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 170,
+        "seconds": 2.8333333333333335
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 3.3,
+    "ticks": 198,
+    "actions": 3,
+    "lastInputSeconds": 2.8333333333333335,
+    "cutCount": 3,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 6,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 11,
+    "name": "First Mushroom Bounce",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "MushroomBouncePad"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 11,
+      "name": "First Mushroom Bounce",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            5.3011373055515545
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "m1",
+          "type": "MushroomBouncePad",
+          "position": [
+            0,
+            2.2
+          ],
+          "w": 1.5,
+          "h": 0.18,
+          "boost": 9
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.55199
+        ],
+        [
+          0,
+          2.54677
+        ],
+        [
+          0,
+          3.88547
+        ]
+      ],
+      "hint": "Thả ruồi lên mũ nấm để bật tới nhện phía trên.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 50,
+        "expectedEvents": [
+          "bounce:m1"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        5.3011373055515545
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "4632e931731c51e39702b18bc8a0ba74b88ebdcc6c4079226c65a9704080657b",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.8333333333333334,
+    "ticks": 50,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 12,
+    "name": "Tilted Cap",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "MushroomBouncePad"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 12,
+      "name": "Tilted Cap",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.41295908279269383,
+            3.112418233062119
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "m1",
+          "type": "MushroomBouncePad",
+          "position": [
+            0,
+            2.2
+          ],
+          "w": 1.7,
+          "h": 0.18,
+          "rotation": -0.32,
+          "boost": 5
+        }
+      ],
+      "stars": [
+        [
+          0,
+          4.00365
+        ],
+        [
+          0,
+          3.39658
+        ],
+        [
+          0,
+          2.76086
+        ]
+      ],
+      "hint": "Mũ nấm nghiêng làm đổi hướng cú bật.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 40,
+        "expectedEvents": [
+          "bounce:m1"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0.41295908279269383,
+        3.112418233062119
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "e19d39ff67c24f5ee6c9b76f6b4a1500b4cc909e4603556158b3412a37ab1ac0",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.6666666666666666,
+    "ticks": 40,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 13,
+    "name": "Double Bounce",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 2,
+      "types": [
+        "MushroomBouncePad"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 13,
+      "name": "Double Bounce",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -0.8,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.1059319355290398,
+            5.044347751791933
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -0.8,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "m1",
+          "type": "MushroomBouncePad",
+          "position": [
+            -0.8,
+            2.2
+          ],
+          "w": 1.2,
+          "h": 0.18,
+          "rotation": -0.12,
+          "boost": 1.5,
+          "restitution": 0.8
+        },
+        {
+          "id": "m2",
+          "type": "MushroomBouncePad",
+          "position": [
+            1.3,
+            3.1
+          ],
+          "w": 1.5,
+          "h": 0.18,
+          "boost": 6,
+          "restitution": 0.8
+        }
+      ],
+      "stars": [
+        [
+          -0.8,
+          3.05076
+        ],
+        [
+          -0.46587,
+          3.55812
+        ],
+        [
+          0.6354,
+          3.80818
+        ]
+      ],
+      "hint": "Cú nảy đầu tiên đưa ruồi tới cây nấm thứ hai.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 110,
+        "expectedEvents": [
+          "bounce:m1",
+          "bounce:m2"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -0.8,
+        4.5
+      ],
+      "target": [
+        1.1059319355290398,
+        5.044347751791933
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "ece121028f12ac62c9dafde3835daba3664c87abc1f4ce703a54d39259fbf7d4",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.8333333333333333,
+    "ticks": 110,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 14,
+    "name": "Reach the Canopy",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "MushroomBouncePad"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 14,
+      "name": "Reach the Canopy",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            5.860465827133017
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "m1",
+          "type": "MushroomBouncePad",
+          "position": [
+            0,
+            1.5
+          ],
+          "w": 1.3,
+          "h": 0.18,
+          "boost": 10
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.07795
+        ],
+        [
+          0,
+          3.8114
+        ]
+      ],
+      "hint": "Lấy đà rơi để nấm đẩy ruồi lên tán cây.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 62,
+        "expectedEvents": [
+          "bounce:m1"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        5.860465827133017
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "bdebb809849965b0c052e6da33b03b643e8dfcfcfc339a61d23d3e9eef71403e",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.0333333333333332,
+    "ticks": 62,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 15,
+    "name": "Around the Giant Cap",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 1,
+      "types": [
+        "MushroomBouncePad"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 15,
+      "name": "Around the Giant Cap",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.9147981771091636,
+            1.3551256327165762
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "giant",
+          "type": "MushroomBouncePad",
+          "position": [
+            0,
+            2.5
+          ],
+          "w": 2,
+          "h": 1,
+          "boost": 1
+        }
+      ],
+      "stars": [
+        [
+          0.50752,
+          4.04816
+        ],
+        [
+          1.09279,
+          3.34846
+        ],
+        [
+          1.50585,
+          2.49677
+        ]
+      ],
+      "hint": "Đu sang bên phải để tránh mũ nấm lớn.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 25
+          }
+        ],
+        "durationTicks": 57,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.9147981771091636,
+        1.3551256327165762
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "510fbc03c0c63ff6094e4887801bbda3d9aec4f2edd471377cf10800153abc99",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 25,
+        "seconds": 0.4166666666666667
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.95,
+    "ticks": 57,
+    "actions": 2,
+    "lastInputSeconds": 0.4166666666666667,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "lost",
+        "stars": 0
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "lost",
+        "stars": 0
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 16,
+    "name": "Living Vine",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 0,
+      "types": [],
+      "moving": 1
+    },
+    "initialState": {
+      "id": 16,
+      "name": "Living Vine",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.6689217953362394,
+            3.450009250363298
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance",
+          "motion": {
+            "x": 0.6,
+            "speed": 1.8
+          }
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.31999,
+          4.43117
+        ],
+        [
+          0.67384,
+          4.22243
+        ],
+        [
+          1.04359,
+          4.00907
+        ]
+      ],
+      "hint": "Điểm neo đang chuyển động; chọn thời điểm cắt sợi còn lại.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 30
+          }
+        ],
+        "durationTicks": 38,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.6689217953362394,
+        3.450009250363298
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "7d7f951cf302634fc05f3d2fd14dd22bb42f5fe2da30685e4693213760b1f7cf",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 30,
+        "seconds": 0.5
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.6333333333333333,
+    "ticks": 38,
+    "actions": 2,
+    "lastInputSeconds": 0.5,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 17,
+    "name": "Moving Mushroom",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "MovingMushroom"
+      ],
+      "moving": 1
+    },
+    "initialState": {
+      "id": 17,
+      "name": "Moving Mushroom",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.004727655550592846,
+            5.335862979836231
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "m1",
+          "type": "MovingMushroom",
+          "position": [
+            0,
+            2.3
+          ],
+          "w": 1.8,
+          "h": 0.18,
+          "boost": 8,
+          "motion": {
+            "x": 0.8,
+            "speed": 2
+          }
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.62531
+        ],
+        [
+          0.00473,
+          2.64433
+        ],
+        [
+          0.00473,
+          3.95393
+        ]
+      ],
+      "hint": "Đón cây nấm khi nó đi qua đường rơi.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 49,
+        "expectedEvents": [
+          "bounce:m1"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0.004727655550592846,
+        5.335862979836231
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "6a89efecaa2ddae194e1ca17b632670678c3be6c3700a6a32ab36d5d5b7f8c5f",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.8166666666666667,
+    "ticks": 49,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 18,
+    "name": "Spore Updraft",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "SporeDraft"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 18,
+      "name": "Spore Updraft",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.3995178770990603,
+            5.432208379897806
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "draft",
+          "type": "SporeDraft",
+          "position": [
+            0,
+            3
+          ],
+          "w": 3.6,
+          "h": 5.6,
+          "force": [
+            1.8,
+            15
+          ]
+        }
+      ],
+      "stars": [
+        [
+          0.0505,
+          4.61783
+        ],
+        [
+          0.11205,
+          4.76145
+        ],
+        [
+          0.1839,
+          4.92911
+        ]
+      ],
+      "hint": "Luồng bào tử nâng ruồi lên và đẩy nhẹ sang bên.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 32,
+        "expectedEvents": [
+          "wind:draft"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0.3995178770990603,
+        5.432208379897806
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "7b3a21f5aa4f6354fb234b1b30caeb42c9986b09ca558ff78310b7846be5b4e8",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.5333333333333333,
+    "ticks": 32,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 19,
+    "name": "Swing Bounce Window",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 2,
+      "types": [
+        "MushroomBouncePad",
+        "WoodenBlock"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 19,
+      "name": "Swing Bounce Window",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.276975929266649,
+            5.252905317174225
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "m1",
+          "type": "MushroomBouncePad",
+          "position": [
+            1.8,
+            1.9
+          ],
+          "w": 1.7,
+          "h": 0.18,
+          "boost": 8
+        },
+        {
+          "id": "fence",
+          "type": "WoodenBlock",
+          "position": [
+            0.6,
+            2.8
+          ],
+          "w": 0.25,
+          "h": 0.8
+        }
+      ],
+      "stars": [
+        [
+          0.84297,
+          3.71909
+        ],
+        [
+          1.54693,
+          2.3956
+        ],
+        [
+          1.91384,
+          3.46588
+        ]
+      ],
+      "hint": "Đu qua khe rồi đáp lên mũ nấm để lấy độ cao.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 25
+          }
+        ],
+        "durationTicks": 67,
+        "expectedEvents": [
+          "bounce:m1"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.276975929266649,
+        5.252905317174225
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "f4f6287be74689b6b7767bf9cff719c25a1a0a78765c7620425ffcc5279662ca",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 25,
+        "seconds": 0.4166666666666667
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.1166666666666667,
+    "ticks": 67,
+    "actions": 2,
+    "lastInputSeconds": 0.4166666666666667,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 20,
+    "name": "Forest Bounce Chain",
+    "world": 2,
+    "difficulty": "Normal",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 3,
+      "types": [
+        "MushroomBouncePad"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 20,
+      "name": "Forest Bounce Chain",
+      "world": 2,
+      "chapter": 2,
+      "worldName": "Rừng nấm",
+      "worldTone": "#9b7ac9",
+      "environment": "forest",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -1.8,
+            5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.952673738662929,
+            5.3567338366286394
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -1.8,
+            6.8
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "m1",
+          "type": "MushroomBouncePad",
+          "position": [
+            -1.8,
+            2.1
+          ],
+          "w": 1.3,
+          "h": 0.18,
+          "rotation": -0.1,
+          "boost": 1.2,
+          "restitution": 0.8
+        },
+        {
+          "id": "m2",
+          "type": "MushroomBouncePad",
+          "position": [
+            0,
+            3.1
+          ],
+          "w": 1.5,
+          "h": 0.18,
+          "rotation": -0.12,
+          "boost": 2,
+          "restitution": 0.8
+        },
+        {
+          "id": "m3",
+          "type": "MushroomBouncePad",
+          "position": [
+            2.3,
+            3
+          ],
+          "w": 1.5,
+          "h": 0.18,
+          "boost": 6,
+          "restitution": 0.8
+        }
+      ],
+      "stars": [
+        [
+          -1.8,
+          2.48313
+        ],
+        [
+          -0.48984,
+          4.09736
+        ],
+        [
+          1.5563,
+          4.5256
+        ]
+      ],
+      "hint": "Theo dõi đường nối giữa ba cây nấm trước khi thả ruồi.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 183,
+        "expectedEvents": [
+          "bounce:m1",
+          "bounce:m2",
+          "bounce:m3"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -1.8,
+        5
+      ],
+      "target": [
+        2.952673738662929,
+        5.3567338366286394
+      ],
+      "optimalCuts": 1,
+      "special": true,
+      "difficulty": "Normal"
+    },
+    "initialStateSHA256": "b69010d48f499a1c12072faee6d1801aa1b976844d84cc63069c6ff40ba07be4",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 3.05,
+    "ticks": 183,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 21,
+    "name": "Crate Bypass",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 1,
+      "types": [
+        "WoodenBlock"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 21,
+      "name": "Crate Bypass",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.238104890804066,
+            1.2771723984366743
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "crate",
+          "type": "WoodenBlock",
+          "position": [
+            0,
+            2.7
+          ],
+          "w": 1.6,
+          "h": 1
+        }
+      ],
+      "stars": [
+        [
+          0.55091,
+          4.01937
+        ],
+        [
+          1.25948,
+          3.33459
+        ],
+        [
+          1.72805,
+          2.51446
+        ]
+      ],
+      "hint": "Lấy đà đu sang bên để vượt chiếc thùng.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 28
+          }
+        ],
+        "durationTicks": 60,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.238104890804066,
+        1.2771723984366743
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "8aae1255aaeac0fd703c40746a79087ef2c43427700990902803638c18c0e087",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 28,
+        "seconds": 0.4666666666666667
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1,
+    "ticks": 60,
+    "actions": 2,
+    "lastInputSeconds": 0.4666666666666667,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 22,
+    "name": "Workshop Spring",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "Spring"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 22,
+      "name": "Workshop Spring",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            5.560368112083226
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "spring",
+          "type": "Spring",
+          "position": [
+            0,
+            2
+          ],
+          "w": 1.2,
+          "h": 0.18,
+          "boost": 8
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.39658
+        ],
+        [
+          0,
+          2.46236
+        ],
+        [
+          0,
+          3.78817
+        ]
+      ],
+      "hint": "Lò xo tạo cú bật mạnh hơn một mặt sàn thường.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 54,
+        "expectedEvents": [
+          "bounce:spring"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        5.560368112083226
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "391699eb5af0f7308c08f35a91f52b608d4a9b7f11cf1ddb02c1f5a818c48ff3",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.9,
+    "ticks": 54,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 23,
+    "name": "Crosswind",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "WindFan"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 23,
+      "name": "Crosswind",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.8774410785180927,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "fan",
+          "type": "WindFan",
+          "position": [
+            0,
+            3
+          ],
+          "w": 4,
+          "h": 4,
+          "force": [
+            3,
+            0
+          ]
+        }
+      ],
+      "stars": [
+        [
+          0.16964,
+          3.88929
+        ],
+        [
+          0.37734,
+          3.14158
+        ],
+        [
+          0.57087,
+          2.44488
+        ]
+      ],
+      "hint": "Luồng gió ngang sẽ đưa ruồi sang phải.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [
+          "wind:fan"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0.8774410785180927,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "3e1dc50ad8da6aaa29e153f717e4553e50ea0ddcb1a6a7ef9ed1895699460c32",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 24,
+    "name": "Against the Wind",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "WindFan"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 24,
+      "name": "Against the Wind",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ],
+          "velocity": [
+            4,
+            0
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.177473683393146,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "fan",
+          "type": "WindFan",
+          "position": [
+            0,
+            3
+          ],
+          "w": 6,
+          "h": 4,
+          "force": [
+            -2.8,
+            0
+          ]
+        }
+      ],
+      "stars": [
+        [
+          0.73694,
+          4.27597
+        ],
+        [
+          1.3998,
+          3.55199
+        ],
+        [
+          1.81493,
+          2.65843
+        ]
+      ],
+      "hint": "Giữ quán tính ban đầu để vượt luồng gió ngược.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [
+          "wind:fan"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.177473683393146,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "5ac0bb732d5d595805e37b0ba2fd2c21ece3b32c4ca2d6b1c468546268499c49",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 25,
+    "name": "Turning Teeth",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "RotatingGear"
+      ],
+      "moving": 1
+    },
+    "initialState": {
+      "id": 25,
+      "name": "Turning Teeth",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "gear",
+          "type": "RotatingGear",
+          "position": [
+            0.9,
+            2.5
+          ],
+          "radius": 0.55,
+          "spin": 3,
+          "motion": {
+            "x": 0.6,
+            "speed": 2
+          }
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Chọn thời điểm bánh răng rời khỏi đường rơi.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 20
+          }
+        ],
+        "durationTicks": 64,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "6279638edede571275097e974d7d738c4a9715d7604ebd311787c6cffbea8c76",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 20,
+        "seconds": 0.3333333333333333
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.0666666666666667,
+    "ticks": 64,
+    "actions": 1,
+    "lastInputSeconds": 0.3333333333333333,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 26,
+    "name": "Cargo Lift",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "MovingPlatform"
+      ],
+      "moving": 1
+    },
+    "initialState": {
+      "id": 26,
+      "name": "Cargo Lift",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.3827449900599631,
+            2.9947049777578334
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "lift",
+          "type": "MovingPlatform",
+          "position": [
+            0,
+            2.5
+          ],
+          "w": 2,
+          "h": 0.22,
+          "motion": {
+            "x": 1.6,
+            "y": 0.3,
+            "speed": 1.1
+          }
+        }
+      ],
+      "stars": [
+        [
+          0,
+          4.1531
+        ],
+        [
+          0,
+          3.76316
+        ],
+        [
+          0,
+          3.31449
+        ]
+      ],
+      "hint": "Đáp lên bệ nâng và đi cùng chuyển động của nó.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 35,
+        "expectedEvents": [
+          "platform:lift"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0.3827449900599631,
+        2.9947049777578334
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "60087585c157bad6f3f4d71690c8ba790e1d376ea4e3c2b17b010e1405857b57",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.5833333333333334,
+    "ticks": 35,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 27,
+    "name": "Counterweight Lift",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 2,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 2,
+      "types": [
+        "MovingPlatform",
+        "Pulley"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 27,
+      "name": "Counterweight Lift",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        },
+        {
+          "id": "counter",
+          "type": "Counterweight",
+          "position": [
+            3.2,
+            5
+          ],
+          "role": "weight",
+          "radius": 0.26
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.421039721107007,
+            2.83252601591635
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "weight",
+          "body": "counter",
+          "anchor": [
+            3.2,
+            6.5
+          ],
+          "length": 1.5,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "lift",
+          "type": "MovingPlatform",
+          "position": [
+            0,
+            1.6
+          ],
+          "w": 2.2,
+          "h": 0.22,
+          "linkWeight": "counter",
+          "linkY": 0.7,
+          "linkX": 0.3
+        },
+        {
+          "id": "pulley",
+          "type": "Pulley",
+          "position": [
+            3.2,
+            6.5
+          ]
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.82769
+        ],
+        [
+          0,
+          2.95703
+        ],
+        [
+          0,
+          1.98313
+        ]
+      ],
+      "hint": "Thả ruồi lên bệ, rồi cắt tơ giữ đối trọng.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "weight",
+            "tick": 65
+          }
+        ],
+        "durationTicks": 91,
+        "expectedEvents": [
+          "platform:lift",
+          "pulley:lift"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0.421039721107007,
+        2.83252601591635
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "89af9006664fcdd565dde1513d0aeefc3d22e3b5b10793377180a90fb41e43dc",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "weight",
+        "tick": 65,
+        "seconds": 1.0833333333333333
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.5166666666666666,
+    "ticks": 91,
+    "actions": 2,
+    "lastInputSeconds": 1.0833333333333333,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 28,
+    "name": "Switch and Door",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 2,
+      "types": [
+        "PressureSwitch",
+        "MovingDoor"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 28,
+      "name": "Switch and Door",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "switch",
+          "type": "PressureSwitch",
+          "position": [
+            0,
+            3.7
+          ],
+          "w": 0.8,
+          "h": 0.15,
+          "activates": [
+            "door"
+          ]
+        },
+        {
+          "id": "door",
+          "type": "MovingDoor",
+          "position": [
+            0,
+            2.7
+          ],
+          "w": 1.8,
+          "h": 0.2,
+          "requires": "switch",
+          "offset": [
+            2.2,
+            0
+          ],
+          "openSpeed": 3
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Chạm công tắc trước khi tới cánh cửa.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [
+          "switch:switch",
+          "switch:door"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "9f49b406402fc68abf1040d168f3a9ca5ef1712e18a17405e5be74c4588b53ae",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 29,
+    "name": "Domino Workshop",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 4,
+      "types": [
+        "PressureSwitch",
+        "MovingDoor",
+        "WindFan",
+        "Spring"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 29,
+      "name": "Domino Workshop",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -1.6126540275764005,
+            5.285341739839513
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "switch",
+          "type": "PressureSwitch",
+          "position": [
+            0,
+            3.8
+          ],
+          "w": 0.8,
+          "h": 0.15,
+          "activates": [
+            "door",
+            "fan"
+          ]
+        },
+        {
+          "id": "door",
+          "type": "MovingDoor",
+          "position": [
+            0,
+            2.4
+          ],
+          "w": 1.8,
+          "h": 0.2,
+          "requires": "switch",
+          "offset": [
+            2.5,
+            0
+          ],
+          "openSpeed": 3
+        },
+        {
+          "id": "fan",
+          "type": "WindFan",
+          "position": [
+            0,
+            3
+          ],
+          "w": 3,
+          "h": 3,
+          "force": [
+            2,
+            0
+          ],
+          "requires": "switch"
+        },
+        {
+          "id": "spring",
+          "type": "Spring",
+          "position": [
+            1.2,
+            1.7
+          ],
+          "w": 2,
+          "h": 0.18,
+          "boost": 7
+        }
+      ],
+      "stars": [
+        [
+          0.02906,
+          3.31449
+        ],
+        [
+          0.01106,
+          2.22422
+        ],
+        [
+          -0.64237,
+          3.53677
+        ]
+      ],
+      "hint": "Công tắc mở cửa và quạt; dùng lò xo để kết thúc chuỗi.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 59,
+        "expectedEvents": [
+          "switch:switch",
+          "wind:fan",
+          "bounce:spring"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        -1.6126540275764005,
+        5.285341739839513
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "da76c3f40cad0d216241d1bb833c55df2f985644478bcb3fba84aa5482a97033",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.9833333333333333,
+    "ticks": 59,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 30,
+    "name": "Warehouse Assembly",
+    "world": 3,
+    "difficulty": "Hard",
+    "layout": {
+      "bodies": 2,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 7,
+      "types": [
+        "ConveyorBelt",
+        "Pulley",
+        "PressureSwitch",
+        "MovingDoor",
+        "WindFan",
+        "Spring",
+        "RotatingGear"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 30,
+      "name": "Warehouse Assembly",
+      "world": 3,
+      "chapter": 3,
+      "worldName": "Nhà kho bỏ hoang",
+      "worldTone": "#c58b58",
+      "environment": "warehouse",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        },
+        {
+          "id": "counter",
+          "type": "Counterweight",
+          "position": [
+            -3,
+            5
+          ],
+          "role": "weight",
+          "radius": 0.25
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.7311241092588299,
+            5.21938623027083
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "weight",
+          "body": "counter",
+          "anchor": [
+            -3,
+            6.5
+          ],
+          "length": 1.5,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "belt",
+          "type": "ConveyorBelt",
+          "position": [
+            0,
+            1.9
+          ],
+          "w": 2.5,
+          "h": 0.2,
+          "speed": 1.5,
+          "linkWeight": "counter",
+          "linkY": 0.3
+        },
+        {
+          "id": "pulley",
+          "type": "Pulley",
+          "position": [
+            -3,
+            6.5
+          ]
+        },
+        {
+          "id": "switch",
+          "type": "PressureSwitch",
+          "position": [
+            1,
+            2.7
+          ],
+          "w": 0.6,
+          "h": 1.6,
+          "activates": [
+            "door",
+            "fan"
+          ]
+        },
+        {
+          "id": "door",
+          "type": "MovingDoor",
+          "position": [
+            2.3,
+            2.2
+          ],
+          "w": 0.7,
+          "h": 0.25,
+          "requires": "switch",
+          "offset": [
+            2.5,
+            0
+          ],
+          "openSpeed": 3
+        },
+        {
+          "id": "fan",
+          "type": "WindFan",
+          "position": [
+            2,
+            3
+          ],
+          "w": 2.5,
+          "h": 4,
+          "force": [
+            -1,
+            0
+          ],
+          "requires": "switch"
+        },
+        {
+          "id": "spring",
+          "type": "Spring",
+          "position": [
+            2.5,
+            1.5
+          ],
+          "w": 2,
+          "h": 0.18,
+          "boost": 7
+        },
+        {
+          "id": "gear",
+          "type": "RotatingGear",
+          "position": [
+            -2.3,
+            3
+          ],
+          "radius": 0.45,
+          "spin": 2
+        }
+      ],
+      "stars": [
+        [
+          0,
+          2.33377
+        ],
+        [
+          1.28887,
+          4.33024
+        ],
+        [
+          1.72504,
+          2.06754
+        ]
+      ],
+      "hint": "Đối trọng nâng băng chuyền. Đợi công tắc mở lối tới lò xo.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "weight",
+            "tick": 30
+          }
+        ],
+        "durationTicks": 167,
+        "expectedEvents": [
+          "platform:belt",
+          "pulley:belt",
+          "switch:switch",
+          "wind:fan",
+          "bounce:spring"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.7311241092588299,
+        5.21938623027083
+      ],
+      "optimalCuts": 2,
+      "special": true,
+      "difficulty": "Hard"
+    },
+    "initialStateSHA256": "4f80139ca2599118b18727202f01992f29e7fecb21ad49112fcbfcb0c7dfb10a",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "weight",
+        "tick": 30,
+        "seconds": 0.5
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 2.783333333333333,
+    "ticks": 167,
+    "actions": 2,
+    "lastInputSeconds": 0.5,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 31,
+    "name": "Four Silk Threads",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 4,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 31,
+      "name": "Four Silk Threads",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.232497694891959,
+            3.1722660459279646
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2.4,
+            6.3
+          ],
+          "length": 3,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            -0.8,
+            6.3
+          ],
+          "length": 1.969771560359221,
+          "type": "distance"
+        },
+        {
+          "id": "c",
+          "body": "fly",
+          "anchor": [
+            0.8,
+            6.3
+          ],
+          "length": 1.969771560359221,
+          "type": "distance"
+        },
+        {
+          "id": "d",
+          "body": "fly",
+          "anchor": [
+            2.4,
+            6.3
+          ],
+          "length": 3,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.1936,
+          4.26731
+        ],
+        [
+          0.44738,
+          4.02244
+        ],
+        [
+          0.7633,
+          3.76392
+        ]
+      ],
+      "hint": "Cắt lần lượt các tơ bên trái, giữ tơ phải để lấy đà.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 8
+          },
+          {
+            "kind": "cut",
+            "id": "c",
+            "tick": 16
+          },
+          {
+            "kind": "cut",
+            "id": "d",
+            "tick": 40
+          }
+        ],
+        "durationTicks": 49,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.232497694891959,
+        3.1722660459279646
+      ],
+      "optimalCuts": 4,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "6b39cd2dda04e7e3b43dcdf6144ce3ae2a35d7ac1c9b52dcb188c53d97da77b4",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 8,
+        "seconds": 0.13333333333333333
+      },
+      {
+        "kind": "cut",
+        "id": "c",
+        "tick": 16,
+        "seconds": 0.26666666666666666
+      },
+      {
+        "kind": "cut",
+        "id": "d",
+        "tick": 40,
+        "seconds": 0.6666666666666666
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.8166666666666667,
+    "ticks": 49,
+    "actions": 4,
+    "lastInputSeconds": 0.6666666666666666,
+    "cutCount": 4,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 3,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 3,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 8,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 32,
+    "name": "Automatic Hook",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "AutomaticAnchor"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 32,
+      "name": "Automatic Hook",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.6079602556037265,
+            2.4338558669505783
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "hook",
+          "type": "AutomaticAnchor",
+          "position": [
+            1.1,
+            4.3
+          ],
+          "range": 1.3,
+          "after": 0.1
+        }
+      ],
+      "stars": [
+        [
+          0.31908,
+          3.50918
+        ],
+        [
+          1.53082,
+          3.27549
+        ],
+        [
+          2.35395,
+          4.17319
+        ]
+      ],
+      "hint": "Neo tự động bắt ruồi khi đi vào vùng sáng. Cắt tơ mới để đi tiếp.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "auto-hook",
+            "tick": 60
+          }
+        ],
+        "durationTicks": 104,
+        "expectedEvents": [
+          "attach:auto-hook"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.6079602556037265,
+        2.4338558669505783
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "1d5214e63f6ea79c7803d3599684ea584160b53383f28efd187ad2989576ffa5",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "auto-hook",
+        "tick": 60,
+        "seconds": 1
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.7333333333333334,
+    "ticks": 104,
+    "actions": 2,
+    "lastInputSeconds": 1,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 33,
+    "name": "Anchor Relay",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 2,
+      "types": [
+        "AutomaticAnchor"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 33,
+      "name": "Anchor Relay",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.225164228249571,
+            2.7772262322824397
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "h1",
+          "type": "AutomaticAnchor",
+          "position": [
+            1,
+            4.2
+          ],
+          "range": 1.1,
+          "after": 0.12
+        },
+        {
+          "id": "h2",
+          "type": "AutomaticAnchor",
+          "position": [
+            2,
+            4
+          ],
+          "range": 1.5,
+          "after": 0.8
+        }
+      ],
+      "stars": [
+        [
+          0.2598,
+          3.49208
+        ],
+        [
+          1.45917,
+          3.28446
+        ],
+        [
+          2.59263,
+          3.78922
+        ]
+      ],
+      "hint": "Chuyển lần lượt qua hai điểm neo tự động.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "auto-h1",
+            "tick": 45
+          },
+          {
+            "kind": "cut",
+            "id": "auto-h2",
+            "tick": 95
+          }
+        ],
+        "durationTicks": 108,
+        "expectedEvents": [
+          "attach:auto-h1",
+          "attach:auto-h2"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.225164228249571,
+        2.7772262322824397
+      ],
+      "optimalCuts": 3,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "b301bba3f51a7e61f830b39c3bd55667591c7cfbb820a979a4616c03d6e5f795",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "auto-h1",
+        "tick": 45,
+        "seconds": 0.75
+      },
+      {
+        "kind": "cut",
+        "id": "auto-h2",
+        "tick": 95,
+        "seconds": 1.5833333333333333
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.8,
+    "ticks": 108,
+    "actions": 3,
+    "lastInputSeconds": 1.5833333333333333,
+    "cutCount": 3,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "lost",
+        "stars": 0
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "lost",
+        "stars": 0
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 34,
+    "name": "Elastic Silk",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 34,
+      "name": "Elastic Silk",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.2926318223652176
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.1,
+          "type": "elastic",
+          "stiffness": 30,
+          "damping": 0.7
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0,
+          4.89743
+        ],
+        [
+          0,
+          3.87011
+        ],
+        [
+          0,
+          2.75573
+        ]
+      ],
+      "hint": "Tơ xanh có lực đàn hồi. Quan sát hướng vận tốc trước khi cắt.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 30
+          }
+        ],
+        "durationTicks": 82,
+        "expectedEvents": [
+          "elastic:a"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.2926318223652176
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "3ce9736dae64fd73a4a8b525f96172e00ccd099005f557dd7b82e1bdfe0df771",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 30,
+        "seconds": 0.5
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.3666666666666667,
+    "ticks": 82,
+    "actions": 1,
+    "lastInputSeconds": 0.5,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 35,
+    "name": "Fragile Thread",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 35,
+      "name": "Fragile Thread",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.2730767900453426
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "fragile",
+          "breakAfter": 0.6
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0,
+          3.91898
+        ],
+        [
+          0,
+          3.1859
+        ],
+        [
+          0,
+          2.38969
+        ]
+      ],
+      "hint": "Sợi tơ mỏng sẽ tự đứt sau một lúc.",
+      "solution": {
+        "actions": [],
+        "durationTicks": 80,
+        "expectedEvents": [
+          "ropeBreak:a"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.2730767900453426
+      ],
+      "optimalCuts": 0,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "f973c02fbfef4b37282230d0d56dc78628033212224876d4045e7bbb44245fc0",
+    "inputs": [],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.3333333333333333,
+    "ticks": 80,
+    "actions": 0,
+    "lastInputSeconds": 0,
+    "cutCount": 0,
+    "perturbations": [],
+    "perturbationThreeStarPasses": 0,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 36,
+    "name": "Release the Rock",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 2,
+      "targets": 1,
+      "ropes": 3,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 36,
+      "name": "Release the Rock",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        },
+        {
+          "id": "rock",
+          "type": "FallingRock",
+          "position": [
+            1.9,
+            3.6
+          ],
+          "role": "weight",
+          "radius": 0.38
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.916000252753221,
+            1.3559980654964874
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "rock-thread",
+          "body": "rock",
+          "anchor": [
+            1.9,
+            6.3
+          ],
+          "length": 2.7,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.50933,
+          4.04693
+        ],
+        [
+          1.09435,
+          3.34811
+        ],
+        [
+          1.50723,
+          2.49703
+        ]
+      ],
+      "hint": "Thả hòn đá khỏi đường đi trước khi cắt tơ ruồi.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "rock-thread",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 15
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 40
+          }
+        ],
+        "durationTicks": 72,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.916000252753221,
+        1.3559980654964874
+      ],
+      "optimalCuts": 3,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "222597d8d29d61161df7468ca8473fc6ee16637c584c84cd39568985b6da41eb",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "rock-thread",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 15,
+        "seconds": 0.25
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 40,
+        "seconds": 0.6666666666666666
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.2,
+    "ticks": 72,
+    "actions": 3,
+    "lastInputSeconds": 0.6666666666666666,
+    "cutCount": 3,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 6,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 37,
+    "name": "Crystal Passage",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 1,
+      "types": [
+        "CrystalObstacle"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 37,
+      "name": "Crystal Passage",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.238104890804066,
+            1.2771723984366743
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "crystal",
+          "type": "CrystalObstacle",
+          "position": [
+            0,
+            2.8
+          ],
+          "w": 1.4,
+          "h": 0.8,
+          "rotation": 0.25
+        }
+      ],
+      "stars": [
+        [
+          0.55091,
+          4.01937
+        ],
+        [
+          1.25948,
+          3.33459
+        ],
+        [
+          1.72805,
+          2.51446
+        ]
+      ],
+      "hint": "Pha lê nguy hiểm: đu vòng sang phải, không đáp lên nó.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 28
+          }
+        ],
+        "durationTicks": 60,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.238104890804066,
+        1.2771723984366743
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "b6a7439ee2b35e4565b5aa65e6cb2ff2cd048b879a25cb08f6d44b28045692f2",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 28,
+        "seconds": 0.4666666666666667
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1,
+    "ticks": 60,
+    "actions": 2,
+    "lastInputSeconds": 0.4666666666666667,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 38,
+    "name": "Floating Bubble",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "FloatingBubble"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 38,
+      "name": "Floating Bubble",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            5.956177461652835
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "bubble",
+          "type": "FloatingBubble",
+          "position": [
+            0,
+            3.1
+          ],
+          "radius": 0.55,
+          "lift": 18
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.42279
+        ],
+        [
+          0,
+          2.73993
+        ],
+        [
+          0,
+          4.1709
+        ]
+      ],
+      "hint": "Cắt tơ, để bong bóng nâng ruồi rồi chạm bong bóng để thả.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "pop",
+            "id": "bubble",
+            "tick": 110
+          }
+        ],
+        "durationTicks": 117,
+        "expectedEvents": [
+          "bubble:bubble",
+          "pop:bubble"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        5.956177461652835
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "ce43413ecd31adc5ea55e3ac6f545d7bb17e6139dc765e520dcacfa16403759e",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "pop",
+        "id": "bubble",
+        "tick": 110,
+        "seconds": 1.8333333333333333
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.95,
+    "ticks": 117,
+    "actions": 2,
+    "lastInputSeconds": 1.8333333333333333,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 39,
+    "name": "Silk Combination",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "AutomaticAnchor"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 39,
+      "name": "Silk Combination",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.604340983666009,
+            3.1545509559584426
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "fragile",
+          "breakAfter": 0.4
+        }
+      ],
+      "objects": [
+        {
+          "id": "hook",
+          "type": "AutomaticAnchor",
+          "position": [
+            1,
+            4.2
+          ],
+          "range": 1.2,
+          "after": 0.6,
+          "ropeType": "elastic",
+          "stiffness": 36
+        }
+      ],
+      "stars": [
+        [
+          0.05233,
+          3.33869
+        ],
+        [
+          0.88846,
+          2.30706
+        ],
+        [
+          1.96022,
+          3.22346
+        ]
+      ],
+      "hint": "Chờ tơ cũ tự đứt, neo đàn hồi sẽ bắt ruồi. Cắt tơ mới đúng lúc.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "auto-hook",
+            "tick": 100
+          }
+        ],
+        "durationTicks": 136,
+        "expectedEvents": [
+          "ropeBreak:a",
+          "attach:auto-hook",
+          "elastic:auto-hook"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.604340983666009,
+        3.1545509559584426
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "f64ccaa675b112b9375e4c09113cee5ae2f252d29a150953c672b81df8ef3d6b",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "auto-hook",
+        "tick": 100,
+        "seconds": 1.6666666666666667
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 2.2666666666666666,
+    "ticks": 136,
+    "actions": 1,
+    "lastInputSeconds": 1.6666666666666667,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 40,
+    "name": "Cave Master",
+    "world": 4,
+    "difficulty": "Expert",
+    "layout": {
+      "bodies": 2,
+      "targets": 1,
+      "ropes": 4,
+      "objects": 3,
+      "types": [
+        "AutomaticAnchor",
+        "FloatingBubble",
+        "CrystalObstacle"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 40,
+      "name": "Cave Master",
+      "world": 4,
+      "chapter": 4,
+      "worldName": "Hang động tơ nhện",
+      "worldTone": "#6f83bd",
+      "environment": "cave",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        },
+        {
+          "id": "rock",
+          "type": "FallingRock",
+          "position": [
+            -2,
+            3.5
+          ],
+          "role": "weight",
+          "radius": 0.35
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.703361737768949,
+            5.300589159099991
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.66,
+          "type": "distance"
+        },
+        {
+          "id": "middle",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "fragile",
+          "breakAfter": 0.3
+        },
+        {
+          "id": "rock-thread",
+          "body": "rock",
+          "anchor": [
+            -2,
+            6.3
+          ],
+          "length": 2.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "hook",
+          "type": "AutomaticAnchor",
+          "position": [
+            1.5,
+            4
+          ],
+          "range": 1.3,
+          "after": 0.5,
+          "ropeType": "fragile"
+        },
+        {
+          "id": "bubble",
+          "type": "FloatingBubble",
+          "position": [
+            2,
+            2.7
+          ],
+          "radius": 0.8,
+          "lift": 18
+        },
+        {
+          "id": "crystal",
+          "type": "CrystalObstacle",
+          "position": [
+            -0.9,
+            2
+          ],
+          "w": 0.5,
+          "h": 1.2
+        }
+      ],
+      "stars": [
+        [
+          0.70514,
+          3.79518
+        ],
+        [
+          1.26165,
+          2.72235
+        ],
+        [
+          1.6918,
+          3.65585
+        ]
+      ],
+      "hint": "Dọn đá, chuyển neo, rồi dùng bong bóng để lên cao.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "rock-thread",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 40
+          },
+          {
+            "kind": "pop",
+            "id": "bubble",
+            "tick": 110
+          }
+        ],
+        "durationTicks": 116,
+        "expectedEvents": [
+          "ropeBreak:middle",
+          "attach:auto-hook",
+          "bubble:bubble",
+          "pop:bubble"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.703361737768949,
+        5.300589159099991
+      ],
+      "optimalCuts": 3,
+      "special": true,
+      "difficulty": "Expert"
+    },
+    "initialStateSHA256": "a85ad7929143e29163d1f4196435e99b41fd8bade5b7d06700c4d48b93c397da",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "rock-thread",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 40,
+        "seconds": 0.6666666666666666
+      },
+      {
+        "kind": "pop",
+        "id": "bubble",
+        "tick": 110,
+        "seconds": 1.8333333333333333
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.9333333333333333,
+    "ticks": 116,
+    "actions": 4,
+    "lastInputSeconds": 1.8333333333333333,
+    "cutCount": 3,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 3,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 3,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 8,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 41,
+    "name": "Two Flies One Spider",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 2,
+      "targets": 1,
+      "ropes": 2,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 41,
+      "name": "Two Flies One Spider",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "left",
+          "type": "Fly",
+          "position": [
+            -0.9,
+            4.5
+          ],
+          "velocity": [
+            1.14,
+            0
+          ]
+        },
+        {
+          "id": "right",
+          "type": "Fly",
+          "position": [
+            0.9,
+            4.5
+          ],
+          "velocity": [
+            -1.14,
+            0
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.15
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "left",
+          "anchor": [
+            -0.9,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "right",
+          "anchor": [
+            0.9,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          -0.32019,
+          3.05076
+        ],
+        [
+          0.4681,
+          3.6957
+        ],
+        [
+          0.21003,
+          2.44488
+        ]
+      ],
+      "hint": "Hai ruồi có quán tính hướng vào giữa. Thả cả hai tới cùng nhện.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 45,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -0.9,
+        4.5
+      ],
+      "target": [
+        0,
+        1.15
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "5409f4f41a32b7abc23739721c94a4f9a4d6d1d6a26ae51da50933cb3a97b1e2",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.75,
+    "ticks": 45,
+    "actions": 2,
+    "lastInputSeconds": 0,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 42,
+    "name": "Matching Spiders",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 2,
+      "targets": 2,
+      "ropes": 2,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 42,
+      "name": "Matching Spiders",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "left",
+          "type": "Fly",
+          "position": [
+            -1.3,
+            4.5
+          ],
+          "color": 7973563
+        },
+        {
+          "id": "right",
+          "type": "Fly",
+          "position": [
+            1.3,
+            4.8
+          ],
+          "color": 12358072
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider-left",
+          "position": [
+            -1.3,
+            1.341212117334865
+          ],
+          "accepts": [
+            "left"
+          ],
+          "color": 7973563
+        },
+        {
+          "id": "spider-right",
+          "position": [
+            1.3,
+            1.3643789471249075
+          ],
+          "accepts": [
+            "right"
+          ],
+          "color": 12358072
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "left",
+          "anchor": [
+            -1.3,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "right",
+          "anchor": [
+            1.3,
+            6.6
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          -1.3,
+          3.05076
+        ],
+        [
+          1.3,
+          3.85199
+        ],
+        [
+          1.3,
+          2.63377
+        ]
+      ],
+      "hint": "Mỗi ruồi có một nhện tương ứng. Quan sát vị trí hai đích.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 15
+          }
+        ],
+        "durationTicks": 61,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -1.3,
+        4.5
+      ],
+      "target": [
+        -1.3,
+        1.341212117334865
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "99888eea5ab5c2565ad1360b160176ac87f61e3410ff409015c719caee4701db",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 15,
+        "seconds": 0.25
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.0166666666666666,
+    "ticks": 61,
+    "actions": 2,
+    "lastInputSeconds": 0.25,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 43,
+    "name": "Golden Guest First",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 2,
+      "targets": 2,
+      "ropes": 2,
+      "objects": 0,
+      "types": [],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 43,
+      "name": "Golden Guest First",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "gold",
+          "type": "GoldenFly",
+          "position": [
+            -1.3,
+            4.5
+          ]
+        },
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            1.3,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "royal",
+          "position": [
+            -1.3,
+            1
+          ],
+          "accepts": [
+            "gold"
+          ]
+        },
+        {
+          "id": "regular",
+          "position": [
+            1.3,
+            2
+          ],
+          "accepts": [
+            "fly"
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "gold",
+          "anchor": [
+            -1.3,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            1.3,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          -1.3,
+          2.95703
+        ],
+        [
+          1.3,
+          3.82769
+        ],
+        [
+          1.3,
+          3.05076
+        ]
+      ],
+      "hint": "Ruồi vàng phải tới trước: thả ruồi thường muộn hơn.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 45
+          }
+        ],
+        "durationTicks": 83,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "captureOrder": [
+        "gold",
+        "fly"
+      ],
+      "prey": [
+        -1.3,
+        4.5
+      ],
+      "target": [
+        -1.3,
+        1
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "8d68a35eee40dd280be8fe3ec9366c1e80735ff764dacd68caf976926796040a",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 45,
+        "seconds": 0.75
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.3833333333333333,
+    "ticks": 83,
+    "actions": 2,
+    "lastInputSeconds": 0.75,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 4,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 44,
+    "name": "Ant Carriers",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "AntCarrier"
+      ],
+      "moving": 1
+    },
+    "initialState": {
+      "id": 44,
+      "name": "Ant Carriers",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -0.3674584788751055,
+            2.8362645229977295
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "ants",
+          "type": "AntCarrier",
+          "position": [
+            0,
+            2.5
+          ],
+          "w": 2,
+          "h": 0.2,
+          "motion": {
+            "x": 1.2,
+            "y": 0.2,
+            "speed": 1.6
+          }
+        }
+      ],
+      "stars": [
+        [
+          0,
+          4.05642
+        ],
+        [
+          0,
+          3.47574
+        ],
+        [
+          0,
+          2.95703
+        ]
+      ],
+      "hint": "Kiến đang chở bệ. Đáp lên bệ để đi cùng chúng.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 84,
+        "expectedEvents": [
+          "platform:ants"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        -0.3674584788751055,
+        2.8362645229977295
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "4d3f986a83e6685630190e3dc94f896af08ffd4b7b8252733fd6794e96d5039c",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.4,
+    "ticks": 84,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "lost",
+        "stars": 0
+      }
+    ],
+    "perturbationThreeStarPasses": 1,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 45,
+    "name": "Beetle Crossing",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "BeetleObstacle"
+      ],
+      "moving": 1
+    },
+    "initialState": {
+      "id": 45,
+      "name": "Beetle Crossing",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "beetle",
+          "type": "BeetleObstacle",
+          "position": [
+            0,
+            2.6
+          ],
+          "radius": 0.45,
+          "motion": {
+            "x": 1.5,
+            "speed": 2.2
+          }
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Chờ bọ cánh cứng rời khỏi đường rơi.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "f5fd2108849949fea31239ea95f72d92910c7036634af0b35884bf9020484111",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 46,
+    "name": "Dragonfly Breeze",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "DragonflyWindZone"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 46,
+      "name": "Dragonfly Breeze",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.0756383172008854,
+            1.3447942695440673
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "dragonfly",
+          "type": "DragonflyWindZone",
+          "position": [
+            -0.5,
+            3.1
+          ],
+          "w": 4,
+          "h": 4,
+          "force": [
+            3,
+            2
+          ]
+        }
+      ],
+      "stars": [
+        [
+          0.20468,
+          3.89961
+        ],
+        [
+          0.45545,
+          3.16403
+        ],
+        [
+          0.69913,
+          2.44922
+        ]
+      ],
+      "hint": "Đôi cánh chuồn chuồn tạo luồng gió chếch lên.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 49,
+        "expectedEvents": [
+          "wind:dragonfly"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.0756383172008854,
+        1.3447942695440673
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "a9a159ea37a01907b0ede49318deb4c220e92f2aef7e981c4b35a24ce8cd52b9",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 0.8166666666666667,
+    "ticks": 49,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 47,
+    "name": "Turn Gravity",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 1,
+      "types": [
+        "GravitySwitch"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 47,
+      "name": "Turn Gravity",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            5.838721110765407
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "gravity",
+          "type": "GravitySwitch",
+          "position": [
+            0,
+            3.6
+          ],
+          "w": 0.9,
+          "h": 0.15,
+          "gravity": [
+            0,
+            10.8
+          ]
+        }
+      ],
+      "stars": [
+        [
+          0,
+          3.76466
+        ],
+        [
+          0,
+          3.46524
+        ],
+        [
+          0,
+          4.45269
+        ]
+      ],
+      "hint": "Chạm công tắc tím để đổi chiều trọng lực.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 82,
+        "expectedEvents": [
+          "gravity:gravity"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        5.838721110765407
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "5abf0fea5564b89267dedd9d7525422e360d16de74b2ef855ff7004cf43358ad",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.3666666666666667,
+    "ticks": 82,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 48,
+    "name": "Moving Royal Spider",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 0,
+      "types": [],
+      "moving": 1
+    },
+    "initialState": {
+      "id": 48,
+      "name": "Moving Royal Spider",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -0.6829926373628298,
+            1.341212117334865
+          ],
+          "motion": {
+            "x": 0.9,
+            "speed": 1.8
+          }
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Nhện đang di chuyển. Đón đúng thời điểm nó đi qua đường rơi.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 30
+          }
+        ],
+        "durationTicks": 74,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        -0.6829926373628298,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "282a352d41a3933152fc951cbff879a899cd80330dbaae0a3337ed9bd4d853e7",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 30,
+        "seconds": 0.5
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.2333333333333334,
+    "ticks": 74,
+    "actions": 1,
+    "lastInputSeconds": 0.5,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 49,
+    "name": "Kingdom Labyrinth",
+    "world": 5,
+    "difficulty": "Master",
+    "layout": {
+      "bodies": 1,
+      "targets": 1,
+      "ropes": 1,
+      "objects": 5,
+      "types": [
+        "LeafPlatform",
+        "Spring",
+        "WindFan",
+        "WoodenBlock",
+        "RotatingGear"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 49,
+      "name": "Kingdom Labyrinth",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -0.4,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -1.0429446440395487,
+            5.095157217399049
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -0.4,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "leaf",
+          "type": "LeafPlatform",
+          "position": [
+            0,
+            3.1
+          ],
+          "w": 1.8,
+          "h": 0.16,
+          "rotation": 0.42
+        },
+        {
+          "id": "spring",
+          "type": "Spring",
+          "position": [
+            -1.7,
+            1.5
+          ],
+          "w": 1.8,
+          "h": 0.18,
+          "boost": 7,
+          "rotation": -0.12
+        },
+        {
+          "id": "wind",
+          "type": "WindFan",
+          "position": [
+            -1,
+            3.3
+          ],
+          "w": 4,
+          "h": 4,
+          "force": [
+            2,
+            0
+          ]
+        },
+        {
+          "id": "wall",
+          "type": "WoodenBlock",
+          "position": [
+            0.3,
+            2.6
+          ],
+          "w": 0.24,
+          "h": 1.2
+        },
+        {
+          "id": "gear",
+          "type": "RotatingGear",
+          "position": [
+            2.8,
+            3
+          ],
+          "radius": 0.4,
+          "spin": 2
+        }
+      ],
+      "stars": [
+        [
+          -0.21765,
+          3.24385
+        ],
+        [
+          -1.39554,
+          2.15053
+        ],
+        [
+          -1.37848,
+          2.99322
+        ]
+      ],
+      "hint": "Trượt trên lá, tới lò xo và tận dụng gió để vượt mê cung.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 101,
+        "expectedEvents": [
+          "platform:leaf",
+          "bounce:spring",
+          "wind:wind"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -0.4,
+        4.5
+      ],
+      "target": [
+        -1.0429446440395487,
+        5.095157217399049
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Master"
+    },
+    "initialStateSHA256": "c40e11c9209d9b1a9abec38f08a69935538c78362b483f53dc0508270e5f6f76",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 1.6833333333333333,
+    "ticks": 101,
+    "actions": 1,
+    "lastInputSeconds": 0,
+    "cutCount": 1,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 2,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  },
+  {
+    "id": 50,
+    "name": "Royal Web Finale",
+    "world": 5,
+    "difficulty": "Final Challenge",
+    "layout": {
+      "bodies": 2,
+      "targets": 2,
+      "ropes": 2,
+      "objects": 5,
+      "types": [
+        "FloatingBubble",
+        "PressureSwitch",
+        "MovingDoor",
+        "WindFan",
+        "Spring"
+      ],
+      "moving": 0
+    },
+    "initialState": {
+      "id": 50,
+      "name": "Royal Web Finale",
+      "world": 5,
+      "chapter": 5,
+      "worldName": "Vương quốc côn trùng",
+      "worldTone": "#e2a84b",
+      "environment": "kingdom",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "gold",
+          "type": "GoldenFly",
+          "position": [
+            -1.6,
+            4.5
+          ]
+        },
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            1.6,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "royal",
+          "position": [
+            -1.6,
+            5.956177461652835
+          ],
+          "accepts": [
+            "gold"
+          ]
+        },
+        {
+          "id": "regular",
+          "position": [
+            1.3433415956405177,
+            5.219951193382902
+          ],
+          "accepts": [
+            "fly"
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "gold",
+          "anchor": [
+            -1.6,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            1.6,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "bubble",
+          "type": "FloatingBubble",
+          "position": [
+            -1.6,
+            3.1
+          ],
+          "radius": 0.55,
+          "lift": 18
+        },
+        {
+          "id": "switch",
+          "type": "PressureSwitch",
+          "position": [
+            1.6,
+            3.7
+          ],
+          "w": 0.8,
+          "h": 0.15,
+          "activates": [
+            "door",
+            "fan"
+          ]
+        },
+        {
+          "id": "door",
+          "type": "MovingDoor",
+          "position": [
+            1.6,
+            2.7
+          ],
+          "w": 1.4,
+          "h": 0.2,
+          "requires": "switch",
+          "offset": [
+            2.2,
+            0
+          ],
+          "openSpeed": 3
+        },
+        {
+          "id": "fan",
+          "type": "WindFan",
+          "position": [
+            1.6,
+            3
+          ],
+          "w": 3,
+          "h": 3,
+          "force": [
+            -1.3,
+            0
+          ],
+          "requires": "switch"
+        },
+        {
+          "id": "spring",
+          "type": "Spring",
+          "position": [
+            1.2,
+            1.7
+          ],
+          "w": 2.3,
+          "h": 0.18,
+          "boost": 7
+        }
+      ],
+      "stars": [
+        [
+          -1.6,
+          2.94569
+        ],
+        [
+          1.56846,
+          2.8604
+        ],
+        [
+          1.4675,
+          3.12349
+        ]
+      ],
+      "hint": "Đưa ruồi vàng lên bằng bong bóng trước. Sau đó cho ruồi thường qua cửa và lò xo.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "pop",
+            "id": "bubble",
+            "tick": 110
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 160
+          }
+        ],
+        "durationTicks": 216,
+        "expectedEvents": [
+          "bubble:bubble",
+          "pop:bubble",
+          "switch:switch",
+          "wind:fan",
+          "bounce:spring"
+        ],
+        "verifiedStars": 3
+      },
+      "captureOrder": [
+        "gold",
+        "fly"
+      ],
+      "prey": [
+        -1.6,
+        4.5
+      ],
+      "target": [
+        -1.6,
+        5.956177461652835
+      ],
+      "optimalCuts": 2,
+      "special": true,
+      "difficulty": "Final Challenge"
+    },
+    "initialStateSHA256": "98233e2d54320360a0b8a5d8c2553e5e6cd3f913205da434f8228ce5e7b14c2f",
+    "inputs": [
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0,
+        "seconds": 0
+      },
+      {
+        "kind": "pop",
+        "id": "bubble",
+        "tick": 110,
+        "seconds": 1.8333333333333333
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 160,
+        "seconds": 2.6666666666666665
+      }
+    ],
+    "outcome": "won",
+    "stars": 3,
+    "elapsed": 3.6,
+    "ticks": 216,
+    "actions": 3,
+    "lastInputSeconds": 2.6666666666666665,
+    "cutCount": 2,
+    "perturbations": [
+      {
+        "index": 0,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 0,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 1,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": -3,
+        "outcome": "won",
+        "stars": 3
+      },
+      {
+        "index": 2,
+        "delta": 3,
+        "outcome": "won",
+        "stars": 3
+      }
+    ],
+    "perturbationThreeStarPasses": 6,
+    "deterministicRepeat": true,
+    "resetReproducesInitialState": true,
+    "serverReplay": true
+  }
+]

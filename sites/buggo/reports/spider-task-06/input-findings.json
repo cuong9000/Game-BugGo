@@ -1,0 +1,10 @@
+{
+  "scope": "Observed failures during TASK06 development, before final configuration refinements. These traces describe earlier configs, not the final source.",
+  "findings": [
+    {"level":19,"device":"desktop mouse","trace":[{"tick":5,"kind":"cut","id":"b"},{"tick":23,"kind":"cut","id":"a"}],"state":"won","stars":1,"fix":"Revise fixed fan zones and target/stars; add initial-delay probes."},
+    {"level":20,"device":"desktop mouse","trace":[{"tick":1,"kind":"cut","id":"b"},{"tick":14,"kind":"cut","id":"a"},{"tick":123,"kind":"pop","id":"bubble"}],"state":"won","stars":2,"fix":"Pop at100 reference ticks and refit fixed target/stars; require actual bounce in timing variants."},
+    {"level":13,"device":"mobile CDP touch","trace":[{"tick":11,"kind":"cut","id":"b"},{"tick":25,"kind":"cut","id":"a"}],"state":"lost","loss":"floor","fix":"Move wind zone below the initially hanging fly and refit target/stars with delay tolerance while preserving wind necessity."}
+  ],
+  "additionalSimulationFinding": {"level":14,"description":"Delay15–16 ticks combined with late final cut could win only2stars.","fix":"Refit stars across the measured timing grid; objects and target unchanged."},
+  "finalEvidence": "input-results.json contains20 successful real-input runs, each with its final source configuration and accepted trace. All actual traces were independently replayed with matching result/tick."
+}

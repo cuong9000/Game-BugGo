@@ -1,0 +1,33 @@
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+const {chromium}=await import(process.env.BUGGO_PLAYWRIGHT_PATH?pathToFileURL(process.env.BUGGO_PLAYWRIGHT_PATH).href:'playwright');
+const browser=await chromium.launch({executablePath:process.env.BUGGO_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+try{
+ await mkdir('reports/spider-task-02/editor',{recursive:true});
+ const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce',acceptDownloads:true}),errors=[];
+ page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+ await page.goto('http://127.0.0.1:4173/spider/editor.html?dev=1');
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('1.'));
+ await page.screenshot({path:'reports/spider-task-02/editor/editor.png'});await page.locator('#verify').click();assert.match(await page.locator('#status').textContent(),/PASS/);
+ const box=await page.locator('#viewport').boundingBox(),aspect=box.width/box.height,depth=Math.max(5.7/aspect,5)/Math.tan(39*Math.PI/360)-.12;
+ const screen=(x,y)=>({x:box.x+box.width/2+x/(depth*Math.tan(39*Math.PI/360)*aspect)*box.width/2,y:box.y+box.height/2-(y-3.8)/(depth*Math.tan(39*Math.PI/360))*box.height/2});
+ await page.locator('#record').click();await page.waitForFunction(()=>document.querySelector('#state').textContent==='playing');
+ const a=screen(-1,5.4),b=screen(1,5.4);await page.mouse.move(a.x,a.y);await page.mouse.down();await page.mouse.move(b.x,b.y,{steps:4});await page.mouse.up();
+ await page.waitForFunction(()=>document.querySelector('#state').textContent==='won',null,{timeout:6000});await page.locator('#verify').click();assert.match(await page.locator('#status').textContent(),/PASS/);
+ const pending=page.waitForEvent('download');await page.locator('#export').click();const download=await pending,data=JSON.parse(await readFile(await download.path(),'utf8'));
+ assert.equal(data.solution.verifiedStars,3);assert.ok(data.solution.actions.length>0);
+ await page.locator('#file').setInputFiles({name:'roundtrip.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Import JSON'));await page.locator('#reference').click();
+ await page.waitForFunction(()=>document.querySelector('#state').textContent==='won',null,{timeout:6000});
+ await page.locator('#edit').click();await page.waitForFunction(()=>document.querySelector('#state').textContent==='ready');
+ const fly=screen(0,4.5),moved=screen(.5,4.5);await page.mouse.move(fly.x,fly.y);await page.mouse.down();await page.mouse.move(moved.x,moved.y,{steps:5});await page.mouse.up();
+ const properties=JSON.parse(await page.locator('#properties').inputValue());assert.ok(properties.position[0]>=.45);
+ await page.locator('#anchor').click();const anchor=screen(1.2,6.2);await page.mouse.click(anchor.x,anchor.y);
+ const pendingEdit=page.waitForEvent('download');await page.locator('#export').click();const editDownload=await pendingEdit,edited=JSON.parse(await readFile(await editDownload.path(),'utf8'));
+ assert.equal(edited.ropes.length,2);assert.equal(edited.solution.verifiedStars,undefined);
+ assert.equal(await page.evaluate(()=>localStorage.getItem('buggo.spider.50-level.progress')),null);assert.deepEqual(errors,[]);
+ const blocked=await browser.newPage();await blocked.goto('http://127.0.0.1:4173/spider/editor.html');assert.equal(await blocked.locator('#editor').isVisible(),false);assert.equal(await blocked.locator('canvas').count(),0);
+ const result={recordedInputs:data.solution.actions,record:true,threeStarVerification:true,importExport:true,drag:true,anchorConnection:true,invalidatedVerificationAfterEdit:true,developerGate:true,progressUntouched:true,errors};
+ console.log(JSON.stringify(result));await writeFile('reports/spider-task-02/editor/editor-results.json',JSON.stringify(result,null,2));
+}finally{await browser.close();}

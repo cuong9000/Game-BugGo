@@ -116,12 +116,13 @@ export async function mountArena(host, view, options) {
   }
 
   const pause = () => {
-    if (engine?.state !== "playing") return;
+    if (engine?.state !== "playing") return false;
     engine.pause();
     last = 0;
     setPhase();
     paintHud();
     view.redrawArena();
+    return true;
   };
 
   function start(command, now = performance.now()) {
@@ -254,5 +255,8 @@ export async function mountArena(host, view, options) {
     frame.remove();
   };
   destroy.pause = pause;
+  destroy.resume = () => {if(engine?.state==='paused')start('resume');};
+  destroy.getExitState = () => ({active:['playing','paused','GAME_OVER'].includes(engine?.state),guest:!options.getUser?.()?.id});
+  destroy.saveAndExit = () => rounds.saveAndExit(frame.contentWindow?.buggoExitSnapshot?.());
   return destroy;
 }

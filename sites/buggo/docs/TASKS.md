@@ -1,5 +1,52 @@
 # BugGO — Backlog & Phase Gates
 
+## Shared Home exit confirmation (2026-12-10; direct user request)
+
+- [x] Stack both actions vertically: Continue above Save & Exit, equal full widths. Responsive4/4 PASS with vertical-placement assertions; CSS-only update.
+
+- [x] Latest title revision: green Gecko mascot, corrected `KẾT THÚC` / `LƯỢT CHƠI?`, complete lettering and safe transparent padding; shared floating placement matching Gecko ready. Responsive4/4 plus actual Gecko exit3/3 and save-retry unit1/1 PASS. See `../reports/exit-title-gecko/README.md`.
+
+- [x] Follow-up: imagegen transparent3D title matching existing BugGO popup artwork. Accessible text retained;4 responsive viewports without popup scrolling, Gecko exit browser3/3 and completed-save unit1/1 PASS. Evidence/prompt:`../reports/exit-title/README.md`.
+
+- [x] Shared cozy popup for all six game Home actions; exact requested copy and Continue / Save & Exit; pause/restore, error retry, guest notice, no forced login.
+- [x] Server-authoritative exact-tick partial replay, duplicate protection and improved-snapshot retries; preserve scoring/gameplay. Spider partial stars retained separately from completion/unlock and merged by best stars per level, as explicitly approved.
+- [x] Regression358/358 PASS; local Chrome18/18 desktop/mobile/guest fixtures PASS. Reports: `../reports/exit-confirm/README.md`, `../reports/exit-confirm/qa-report.md`.
+- [ ] Release prerequisite: PO review/manual application of `migrations/012-early-exit.sql`, then restart/redeploy and verify real Google account + hosted persistence. No production migration or deployment performed. Browser APIs used fixtures; current hosted readiness is unverified.
+- This user-requested feature does not advance the Spider chapter workflow. TASK08 remains awaiting approval; TASK09 has not started.
+
+## Loading backdrop (2026-12-10)
+
+- [x] Add black70% backdrop beneath the loading GIF for all six games; preserve full image opacity, viewport coverage and automatic removal. CSS-only; desktop/mobile entry checks in `../reports/loading-art/backdrop-results.json`.
+
+## Spider loading latency (2026-12-10)
+
+- [x] Remove online-round wait from gameplay start/next. Separate per-puzzle async sessions preserve trace/round ownership, safe server duration, error behavior, account checks, disposal and save deduplication. Chrome delayed4s API tests: next45–107ms desktop/mobile, correct online score fixture results; API503 does not block. Evidence:`../reports/spider-transition-latency/`.
+- [x] Final regression353/353 tests PASS; no whitespace errors, commit, deployment or production data changes.
+
+## Loading artwork (2026-12-10)
+
+- [x] Use the supplied original GIF in place of “Đang mở màn chơi…” at shared game entry and Spider level changes; add static GIF MIME support, preserve loading/gameplay/online timing.348/348 regression tests PASS; desktop/mobile browser evidence in `reports/loading-art/`. No commit/deploy/production writes. TASK09 remains unauthorized.
+
+## Lever workflow — Nhện giăng tơ (2026-12-09)
+
+- [x] TASK 01 audit implementation: read all Lever instructions; create `feature/spider-level-upgrade`; audit architecture/progress/online integration and all 50 levels. 50 real physics/reference/server replays yield 150 stars; deterministic repeat/reset passed; 250/250 regression and build passed; desktop50/mobile6 reference runs plus real mouse/touch passed. Reports/evidence: `spider/task-01-report.md`, `spider/LEVEL_AUDIT.md`, `../reports/spider-task-01/`.
+- [x] Independent QA Reviewer: PASS for TASK 01 audit, 72/72 scoped tests plus independent50 config hashes/timestamp/replay checks and browser evidence review. State → WAITING_APPROVAL; see `spider/task-01-qa-report.md`.
+- [x] Product Owner approved TASK 01 on 2026-12-09 (`APPROVE TASK 01`).
+- [x] TASK 02 implementation and independent QA PASS: incremental schema-v1/validator, load/reset/restart/guarded async next, frozen v1 replay and legacy compatibility. 263/263 tests and build passed, desktop50/mobile6 + mouse/touch + editor passed. Reports: `spider/task-02-report.md`, `spider/task-02-qa-report.md`, schema contract: `spider/LEVEL_SCHEMA.md`.
+- [x] TASK02 PO approval received as `PPROVE TASK 02` on 2026-12-09; obvious approval typo acknowledged before starting03.
+- [x] TASK03 implementation + independent QA PASS: raw-delta fixed-step clock, moving-hazard substep bound, coalesced swipe/pointer reset, local-only diagnostics. 276/276 tests/build passed, 300 frame-rate simulations and150 normal/delayed comparisons preserve baseline. Desktop50/mobile6 and input/debug checks passed. Reports: `spider/task-03-report.md`, `spider/task-03-qa-report.md`.
+- [x] TASK03 PO approved (`APPROVE TASK03`, 2026-12-09).
+- [x] TASK04 implementation and independent QA PASS: reusable mechanics/schema/Three.js feedback +20 local sandbox samples; 298/298 tests/build, desktop20/mobile6, electric telegraph and portalpair lifecycle passed. QA-reproduced tiny electric timing gap fixed and retested. Reports: `spider/task-04-report.md`, `spider/task-04-qa-report.md`; contract: `spider/MECHANICS_LIBRARY.md`.
+- [x] TASK04 PO approved (`APPROVE TASK04`) and continuity explicitly chosen: rulesv2, keep unlock/best stars, mergedv1+v2 best per user/level.
+- [x] TASK05 implementation + independent QA PASS: Garden01–10 data/scenery, protectedv1 replay and approved merged ranking.307/307 tests/build, actualmouse/touch all10 and browserdesktop50/mobile6 passed; legacyprogress replay2stars keeps3/unlock27 afterreload. Independent10/10 reset/reapply checks match. Reports: `spider/task-05-report.md`, `spider/task-05-qa-report.md`, `spider/GARDEN_LEVELS.md`.
+- [x] TASK05 PO approved (`APPROVE TASK 05`, 2026-12-10).
+- [x] TASK06 implementation + independent QA PASS: Forest11–20 data/scenery, native-input timing fixes and protected Garden/chapters3–5/continuity.319/319 tests/build; all10 native mouse +all10 touch three-star wins on exact final configs, all50 desktop +6mobile reference runs; legacy progress/reload retained. Reports: `spider/task-06-report.md`, `spider/task-06-qa-report.md`, `spider/FOREST_LEVELS.md`.
+- [x] TASK06 PO approved (`APPROVE TASK 06`, 2026-12-10).
+- [x] TASK07 implementation + independent QA PASS: Warehouse21–30 causal mechanisms and chapter3 scenery; opt-in25rotor visualization;57 protected files unchanged.332/332 tests/build, all10mouse+all10touch3star runs with source-aligned configs/actual trace replay; desktop50/mobile6 references and legacy progress/reload PASS. Reports:`spider/task-07-report.md`, `spider/task-07-qa-report.md`, `spider/WAREHOUSE_LEVELS.md`.
+- [x] TASK07 PO approved (`APPROVE TASK 07`, 2026-12-10).
+- [x] TASK08 implementation + independent QA PASS: Cave31–40, chapter4 scenery and opt-in rock/fragile-rope warnings;58 strict files and50 historical renderer hashes protected.348/348 tests/build, all10mouse+all10touch3star source-aligned runs; desktop50/mobile9 references and legacy progress/reload PASS. Reports:`spider/task-08-report.md`, `spider/task-08-qa-report.md`, `spider/CAVE_LEVELS.md`.
+- [ ] TASK08 PO approval — WAITING_APPROVAL; TASK09–12 not started. No commit/deploy/production writes.
+
 ## Muỗi đột kích: 45-second waves and mosquito popup artwork (2026-12-09)
 
 - [x] Change all ten configured wave durations to 45s, with unchanged health/economy/damage and per-second spawn cadence. HUD, pause, Shop transition, next Wave and replay reset use the same duration config.

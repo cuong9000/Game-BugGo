@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 26,
-  "name": "Cargo Lift",
+  "name": "Nhịp điện an toàn",
+  "hint": "Đợi dải điện qua nhịp sáng rồi tắt. Thả ruồi trong khoảng an toàn.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
+        5.8
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0.3827449900599631,
-        2.9947049777578334
-      ]
+        0,
+        1.722522738854766
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,67 +42,86 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.3
       ],
-      "length": 1.8,
+      "length": 1.5,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        7.4
+      ],
+      "length": 2.088854381999832,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "lift",
-      "type": "MovingPlatform",
+      "id": "electric",
+      "type": "ElectricTrap",
       "position": [
         0,
-        2.5
+        3
       ],
       "w": 2,
       "h": 0.22,
-      "motion": {
-        "x": 1.6,
-        "y": 0.3,
-        "speed": 1.1
-      }
+      "period": 3,
+      "warningSeconds": 0.4,
+      "activeSeconds": 1,
+      "phase": 1.2
+    },
+    {
+      "id": "side-crate",
+      "type": "WoodenBlock",
+      "position": [
+        1.5,
+        2.4
+      ],
+      "w": 0.6,
+      "h": 1
     }
   ],
   "stars": [
     [
       0,
-      4.1531
+      5.34478
     ],
     [
       0,
-      3.76316
+      4.73462
     ],
     [
       0,
-      3.31449
+      2.58655
     ]
   ],
-  "hint": "Đáp lên bệ nâng và đi cùng chuyển động của nó.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 120
       }
     ],
-    "durationTicks": 35,
-    "expectedEvents": [
-      "platform:lift"
-    ],
-    "verifiedStars": 3
+    "durationTicks": 193,
+    "verifiedStars": 3,
+    "expectedEvents": []
   },
+  "optimalCuts": 2,
   "prey": [
     0,
-    4.5
+    5.8
   ],
   "target": [
-    0.3827449900599631,
-    2.9947049777578334
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Hard"
+    0,
+    1.722522738854766
+  ]
 };

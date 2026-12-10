@@ -68,7 +68,7 @@ export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUs
   if(disposed||signal.aborted)return;state('playing');overlay.hidden=true;input.focus();last=0;tip.textContent=round?'Mang thức ăn về tổ để ghi điểm':'Lượt chơi trên thiết bị · mang thức ăn về tổ';
  }
  function pause(){if(g.state!=='playing')return;g.command({kind:'move',x:0,z:0});keys.clear();state('paused');showCard();}
- async function finish(){const current=g;setting('buggo.ants.best',Math.max(Number(setting('buggo.ants.best')||0),g.score));state('over');showCard();if(round&&owner===getUser()?.id){try{const saved=await api('scores','POST',{id:round,trace:g.trace});if(g===current&&!disposed){const e=card.querySelector('[data-save]');if(e)e.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}}catch(e){if(g===current&&!disposed){const el=card.querySelector('[data-save]');if(el)el.textContent=e.message;}}}}
+ async function finish(){const current=g;setting('buggo.ants.best',Math.max(Number(setting('buggo.ants.best')||0),g.score));state('over');showCard();if(round&&owner===getUser()?.id){try{const saved=await submitScore(current);if(g===current&&!disposed){const e=card.querySelector('[data-save]');if(e)e.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}}catch(e){if(g===current&&!disposed){const el=card.querySelector('[data-save]');if(el)el.textContent=e.message;}}}}
  async function ranking(){card.innerHTML='<h2>Bảng xếp hạng kiến</h2><p data-rank>Đang tải…</p><button class="button button-primary" data-ant="result">Quay lại kết quả</button>';const target=card.querySelector('[data-rank]');try{const r=await api(`leaderboard?game=${ANT_GAME}&rules=${ANT_RULES}&period=all`);if(target.isConnected)target.innerHTML=r.entries.length?`<ol class="ant-rank-list">${r.entries.map(e=>`<li><b>${e.rank}</b>${avatar(e.name,e.avatar,e.avatarUrl)}<span>${safe(e.name)}</span><strong>${e.score}</strong></li>`).join('')}</ol>`:'Chưa có điểm online.';}catch(e){if(target.isConnected)target.textContent=e.message;}}
  root.addEventListener('click',e=>{const s=e.target.closest('[data-skill]');if(s){g.command({kind:'skill',index:Number(s.dataset.skill)});return;}switch(e.target.closest('[data-ant]')?.dataset.ant){case'start':void start();break;case'resume':state('playing');overlay.hidden=true;last=0;input.focus();break;case'restart':reset();void start();break;case'home':onReturnHome();break;case'ranking':void ranking();break;case'result':showCard();break;}},opts);
  const keys=new Set(),map={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]};
@@ -104,5 +104,23 @@ export function mountColony(host,view,{signal,onReturnHome,onGamePhase,api,getUs
  });
  look.set(4.25,3.85,0);reset();
  function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameHud.dispose();art.dispose();for(const v of Object.values(geo))v.dispose();for(const m of materials.values())m.dispose();void audioContext?.close();sound.detach(audioOwner);sound.setArea(AUDIO_STATE.home);host.replaceChildren();}
- return Object.assign(dispose,{pause});
+ const exitSaves=new WeakMap(),scoreRequests=new WeakMap();let exitPaused=false;
+ function submitScore(current,endTick){
+  const key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=scoreRequests.get(current);if(cached?.key===key)return cached.promise;
+  if(!getUser?.()?.id)return Promise.resolve();
+  if(!round||owner!==getUser?.()?.id||!api)return Promise.reject(new Error('Chưa thể lưu online cho lượt chơi này.'));
+  const roundOwner=owner,payload={id:round,trace:structuredClone(current.trace),...(endTick===undefined?{}:{endTick})};
+  const request=Promise.resolve().then(()=>{if(roundOwner!==getUser?.()?.id)throw new Error('Tài khoản đã thay đổi.');return api('scores','POST',payload);});
+  scoreRequests.set(current,{key,promise:request});void request.catch(()=>{if(scoreRequests.get(current)?.promise===request)scoreRequests.delete(current);});return request;
+ }
+ function getExitState(){return {active:['playing','paused','over'].includes(g.state),guest:!getUser?.()?.id};}
+ function exitPause(){exitPaused=g.state==='playing';if(exitPaused)pause();return exitPaused;}
+ function resume(){if(!exitPaused)return;exitPaused=false;if(g.state!=='paused')return;state('playing');overlay.hidden=true;last=0;input.focus();}
+ function saveAndExit(){
+  const current=g;if(!getExitState().active)return Promise.resolve();
+  const endTick=current.state==='over'?undefined:current.tick,key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=exitSaves.get(current);if(cached?.key===key)return cached.promise;
+  const request=(async()=>{setting('buggo.ants.best',Math.max(Number(setting('buggo.ants.best')||0),current.score));if(endTick===undefined&&savePromise)await savePromise;await submitScore(current,endTick);})();
+  exitSaves.set(current,{key,promise:request});void request.catch(()=>{if(exitSaves.get(current)?.promise===request)exitSaves.delete(current);});return request;
+ }
+ return Object.assign(dispose,{pause:exitPause,resume,getExitState,saveAndExit});
 }

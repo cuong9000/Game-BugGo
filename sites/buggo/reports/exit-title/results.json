@@ -1,0 +1,47 @@
+{
+  "asset": {
+    "width": 880,
+    "height": 440,
+    "pngBytes": 1536712,
+    "webpBytes": 84002,
+    "transparent": true
+  },
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true
+    }
+  ]
+}

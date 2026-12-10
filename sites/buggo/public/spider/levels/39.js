@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 39,
-  "name": "Silk Combination",
+  "name": "Ba đốm sáng tắt dần",
+  "hint": "Ba sao sẽ tắt lần lượt. Thả ruồi qua khe ngay sau khi cắt tơ phụ.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        0.7,
+        6.4
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        2.604340983666009,
-        3.1545509559584426
-      ]
+        0.7,
+        2.116940216316504
+      ],
+      "radius": 0.52
     }
   ],
   "ropes": [
@@ -36,68 +41,100 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        0,
-        6.3
+        0.7,
+        7.800000000000001
       ],
-      "length": 1.8,
-      "type": "fragile",
-      "breakAfter": 0.4
+      "length": 1.4000000000000004,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.20000000000000007,
+        7.7
+      ],
+      "length": 1.8311388300841895,
+      "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "hook",
-      "type": "AutomaticAnchor",
+      "id": "left-tooth",
+      "type": "CrystalObstacle",
       "position": [
-        1,
-        4.2
+        -0.4,
+        3.5
       ],
-      "range": 1.2,
-      "after": 0.6,
-      "ropeType": "elastic",
-      "stiffness": 36
+      "w": 0.45,
+      "h": 2
+    },
+    {
+      "id": "right-tooth",
+      "type": "CrystalObstacle",
+      "position": [
+        1.8,
+        3.7
+      ],
+      "w": 0.45,
+      "h": 1.6
     }
   ],
   "stars": [
     [
-      0.05233,
-      3.33869
+      0.7,
+      5.83533
     ],
     [
-      0.88846,
-      2.30706
+      0.7,
+      5.28139
     ],
     [
-      1.96022,
-      3.22346
+      0.7,
+      2.90968
     ]
   ],
-  "hint": "Chờ tơ cũ tự đứt, neo đàn hồi sẽ bắt ruồi. Cắt tơ mới đúng lúc.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "auto-hook",
-        "tick": 100
+        "id": "b",
+        "tick": 15
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 65
       }
     ],
-    "durationTicks": 136,
-    "expectedEvents": [
-      "ropeBreak:a",
-      "attach:auto-hook",
-      "elastic:auto-hook"
-    ],
-    "verifiedStars": 3
+    "durationTicks": 141,
+    "verifiedStars": 3,
+    "expectedEvents": []
   },
+  "optimalCuts": 2,
+  "starWindows": [
+    {
+      "index": 0,
+      "from": 0,
+      "until": 3.2
+    },
+    {
+      "index": 1,
+      "from": 0,
+      "until": 3.85
+    },
+    {
+      "index": 2,
+      "from": 0,
+      "until": 4.5
+    }
+  ],
   "prey": [
-    0,
-    4.5
+    0.7,
+    6.4
   ],
   "target": [
-    2.604340983666009,
-    3.1545509559584426
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Expert"
+    0.7,
+    2.116940216316504
+  ]
 };

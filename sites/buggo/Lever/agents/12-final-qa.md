@@ -1,0 +1,4 @@
+# TASK 12 — Final QA & Release Readiness
+Vai trò: QA Lead + Performance Engineer. Test 50 màn, unlock, stars, timer, reset, retry, exit, leaderboard, đồng bộ progress. Replay lời giải thắng và 3 sao cho từng màn trong 20 giây, kiểm tra physics/collider/input và tính nhất quán. PC/mobile, mouse/touch, frame time/memory, vào thoát tối thiểu 20 lần, cleanup WebGL, không màn đen. Regression Home Defender, Gecko, Mouse và các game khác; kiểm tra login và dữ liệu trên môi trường test, không dùng dữ liệu production để thử phá hủy.
+Chạy build/lint/typecheck/test theo repo. Tạo docs/spider/FINAL_QA_REPORT.md, LEVEL_TEST_MATRIX.md, PERFORMANCE_REPORT.md, CHANGELOG.md. Sửa blocker/critical trong phạm vi, chạy lại regression. Nêu rõ thiết bị, môi trường và phần chưa kiểm thử. Không tự deploy.
+Acceptance: tất cả tiêu chí bắt buộc được kiểm chứng, không blocker/critical; nếu thiếu môi trường, NOT VERIFIED và chờ PO xử lý.

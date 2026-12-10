@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 10,
-  "name": "Garden Reversal",
+  "name": "Người bạn của khu vườn",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        -0.541861022407705,
-        3.074883364375597
-      ]
+        2.296547641326241,
+        2.145214372860923
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,59 +38,51 @@ export default {
       "body": "fly",
       "anchor": [
         -2,
-        6.25
+        6.4
       ],
-      "length": 2.66,
-      "type": "distance"
-    },
-    {
-      "id": "middle",
-      "body": "fly",
-      "anchor": [
-        0,
-        6.3
-      ],
-      "length": 1.8,
+      "length": 2.7586228448267445,
       "type": "distance"
     },
     {
       "id": "b",
       "body": "fly",
       "anchor": [
-        2,
-        6.25
+        1.8,
+        6.3
       ],
-      "length": 2.66,
-      "type": "distance"
+      "length": 1.6,
+      "type": "elastic",
+      "stiffness": 14,
+      "damping": 0.8
     }
   ],
   "objects": [
     {
-      "id": "garden-block",
-      "type": "WoodenBlock",
+      "id": "final-spikes",
+      "type": "SpikeTrap",
       "position": [
-        0.3,
-        2.5
+        0,
+        2.7
       ],
-      "w": 0.7,
-      "h": 0.32
+      "w": 1.4,
+      "h": 0.35
     }
   ],
   "stars": [
     [
-      1.61157,
-      3.61851
+      0.39222,
+      4.41332
     ],
     [
-      3.759,
-      4.25462
+      0.92771,
+      4.12447
     ],
     [
-      1.79233,
-      3.59812
+      1.60419,
+      3.42417
     ]
   ],
-  "hint": "Đợi ruồi đu quay lại rồi mới thả xuống.",
+  "hint": "Giữ tơ đàn hồi bên phải để kéo ruồi vòng qua gai. Quan sát trước khi cắt sợi cuối.",
   "solution": {
     "actions": [
       {
@@ -99,17 +92,14 @@ export default {
       },
       {
         "kind": "cut",
-        "id": "middle",
-        "tick": 0
-      },
-      {
-        "kind": "cut",
         "id": "b",
-        "tick": 170
+        "tick": 25
       }
     ],
-    "durationTicks": 198,
-    "expectedEvents": [],
+    "durationTicks": 53,
+    "expectedEvents": [
+      "elastic:b"
+    ],
     "verifiedStars": 3
   },
   "prey": [
@@ -117,10 +107,11 @@ export default {
     4.5
   ],
   "target": [
-    -0.541861022407705,
-    3.074883364375597
+    2.296547641326241,
+    2.145214372860923
   ],
-  "optimalCuts": 3,
+  "optimalCuts": 2,
   "special": true,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

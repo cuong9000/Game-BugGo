@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 24,
-  "name": "Against the Wind",
+  "name": "Cân hàng mở chốt",
+  "hint": "Cắt dây vật nặng để chạm mặt cân. Cửa mở rồi mới thả ruồi.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,29 +11,39 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
-      ],
-      "velocity": [
-        4,
-        0
+        5.8
       ]
+    },
+    {
+      "id": "weight",
+      "type": "Counterweight",
+      "role": "weight",
+      "position": [
+        -2.3,
+        5.4
+      ],
+      "radius": 0.24
     }
   ],
   "targets": [
     {
       "id": "spider",
       "position": [
-        2.177473683393146,
-        1.341212117334865
-      ]
+        0,
+        1.722522738854766
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -41,66 +52,108 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.3
       ],
-      "length": 1.8,
+      "length": 1.5,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        7.4
+      ],
+      "length": 2.088854381999832,
+      "type": "distance"
+    },
+    {
+      "id": "weight-rope",
+      "body": "weight",
+      "anchor": [
+        -2.3,
+        6.9
+      ],
+      "length": 1.5,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "fan",
-      "type": "WindFan",
+      "id": "scale",
+      "type": "PressureSwitch",
       "position": [
-        0,
+        -2.3,
         3
       ],
-      "w": 6,
-      "h": 4,
-      "force": [
-        -2.8,
-        0
+      "w": 0.8,
+      "h": 0.2,
+      "activates": [
+        "door"
       ]
+    },
+    {
+      "id": "door",
+      "type": "MovingDoor",
+      "position": [
+        0,
+        2.7
+      ],
+      "w": 3,
+      "h": 0.25,
+      "requires": "scale",
+      "offset": [
+        3.4,
+        0
+      ],
+      "openSpeed": 2
     }
   ],
   "stars": [
     [
-      0.73694,
-      4.27597
+      0,
+      5.34478
     ],
     [
-      1.3998,
-      3.55199
+      0,
+      4.73462
     ],
     [
-      1.81493,
-      2.65843
+      0,
+      2.58655
     ]
   ],
-  "hint": "Giữ quán tính ban đầu để vượt luồng gió ngược.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "weight-rope",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 40
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 110
       }
     ],
-    "durationTicks": 44,
+    "durationTicks": 183,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "wind:fan"
-    ],
-    "verifiedStars": 3
+      "switch:scale"
+    ]
   },
+  "optimalCuts": 3,
   "prey": [
     0,
-    4.5
+    5.8
   ],
   "target": [
-    2.177473683393146,
-    1.341212117334865
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Hard"
+    0,
+    1.722522738854766
+  ]
 };

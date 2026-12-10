@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 7,
-  "name": "Slippery Branch",
+  "name": "Sợi tơ đàn hồi",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -17,8 +17,8 @@ export default {
       "id": "fly",
       "type": "Fly",
       "position": [
-        -0.7,
-        4.7
+        0.2,
+        4.5
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        2.25817844564134,
-        2.0490498915226727
-      ]
+        0.2,
+        1.6725919001808813
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,64 +37,55 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -0.7,
-        6.5
+        0.2,
+        6.3
       ],
-      "length": 1.8,
-      "type": "distance"
+      "length": 1,
+      "type": "elastic",
+      "stiffness": 26,
+      "damping": 1
     }
   ],
-  "objects": [
-    {
-      "id": "branch",
-      "type": "BranchPlatform",
-      "position": [
-        0,
-        3
-      ],
-      "w": 2.7,
-      "h": 0.2,
-      "rotation": -0.32
-    }
-  ],
+  "objects": [],
   "stars": [
     [
-      -0.7,
-      3.82531
+      0.2,
+      4.8306
     ],
     [
-      0.00208,
-      3.25225
+      0.2,
+      4.14018
     ],
     [
-      1.04337,
-      2.90718
+      0.2,
+      2.47644
     ]
   ],
-  "hint": "Để ruồi trượt trên cành nghiêng rồi rơi tới nhện.",
+  "hint": "Sợi tơ xanh co lại sẽ nâng ruồi lên. Cắt tơ để thả ruồi qua ba sao.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
         "id": "a",
-        "tick": 0
+        "tick": 30
       }
     ],
-    "durationTicks": 92,
+    "durationTicks": 79,
     "expectedEvents": [
-      "platform:branch"
+      "elastic:a"
     ],
     "verifiedStars": 3
   },
   "prey": [
-    -0.7,
-    4.7
+    0.2,
+    4.5
   ],
   "target": [
-    2.25817844564134,
-    2.0490498915226727
+    0.2,
+    1.6725919001808813
   ],
   "optimalCuts": 1,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

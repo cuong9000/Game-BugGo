@@ -1,0 +1,242 @@
+[
+  {
+    "game": "gecko",
+    "mobile": false,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "mouse",
+    "mobile": false,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "roach",
+    "mobile": false,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "spider",
+    "mobile": false,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "defender",
+    "mobile": false,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "ant",
+    "mobile": false,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      1440,
+      900
+    ],
+    "viewport": [
+      1440,
+      900
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "gecko",
+    "mobile": true,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "mouse",
+    "mobile": true,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "roach",
+    "mobile": true,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "spider",
+    "mobile": true,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "defender",
+    "mobile": true,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  },
+  {
+    "game": "ant",
+    "mobile": true,
+    "color": "rgba(0, 0, 0, 0.7)",
+    "inset": "0px",
+    "bounds": [
+      0,
+      0,
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "imageOpacity": "1",
+    "imageZ": "1",
+    "removedAfterMount": true,
+    "errors": []
+  }
+]

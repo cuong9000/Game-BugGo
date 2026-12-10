@@ -1,0 +1,56 @@
+[
+  {
+    "mobile": false,
+    "offline": false,
+    "roundDelayMs": 4000,
+    "startMs": 287,
+    "nextTimes": [
+      107,
+      45
+    ],
+    "scoreIds": [
+      "round-1",
+      "round-2"
+    ],
+    "errors": []
+  },
+  {
+    "mobile": false,
+    "offline": true,
+    "roundDelayMs": 4000,
+    "startMs": 71,
+    "nextTimes": [
+      78,
+      64
+    ],
+    "scoreIds": [],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "offline": false,
+    "roundDelayMs": 4000,
+    "startMs": 57,
+    "nextTimes": [
+      56,
+      71
+    ],
+    "scoreIds": [
+      "round-1",
+      "round-2"
+    ],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "offline": true,
+    "roundDelayMs": 4000,
+    "startMs": 56,
+    "nextTimes": [
+      61,
+      57
+    ],
+    "scoreIds": [],
+    "errors": []
+  }
+]

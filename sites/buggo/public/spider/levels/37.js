@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 37,
-  "name": "Crystal Passage",
+  "name": "Sợi tơ hồng cuối cùng",
+  "hint": "Cắt hai tơ chống hai bên. Tơ hồng còn lại giữ ruồi rồi tự đứt sau nhịp cảnh báo.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -0.9,
+        5.8
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        2.238104890804066,
-        1.2771723984366743
-      ]
+        -0.9,
+        1.9725731745040183
+      ],
+      "radius": 0.52
     }
   ],
   "ropes": [
@@ -36,77 +41,98 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        -0.9,
+        7.2
       ],
-      "length": 2.66,
-      "type": "distance"
+      "length": 1.4000000000000004,
+      "type": "fragile",
+      "breakAfter": 2.1,
+      "visualStyle": "cave-warning",
+      "warningSeconds": 1
     },
     {
       "id": "b",
       "body": "fly",
       "anchor": [
-        2,
-        6.25
+        -2,
+        7.2
       ],
-      "length": 2.66,
+      "length": 1.780449381476486,
+      "type": "distance"
+    },
+    {
+      "id": "c",
+      "body": "fly",
+      "anchor": [
+        0.2,
+        7.2
+      ],
+      "length": 1.780449381476486,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "crystal",
+      "id": "launch-tooth",
       "type": "CrystalObstacle",
       "position": [
-        0,
-        2.8
+        -1.9,
+        3.5
       ],
-      "w": 1.4,
-      "h": 0.8,
-      "rotation": 0.25
+      "w": 0.5,
+      "h": 1.6
+    },
+    {
+      "id": "right-tooth",
+      "type": "CrystalObstacle",
+      "position": [
+        0.1,
+        3.4
+      ],
+      "w": 0.5,
+      "h": 1.8
     }
   ],
   "stars": [
     [
-      0.55091,
-      4.01937
+      -0.9,
+      5.25438
     ],
     [
-      1.25948,
-      3.33459
+      -0.9,
+      4.59915
     ],
     [
-      1.72805,
-      2.51446
+      -0.9,
+      2.72079
     ]
   ],
-  "hint": "Pha lê nguy hiểm: đu vòng sang phải, không đáp lên nó.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
-        "tick": 0
+        "id": "b",
+        "tick": 20
       },
       {
         "kind": "cut",
-        "id": "b",
-        "tick": 28
+        "id": "c",
+        "tick": 65
       }
     ],
-    "durationTicks": 60,
-    "expectedEvents": [],
-    "verifiedStars": 3
+    "durationTicks": 197,
+    "verifiedStars": 3,
+    "expectedEvents": [
+      "ropeBreak:a"
+    ]
   },
+  "optimalCuts": 2,
   "prey": [
-    0,
-    4.5
+    -0.9,
+    5.8
   ],
   "target": [
-    2.238104890804066,
-    1.2771723984366743
-  ],
-  "optimalCuts": 2,
-  "special": false,
-  "difficulty": "Expert"
+    -0.9,
+    1.9725731745040183
+  ]
 };

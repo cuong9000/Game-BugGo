@@ -1,0 +1,331 @@
+[
+  {
+    "mobile": false,
+    "levels": [
+      {
+        "id": 1,
+        "stars": 3,
+        "ticks": 44
+      },
+      {
+        "id": 2,
+        "stars": 3,
+        "ticks": 70
+      },
+      {
+        "id": 3,
+        "stars": 3,
+        "ticks": 118
+      },
+      {
+        "id": 4,
+        "stars": 3,
+        "ticks": 170
+      },
+      {
+        "id": 5,
+        "stars": 3,
+        "ticks": 84
+      },
+      {
+        "id": 6,
+        "stars": 3,
+        "ticks": 88
+      },
+      {
+        "id": 7,
+        "stars": 3,
+        "ticks": 79
+      },
+      {
+        "id": 8,
+        "stars": 3,
+        "ticks": 93
+      },
+      {
+        "id": 9,
+        "stars": 3,
+        "ticks": 94
+      },
+      {
+        "id": 10,
+        "stars": 3,
+        "ticks": 53
+      },
+      {
+        "id": 11,
+        "stars": 3,
+        "ticks": 60
+      },
+      {
+        "id": 12,
+        "stars": 3,
+        "ticks": 120
+      },
+      {
+        "id": 13,
+        "stars": 3,
+        "ticks": 56
+      },
+      {
+        "id": 14,
+        "stars": 3,
+        "ticks": 125
+      },
+      {
+        "id": 15,
+        "stars": 3,
+        "ticks": 130
+      },
+      {
+        "id": 16,
+        "stars": 3,
+        "ticks": 134
+      },
+      {
+        "id": 17,
+        "stars": 3,
+        "ticks": 60
+      },
+      {
+        "id": 18,
+        "stars": 3,
+        "ticks": 80
+      },
+      {
+        "id": 19,
+        "stars": 3,
+        "ticks": 58
+      },
+      {
+        "id": 20,
+        "stars": 3,
+        "ticks": 172
+      },
+      {
+        "id": 21,
+        "stars": 3,
+        "ticks": 173
+      },
+      {
+        "id": 22,
+        "stars": 3,
+        "ticks": 123
+      },
+      {
+        "id": 23,
+        "stars": 3,
+        "ticks": 183
+      },
+      {
+        "id": 24,
+        "stars": 3,
+        "ticks": 183
+      },
+      {
+        "id": 25,
+        "stars": 3,
+        "ticks": 98
+      },
+      {
+        "id": 26,
+        "stars": 3,
+        "ticks": 193
+      },
+      {
+        "id": 27,
+        "stars": 3,
+        "ticks": 243
+      },
+      {
+        "id": 28,
+        "stars": 3,
+        "ticks": 155
+      },
+      {
+        "id": 29,
+        "stars": 3,
+        "ticks": 193
+      },
+      {
+        "id": 30,
+        "stars": 3,
+        "ticks": 234
+      },
+      {
+        "id": 31,
+        "stars": 3,
+        "ticks": 162
+      },
+      {
+        "id": 32,
+        "stars": 3,
+        "ticks": 161
+      },
+      {
+        "id": 33,
+        "stars": 3,
+        "ticks": 168
+      },
+      {
+        "id": 34,
+        "stars": 3,
+        "ticks": 163
+      },
+      {
+        "id": 35,
+        "stars": 3,
+        "ticks": 230
+      },
+      {
+        "id": 36,
+        "stars": 3,
+        "ticks": 302
+      },
+      {
+        "id": 37,
+        "stars": 3,
+        "ticks": 197
+      },
+      {
+        "id": 38,
+        "stars": 3,
+        "ticks": 245
+      },
+      {
+        "id": 39,
+        "stars": 3,
+        "ticks": 141
+      },
+      {
+        "id": 40,
+        "stars": 3,
+        "ticks": 308
+      },
+      {
+        "id": 41,
+        "stars": 3,
+        "ticks": 45
+      },
+      {
+        "id": 42,
+        "stars": 3,
+        "ticks": 61
+      },
+      {
+        "id": 43,
+        "stars": 3,
+        "ticks": 83
+      },
+      {
+        "id": 44,
+        "stars": 3,
+        "ticks": 84
+      },
+      {
+        "id": 45,
+        "stars": 3,
+        "ticks": 44
+      },
+      {
+        "id": 46,
+        "stars": 3,
+        "ticks": 49
+      },
+      {
+        "id": 47,
+        "stars": 3,
+        "ticks": 82
+      },
+      {
+        "id": 48,
+        "stars": 3,
+        "ticks": 74
+      },
+      {
+        "id": 49,
+        "stars": 3,
+        "ticks": 101
+      },
+      {
+        "id": 50,
+        "stars": 3,
+        "ticks": 216
+      }
+    ],
+    "lazyChapters": true,
+    "progressUntouched": true,
+    "stats": {
+      "calls": 118,
+      "triangles": 25328,
+      "geometries": 523,
+      "textures": 2,
+      "pixelRatio": 1.1785113019775793,
+      "quality": 2,
+      "actorPool": 99
+    },
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "levels": [
+      {
+        "id": 1,
+        "stars": 3,
+        "ticks": 44
+      },
+      {
+        "id": 11,
+        "stars": 3,
+        "ticks": 60
+      },
+      {
+        "id": 21,
+        "stars": 3,
+        "ticks": 173
+      },
+      {
+        "id": 31,
+        "stars": 3,
+        "ticks": 162
+      },
+      {
+        "id": 35,
+        "stars": 3,
+        "ticks": 230
+      },
+      {
+        "id": 37,
+        "stars": 3,
+        "ticks": 197
+      },
+      {
+        "id": 40,
+        "stars": 3,
+        "ticks": 308
+      },
+      {
+        "id": 41,
+        "stars": 3,
+        "ticks": 45
+      },
+      {
+        "id": 50,
+        "stars": 3,
+        "ticks": 216
+      }
+    ],
+    "lazyChapters": true,
+    "progressUntouched": true,
+    "stats": {
+      "calls": 117,
+      "triangles": 23944,
+      "geometries": 523,
+      "textures": 2,
+      "pixelRatio": 1.5,
+      "quality": 2,
+      "actorPool": 54
+    },
+    "errors": []
+  }
+]

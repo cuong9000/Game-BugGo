@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 34,
-  "name": "Elastic Silk",
+  "name": "Cổng bẻ hướng",
+  "hint": "Cổng tím xoay đà rơi sang phải. Thả ruồi rồi theo đường cong qua khe đá.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -2,
+        6
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0,
-        1.2926318223652176
-      ]
+        1.1094829313878116,
+        2.9929226590489098
+      ],
+      "radius": 0.52
     }
   ],
   "ropes": [
@@ -36,54 +41,96 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        0,
-        6.3
+        -2,
+        7.4
       ],
-      "length": 1.1,
-      "type": "elastic",
-      "stiffness": 30,
-      "damping": 0.7
+      "length": 1.4000000000000004,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -2.9,
+        7.3
+      ],
+      "length": 1.8311388300841895,
+      "type": "distance"
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "id": "entry",
+      "type": "TeleportPortal",
+      "position": [
+        -2,
+        4.5
+      ],
+      "radius": 0.38,
+      "pair": "exit",
+      "velocityRotation": 1.5707963267948966
+    },
+    {
+      "id": "exit",
+      "type": "TeleportPortal",
+      "position": [
+        -0.5,
+        3.7
+      ],
+      "radius": 0.38,
+      "pair": "entry"
+    },
+    {
+      "id": "wall",
+      "type": "CrystalObstacle",
+      "position": [
+        -1.15,
+        2.2
+      ],
+      "w": 0.25,
+      "h": 2.3
+    }
+  ],
   "stars": [
     [
-      0,
-      4.89743
+      -2,
+      5.47311
     ],
     [
-      0,
-      3.87011
+      -0.42456,
+      3.698
     ],
     [
-      0,
-      2.75573
+      0.57058,
+      3.38702
     ]
   ],
-  "hint": "Tơ xanh có lực đàn hồi. Quan sát hướng vận tốc trước khi cắt.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
+        "id": "b",
+        "tick": 20
+      },
+      {
+        "kind": "cut",
         "id": "a",
-        "tick": 30
+        "tick": 100
       }
     ],
-    "durationTicks": 82,
+    "durationTicks": 163,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "elastic:a"
-    ],
-    "verifiedStars": 3
+      "teleport:entry"
+    ]
   },
+  "optimalCuts": 2,
   "prey": [
-    0,
-    4.5
+    -2,
+    6
   ],
   "target": [
-    0,
-    1.2926318223652176
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Expert"
+    1.1094829313878116,
+    2.9929226590489098
+  ]
 };

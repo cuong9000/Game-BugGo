@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 33,
-  "name": "Anchor Relay",
+  "name": "Hai miệng hang",
+  "hint": "Thả ruồi vào cổng tím. Cổng xanh đưa ruồi sang khoang bên phải.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
+        6
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        1.225164228249571,
-        2.7772262322824397
-      ]
+        2.4,
+        2.110524627873183
+      ],
+      "radius": 0.52
     }
   ],
   "ropes": [
@@ -37,83 +42,95 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.4
       ],
-      "length": 1.8,
+      "length": 1.4000000000000004,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.9,
+        7.3
+      ],
+      "length": 1.8311388300841895,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "h1",
-      "type": "AutomaticAnchor",
+      "id": "entry",
+      "type": "TeleportPortal",
       "position": [
-        1,
-        4.2
+        0,
+        4.3
       ],
-      "range": 1.1,
-      "after": 0.12
+      "radius": 0.38,
+      "pair": "exit",
+      "velocityRotation": 0
     },
     {
-      "id": "h2",
-      "type": "AutomaticAnchor",
+      "id": "exit",
+      "type": "TeleportPortal",
       "position": [
-        2,
-        4
+        2.4,
+        4.4
       ],
-      "range": 1.5,
-      "after": 0.8
+      "radius": 0.38,
+      "pair": "entry"
+    },
+    {
+      "id": "divider",
+      "type": "CrystalObstacle",
+      "position": [
+        1.2,
+        3.5
+      ],
+      "w": 0.35,
+      "h": 4.6
     }
   ],
   "stars": [
     [
-      0.2598,
-      3.49208
+      0,
+      5.47311
     ],
     [
-      1.45917,
-      3.28446
+      0,
+      4.82689
     ],
     [
-      2.59263,
-      3.78922
+      2.4,
+      2.73915
     ]
   ],
-  "hint": "Chuyển lần lượt qua hai điểm neo tự động.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
+        "id": "b",
+        "tick": 20
+      },
+      {
+        "kind": "cut",
         "id": "a",
-        "tick": 0
-      },
-      {
-        "kind": "cut",
-        "id": "auto-h1",
-        "tick": 45
-      },
-      {
-        "kind": "cut",
-        "id": "auto-h2",
-        "tick": 95
+        "tick": 100
       }
     ],
-    "durationTicks": 108,
+    "durationTicks": 168,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "attach:auto-h1",
-      "attach:auto-h2"
-    ],
-    "verifiedStars": 3
+      "teleport:entry"
+    ]
   },
+  "optimalCuts": 2,
   "prey": [
     0,
-    4.5
+    6
   ],
   "target": [
-    1.225164228249571,
-    2.7772262322824397
-  ],
-  "optimalCuts": 3,
-  "special": false,
-  "difficulty": "Expert"
+    2.4,
+    2.110524627873183
+  ]
 };

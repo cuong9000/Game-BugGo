@@ -1,0 +1,11 @@
+# Quy tắc chung cho mọi agent
+- Product Owner là người phê duyệt phạm vi, thay đổi và release.
+- Đọc source và hướng dẫn repository trước khi sửa; ưu tiên tái sử dụng kiến trúc hiện có. Tên module đề xuất không bắt buộc.
+- Chỉ thay đổi Nhện giăng tơ và thành phần dùng chung khi thật sự cần, có regression test; không sửa các game khác tùy tiện.
+- Giữ Google Login, Supabase, tiến trình, ID level, sao tốt nhất và leaderboard (màn hoàn thành trước, sao sau). Không reset dữ liệu, không thay đổi schema production, không tự deploy, không đưa secret vào log.
+- Giữ cơ chế vuốt cắt tơ, vật lý, tối đa 3 sao, 20 giây, PC/mobile; đồ họa Cozy Low-poly 3D, ưu tiên Three.js hiện có.
+- Không chạy lệnh phá hủy hoặc ghi đè thay đổi của người dùng. Không tự commit nếu chưa được yêu cầu.
+- Mỗi level cần lời giải thắng và lời giải 3 sao có thể replay, với timestamp thao tác và trạng thái ban đầu; xác minh bằng engine thực tế, không giả lập kết quả bằng văn bản.
+- Tách simulation khỏi render; không dùng random không kiểm soát để quyết định thắng thua. Reset phải tái lập trạng thái.
+- Chạy script build/lint/typecheck/test thực sự có trong repo; ghi rõ lệnh, kết quả, blocker. Không tuyên bố PASS khi chưa kiểm tra tiêu chí bắt buộc.
+- Sau mỗi task dùng QA reviewer, ghi báo cáo và cập nhật workflow state. Chờ phê duyệt trước task kế tiếp.

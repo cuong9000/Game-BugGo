@@ -22,6 +22,9 @@ const query = new URLSearchParams(location.search);
 const inArena = query.get("arena") === "1";
 const inHub = query.get("hub") === "1";
 const progressive = query.get("progression") === "1";
+// Same-origin House exit adapter; reading/saving a snapshot never ends or advances the round.
+window.buggoExitSnapshot=()=>({state,score,tick:round?.tick??0,trace:trace?{ticks:round?.tick??trace.ticks,shots:structuredClone(trace.shots??[])}:null});
+window.buggoSaveExitLocal=()=>{best=Math.max(best,score);saveSetting(RECORD_KEY,best);};
 const siteAudio = progressive ? getSiteAudio() : null;
 const gameAudio = siteAudio?.connectGame(window);
 if (siteAudio) {

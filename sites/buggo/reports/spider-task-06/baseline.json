@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-10",
+  "scope": "Approved Task05 preserved during Task06",
+  "files": {
+    "public/spider/levels/01.js": {
+      "sha256": "87c9e66809a9db2940f77f6e6d7b3fc600c8a588d5b391643067adbf0a13288b"
+    },
+    "public/spider/levels/02.js": {
+      "sha256": "6610f73d7c1e10b3b18105b64badcab54bbe6eb3bdfa265d2314e368d8d0c5cc"
+    },
+    "public/spider/levels/03.js": {
+      "sha256": "5b4c3946cd56c12b4e6fc3321384ef1450dbd8af0958810ddee02bd8cb62f8fc"
+    },
+    "public/spider/levels/04.js": {
+      "sha256": "dbb9b59c1c0e2c2bb9210d9702ce786fe220a687c54e46a9d16239cc1069ff78"
+    },
+    "public/spider/levels/05.js": {
+      "sha256": "6de206acadd8d8f2f65b9c45f0083804c7e9b32707f4e799de377376300cd094"
+    },
+    "public/spider/levels/06.js": {
+      "sha256": "b946be2a8d26a7fcc07ab093da18ba89226903341b40800005ebe84f5f61f7b8"
+    },
+    "public/spider/levels/07.js": {
+      "sha256": "f929086f7bc84f960f272c0462d5128ab00eb6b83d6e0e1b8676c9624560af07"
+    },
+    "public/spider/levels/08.js": {
+      "sha256": "69ec99b9bbc31c6e83b81d036561c145c66fe889fb3a1eb39800a430ec47d7b2"
+    },
+    "public/spider/levels/09.js": {
+      "sha256": "9085d746fdd72e4e54b45a9622971338bd69abdecb1f2df15be3f234f732c263"
+    },
+    "public/spider/levels/10.js": {
+      "sha256": "697bf4e44b396101e97bdce47e5ef9fd14f8f583a999a5ee1f0d2c04a26cb1ee"
+    },
+    "public/spider/environments/garden.js": {
+      "sha256": "44903a3c8f6bff2b285e6faa0c94a40bea91690db0cf80b6ef2dfa7cbb3e8659"
+    },
+    "public/spider/garden-scenery.js": {
+      "sha256": "279f9599fff826f44cfbb3c69857363c622f5b25736be6f39f8b04836638a645"
+    },
+    "spider-leaderboard.mjs": {
+      "sha256": "bcef727ad909b97804ad9eeb32647aab4874164463f8dffaf14dc9e5a7cfe125"
+    },
+    "public/spider/engine.js": {
+      "sha256": "6c37fc3b956aeb3ef39430347f42c6acab4fbbf4cbed39812ea9065812a764e8"
+    },
+    "server.mjs": {
+      "sha256": "f16d5d12503b3628a4bfcf5ad99a443c4ce535e75b84051970ab6a2c467bece4"
+    }
+  }
+}

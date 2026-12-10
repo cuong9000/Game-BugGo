@@ -1,10 +1,10 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Forest v2 authored configuration; actual fixed-step replay verified offline.
 export default {
   "id": 11,
-  "name": "First Mushroom Bounce",
+  "name": "Chiếc nấm đầu tiên",
   "world": 2,
   "chapter": 2,
-  "worldName": "Rừng nấm",
+  "worldName": "Rừng nấm kỳ bí",
   "worldTone": "#9b7ac9",
   "environment": "forest",
   "roundSeconds": 20,
@@ -28,7 +28,8 @@ export default {
       "position": [
         0,
         5.3011373055515545
-      ]
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -39,7 +40,17 @@ export default {
         0,
         6.3
       ],
-      "length": 1.8,
+      "length": 1.7999999999999998,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        6.4
+      ],
+      "length": 2.3615528128088306,
       "type": "distance"
     }
   ],
@@ -51,7 +62,7 @@ export default {
         0,
         2.2
       ],
-      "w": 1.5,
+      "w": 1.6,
       "h": 0.18,
       "boost": 9
     }
@@ -59,31 +70,36 @@ export default {
   "stars": [
     [
       0,
-      3.55199
+      4.00365
     ],
     [
       0,
-      2.54677
+      3.47574
     ],
     [
       0,
-      3.88547
+      3.0059
     ]
   ],
-  "hint": "Thả ruồi lên mũ nấm để bật tới nhện phía trên.",
+  "hint": "Cắt tơ phụ trước, rồi thả ruồi xuống nấm. Nấm sẽ bật ruồi lên nhện.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 12
       }
     ],
-    "durationTicks": 50,
+    "durationTicks": 60,
+    "verifiedStars": 3,
     "expectedEvents": [
       "bounce:m1"
-    ],
-    "verifiedStars": 3
+    ]
   },
   "prey": [
     0,
@@ -93,7 +109,8 @@ export default {
     0,
     5.3011373055515545
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 2,
   "special": false,
-  "difficulty": "Normal"
+  "difficulty": "Normal",
+  "contentVersion": "forest-v2"
 };

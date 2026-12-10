@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 6,
-  "name": "Leaf Detour",
+  "name": "Chọn lối bên trái",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -10,15 +10,15 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        -0.45,
-        4.5
+        0.3,
+        4.6
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        -1.5520629492942826,
-        2.298127557917976
-      ]
+        -2.284944852356836,
+        1.6279720179583954
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,64 +37,66 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -0.45,
-        6.3
+        -1.6,
+        6.1
       ],
-      "length": 1.8,
+      "length": 2.420743687382041,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        2.3,
+        6.4
+      ],
+      "length": 2.6907248094147422,
       "type": "distance"
     }
   ],
-  "objects": [
-    {
-      "id": "leaf",
-      "type": "LeafPlatform",
-      "position": [
-        0,
-        3.1
-      ],
-      "w": 1.8,
-      "h": 0.16,
-      "rotation": 0.42
-    }
-  ],
+  "objects": [],
   "stars": [
     [
-      -0.45,
-      4.00365
+      0.02506,
+      4.30579
     ],
     [
-      -0.45,
-      3.39658
+      -0.63446,
+      3.87526
     ],
     [
-      -0.78522,
-      2.99039
+      -1.40396,
+      3.11986
     ]
   ],
-  "hint": "Chiếc lá nghiêng sẽ dẫn ruồi sang bên trái.",
+  "hint": "Nhện chờ ở bên trái. Cắt tơ phải để lấy đà về phía ba ngôi sao.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 48
       }
     ],
-    "durationTicks": 52,
-    "expectedEvents": [
-      "platform:leaf"
-    ],
+    "durationTicks": 88,
+    "expectedEvents": [],
     "verifiedStars": 3
   },
   "prey": [
-    -0.45,
-    4.5
+    0.3,
+    4.6
   ],
   "target": [
-    -1.5520629492942826,
-    2.298127557917976
+    -2.284944852356836,
+    1.6279720179583954
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 2,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

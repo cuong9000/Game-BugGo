@@ -73,7 +73,7 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
  }
  function pause(){if(g.state!=='playing')return;phase('paused');showCard();}
  async function finish(){const current=g;setting('buggo.roach.runner.best',Math.max(Number(setting('buggo.roach.runner.best')||0),g.score));phase('over');showCard();
-  if(round&&owner===getUser()?.id)try{const saved=await api('scores','POST',{id:round,trace:g.trace});if(g===current&&!disposed){const el=card.querySelector('[data-save]');if(el)el.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}}
+  if(round&&owner===getUser()?.id)try{const saved=await submitScore(current);if(g===current&&!disposed){const el=card.querySelector('[data-save]');if(el)el.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}}
   catch(error){if(g===current&&!disposed){const el=card.querySelector('[data-save]');if(el)el.textContent=error.message;}}
  }
  async function ranking(){card.innerHTML='<h2>Bảng xếp hạng Gián V2</h2><p data-rank>Đang tải…</p><button class="button button-primary" data-roach="result">Quay lại kết quả</button>';
@@ -143,5 +143,23 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
  reset();
  function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameHud.dispose();for(const geometry of Object.values(geo))geometry.dispose();for(const material of materials.values())material.dispose();
   void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
- return Object.assign(dispose,{pause});
+ const exitSaves=new WeakMap(),scoreRequests=new WeakMap();let exitPaused=false;
+ function submitScore(current,endTick){
+  const key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=scoreRequests.get(current);if(cached?.key===key)return cached.promise;
+  if(!getUser?.()?.id)return Promise.resolve();
+  if(!round||owner!==getUser?.()?.id||!api)return Promise.reject(new Error('Chưa thể lưu online cho lượt chơi này.'));
+  const roundOwner=owner,payload={id:round,trace:structuredClone(current.trace),...(endTick===undefined?{}:{endTick})};
+  const request=Promise.resolve().then(()=>{if(roundOwner!==getUser?.()?.id)throw new Error('Tài khoản đã thay đổi.');return api('scores','POST',payload);});
+  scoreRequests.set(current,{key,promise:request});void request.catch(()=>{if(scoreRequests.get(current)?.promise===request)scoreRequests.delete(current);});return request;
+ }
+ function getExitState(){return {active:['playing','paused','over'].includes(g.state),guest:!getUser?.()?.id};}
+ function exitPause(){exitPaused=g.state==='playing';if(exitPaused)pause();return exitPaused;}
+ function resume(){if(!exitPaused)return;exitPaused=false;if(g.state!=='paused')return;phase('playing');overlay.hidden=true;last=0;input.focus();}
+ function saveAndExit(){
+  const current=g;if(!getExitState().active)return Promise.resolve();
+  const endTick=current.state==='over'?undefined:current.tick,key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=exitSaves.get(current);if(cached?.key===key)return cached.promise;
+  const request=(async()=>{setting('buggo.roach.runner.best',Math.max(Number(setting('buggo.roach.runner.best')||0),current.score));if(endTick===undefined&&savePromise)await savePromise;await submitScore(current,endTick);})();
+  exitSaves.set(current,{key,promise:request});void request.catch(()=>{if(exitSaves.get(current)?.promise===request)exitSaves.delete(current);});return request;
+ }
+ return Object.assign(dispose,{pause:exitPause,resume,getExitState,saveAndExit});
 }

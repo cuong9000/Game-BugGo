@@ -5,6 +5,7 @@ import {SPIDER_LEVELS,SPIDER_ROUND_SECONDS,SPIDER_WORLDS,loadAllChapters} from '
 import {SpiderSimulation,replaySolution,validateLevel} from '../public/spider/physics.js';
 import {Group} from '../public/house/vendor.js';
 import {createGameplayObjects} from '../public/spider/game-objects.js';
+import {SPIDER_LEVELS as legacyFixtures} from '../public/spider/legacy-v1/levels.js';
 await loadAllChapters();
 
 test('fifty independent authored levels keep five chapters and twenty seconds',()=>{
@@ -24,14 +25,14 @@ for(const spec of SPIDER_LEVELS)test(`level ${spec.id}: reference inputs solve r
 test('all fifty physical solutions provide all 150 stars',()=>assert.equal(SPIDER_LEVELS.reduce((total,spec)=>total+replaySolution(spec).game.result.stars,0),150));
 test('online Spider replay verifies a level result and rejects invalid levels or actions',async()=>{
  const solution=replaySolution(SPIDER_LEVELS[0]).game;
- assert.equal(SPIDER_GAME,'spider-web-master');assert.equal(SPIDER_RULES,'spider-web-master-v1');
+ assert.equal(SPIDER_GAME,'spider-web-master');assert.equal(SPIDER_RULES,'spider-web-master-v2');
  const result=await replaySpider(solution.trace,1);
  assert.deepEqual(result,{score:solution.result.stars,level:1,caught:solution.captureOrder.length,seconds:solution.time,perfect:solution.result.perfect});
  assert.equal(await replaySpider(solution.trace,51),null);
  assert.equal(await replaySpider([...solution.trace,{tick:solution.tick,kind:'cut',id:'unknown'}],1),null);
 });
 test('one swipe cuts intersected live constraints once and keeps current momentum',()=>{
- const game=new SpiderPuzzle(3);game.start();const velocity=[game.vx,game.vy];assert.deepEqual(game.cutStroke([-3,5.5],[3,5.5]),['a','b']);assert.deepEqual([game.vx,game.vy],velocity);assert.deepEqual(game.cutStroke([-3,5.5],[3,5.5]),[]);assert.equal(game.cuts,2);
+ const game=new SpiderPuzzle(legacyFixtures[2]);game.start();const velocity=[game.vx,game.vy];assert.deepEqual(game.cutStroke([-3,5.5],[3,5.5]),['a','b']);assert.deepEqual([game.vx,game.vy],velocity);assert.deepEqual(game.cutStroke([-3,5.5],[3,5.5]),[]);assert.equal(game.cuts,2);
 });
 test('pause freezes bodies, moving objects, constraints, gravity and clock; retry clears the attempt',()=>{
  const game=new SpiderPuzzle(50);game.start();game.cut('a');for(let i=0;i<30;i++)game.step();game.pause();const snapshot=JSON.stringify([game.bodies,game.objects,game.ropes,game.stars,game.tick,game.gravity]);for(let i=0;i<100;i++)game.step();assert.equal(JSON.stringify([game.bodies,game.objects,game.ropes,game.stars,game.tick,game.gravity]),snapshot);game.resume();game.step();assert.equal(game.tick,31);game.restart();assert.equal(game.tick,0);assert.equal(game.remaining,20);assert.equal(game.cuts,0);assert.ok(game.stars.every(star=>!star.collected));assert.ok(game.bodies.every(body=>!body.caught));assert.equal(game.trace.length,0);
@@ -39,16 +40,16 @@ test('pause freezes bodies, moving objects, constraints, gravity and clock; retr
 test('deadline is twenty seconds, with a single terminal event and no further input',()=>{
  const game=new SpiderPuzzle(1);game.start();for(let i=0;i<1200;i++)game.step();assert.equal(game.remaining,0);assert.equal(game.lossReason,'timeout');assert.equal(game.events.filter(event=>event.type==='lost').length,1);assert.equal(game.cut('a'),false);game.step();assert.equal(game.tick,1200);
 });
-test('mushroom and wind are physical necessities, not decorative animations',()=>{
- for(const level of[11,23]){const spec=structuredClone(SPIDER_LEVELS[level-1]);spec.objects=[];const{game}=replaySolution(spec);assert.notEqual(game.state,'won');}
+test('baseline mushroom and wind are physical necessities, not decorative animations',()=>{
+ for(const level of[11,23]){const spec=structuredClone(legacyFixtures[level-1]);spec.objects=[];const{game}=replaySolution(spec);assert.notEqual(game.state,'won');}
 });
 test('automatic anchors create cuttable ropes, elastic ropes apply force and fragile ropes break themselves',()=>{
- const auto=replaySolution(SPIDER_LEVELS[31]).game;assert.ok(auto.ropes.some(rope=>rope.id==='auto-hook'&&rope.cut));
- const elastic=new SpiderPuzzle(34);elastic.start();elastic.step();assert.ok(elastic.ropes[0].tension>0);assert.ok(elastic.vy>0);
- const fragile=new SpiderPuzzle(35);fragile.start();for(let i=0;i<37;i++)fragile.step();assert.equal(fragile.ropes[0].cut,true);assert.equal(fragile.cuts,0);
+ const auto=replaySolution(legacyFixtures[31]).game;assert.ok(auto.ropes.some(rope=>rope.id==='auto-hook'&&rope.cut));
+ const elastic=new SpiderPuzzle(legacyFixtures[33]);elastic.start();elastic.step();assert.ok(elastic.ropes[0].tension>0);assert.ok(elastic.vy>0);
+ const fragile=new SpiderPuzzle(legacyFixtures[34]);fragile.start();for(let i=0;i<37;i++)fragile.step();assert.equal(fragile.ropes[0].cut,true);assert.equal(fragile.cuts,0);
 });
 test('bubble pop releases the captured fly without injecting velocity',()=>{
- const game=new SpiderPuzzle(38);game.start();game.cut('a');for(let i=0;i<60;i++)game.step();assert.equal(game.primary.bubble,'bubble');const velocity=[game.vx,game.vy],bubble=game.objects[0];assert.equal(game.tap([bubble.x,bubble.y]),true);assert.equal(game.primary.bubble,null);assert.deepEqual([game.vx,game.vy],velocity);assert.equal(game.pop('bubble'),false);
+ const game=new SpiderPuzzle(legacyFixtures[37]);game.start();game.cut('a');for(let i=0;i<60;i++)game.step();assert.equal(game.primary.bubble,'bubble');const velocity=[game.vx,game.vy],bubble=game.objects[0];assert.equal(game.tap([bubble.x,bubble.y]),true);assert.equal(game.primary.bubble,null);assert.deepEqual([game.vx,game.vy],velocity);assert.equal(game.pop('bubble'),false);
 });
 test('golden fly order is enforced and a wrong order cannot award a result',()=>{
  const game=new SpiderPuzzle(43);game.start();game.cut('b');for(let i=0;i<100&&game.state==='playing';i++)game.step();assert.equal(game.state,'lost');assert.equal(game.lossReason,'order');assert.equal(game.result,null);

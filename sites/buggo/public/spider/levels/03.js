@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 3,
-  "name": "Cut Together",
+  "name": "Chiếc võng đung đưa",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -10,15 +10,15 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -1.7,
+        5.2
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0,
-        1.341212117334865
-      ]
+        2.8956724738636104,
+        1.9399037184308665
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,65 +37,51 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        0,
+        6.1
       ],
-      "length": 2.66,
-      "type": "distance"
-    },
-    {
-      "id": "b",
-      "body": "fly",
-      "anchor": [
-        2,
-        6.25
-      ],
-      "length": 2.66,
+      "length": 1.9235384061671343,
       "type": "distance"
     }
   ],
   "objects": [],
   "stars": [
     [
-      0,
-      3.88929
+      -1.44243,
+      4.82745
     ],
     [
-      0,
-      3.14158
+      -0.45516,
+      4.23109
     ],
     [
-      0,
-      2.44488
+      0.80815,
+      3.97407
     ]
   ],
-  "hint": "Một lần vuốt ngang có thể cắt cả hai sợi tơ.",
+  "hint": "Quan sát đường đu sang phải; cắt sợi tơ khi ruồi đi qua giữa.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
         "id": "a",
-        "tick": 0
-      },
-      {
-        "kind": "cut",
-        "id": "b",
-        "tick": 0
+        "tick": 66
       }
     ],
-    "durationTicks": 44,
+    "durationTicks": 118,
     "expectedEvents": [],
     "verifiedStars": 3
   },
   "prey": [
-    0,
-    4.5
+    -1.7,
+    5.2
   ],
   "target": [
-    0,
-    1.341212117334865
+    2.8956724738636104,
+    1.9399037184308665
   ],
-  "optimalCuts": 2,
+  "optimalCuts": 1,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

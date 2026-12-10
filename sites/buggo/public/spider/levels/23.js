@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 23,
-  "name": "Crosswind",
+  "name": "Dọn hòn đá treo",
+  "hint": "Hòn đá chặn đường rơi. Thả đá trước, chờ lối trống rồi thả ruồi.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,25 +11,39 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
+        5.8
       ]
+    },
+    {
+      "id": "rock",
+      "type": "FallingRock",
+      "role": "weight",
+      "position": [
+        0,
+        3.5
+      ],
+      "radius": 0.24
     }
   ],
   "targets": [
     {
       "id": "spider",
       "position": [
-        0.8774410785180927,
-        1.341212117334865
-      ]
+        0,
+        1.722522738854766
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,66 +52,97 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.3
       ],
-      "length": 1.8,
+      "length": 1.5,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        7.4
+      ],
+      "length": 2.088854381999832,
+      "type": "distance"
+    },
+    {
+      "id": "rock-rope",
+      "body": "rock",
+      "anchor": [
+        0,
+        5
+      ],
+      "length": 1.5,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "fan",
-      "type": "WindFan",
+      "id": "rail-left",
+      "type": "WoodenBlock",
       "position": [
-        0,
-        3
+        -1.1,
+        2.6
       ],
-      "w": 4,
-      "h": 4,
-      "force": [
-        3,
-        0
-      ]
+      "w": 0.4,
+      "h": 1.8
+    },
+    {
+      "id": "rail-right",
+      "type": "WoodenBlock",
+      "position": [
+        1.1,
+        2.6
+      ],
+      "w": 0.4,
+      "h": 1.8
     }
   ],
   "stars": [
     [
-      0.16964,
-      3.88929
+      0,
+      5.34478
     ],
     [
-      0.37734,
-      3.14158
+      0,
+      4.73462
     ],
     [
-      0.57087,
-      2.44488
+      0,
+      2.58655
     ]
   ],
-  "hint": "Luồng gió ngang sẽ đưa ruồi sang phải.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "rock-rope",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 45
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 110
       }
     ],
-    "durationTicks": 44,
-    "expectedEvents": [
-      "wind:fan"
-    ],
-    "verifiedStars": 3
+    "durationTicks": 183,
+    "verifiedStars": 3,
+    "expectedEvents": []
   },
+  "optimalCuts": 3,
   "prey": [
     0,
-    4.5
+    5.8
   ],
   "target": [
-    0.8774410785180927,
-    1.341212117334865
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Hard"
+    0,
+    1.722522738854766
+  ]
 };

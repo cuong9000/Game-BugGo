@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {chromium} from '../../.taste-skill/playwright-core/index.mjs';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}),results=[];
+await mkdir('reports/loading-art',{recursive:true});
+try{for(const mobile of [false,true]){
+ const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ let unlockAccount;const account=new Promise(r=>unlockAccount=r);
+ await p.route('**/api/me',async r=>{await account;await r.fulfill({json:{user:{id:'loading-fixture',name:'QA'},googleEnabled:true}});});
+ await p.route('**/api/rounds',async r=>{await new Promise(resolve=>setTimeout(resolve,1800));await r.fulfill({json:{id:'fixture-round'}});});await p.route('**/api/scores',r=>r.fulfill({json:{rank:1}}));
+ await p.goto('http://127.0.0.1:4173/?developer=1');await p.evaluate(async()=>{const {SpiderPuzzle}=await import('/spider/engine.js'),start=SpiderPuzzle.prototype.start;SpiderPuzzle.prototype.start=function(...args){window.loadingGame=this;if(this.level===1){const g=this,step=g.step;g.step=function(...a){for(const input of g.spec.solution.actions)if(input.tick===g.tick)g[input.kind](input.id);return step.apply(g,a);};}return start.apply(this,args);};});
+ await p.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='WELCOME_GATE');const surface=p.locator('[data-house-surface]');await surface.focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='HOUSE_OVERVIEW');await surface.focus();for(const key of ['ArrowLeft','ArrowUp','Enter'])await p.keyboard.press(key);
+ await p.locator('.hub-game-slot>.game-loading img').waitFor();await p.waitForFunction(()=>document.querySelector('.game-loading img')?.naturalWidth===362);await p.screenshot({path:`reports/loading-art/${mobile?'mobile':'desktop'}-entry.png`});unlockAccount();
+ await p.locator('[data-spider=start]').click();await p.waitForFunction(()=>document.querySelector('.spider-game')?.dataset.spiderState==='playing');
+ await p.waitForFunction(()=>document.querySelector('.spider-game')?.dataset.spiderState==='won');await p.locator('[data-spider=next]').click();
+ await p.locator('.spider-card>.game-loading img').waitFor();await p.screenshot({path:`reports/loading-art/${mobile?'mobile':'desktop'}-next.png`});const dimensions=await p.locator('.spider-card>.game-loading').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,viewport:[innerWidth,innerHeight],image:el.querySelector('img').naturalWidth};});assert.equal(dimensions.image,362);assert.ok(Math.abs(dimensions.x+dimensions.width/2-dimensions.viewport[0]/2)<2);assert.ok(Math.abs(dimensions.y+dimensions.height/2-dimensions.viewport[1]/2)<2);
+ await p.waitForFunction(()=>document.querySelector('.spider-game')?.dataset.spiderState==='playing');assert.equal(await p.locator('.spider-overlay').isVisible(),false);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight),false);assert.deepEqual(errors,[]);results.push({mobile,entry:true,next:true,disappearsOnPlay:true,dimensions,errors});await p.close();
+}await writeFile('reports/loading-art/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));}finally{await browser.close();}

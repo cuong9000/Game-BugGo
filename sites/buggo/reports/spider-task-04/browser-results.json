@@ -1,0 +1,54 @@
+[
+  {
+    "mobile": false,
+    "solved": [
+      "elastic",
+      "bounce",
+      "wind",
+      "bubble",
+      "platform",
+      "rock",
+      "pulley",
+      "switch-door",
+      "conveyor",
+      "gravity",
+      "timed-rope",
+      "multi-fly",
+      "moving-spider",
+      "automatic-anchor",
+      "portal",
+      "spikes",
+      "electric",
+      "bee",
+      "timed-stars",
+      "combined"
+    ],
+    "telegraph": [
+      "warning",
+      "active"
+    ],
+    "portalExportImport": true,
+    "portalPairAddRemove": true,
+    "progressUntouched": true,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "solved": [
+      "portal",
+      "spikes",
+      "electric",
+      "bee",
+      "timed-stars",
+      "combined"
+    ],
+    "telegraph": [
+      "warning",
+      "active"
+    ],
+    "portalExportImport": true,
+    "portalPairAddRemove": false,
+    "progressUntouched": true,
+    "errors": []
+  }
+]

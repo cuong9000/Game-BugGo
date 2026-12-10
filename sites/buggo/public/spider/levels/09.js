@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 9,
-  "name": "Fence Window",
+  "name": "Ba sợi tơ một lối đi",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -10,15 +10,15 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -0.4,
+        4.8
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0,
-        1.341212117334865
-      ]
+        2.1912316705673995,
+        2.258139992820844
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,71 +37,81 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        0,
-        6.3
+        -2.4,
+        6.4
       ],
-      "length": 1.8,
+      "length": 2.56124969497314,
+      "type": "distance"
+    },
+    {
+      "id": "middle",
+      "body": "fly",
+      "anchor": [
+        0,
+        6.5
+      ],
+      "length": 1.746424919657298,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        2.4,
+        6.4
+      ],
+      "length": 3.2249030993194197,
       "type": "distance"
     }
   ],
-  "objects": [
-    {
-      "id": "fence-left",
-      "type": "WoodenBlock",
-      "position": [
-        -1.5,
-        2.7
-      ],
-      "w": 2.2,
-      "h": 0.32
-    },
-    {
-      "id": "fence-right",
-      "type": "WoodenBlock",
-      "position": [
-        1.5,
-        2.7
-      ],
-      "w": 2.2,
-      "h": 0.32
-    }
-  ],
+  "objects": [],
   "stars": [
     [
-      0,
-      3.88929
+      -0.15282,
+      4.42944
     ],
     [
-      0,
-      3.14158
+      0.55823,
+      3.75276
     ],
     [
-      0,
-      2.44488
+      1.55861,
+      3.00851
     ]
   ],
-  "hint": "Đưa ruồi đi qua khe giữa hai thanh hàng rào.",
+  "hint": "Cắt tơ trái và tơ giữa. Giữ sợi bên phải đủ lâu để lấy đà tới nhện.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
         "id": "a",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "middle",
+        "tick": 18
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 72
       }
     ],
-    "durationTicks": 44,
+    "durationTicks": 94,
     "expectedEvents": [],
     "verifiedStars": 3
   },
   "prey": [
-    0,
-    4.5
+    -0.4,
+    4.8
   ],
   "target": [
-    0,
-    1.341212117334865
+    2.1912316705673995,
+    2.258139992820844
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 3,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

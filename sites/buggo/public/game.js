@@ -48,7 +48,10 @@ export function mountGame(main, options) {
     connection.destroy();
     game.remove();
   };
-  destroy.pause = connection.pause;
+  destroy.pause = () => {const playing=game.contentWindow?.buggoExitSnapshot?.()?.state==='playing';if(playing)connection.pause();return playing;};
+  destroy.resume = connection.resume;
+  destroy.getExitState = () => {const snapshot=game.contentWindow?.buggoExitSnapshot?.();return {active:['playing','paused','result'].includes(snapshot?.state),guest:!options.getUser?.()?.id};};
+  destroy.saveAndExit = () => connection.saveAndExit(game.contentWindow?.buggoExitSnapshot?.());
   return destroy;
 }
 
@@ -56,7 +59,7 @@ export function connectClassic(game, options) {
   const abort = new AbortController();
   const { signal } = abort;
   const progressive = options.rules === PROGRESSION_RULES;
-  const prepareRound = payload => options.api("rounds", "POST", payload).catch(() => null);
+  const prepareRound = payload => options.api("rounds", "POST", payload).then(result=>({...result,receivedAt:performance.now()})).catch(() => null);
   const send = message => game.contentWindow?.postMessage(message, location.origin);
   const notify = outcome => options.onOutcome ? options.onOutcome(outcome) : send({ type: "savescore", ...outcome });
   let nextRound = progressive ? null : prepareRound({});
@@ -64,6 +67,7 @@ export function connectClassic(game, options) {
   let completed;
   let frameWindow;
   let reports = Promise.resolve();
+  let roundOwner=null,exitSave=null;
 
   function report(result) {
     if (!result || result.reporting) return;
@@ -74,9 +78,11 @@ export function connectClassic(game, options) {
       try {
         const session = await result.round;
         const outcome = await options.reportRound(session ? { id: session.id, trace: result.trace } : null);
+        result.outcome=outcome;
         if (!signal.aborted && result === completed) notify(outcome);
       } catch {
-        if (!signal.aborted && result === completed) notify({ label: "Chưa lưu được lượt săn.", retry: true });
+        result.outcome={ label: "Chưa lưu được lượt săn.", retry: true };
+        if (!signal.aborted && result === completed) notify(result.outcome);
       } finally {
         result.reporting = false;
       }
@@ -103,6 +109,7 @@ export function connectClassic(game, options) {
         options.onGamePhase?.(data.phase);
         break;
       case "start":
+        roundOwner=options.getUser?.()?.id??null;exitSave=null;
         round = progressive ? prepareRound({ rules: PROGRESSION_RULES, seed: data.seed }) : nextRound;
         completed = null;
         break;
@@ -120,6 +127,21 @@ export function connectClassic(game, options) {
   window.addEventListener("buggo:sound", () => send({ type: "sound", muted: options.isMuted() }), { signal });
   return {
     signal,
+    async saveAndExit(snapshot){
+      game.contentWindow?.buggoSaveExitLocal?.();
+      if(!options.getUser?.()?.id){await reports;return;}
+      if(!roundOwner)throw new Error('Lượt này bắt đầu khi chưa đăng nhập nên chỉ lưu trên thiết bị.');
+      if(!snapshot?.trace){if(completed?.outcome?.retry)report(completed);await reports;if(completed?.outcome?.retry)throw new Error(completed.outcome.label||'Chưa lưu được kết quả online.');return;}
+      if(exitSave)return exitSave;
+      const currentRound=round,owner=roundOwner,trace=structuredClone(snapshot.trace),endTick=snapshot.tick;
+      exitSave=(async()=>{const session=await currentRound;if(!session?.id)throw new Error('Chưa tạo được phiên online. Hãy thử lại hoặc chơi tiếp.');
+        if(signal.aborted||options.getUser?.()?.id!==owner)throw new Error('Tài khoản hoặc lượt chơi đã thay đổi.');
+        const remaining=Math.max(0,Math.ceil(endTick*10)-(performance.now()-session.receivedAt));
+        if(remaining)await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{signal.removeEventListener('abort',cancel);resolve();},remaining);const cancel=()=>{clearTimeout(timer);reject(new Error('Lượt chơi đã đóng.'));};signal.addEventListener('abort',cancel,{once:true});});
+        if(signal.aborted||options.getUser?.()?.id!==owner)throw new Error('Tài khoản hoặc lượt chơi đã thay đổi.');
+        return options.api('scores','POST',{id:session.id,trace,endTick});
+      })().catch(error=>{exitSave=null;throw error;});return exitSave;
+    },
     pause: () => send({ type: "pause" }),
     resume: () => send({ type: "resume" }),
     restart: () => send({ type: "restart" }),

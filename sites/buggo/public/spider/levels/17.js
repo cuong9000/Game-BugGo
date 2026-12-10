@@ -1,10 +1,10 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Forest v2 authored configuration; actual fixed-step replay verified offline.
 export default {
   "id": 17,
-  "name": "Moving Mushroom",
+  "name": "Mũ nấm dạo bước",
   "world": 2,
   "chapter": 2,
-  "worldName": "Rừng nấm",
+  "worldName": "Rừng nấm kỳ bí",
   "worldTone": "#9b7ac9",
   "environment": "forest",
   "roundSeconds": 20,
@@ -18,7 +18,7 @@ export default {
       "type": "Fly",
       "position": [
         0,
-        4.5
+        4.6
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0.004727655550592846,
-        5.335862979836231
-      ]
+        0.0029142503858541335,
+        5.370737525536067
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,67 +38,83 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        6.3999999999999995
       ],
-      "length": 1.8,
+      "length": 1.7999999999999998,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        6.5
+      ],
+      "length": 2.3615528128088306,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "m1",
+      "id": "moving-cap",
       "type": "MovingMushroom",
       "position": [
         0,
         2.3
       ],
-      "w": 1.8,
+      "w": 2,
       "h": 0.18,
       "boost": 8,
       "motion": {
-        "x": 0.8,
-        "speed": 2
+        "x": 0.7,
+        "speed": 1.5
       }
     }
   ],
   "stars": [
     [
       0,
-      3.62531
+      4.10365
     ],
     [
-      0.00473,
-      2.64433
+      0,
+      3.57574
     ],
     [
-      0.00473,
-      3.95393
+      0.00291,
+      3.10023
     ]
   ],
-  "hint": "Đón cây nấm khi nó đi qua đường rơi.",
+  "hint": "Nấm đang đi qua lại. Quan sát trước khi thả ruồi lên mũ nấm.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 12
       }
     ],
-    "durationTicks": 49,
+    "durationTicks": 60,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "bounce:m1"
-    ],
-    "verifiedStars": 3
+      "bounce:moving-cap"
+    ]
   },
   "prey": [
     0,
-    4.5
+    4.6
   ],
   "target": [
-    0.004727655550592846,
-    5.335862979836231
+    0.0029142503858541335,
+    5.370737525536067
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 2,
   "special": false,
-  "difficulty": "Normal"
+  "difficulty": "Normal",
+  "contentVersion": "forest-v2"
 };

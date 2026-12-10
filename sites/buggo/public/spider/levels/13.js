@@ -1,10 +1,10 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Forest v2 authored configuration; actual fixed-step replay verified offline.
 export default {
   "id": 13,
-  "name": "Double Bounce",
+  "name": "Làn gió ngang",
   "world": 2,
   "chapter": 2,
-  "worldName": "Rừng nấm",
+  "worldName": "Rừng nấm kỳ bí",
   "worldTone": "#9b7ac9",
   "environment": "forest",
   "roundSeconds": 20,
@@ -17,8 +17,8 @@ export default {
       "id": "fly",
       "type": "Fly",
       "position": [
-        -0.8,
-        4.5
+        0,
+        4.6
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        1.1059319355290398,
-        5.044347751791933
-      ]
+        0.7409808119919501,
+        1.1643789471249073
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,79 +37,83 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -0.8,
-        6.3
+        0,
+        6.3999999999999995
       ],
-      "length": 1.8,
+      "length": 1.7999999999999998,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        6.5
+      ],
+      "length": 2.3615528128088306,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "m1",
-      "type": "MushroomBouncePad",
+      "id": "crosswind",
+      "type": "WindFan",
       "position": [
-        -0.8,
-        2.2
+        0,
+        2.8
       ],
-      "w": 1.2,
-      "h": 0.18,
-      "rotation": -0.12,
-      "boost": 1.5,
-      "restitution": 0.8
-    },
-    {
-      "id": "m2",
-      "type": "MushroomBouncePad",
-      "position": [
-        1.3,
-        3.1
-      ],
-      "w": 1.5,
-      "h": 0.18,
-      "boost": 6,
-      "restitution": 0.8
+      "w": 5,
+      "h": 3.2,
+      "force": [
+        4,
+        0
+      ]
     }
   ],
   "stars": [
     [
-      -0.8,
-      3.05076
+      0.02521,
+      4.10365
     ],
     [
-      -0.46587,
-      3.55812
+      0.15493,
+      3.41449
     ],
     [
-      0.6354,
-      3.80818
+      0.45468,
+      2.20289
     ]
   ],
-  "hint": "Cú nảy đầu tiên đưa ruồi tới cây nấm thứ hai.",
+  "hint": "Cắt tơ và để làn gió đưa ruồi sang phải qua những ngôi sao.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 12
       }
     ],
-    "durationTicks": 110,
+    "durationTicks": 56,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "bounce:m1",
-      "bounce:m2"
-    ],
-    "verifiedStars": 3
+      "wind:crosswind"
+    ]
   },
   "prey": [
-    -0.8,
-    4.5
+    0,
+    4.6
   ],
   "target": [
-    1.1059319355290398,
-    5.044347751791933
+    0.7409808119919501,
+    1.1643789471249073
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 2,
   "special": false,
-  "difficulty": "Normal"
+  "difficulty": "Normal",
+  "contentVersion": "forest-v2"
 };

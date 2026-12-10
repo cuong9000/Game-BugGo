@@ -1,0 +1,71 @@
+{
+  "asset": {
+    "width": 880,
+    "height": 733,
+    "pngBytes": 1349449,
+    "webpBytes": 108832,
+    "transparent": true
+  },
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true,
+      "placement": {
+        "actualWidth": "340px",
+        "expectedWidth": "340px",
+        "actualMargin": "-154px",
+        "expectedMargin": "-154px"
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true,
+      "placement": {
+        "actualWidth": "270px",
+        "expectedWidth": "270px",
+        "actualMargin": "-154px",
+        "expectedMargin": "-154px"
+      }
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true,
+      "placement": {
+        "actualWidth": "190px",
+        "expectedWidth": "190px",
+        "actualMargin": "-96px",
+        "expectedMargin": "-96px"
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "artLoaded": true,
+      "accessibleTitle": true,
+      "continue": true,
+      "abortCleanup": true,
+      "insideViewport": true,
+      "placement": {
+        "actualWidth": "150px",
+        "expectedWidth": "150px",
+        "actualMargin": "-74px",
+        "expectedMargin": "-74px"
+      }
+    }
+  ]
+}

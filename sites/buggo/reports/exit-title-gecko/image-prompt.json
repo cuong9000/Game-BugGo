@@ -1,0 +1,7 @@
+{
+  "tool": "built-in image_gen",
+  "transparent_background": true,
+  "prompt": "Correct the Vietnamese typography in this transparent BugGO header artwork. Preserve this exact green gecko, leaves, pose, glossy gold letters and brown outlines. The title MUST read exactly these TWO lines, with correct spelling and CLEAR SPACES BETWEEN WORDS:\nKẾT THÚC\nLƯỢT CHƠI?\nTop line word1 is KẾT: K + Ế (E with circumflex AND acute accent above it) + T. Then a clear visible word space. Top line word2 is THÚC: T + H + Ú (U with acute accent) + C. Do not write KÊT, KÉT, KỀT, KẾTTHÚC, THUC or THÚG. Bottom line includes ALL letters C H Ơ I and the final question mark: CHƠI?. Make the slim letter I completely visible and separated from the Ơ and question mark. Keep lettering flat front facing and highly readable; no overlapping letters or accents. Correct spelling is the highest priority. Keep both complete text lines fully inside the canvas, with at least 7% transparent margin on all four sides. No cropping, no extra text, no opaque background. Same cute gecko mascot above text holding it with its paws. Actual transparent alpha PNG.",
+  "reference": "C:/Users/cuongnm.RUNSYSTEM/.codex/generated_images/01a22b62-7002-7fd3-95fb-ad2a944e6d8b/exec-bb8a6d8c-fa9e-47a2-b497-de9ae790d400.png",
+  "output": "C:/Users/cuongnm.RUNSYSTEM/.codex/generated_images/01a22b62-7002-7fd3-95fb-ad2a944e6d8b/exec-535cb13b-a610-4781-99d2-04eeeecbcdac.png"
+}

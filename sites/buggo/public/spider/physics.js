@@ -1,5 +1,7 @@
+import {normalizeLegacyLevel} from './level-schema.js';
+import {resetMechanics,updateMechanics,isMechanicHazard,tryTeleport} from './mechanics.js';
+export {validateLevel,LEVEL_OBJECT_TYPES as OBJECT_TYPES} from './level-schema.js';
 export const STEP=1/60;
-export const OBJECT_TYPES=Object.freeze(['WoodenBlock','LeafPlatform','BranchPlatform','MushroomBouncePad','MovingMushroom','Spring','WindFan','SporeDraft','RotatingGear','MovingPlatform','ConveyorBelt','Pulley','PressureSwitch','MovingDoor','FallingRock','CrystalObstacle','FloatingBubble','GravitySwitch','AntCarrier','BeetleObstacle','DragonflyWindZone','AutomaticAnchor']);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const length=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const clone=value=>structuredClone(value);
@@ -10,40 +12,28 @@ function crossed(a,b,c,d,tolerance){
  return Math.min(segmentDistance(a,b,c),segmentDistance(a,b,d),segmentDistance(c,d,a),segmentDistance(c,d,b))<=tolerance;
 }
 function pose(entity,time){const p=entity.position??[entity.x,entity.y],m=entity.motion;if(!m)return [...p];const t=time*(m.speed??1)+(m.phase??0);return [p[0]+(m.x??0)*Math.sin(t),p[1]+(m.y??0)*Math.sin(t+(m.yPhase??0))];}
-export function validateLevel(spec){
- if(!spec||!Number.isInteger(spec.id)||spec.id<1||spec.id>50)throw Error('Level ID must be 1–50');
- if(spec.roundSeconds!==20)throw Error('Every level must last 20 seconds');
- if(!spec.bodies?.length||!spec.targets?.length||spec.stars?.length!==3)throw Error('A level needs bodies, targets and exactly three stars');
- if(!spec.bodies.some(body=>body.role!=='weight')||!Number.isInteger(spec.world)||spec.world<1||spec.world>5)throw Error('A level needs a fly and a valid chapter');
- for(const body of spec.bodies)if(!['Fly','GoldenFly','FallingRock','Counterweight'].includes(body.type))throw Error('Unknown body type');
- const finitePoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
- const ids=new Set();for(const item of [...spec.bodies,...spec.targets,...spec.objects,...spec.ropes]){if(typeof item.id!=='string'||ids.has(item.id))throw Error('Object IDs must be unique');ids.add(item.id);}
- for(const item of [...spec.bodies,...spec.targets,...spec.objects])if(!finitePoint(item.position))throw Error('Invalid object position');
- for(const p of spec.stars)if(!finitePoint(p))throw Error('Invalid star position');
- for(const rope of spec.ropes)if(!finitePoint(rope.anchor)||!spec.bodies.some(body=>body.id===rope.body)||!(rope.length>0))throw Error('Invalid rope definition');
- for(const item of spec.objects)if(!OBJECT_TYPES.includes(item.type))throw Error('Unknown interactive object: '+item.type);
- if(!finitePoint(spec.gravity))throw Error('Invalid gravity');
- if(spec.gravity.some(value=>Math.abs(value)>30))throw Error('Gravity exceeds the safe simulation range');
- for(const item of [...spec.bodies,...spec.targets,...spec.objects,...spec.ropes]){
-  for(const key of['w','h','radius','length','stiffness','damping','boost','restitution','spin','speed','after','breakAfter','lift','linkX','linkY'])if(item[key]!==undefined&&(!Number.isFinite(item[key])||Math.abs(item[key])>150))throw Error('Invalid numeric property: '+key);
-  for(const key of['w','h','radius','length','stiffness'])if(item[key]!==undefined&&item[key]<=0)throw Error(key+' must be positive');
-  for(const key of['force','velocity','offset','gravity'])if(item[key]!==undefined&&(!finitePoint(item[key])||item[key].some(value=>Math.abs(value)>40)))throw Error('Invalid vector property: '+key);
-  if(item.motion)for(const value of Object.values(item.motion))if(!Number.isFinite(value)||Math.abs(value)>12)throw Error('Invalid motion');
- }
- const objectIds=new Set(spec.objects.map(object=>object.id));
- for(const object of spec.objects){if(object.requires&&!objectIds.has(object.requires))throw Error('Unknown activation source');for(const id of object.activates??[])if(!objectIds.has(id))throw Error('Unknown activation target');if(object.linkWeight&&!spec.bodies.some(body=>body.id===object.linkWeight&&body.role==='weight'))throw Error('Unknown counterweight');}
- for(const action of spec.solution?.actions??[])if(!Number.isInteger(action.tick)||action.tick<0||action.tick>=1200||!['cut','pop'].includes(action.kind))throw Error('Invalid reference input');
- return true;
+
+// Bound authored kinematic travel, even when every prey is stationary.
+export function colliderSpeedBound(object){
+ const motion=object.motion;
+ const travel=motion?Math.hypot(motion.x??0,motion.y??0)*Math.abs(motion.speed??1):0;
+ const radius=object.radius??Math.hypot((object.w??.8)/2,(object.h??.2)/2);
+ const rotation=Math.abs(object.spin??0)*radius;
+ const door=object.type==='MovingDoor'&&object.state==='active'&&object.open<1
+  ?Math.hypot(object.offset?.[0]??1.8,object.offset?.[1]??0)*Math.abs(object.openSpeed??2):0;
+ return travel+rotation+door;
 }
 
 export class SpiderSimulation{
  constructor(spec){this.reset(spec);}
  reset(spec=this.spec){
-  this.spec=clone(spec);this.level=spec.id;this.state='ready';this.tick=0;this.cuts=0;this.events=[];this.trace=[];this.result=null;this.lossReason=null;this.gravity=[...spec.gravity];this.captureOrder=[];
+  spec=normalizeLegacyLevel(spec);
+  this.spec=spec;this.level=spec.id;this.state='ready';this.tick=0;this.cuts=0;this.events=[];this.trace=[];this.result=null;this.lossReason=null;this.gravity=[...spec.gravity];this.captureOrder=[];
   this.bodies=spec.bodies.map(body=>({...clone(body),x:body.position[0],y:body.position[1],vx:body.velocity?.[0]??0,vy:body.velocity?.[1]??0,radius:body.radius??.14,caught:false,active:true,bubble:null,visited:[]}));
   this.ropes=spec.ropes.map(rope=>({...clone(rope),anchor:[...rope.anchor],origin:[...rope.anchor],cut:false,created:0,tension:0}));
   this.objects=spec.objects.map(object=>({...clone(object),x:object.position[0],y:object.position[1],vx:0,vy:0,state:object.requires?'inactive':'idle',active:!object.requires,open:0,used:false,cooldown:{}}));
   this.stars=spec.stars.map((point,id)=>({point:[...point],id,collected:false}));this.targets=spec.targets.map(target=>({...clone(target),x:target.position[0],y:target.position[1],caught:0}));
+  resetMechanics(this);
  }
  get primary(){return this.bodies.find(body=>body.role!=='weight');}get x(){return this.primary.x;}get y(){return this.primary.y;}get vx(){return this.primary.vx;}get vy(){return this.primary.vy;}
  get remaining(){return Math.max(0,20-this.tick*STEP);}get time(){return this.tick*STEP;}
@@ -68,9 +58,10 @@ export class SpiderSimulation{
   for(const rope of this.ropes){const p=pose({position:rope.origin,motion:rope.motion},time);rope.avx=(p[0]-rope.anchor[0])/dt;rope.avy=(p[1]-rope.anchor[1])/dt;rope.anchor=p;
    if(!rope.cut&&rope.type==='fragile'&&time-rope.created>=(rope.breakAfter??.7))this.cut(rope.id,true);
   }
+  updateMechanics(this,time);
  }
  collide(body,object,dt){
-  if((!object.active&&object.type!=='MovingDoor')||['WindFan','DragonflyWindZone','SporeDraft','AutomaticAnchor','Pulley','FloatingBubble'].includes(object.type))return;
+  if((!object.active&&object.type!=='MovingDoor')||['WindFan','DragonflyWindZone','SporeDraft','AutomaticAnchor','Pulley','FloatingBubble','TeleportPortal'].includes(object.type)||object.type==='ElectricTrap'&&object.telegraph!=='active')return;
   const c=Math.cos(object.angle??0),s=Math.sin(object.angle??0),dx=body.x-object.x,dy=body.y-object.y,lx=dx*c+dy*s,ly=-dx*s+dy*c;
   const hw=(object.w??.8)/2,hh=(object.h??.2)/2;let nx,ny,penetration;
   if(object.radius){const d=Math.hypot(dx,dy);if(d>object.radius+body.radius)return;nx=dx/(d||1);ny=dy/(d||1);penetration=object.radius+body.radius-d;}
@@ -79,7 +70,7 @@ export class SpiderSimulation{
    if(d<.00001){if(hw-Math.abs(lx)<hh-Math.abs(ly)){ax=Math.sign(lx)||1;ay=0;penetration+=hw-Math.abs(lx);}else{ax=0;ay=Math.sign(ly)||1;penetration+=hh-Math.abs(ly);}}
    nx=ax*c-ay*s;ny=ax*s+ay*c;
   }
-  if(['RotatingGear','CrystalObstacle','BeetleObstacle'].includes(object.type)){this.lose('hazard');return;}
+  if(['RotatingGear','CrystalObstacle','BeetleObstacle'].includes(object.type)||isMechanicHazard(object)){this.lose('hazard');return;}
   if(['PressureSwitch','GravitySwitch'].includes(object.type)){
    if(!object.used){object.used=true;object.state='active';this.events.push({type:object.type==='GravitySwitch'?'gravity':'switch',id:object.id});for(const id of object.activates??[])this.signal(id,object.id);if(object.type==='GravitySwitch')this.gravity=[...(object.gravity??[0,10.8])];}return;
   }
@@ -113,9 +104,11 @@ export class SpiderSimulation{
   for(let i=0;i<5;i++)for(const rope of this.ropes){if(rope.cut||rope.body!==body.id||rope.type==='elastic')continue;const dx=body.x-rope.anchor[0],dy=body.y-rope.anchor[1],d=Math.hypot(dx,dy);if(d<=rope.length||d<.00001)continue;
    const nx=dx/d,ny=dy/d;body.x=rope.anchor[0]+nx*rope.length;body.y=rope.anchor[1]+ny*rope.length;const vn=(body.vx-(rope.avx??0))*nx+(body.vy-(rope.avy??0))*ny;if(vn>0){body.vx-=vn*nx;body.vy-=vn*ny;}rope.tension=Math.max(0,vn/dt);
   }
+  const teleported=tryTeleport(this,body,prev);
   for(const object of this.objects)this.collide(body,object,dt);
+  if(teleported&&this.state!=='playing')return;
   if(body.role==='weight'){if(body.y<.16){body.y=.16;body.vy=0;}return;}
-  for(const star of this.stars)if(!star.collected&&segmentDistance(prev,[body.x,body.y],star.point)<.29){star.collected=true;this.events.push({type:'star',id:star.id,body:body.id});}
+  for(const star of this.stars)if(!star.collected&&star.visible!==false&&!star.expired&&segmentDistance(prev,[body.x,body.y],star.point)<.29){star.collected=true;this.events.push({type:'star',id:star.id,body:body.id});}
   for(const target of this.targets)if((!target.accepts||target.accepts.includes(body.id)||target.accepts.includes(body.type))&&segmentDistance(prev,[body.x,body.y],[target.x,target.y])<(target.radius??.37)){
    const order=this.spec.captureOrder;if(order&&order[this.captureOrder.length]!==body.id){this.lose('order');return;}
    body.caught=true;body.active=false;target.caught++;this.captureOrder.push(body.id);this.events.push({type:'catch',body:body.id,target:target.id});break;
@@ -125,7 +118,9 @@ export class SpiderSimulation{
  }
  step(){
   if(this.state!=='playing')return;this.tick++;if(this.tick>=1200){this.lose('timeout');return;}
-  const substeps=Math.max(2,Math.ceil(Math.max(...this.bodies.map(body=>Math.hypot(body.vx,body.vy)))*STEP/.08)),dt=STEP/substeps;
+  let speed=Math.max(...this.bodies.map(body=>Math.hypot(body.vx,body.vy)));
+  for(const object of this.objects)if(object.active||object.type==='MovingDoor')speed=Math.max(speed,colliderSpeedBound(object));
+  const substeps=Math.max(2,Math.ceil(speed*STEP/.08)),dt=STEP/substeps;
   for(let sub=0;sub<substeps&&this.state==='playing';sub++){this.updateObjects((this.tick-1)*STEP+(sub+1)*dt,dt);for(const body of this.bodies)this.integrate(body,dt);}
   if(this.state==='playing'&&this.bodies.filter(body=>body.role!=='weight').every(body=>body.caught)){
    this.state='won';const stars=this.stars.filter(star=>star.collected).length;this.result={stars,cuts:this.cuts,perfect:stars===3&&this.cuts<=(this.spec.optimalCuts??99)};this.events.push({type:'win',...this.result});

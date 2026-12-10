@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 40,
-  "name": "Cave Master",
+  "name": "Nhện ở trần hang",
+  "hint": "Cắt tơ phụ rồi thả ruồi qua cổng. Tinh thể xanh đảo trọng lực; nhện đang đợi trên trần.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,35 +11,34 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": true,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -2.2,
+        6
       ]
-    },
-    {
-      "id": "rock",
-      "type": "FallingRock",
-      "position": [
-        -2,
-        3.5
-      ],
-      "role": "weight",
-      "radius": 0.35
     }
   ],
   "targets": [
     {
       "id": "spider",
       "position": [
-        1.703361737768949,
-        5.300589159099991
-      ]
+        -1.5363126611109035,
+        7.0108254265733265
+      ],
+      "radius": 0.52,
+      "motion": {
+        "x": 0.8,
+        "speed": 0.6,
+        "phase": 1
+      }
     }
   ],
   "ropes": [
@@ -46,133 +46,126 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        -2.2,
+        7.4
       ],
-      "length": 2.66,
+      "length": 1.4000000000000004,
       "type": "distance"
     },
     {
       "id": "b",
       "body": "fly",
       "anchor": [
-        2,
-        6.25
+        -3.1,
+        7.3
       ],
-      "length": 2.66,
+      "length": 1.8311388300841895,
       "type": "distance"
     },
     {
-      "id": "middle",
+      "id": "c",
       "body": "fly",
       "anchor": [
-        0,
-        6.3
+        -1.3,
+        7.4
       ],
-      "length": 1.8,
-      "type": "fragile",
-      "breakAfter": 0.3
-    },
-    {
-      "id": "rock-thread",
-      "body": "rock",
-      "anchor": [
-        -2,
-        6.3
-      ],
-      "length": 2.8,
+      "length": 2.0643316977093242,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "hook",
-      "type": "AutomaticAnchor",
+      "id": "entry",
+      "type": "TeleportPortal",
       "position": [
-        1.5,
-        4
+        -2.2,
+        4.5
       ],
-      "range": 1.3,
-      "after": 0.5,
-      "ropeType": "fragile"
+      "radius": 0.38,
+      "pair": "exit",
+      "velocityRotation": 0
     },
     {
-      "id": "bubble",
-      "type": "FloatingBubble",
+      "id": "exit",
+      "type": "TeleportPortal",
       "position": [
-        2,
-        2.7
+        1.3,
+        4.3
       ],
-      "radius": 0.8,
-      "lift": 18
+      "radius": 0.38,
+      "pair": "entry"
     },
     {
-      "id": "crystal",
+      "id": "gravity",
+      "type": "GravitySwitch",
+      "position": [
+        1.3,
+        2.6
+      ],
+      "w": 1,
+      "h": 0.24,
+      "gravity": [
+        0,
+        4.8
+      ]
+    },
+    {
+      "id": "divider",
       "type": "CrystalObstacle",
       "position": [
-        -0.9,
-        2
+        -0.2,
+        3.6
       ],
-      "w": 0.5,
-      "h": 1.2
+      "w": 0.35,
+      "h": 4.3
     }
   ],
   "stars": [
     [
-      0.70514,
-      3.79518
+      -2.2,
+      5.47311
     ],
     [
-      1.26165,
-      2.72235
+      1.3,
+      4.22256
     ],
     [
-      1.6918,
-      3.65585
+      1.3,
+      3.60398
     ]
   ],
-  "hint": "Dọn đá, chuyển neo, rồi dùng bong bóng để lên cao.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "rock-thread",
-        "tick": 0
-      },
-      {
-        "kind": "cut",
-        "id": "a",
-        "tick": 0
+        "id": "c",
+        "tick": 15
       },
       {
         "kind": "cut",
         "id": "b",
-        "tick": 40
+        "tick": 45
       },
       {
-        "kind": "pop",
-        "id": "bubble",
-        "tick": 110
+        "kind": "cut",
+        "id": "a",
+        "tick": 100
       }
     ],
-    "durationTicks": 116,
+    "durationTicks": 308,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "ropeBreak:middle",
-      "attach:auto-hook",
-      "bubble:bubble",
-      "pop:bubble"
-    ],
-    "verifiedStars": 3
+      "teleport:entry",
+      "gravity:gravity"
+    ]
   },
+  "optimalCuts": 3,
   "prey": [
-    0,
-    4.5
+    -2.2,
+    6
   ],
   "target": [
-    1.703361737768949,
-    5.300589159099991
-  ],
-  "optimalCuts": 3,
-  "special": true,
-  "difficulty": "Expert"
+    -1.5363126611109035,
+    7.0108254265733265
+  ]
 };

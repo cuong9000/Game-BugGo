@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 29,
-  "name": "Domino Workshop",
+  "name": "Đá đánh nút mở cửa",
+  "hint": "Thả hòn đá bên trái xuống nút. Đợi cửa trượt sang bên rồi thả ruồi.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,25 +11,39 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
+        5.8
       ]
+    },
+    {
+      "id": "rock",
+      "type": "FallingRock",
+      "role": "weight",
+      "position": [
+        -1.9,
+        5.6
+      ],
+      "radius": 0.24
     }
   ],
   "targets": [
     {
       "id": "spider",
       "position": [
-        -1.6126540275764005,
-        5.285341739839513
-      ]
+        0,
+        1.722522738854766
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,25 +52,44 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.3
       ],
-      "length": 1.8,
+      "length": 1.5,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        7.4
+      ],
+      "length": 2.088854381999832,
+      "type": "distance"
+    },
+    {
+      "id": "rock-rope",
+      "body": "rock",
+      "anchor": [
+        -1.9,
+        7.1
+      ],
+      "length": 1.5,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "switch",
+      "id": "rock-switch",
       "type": "PressureSwitch",
       "position": [
-        0,
-        3.8
+        -1.9,
+        3
       ],
       "w": 0.8,
-      "h": 0.15,
+      "h": 0.2,
       "activates": [
-        "door",
-        "fan"
+        "door"
       ]
     },
     {
@@ -63,84 +97,73 @@ export default {
       "type": "MovingDoor",
       "position": [
         0,
-        2.4
-      ],
-      "w": 1.8,
-      "h": 0.2,
-      "requires": "switch",
-      "offset": [
-        2.5,
-        0
-      ],
-      "openSpeed": 3
-    },
-    {
-      "id": "fan",
-      "type": "WindFan",
-      "position": [
-        0,
-        3
+        2.5
       ],
       "w": 3,
-      "h": 3,
-      "force": [
-        2,
+      "h": 0.25,
+      "requires": "rock-switch",
+      "offset": [
+        3.4,
         0
       ],
-      "requires": "switch"
+      "openSpeed": 2
     },
     {
-      "id": "spring",
-      "type": "Spring",
+      "id": "rock-lane",
+      "type": "WoodenBlock",
       "position": [
-        1.2,
-        1.7
+        -1.2,
+        2
       ],
-      "w": 2,
-      "h": 0.18,
-      "boost": 7
+      "w": 0.2,
+      "h": 1.4
     }
   ],
   "stars": [
     [
-      0.02906,
-      3.31449
+      0,
+      5.34478
     ],
     [
-      0.01106,
-      2.22422
+      0,
+      4.73462
     ],
     [
-      -0.64237,
-      3.53677
+      0,
+      2.58655
     ]
   ],
-  "hint": "Công tắc mở cửa và quạt; dùng lò xo để kết thúc chuỗi.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "rock-rope",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 50
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 120
       }
     ],
-    "durationTicks": 59,
+    "durationTicks": 193,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "switch:switch",
-      "wind:fan",
-      "bounce:spring"
-    ],
-    "verifiedStars": 3
+      "switch:rock-switch"
+    ]
   },
+  "optimalCuts": 3,
   "prey": [
     0,
-    4.5
+    5.8
   ],
   "target": [
-    -1.6126540275764005,
-    5.285341739839513
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Hard"
+    0,
+    1.722522738854766
+  ]
 };

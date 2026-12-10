@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 1,
-  "name": "First Cut",
+  "name": "Sợi tơ đầu tiên",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -58,7 +58,7 @@ export default {
       2.44488
     ]
   ],
-  "hint": "Vuốt ngang qua sợi tơ để ruồi rơi xuống nhện.",
+  "hint": "Vuốt ngang qua sợi tơ để ruồi rơi qua ba ngôi sao xuống nhện.",
   "solution": {
     "actions": [
       {
@@ -81,5 +81,6 @@ export default {
   ],
   "optimalCuts": 1,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

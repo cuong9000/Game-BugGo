@@ -1,0 +1,13 @@
+{
+  "level": 26,
+  "state": "playing",
+  "stats": {
+    "tick": 12,
+    "segments": 86,
+    "bodies": 1,
+    "anchors": 1,
+    "colliders": 1,
+    "trajectoryPoints": 21
+  },
+  "errors": []
+}

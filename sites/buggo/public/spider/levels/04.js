@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 4,
-  "name": "Swing Right",
+  "name": "Ngôi sao trên cao",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -10,15 +10,19 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
+        -1.5,
         4.5
+      ],
+      "velocity": [
+        1.3333333333333333,
+        -1.3333333333333333
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        1.9147981771091636,
-        1.3551256327165762
-      ]
+        0.9748609403505726,
+        1.7466288703228214
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,65 +41,51 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        0,
+        6
       ],
-      "length": 2.66,
-      "type": "distance"
-    },
-    {
-      "id": "b",
-      "body": "fly",
-      "anchor": [
-        2,
-        6.25
-      ],
-      "length": 2.66,
+      "length": 2.121320343559643,
       "type": "distance"
     }
   ],
   "objects": [],
   "stars": [
     [
-      0.50752,
-      4.04816
+      -1.1591,
+      4.22335
     ],
     [
-      1.09279,
-      3.34846
+      1.69235,
+      4.72096
     ],
     [
-      1.50585,
-      2.49677
+      -0.49373,
+      3.93694
     ]
   ],
-  "hint": "Cắt tơ bên trái, đợi ruồi đu sang phải rồi cắt tơ còn lại.",
+  "hint": "Giữ tơ cho ruồi đu lên ngôi sao cao. Khi ruồi quay xuống, hãy cắt để tới nhện.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
         "id": "a",
-        "tick": 0
-      },
-      {
-        "kind": "cut",
-        "id": "b",
-        "tick": 25
+        "tick": 120
       }
     ],
-    "durationTicks": 57,
+    "durationTicks": 170,
     "expectedEvents": [],
     "verifiedStars": 3
   },
   "prey": [
-    0,
+    -1.5,
     4.5
   ],
   "target": [
-    1.9147981771091636,
-    1.3551256327165762
+    0.9748609403505726,
+    1.7466288703228214
   ],
-  "optimalCuts": 2,
+  "optimalCuts": 1,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

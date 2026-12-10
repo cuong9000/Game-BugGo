@@ -2,11 +2,18 @@ import {SpiderSimulation} from './physics.js';
 import {SPIDER_LEVELS,loadChapter} from './levels.js';
 
 export const SPIDER_GAME='spider-web-master';
-export const SPIDER_RULES='spider-web-master-v1';
+export const SPIDER_RULES='spider-web-master-v2';
 
 export class SpiderPuzzle extends SpiderSimulation{
  constructor(level=1){const spec=typeof level==='object'?level:SPIDER_LEVELS[level-1];if(!spec||spec.pending)throw Error('Load the chapter before creating its puzzle');super(spec);}
  load(level){const spec=typeof level==='object'?level:SPIDER_LEVELS[level-1];if(!spec||spec.pending)throw Error('Unknown or unloaded Spider level');this.reset(spec);}
+ async next(){
+  if(this.state!=='won'||this.level>=50)return false;
+  const current=this.spec,next=current.id+1;
+  await loadChapter(Math.ceil(next/10));
+  if(this.spec!==current||this.state!=='won')return false;
+  this.load(next);return true;
+ }
 }
 
 export async function replaySpider(trace,level){

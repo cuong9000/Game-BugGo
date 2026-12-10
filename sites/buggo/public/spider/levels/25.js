@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 25,
-  "name": "Turning Teeth",
+  "name": "Khe bánh răng",
+  "hint": "Quan sát hai thanh bánh răng quay. Thả ruồi khi khe giữa mở rộng.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
+        5.8
       ]
     }
   ],
@@ -27,8 +31,9 @@ export default {
       "id": "spider",
       "position": [
         0,
-        1.341212117334865
-      ]
+        1.722522738854766
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,64 +42,86 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.3
       ],
-      "length": 1.8,
+      "length": 1.5,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.8,
+        7.4
+      ],
+      "length": 2.088854381999832,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "gear",
+      "id": "gear-left",
       "type": "RotatingGear",
+      "visualStyle": "warehouse-rotor",
       "position": [
-        0.9,
-        2.5
+        -0.95,
+        3
       ],
-      "radius": 0.55,
-      "spin": 3,
-      "motion": {
-        "x": 0.6,
-        "speed": 2
-      }
+      "w": 1.7,
+      "h": 0.2,
+      "spin": 0.8
+    },
+    {
+      "id": "gear-right",
+      "type": "RotatingGear",
+      "visualStyle": "warehouse-rotor",
+      "position": [
+        0.95,
+        3
+      ],
+      "w": 1.7,
+      "h": 0.2,
+      "spin": -0.8
     }
   ],
   "stars": [
     [
       0,
-      3.88929
+      5.30959
     ],
     [
       0,
-      3.14158
+      4.68139
     ],
     [
       0,
-      2.44488
+      2.4955
     ]
   ],
-  "hint": "Chọn thời điểm bánh răng rời khỏi đường rơi.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
+        "id": "b",
+        "tick": 0
+      },
+      {
+        "kind": "cut",
         "id": "a",
-        "tick": 20
+        "tick": 25
       }
     ],
-    "durationTicks": 64,
-    "expectedEvents": [],
-    "verifiedStars": 3
+    "durationTicks": 98,
+    "verifiedStars": 3,
+    "expectedEvents": []
   },
+  "optimalCuts": 2,
   "prey": [
     0,
-    4.5
+    5.8
   ],
   "target": [
     0,
-    1.341212117334865
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Hard"
+    1.722522738854766
+  ]
 };

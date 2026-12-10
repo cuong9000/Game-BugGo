@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 8,
-  "name": "Three Threads",
+  "name": "Đừng chạm gai",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -10,15 +10,15 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -0.3,
+        4.7
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        2.128972848093955,
-        1.299082369537844
-      ]
+        2.757403739158062,
+        1.9816665480229534
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,49 +37,50 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        -2.1,
+        6.4
       ],
-      "length": 2.66,
-      "type": "distance"
-    },
-    {
-      "id": "middle",
-      "body": "fly",
-      "anchor": [
-        0,
-        6.3
-      ],
-      "length": 1.8,
+      "length": 2.47588368062799,
       "type": "distance"
     },
     {
       "id": "b",
       "body": "fly",
       "anchor": [
-        2,
-        6.25
+        1.8,
+        6.4
       ],
-      "length": 2.66,
+      "length": 2.7018512172212596,
       "type": "distance"
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "id": "garden-spikes",
+      "type": "SpikeTrap",
+      "position": [
+        -0.3,
+        2.8
+      ],
+      "w": 1.2,
+      "h": 0.35
+    }
+  ],
   "stars": [
     [
-      0.55091,
-      4.01937
+      0.01616,
+      4.37074
     ],
     [
-      1.1884,
-      3.36061
+      0.87408,
+      3.86176
     ],
     [
-      1.63876,
-      2.53851
+      1.96205,
+      3.07352
     ]
   ],
-  "hint": "Cắt tơ trái và tơ giữa trước, giữ tơ phải để lấy đà.",
+  "hint": "Không thả thẳng xuống gai. Cắt tơ trái, đu qua bên phải rồi thả xuống nhện.",
   "solution": {
     "actions": [
       {
@@ -88,28 +90,24 @@ export default {
       },
       {
         "kind": "cut",
-        "id": "middle",
-        "tick": 8
-      },
-      {
-        "kind": "cut",
         "id": "b",
-        "tick": 35
+        "tick": 57
       }
     ],
-    "durationTicks": 67,
+    "durationTicks": 93,
     "expectedEvents": [],
     "verifiedStars": 3
   },
   "prey": [
-    0,
-    4.5
+    -0.3,
+    4.7
   ],
   "target": [
-    2.128972848093955,
-    1.299082369537844
+    2.757403739158062,
+    1.9816665480229534
   ],
-  "optimalCuts": 3,
+  "optimalCuts": 2,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

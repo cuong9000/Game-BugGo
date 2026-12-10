@@ -1,0 +1,8 @@
+{
+  "scope": "Observed TASK08 development failures, resolved before final native acceptance.",
+  "findings": [
+    {"level":32,"device":"desktop mouse","trace":[{"tick":15,"kind":"cut","id":"b"}],"state":"lost","loss":"timeout","cause":"Harness computed moving-rope coordinates before waiting for the later action tick.","fix":"Read live rope coordinates and project them in one evaluation after the time threshold, immediately before a real gesture. No runtime change."},
+    {"level":40,"device":"desktop mouse","trace":[{"tick":15,"kind":"cut","id":"b"},{"tick":15,"kind":"cut","id":"c"}],"cause":"The b/c anchors were only0.1world units apart, so a single gesture hit both ropes.","fix":"Move only c anchor to[-1.3,7.4], preserving slack length and reference path; minimum anchor spacing is now0.9world units. Regenerate all evidence and rerun native tests."}
+  ],
+  "finalEvidence": "input-results.json contains20 source-aligned successful native runs. Independent QA replayed all actual traces and matched state, three stars and ending tick."
+}

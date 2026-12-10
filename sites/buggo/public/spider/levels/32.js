@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 32,
-  "name": "Automatic Hook",
+  "name": "Neo tơ trôi ngang",
+  "hint": "Cắt tơ trái để neo đang trôi kéo ruồi qua mép đá. Đợi neo đưa ruồi sang phải rồi thả.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -1.4,
+        5.8
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        2.6079602556037265,
-        2.4338558669505783
-      ]
+        2.93240837883152,
+        2.176993438997641
+      ],
+      "radius": 0.52
     }
   ],
   "ropes": [
@@ -36,68 +41,78 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        0,
-        6.3
+        -0.2,
+        7
       ],
-      "length": 1.8,
+      "length": 1.6970562748477143,
+      "type": "distance",
+      "motion": {
+        "x": 0.55,
+        "speed": 0.4,
+        "phase": 0
+      }
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -2.3,
+        7
+      ],
+      "length": 1.6,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "hook",
-      "type": "AutomaticAnchor",
+      "id": "lower-crystal",
+      "type": "CrystalObstacle",
       "position": [
-        1.1,
-        4.3
+        -1.5,
+        3.5
       ],
-      "range": 1.3,
-      "after": 0.1
+      "w": 0.7,
+      "h": 1.8
     }
   ],
   "stars": [
     [
-      0.31908,
-      3.50918
+      -0.94418,
+      5.56326
     ],
     [
-      1.53082,
-      3.27549
+      -0.4313,
+      5.3643
     ],
     [
-      2.35395,
-      4.17319
+      2.5971,
+      2.78621
     ]
   ],
-  "hint": "Neo tự động bắt ruồi khi đi vào vùng sáng. Cắt tơ mới để đi tiếp.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
-        "tick": 0
+        "id": "b",
+        "tick": 15
       },
       {
         "kind": "cut",
-        "id": "auto-hook",
-        "tick": 60
+        "id": "a",
+        "tick": 90
       }
     ],
-    "durationTicks": 104,
-    "expectedEvents": [
-      "attach:auto-hook"
-    ],
-    "verifiedStars": 3
+    "durationTicks": 161,
+    "verifiedStars": 3,
+    "expectedEvents": []
   },
+  "optimalCuts": 2,
   "prey": [
-    0,
-    4.5
+    -1.4,
+    5.8
   ],
   "target": [
-    2.6079602556037265,
-    2.4338558669505783
-  ],
-  "optimalCuts": 2,
-  "special": false,
-  "difficulty": "Expert"
+    2.93240837883152,
+    2.176993438997641
+  ]
 };

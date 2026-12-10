@@ -1,2 +1,2 @@
-import {buildEnvironment} from '../game-environment.js';
-export default art=>buildEnvironment(art,3);
+import {buildWarehouseScenery} from '../warehouse-scenery.js';
+export default art=>buildWarehouseScenery(art);

@@ -1,10 +1,10 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Forest v2 authored configuration; actual fixed-step replay verified offline.
 export default {
   "id": 18,
-  "name": "Spore Updraft",
+  "name": "Qua khe lá",
   "world": 2,
   "chapter": 2,
-  "worldName": "Rừng nấm",
+  "worldName": "Rừng nấm kỳ bí",
   "worldTone": "#9b7ac9",
   "environment": "forest",
   "roundSeconds": 20,
@@ -17,8 +17,8 @@ export default {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -1.3,
+        4.8
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0.3995178770990603,
-        5.432208379897806
-      ]
+        2.0806046026713894,
+        2.0506546000725843
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,66 +38,86 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        6.4
       ],
-      "length": 1.8,
+      "length": 2.0615528128088307,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -2.1,
+        6.7
+      ],
+      "length": 2.3615528128088306,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "draft",
-      "type": "SporeDraft",
+      "id": "left-leaf",
+      "type": "LeafPlatform",
       "position": [
-        0,
-        3
+        -0.6791946049578428,
+        2.8
       ],
-      "w": 3.6,
-      "h": 5.6,
-      "force": [
-        1.8,
-        15
-      ]
+      "w": 4.041610790084315,
+      "h": 0.22
+    },
+    {
+      "id": "right-leaf",
+      "type": "LeafPlatform",
+      "position": [
+        3.041610790084315,
+        2.8
+      ],
+      "w": 1.8,
+      "h": 0.22
     }
   ],
   "stars": [
     [
-      0.0505,
-      4.61783
+      -0.93099,
+      4.56064
     ],
     [
-      0.11205,
-      4.76145
+      0.16159,
+      4.33384
     ],
     [
-      0.1839,
-      4.92911
+      1.74432,
+      2.97497
     ]
   ],
-  "hint": "Luồng bào tử nâng ruồi lên và đẩy nhẹ sang bên.",
+  "hint": "Lấy đà trên tơ trước khi cắt. Đưa ruồi qua khoảng trống giữa hai chiếc lá.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 45
       }
     ],
-    "durationTicks": 32,
-    "expectedEvents": [
-      "wind:draft"
-    ],
-    "verifiedStars": 3
+    "durationTicks": 80,
+    "verifiedStars": 3,
+    "expectedEvents": []
   },
   "prey": [
-    0,
-    4.5
+    -1.3,
+    4.8
   ],
   "target": [
-    0.3995178770990603,
-    5.432208379897806
+    2.0806046026713894,
+    2.0506546000725843
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 2,
   "special": false,
-  "difficulty": "Normal"
+  "difficulty": "Normal",
+  "contentVersion": "forest-v2"
 };

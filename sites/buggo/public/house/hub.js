@@ -2,6 +2,8 @@ import { games, icon, setting } from "../ui.js";
 import { houseRooms } from "./rooms.js";
 import { houseState as state } from "./states.js";
 import {preloadGame} from '../framework/game-preload.js';
+import {gameLoading} from '../framework/game-loading.js';
+import {createExitConfirm} from '../framework/exit-confirm.js';
 
 const rooms = houseRooms.map(room => ({ ...room, game: games.find(game => game.id === room.id) }));
 const byId = new Map(rooms.map(room => [room.id, room]));
@@ -84,6 +86,18 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   let gameSession;
   let fallback = false;
   let welcomeTimer;
+  let ignoreSelectionUntil=0;
+  let exitPaused=false;
+  const exitConfirm=createExitConfirm(stage,{signal,
+    onContinue(){if(exitPaused)stopGame?.resume?.();exitPaused=false;},
+    async onSave(){if(stopGame?.getExitState?.()?.active)await stopGame?.saveAndExit?.();if(!signal.aborted){exitPaused=false;home();}}
+  });
+  function requestHome(){
+    if(phase!==state.gameplay){home();return;}
+    if(exitConfirm.open)return;
+    const info=stopGame?.getExitState?.()??{active:false};
+    exitPaused=Boolean(stopGame?.pause?.());exitConfirm.show({guest:info.guest});
+  }
 
   function setPhase(value, announcement = "") {
     clearTimeout(welcomeTimer);
@@ -184,7 +198,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     if (!returnButton.hidden) returnButton.focus({ preventScroll: true });
     const slot = document.createElement("div");
     slot.className = "hub-game-slot";
-    slot.innerHTML = '<p role="status">Đang mở màn chơi…</p>';
+    slot.innerHTML = gameLoading();
     host.replaceChildren(slot);
     try {
       const onGamePhase = value => {
@@ -199,7 +213,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
           pauseButton.focus({ preventScroll: true });
         }
       };
-      const cleanup = await startGame(slot, view, home, showPanel, session.signal, reduced, onGamePhase, chosen.game.id);
+      const cleanup = await startGame(slot, view, requestHome, showPanel, session.signal, reduced, onGamePhase, chosen.game.id);
       if (signal.aborted || session.signal.aborted || phase !== state.gameplay || !slot.isConnected) cleanup?.();
       else stopGame = cleanup;
     } catch {
@@ -225,7 +239,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   }
 
   function select(room) {
-    if (phase !== state.overview || !room) return;
+    if (phase !== state.overview || !room || performance.now()<ignoreSelectionUntil) return;
     chosen = room;
     void preloadGame(room.game).catch(()=>{});
     interiorReady = false;
@@ -261,6 +275,9 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     gameScreen.hidden = true;
     const finish = () => {
       if (signal.aborted) return;
+      // A fast second tap on Save & Exit must not fall through to a room once
+      // reduced-motion navigation has already returned to the House.
+      ignoreSelectionUntil=performance.now()+250;
       chosen = null;
       setPhase(state.overview, "Toàn cảnh ngôi nhà BugGO");
       if (directPlay) {
@@ -337,7 +354,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
 
   stage.addEventListener("click", event => {
     const action = event.target.closest("[data-hud]")?.dataset.hud;
-    if (action === "home") home();
+    if (action === "home") requestHome();
     else if (action === "pause") pauseFrame();
     else if (action === "sound") toggleSound(event);
     else if (action === "leaderboard" || action === "profile") showPanel(action);

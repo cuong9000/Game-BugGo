@@ -1,0 +1,2134 @@
+[
+  {
+    "id": 1,
+    "name": "Sợi tơ đầu tiên",
+    "initialState": {
+      "id": 1,
+      "name": "Sợi tơ đầu tiên",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0,
+            1.341212117334865
+          ]
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.3
+          ],
+          "length": 1.8,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0,
+          3.88929
+        ],
+        [
+          0,
+          3.14158
+        ],
+        [
+          0,
+          2.44488
+        ]
+      ],
+      "hint": "Vuốt ngang qua sợi tơ để ruồi rơi qua ba ngôi sao xuống nhện.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "durationTicks": 44,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        0,
+        1.341212117334865
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0
+      }
+    ],
+    "elapsed": 0.7333333333333333,
+    "ticks": 44,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "outcome": "won",
+        "stars": 3,
+        "loss": null,
+        "mechanicEvents": []
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "outcome": "won",
+        "stars": 3,
+        "loss": null,
+        "mechanicEvents": []
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 3,
+        "outcome": "won"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Bên trái trước",
+    "initialState": {
+      "id": 2,
+      "name": "Bên trái trước",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -4.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            1.072614307807427,
+            1.6351886407190228
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.6575364531836625,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.6575364531836625,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.18159,
+          4.29546
+        ],
+        [
+          0.60117,
+          3.53699
+        ],
+        [
+          0.8954,
+          2.48188
+        ]
+      ],
+      "hint": "Cắt tơ trái trước. Đợi ruồi nghiêng sang phải rồi cắt sợi còn lại.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 24
+          }
+        ],
+        "durationTicks": 70,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        1.072614307807427,
+        1.6351886407190228
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0
+      },
+      {
+        "tick": 24,
+        "kind": "cut",
+        "id": "b",
+        "seconds": 0.4
+      }
+    ],
+    "elapsed": 1.1666666666666667,
+    "ticks": 70,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 12
+          }
+        ],
+        "outcome": "won",
+        "stars": 1,
+        "loss": null,
+        "mechanicEvents": []
+      },
+      {
+        "label": "wrong-order",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 24
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 1,
+        "outcome": "won"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 0,
+        "outcome": "lost"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Chiếc võng đung đưa",
+    "initialState": {
+      "id": 3,
+      "name": "Chiếc võng đung đưa",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -4.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -1.7,
+            5.2
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.8956724738636104,
+            1.9399037184308665
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.1
+          ],
+          "length": 1.9235384061671343,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          -1.44243,
+          4.82745
+        ],
+        [
+          -0.45516,
+          4.23109
+        ],
+        [
+          0.80815,
+          3.97407
+        ]
+      ],
+      "hint": "Quan sát đường đu sang phải; cắt sợi tơ khi ruồi đi qua giữa.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 66
+          }
+        ],
+        "durationTicks": 118,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -1.7,
+        5.2
+      ],
+      "target": [
+        2.8956724738636104,
+        1.9399037184308665
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 66,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 1.1
+      }
+    ],
+    "elapsed": 1.9666666666666666,
+    "ticks": 118,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 54
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 0,
+        "outcome": "lost"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 0,
+        "outcome": "lost"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Ngôi sao trên cao",
+    "initialState": {
+      "id": 4,
+      "name": "Ngôi sao trên cao",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -4.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -1.5,
+            4.5
+          ],
+          "velocity": [
+            1.3333333333333333,
+            -1.3333333333333333
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.9748609403505726,
+            1.7466288703228214
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0,
+            6
+          ],
+          "length": 2.121320343559643,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          -1.1591,
+          4.22335
+        ],
+        [
+          1.69235,
+          4.72096
+        ],
+        [
+          -0.49373,
+          3.93694
+        ]
+      ],
+      "hint": "Giữ tơ cho ruồi đu lên ngôi sao cao. Khi ruồi quay xuống, hãy cắt để tới nhện.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 120
+          }
+        ],
+        "durationTicks": 170,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -1.5,
+        4.5
+      ],
+      "target": [
+        0.9748609403505726,
+        1.7466288703228214
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 120,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 2
+      }
+    ],
+    "elapsed": 2.8333333333333335,
+    "ticks": 170,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 108
+          }
+        ],
+        "outcome": "won",
+        "stars": 3,
+        "loss": null,
+        "mechanicEvents": []
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 0,
+        "outcome": "lost"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Vòng qua chiếc lá",
+    "initialState": {
+      "id": 5,
+      "name": "Vòng qua chiếc lá",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -4.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.266823826234031,
+            1.6822089746800248
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.25
+          ],
+          "length": 2.6575364531836625,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2,
+            6.25
+          ],
+          "length": 2.6575364531836625,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "leaf-shield",
+          "type": "LeafPlatform",
+          "position": [
+            0.1,
+            2.7
+          ],
+          "w": 1.7,
+          "h": 0.2,
+          "rotation": 0.05
+        }
+      ],
+      "stars": [
+        [
+          0.31717,
+          4.19316
+        ],
+        [
+          0.85505,
+          3.86838
+        ],
+        [
+          1.70993,
+          2.822
+        ]
+      ],
+      "hint": "Tấm lá chắn ở dưới. Lấy đà sang phải để vòng qua mép lá rồi mới thả.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 45
+          }
+        ],
+        "durationTicks": 84,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.266823826234031,
+        1.6822089746800248
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0
+      },
+      {
+        "tick": 45,
+        "kind": "cut",
+        "id": "b",
+        "seconds": 0.75
+      }
+    ],
+    "elapsed": 1.4,
+    "ticks": 84,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "platform",
+            "id": "leaf-shield",
+            "body": "fly"
+          },
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 33
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "wrong-order",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 45
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "direct-without-obstacles",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 0,
+        "outcome": "lost"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 0,
+        "outcome": "lost"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Chọn lối bên trái",
+    "initialState": {
+      "id": 6,
+      "name": "Chọn lối bên trái",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -4.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0.3,
+            4.6
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            -2.284944852356836,
+            1.6279720179583954
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -1.6,
+            6.1
+          ],
+          "length": 2.420743687382041,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2.3,
+            6.4
+          ],
+          "length": 2.6907248094147422,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.02506,
+          4.30579
+        ],
+        [
+          -0.63446,
+          3.87526
+        ],
+        [
+          -1.40396,
+          3.11986
+        ]
+      ],
+      "hint": "Nhện chờ ở bên trái. Cắt tơ phải để lấy đà về phía ba ngôi sao.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 48
+          }
+        ],
+        "durationTicks": 88,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0.3,
+        4.6
+      ],
+      "target": [
+        -2.284944852356836,
+        1.6279720179583954
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "b",
+        "seconds": 0
+      },
+      {
+        "tick": 48,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0.8
+      }
+    ],
+    "elapsed": 1.4666666666666666,
+    "ticks": 88,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 36
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "wrong-order",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 48
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 0,
+        "outcome": "lost"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 0,
+        "outcome": "lost"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Sợi tơ đàn hồi",
+    "initialState": {
+      "id": 7,
+      "name": "Sợi tơ đàn hồi",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0.2,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            0.2,
+            1.6725919001808813
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            0.2,
+            6.3
+          ],
+          "length": 1,
+          "type": "elastic",
+          "stiffness": 26,
+          "damping": 1
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          0.2,
+          4.8306
+        ],
+        [
+          0.2,
+          4.14018
+        ],
+        [
+          0.2,
+          2.47644
+        ]
+      ],
+      "hint": "Sợi tơ xanh co lại sẽ nâng ruồi lên. Cắt tơ để thả ruồi qua ba sao.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 30
+          }
+        ],
+        "durationTicks": 79,
+        "expectedEvents": [
+          "elastic:a"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0.2,
+        4.5
+      ],
+      "target": [
+        0.2,
+        1.6725919001808813
+      ],
+      "optimalCuts": 1,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 30,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0.5
+      }
+    ],
+    "elapsed": 1.3166666666666667,
+    "ticks": 79,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          }
+        ],
+        "outcome": "won",
+        "stars": 2,
+        "loss": null,
+        "mechanicEvents": []
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 18
+          }
+        ],
+        "outcome": "won",
+        "stars": 3,
+        "loss": null,
+        "mechanicEvents": [
+          {
+            "type": "elastic",
+            "id": "a",
+            "body": "fly"
+          }
+        ]
+      },
+      {
+        "label": "replace-elastic-with-rigid",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 30
+          }
+        ],
+        "outcome": "won",
+        "stars": 3,
+        "loss": null,
+        "mechanicEvents": []
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 3,
+        "outcome": "won"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Đừng chạm gai",
+    "initialState": {
+      "id": 8,
+      "name": "Đừng chạm gai",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -4.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -0.3,
+            4.7
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.757403739158062,
+            1.9816665480229534
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2.1,
+            6.4
+          ],
+          "length": 2.47588368062799,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            1.8,
+            6.4
+          ],
+          "length": 2.7018512172212596,
+          "type": "distance"
+        }
+      ],
+      "objects": [
+        {
+          "id": "garden-spikes",
+          "type": "SpikeTrap",
+          "position": [
+            -0.3,
+            2.8
+          ],
+          "w": 1.2,
+          "h": 0.35
+        }
+      ],
+      "stars": [
+        [
+          0.01616,
+          4.37074
+        ],
+        [
+          0.87408,
+          3.86176
+        ],
+        [
+          1.96205,
+          3.07352
+        ]
+      ],
+      "hint": "Không thả thẳng xuống gai. Cắt tơ trái, đu qua bên phải rồi thả xuống nhện.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 57
+          }
+        ],
+        "durationTicks": 93,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -0.3,
+        4.7
+      ],
+      "target": [
+        2.757403739158062,
+        1.9816665480229534
+      ],
+      "optimalCuts": 2,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0
+      },
+      {
+        "tick": 57,
+        "kind": "cut",
+        "id": "b",
+        "seconds": 0.95
+      }
+    ],
+    "elapsed": 1.55,
+    "ticks": 93,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "hazard",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "hazard"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 45
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "wrong-order",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 57
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "direct-without-obstacles",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 0,
+        "outcome": "lost"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 0,
+        "outcome": "lost"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Ba sợi tơ một lối đi",
+    "initialState": {
+      "id": 9,
+      "name": "Ba sợi tơ một lối đi",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -4.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            -0.4,
+            4.8
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.1912316705673995,
+            2.258139992820844
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2.4,
+            6.4
+          ],
+          "length": 2.56124969497314,
+          "type": "distance"
+        },
+        {
+          "id": "middle",
+          "body": "fly",
+          "anchor": [
+            0,
+            6.5
+          ],
+          "length": 1.746424919657298,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            2.4,
+            6.4
+          ],
+          "length": 3.2249030993194197,
+          "type": "distance"
+        }
+      ],
+      "objects": [],
+      "stars": [
+        [
+          -0.15282,
+          4.42944
+        ],
+        [
+          0.55823,
+          3.75276
+        ],
+        [
+          1.55861,
+          3.00851
+        ]
+      ],
+      "hint": "Cắt tơ trái và tơ giữa. Giữ sợi bên phải đủ lâu để lấy đà tới nhện.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "middle",
+            "tick": 18
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 72
+          }
+        ],
+        "durationTicks": 94,
+        "expectedEvents": [],
+        "verifiedStars": 3
+      },
+      "prey": [
+        -0.4,
+        4.8
+      ],
+      "target": [
+        2.1912316705673995,
+        2.258139992820844
+      ],
+      "optimalCuts": 3,
+      "special": false,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0
+      },
+      {
+        "tick": 18,
+        "kind": "cut",
+        "id": "middle",
+        "seconds": 0.3
+      },
+      {
+        "tick": 72,
+        "kind": "cut",
+        "id": "b",
+        "seconds": 1.2
+      }
+    ],
+    "elapsed": 1.5666666666666667,
+    "ticks": 94,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "middle",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "middle",
+            "tick": 18
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 60
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "wrong-order",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "middle",
+            "tick": 18
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 72
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 0,
+        "outcome": "lost"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 3,
+        "outcome": "won"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Người bạn của khu vườn",
+    "initialState": {
+      "id": 10,
+      "name": "Người bạn của khu vườn",
+      "world": 1,
+      "chapter": 1,
+      "worldName": "Khu vườn xanh",
+      "worldTone": "#79b86b",
+      "environment": "garden",
+      "roundSeconds": 20,
+      "gravity": [
+        0,
+        -10.8
+      ],
+      "bodies": [
+        {
+          "id": "fly",
+          "type": "Fly",
+          "position": [
+            0,
+            4.5
+          ]
+        }
+      ],
+      "targets": [
+        {
+          "id": "spider",
+          "position": [
+            2.296547641326241,
+            2.145214372860923
+          ],
+          "radius": 0.6
+        }
+      ],
+      "ropes": [
+        {
+          "id": "a",
+          "body": "fly",
+          "anchor": [
+            -2,
+            6.4
+          ],
+          "length": 2.7586228448267445,
+          "type": "distance"
+        },
+        {
+          "id": "b",
+          "body": "fly",
+          "anchor": [
+            1.8,
+            6.3
+          ],
+          "length": 1.6,
+          "type": "elastic",
+          "stiffness": 14,
+          "damping": 0.8
+        }
+      ],
+      "objects": [
+        {
+          "id": "final-spikes",
+          "type": "SpikeTrap",
+          "position": [
+            0,
+            2.7
+          ],
+          "w": 1.4,
+          "h": 0.35
+        }
+      ],
+      "stars": [
+        [
+          0.39222,
+          4.41332
+        ],
+        [
+          0.92771,
+          4.12447
+        ],
+        [
+          1.60419,
+          3.42417
+        ]
+      ],
+      "hint": "Giữ tơ đàn hồi bên phải để kéo ruồi vòng qua gai. Quan sát trước khi cắt sợi cuối.",
+      "solution": {
+        "actions": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 25
+          }
+        ],
+        "durationTicks": 53,
+        "expectedEvents": [
+          "elastic:b"
+        ],
+        "verifiedStars": 3
+      },
+      "prey": [
+        0,
+        4.5
+      ],
+      "target": [
+        2.296547641326241,
+        2.145214372860923
+      ],
+      "optimalCuts": 2,
+      "special": true,
+      "difficulty": "Easy",
+      "contentVersion": "garden-v2"
+    },
+    "inputs": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "a",
+        "seconds": 0
+      },
+      {
+        "tick": 25,
+        "kind": "cut",
+        "id": "b",
+        "seconds": 0.4166666666666667
+      }
+    ],
+    "elapsed": 0.8833333333333333,
+    "ticks": 53,
+    "stars": 3,
+    "probes": [
+      {
+        "label": "all-at-zero",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "hazard",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "hazard"
+          }
+        ]
+      },
+      {
+        "label": "early-last",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 13
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "elastic",
+            "id": "b",
+            "body": "fly"
+          },
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "wrong-order",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 25
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "direct-without-obstacles",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 0
+          }
+        ],
+        "outcome": "lost",
+        "stars": 0,
+        "loss": "floor",
+        "mechanicEvents": [
+          {
+            "type": "lost",
+            "reason": "floor"
+          }
+        ]
+      },
+      {
+        "label": "replace-elastic-with-rigid",
+        "inputs": [
+          {
+            "kind": "cut",
+            "id": "a",
+            "tick": 0
+          },
+          {
+            "kind": "cut",
+            "id": "b",
+            "tick": 25
+          }
+        ],
+        "outcome": "won",
+        "stars": 0,
+        "loss": null,
+        "mechanicEvents": []
+      }
+    ],
+    "timing": [
+      {
+        "delta": -12,
+        "stars": 0,
+        "outcome": "lost"
+      },
+      {
+        "delta": -6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 6,
+        "stars": 3,
+        "outcome": "won"
+      },
+      {
+        "delta": 12,
+        "stars": 0,
+        "outcome": "lost"
+      }
+    ]
+  }
+]

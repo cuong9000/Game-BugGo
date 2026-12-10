@@ -1,0 +1,12 @@
+# Task NN report
+- Scope / assumptions:
+- Files changed:
+- Implementation summary:
+- Decisions needing PO approval:
+- Test commands and actual results:
+- Level replay evidence (level, inputs, elapsed, stars, outcome):
+- Not tested / limitations:
+- Bugs / blockers:
+- Manual acceptance steps:
+- QA verdict: PASS / FAIL / NOT VERIFIED
+- Next action: await PO approval or revise

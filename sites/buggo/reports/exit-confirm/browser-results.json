@@ -1,0 +1,182 @@
+[
+  {
+    "game": "gecko",
+    "mobile": false,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "mouse",
+    "mobile": false,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "roach",
+    "mobile": false,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "spider",
+    "mobile": false,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "defender",
+    "mobile": false,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "ant",
+    "mobile": false,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "gecko",
+    "mobile": false,
+    "guest": true,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": false,
+    "verifiedSaveRequests": 0,
+    "errors": []
+  },
+  {
+    "game": "mouse",
+    "mobile": false,
+    "guest": true,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": false,
+    "verifiedSaveRequests": 0,
+    "errors": []
+  },
+  {
+    "game": "roach",
+    "mobile": false,
+    "guest": true,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": false,
+    "verifiedSaveRequests": 0,
+    "errors": []
+  },
+  {
+    "game": "spider",
+    "mobile": false,
+    "guest": true,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": false,
+    "verifiedSaveRequests": 0,
+    "errors": []
+  },
+  {
+    "game": "defender",
+    "mobile": false,
+    "guest": true,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": false,
+    "verifiedSaveRequests": 0,
+    "errors": []
+  },
+  {
+    "game": "ant",
+    "mobile": false,
+    "guest": true,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": false,
+    "verifiedSaveRequests": 0,
+    "errors": []
+  },
+  {
+    "game": "gecko",
+    "mobile": true,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "mouse",
+    "mobile": true,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "roach",
+    "mobile": true,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "spider",
+    "mobile": true,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "defender",
+    "mobile": true,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "ant",
+    "mobile": true,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  }
+]

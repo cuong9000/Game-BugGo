@@ -1,5 +1,101 @@
 # Changelog
 
+## 2026-12-10 - Git delivery and real Supabase prerequisite verification
+
+- Owner requested Git push and actual hosted unfinished-round support. Prepare the current source on `feature/spider-level-upgrade`, preserving the separate Spider approval/release gates. Pre-push suite358/358 PASS.
+- Live read-only Supabase check confirms `buggo_runtime` is not the scores owner and `scores.completed` is absent. Migration012 is prepared and authorized, but cannot run until an administrative connection is available. No hosted migration, score write or production release is claimed. Status:`../reports/exit-confirm/GIT_AND_HOSTED_STATUS.md`.
+
+## 2026-12-10 - Vertical exit confirmation actions
+
+- Stack Continue above Save & Exit with equal full-width buttons in the shared exit popup. CSS only; existing handlers and title artwork unchanged. Local Chrome responsive checks4/4 PASS (desktop, mobile portrait and landscape), including equal widths, vertical placement, visible actions and no scrollbar. Evidence:`../reports/exit-title-gecko/results.json`.
+
+## 2026-12-10 - Gecko mascot exit title and corrected Vietnamese
+
+- Replace the exit title with a transparent Gecko-mascot title based on Tắc kè săn mồi ready artwork. Correct `KẾT THÚC` spelling/word separation, retain all of `LƯỢT CHƠI?`, and provide safe image padding. PNG source plus109KB WebP: `public/assets/platform-titles/exit-confirm-gecko-v2.*`.
+- Reuse Gecko's shared floating art classes, widths and negative top margins; reserve space in the dialog to keep the entire header visible. Accessible title and action handlers unchanged. Responsive4/4 with exact reference placement comparisons, Gecko browser3/3 and completed-save unit1/1 PASS. Prompt/evidence:`../reports/exit-title-gecko/README.md`. No deployment.
+
+## 2026-12-10 - Generated exit confirmation title
+
+- Replace the shared exit-confirmation text heading visually with generated transparent golden3D lettering and green leaves matching existing BugGO popup art. Retain the heading for accessibility and preserve both action/save/pause handlers.
+- Store original PNG and84KB WebP in `public/assets/platform-titles/exit-confirm-v1.*`; reserve2:1 layout space and compact short-landscape treatment. Browser responsive checks4/4, actual Gecko exit checks3/3 and completed-save unit test1/1 PASS. Prompt, assets and evidence: `../reports/exit-title/README.md`. No deployment.
+
+## 2026-12-10 - Shared Home exit confirmation and verified partial scores
+
+- Add the shared Forest-style Home confirmation to all six games: pause, Continue/Escape, Save & Exit, busy guard, truthful guest/local-only note and retry without leaving after failed saving. Preserve already-paused state and prevent double-click room re-entry after returning to House.
+- Verify partial results by replaying each current engine to the captured tick; retain account/session/time validation and allow a later improved snapshot of an unfinished round. Spider unfinished stars count toward best stars per level as approved, without counting the level completed or unlocking another level. Preserve completed/historical rules and other gameplay.
+- Add additive migration012 for scores.completed. It has NOT been applied to hosted databases; partial saves explicitly refuse an old schema while completed saves remain compatible. Restart/redeploy after manual migration. No production runtime DDL, push or deployment.
+- Regression:358/358 tests PASS;18/18 local Chrome fixture scenarios across six games, desktop/mobile, guest/error/retry/Continue/Escape/deduplication; no captured JS errors. Completed Gecko reporting failure/retry has executable coverage. Evidence, changed-file list and coverage limits: `../reports/exit-confirm/README.md` and `../reports/exit-confirm/qa-report.md`.
+
+## 2026-12-10 - Loading backdrop70 percent
+
+- Add a full-viewport black70% backdrop under the shared loading GIF for all six game entries. The image retains full opacity and sits above the backdrop. Apply the same70% black background to Spider's loading overlay without stacking an additional dim layer.
+- CSS only; loading/network/gameplay timing unchanged. The entry backdrop exists only while the direct loading child exists and disappears on mount. Browser coverage:all six games on desktop1440×900 and mobile390×844; exact computed rgba/viewport bounds/image opacity and removal checked. Evidence:`../reports/loading-art/backdrop-results.json`.
+
+## 2026-12-10 - Spider nonblocking next-level loading
+
+- Start gameplay immediately while creating its online round concurrently. A per-puzzle session queues the immutable score trace until that round is ready; late replies cannot attach to another level. Preserve server replay/duration validation using a conservative response-age wait for submission only. Cancel deferred timers on disposal, check account identity, deduplicate saves and preserve existing error reporting.
+- Local Chrome with a4s delayed API: next-level starts45–107ms on desktop/mobile; API503 does not block play. Two completed levels save to their own round IDs once each. No physics/rules/level/save-data/server-validation change. Cross-chapter map walk and initial account restoration are unchanged.
+- Evidence and limits:`../reports/spider-transition-latency/README.md`. No commit/deploy/production writes; TASK09 remains unauthorized.
+- Final regression:`npm test`353/353 PASS, including five online-session lifecycle/ownership tests. `git diff --check` PASS.
+## 2026-12-10 - Supplied animated loading artwork
+
+- Replace the shared House game-entry and Spider level-loading text with the supplied original animated GIF, copied unchanged to `public/assets/buggo-game-loading.gif`. Responsive centered presentation, accessible status label and no extra visible text/card background. The animation is decorative, not measured loading progress.
+- Add `image/gif` to the server's existing static MIME allowlist. Preserve loading, account restoration, round API, game state and transition timing. Prior Spider source-hash checks reverse only these exact presentation/MIME additions before comparing their preserved baselines; gameplay remains fully checked.
+- Regression:348/348 tests PASS. Isolated browser checks/evidence: `reports/loading-art/`; no production score writes or deployment.
+
+## 2026-12-10 - Lever TASK08 Cave chapter
+
+- Redesign Cave31–40: moving target/anchor, portal and redirected velocity, warned falling rock, gravity flip, warned automatic rope expiry, moving gap, expiring stars and combined finale. Retain approved01–30,41–50, existing physics/core and current unreleasedv2/frozenv1 continuity.
+- Add recessed lavender/slate cave scenery with teal crystals/webs:133 instances/21 batches. Opt-in rock/rope warning triangles, countdown beads and amber/red threads use simulation time, pause/reset correctly and retain reduced-motion information. All50 historical renderer fingerprints remain unchanged.
+- Native input exposed40's overlapping anchors; separate its third anchor without changing the successful path.348/348 tests/build, all10 actualmouse+all10 touch3star runs, desktop50/mobile9 references and legacy progress/reload PASS. Reports:`spider/task-08-report.md`, `spider/task-08-qa-report.md`, `spider/CAVE_LEVELS.md`.
+- Independent QA PASS; TASK08 WAITING_APPROVAL. No commit, deploy, production migration or player data operation. TASK09 requires PO approval of TASK08.
+
+## 2026-12-10 - Lever TASK07 Warehouse chapter
+
+- Redesign only Warehouse21–30 with fixed causal puzzles: counterweight linkage, switch/door, hanging rock, scale contact, rotating gap, electrical cycles, ordered switch contacts, conveyor/swing and machinery finale. Retain approved Garden/Forest,31–50, frozenv1, unreleasedv2 and best-star/ranking continuity.
+- Add warm wood/dusty teal Three.js warehouse scenery:185 instances/17 batches, clear gameplay area and shared-cache cleanup. Opt only25's two gears into a rotor-bar model that displays their full rectangular collider span; no physics change or default gear redesign.
+- Preserve generic old mechanic tests using frozen fixtures and move untouched chapter assertions to31–50; add warehouse data, art and scoped rotor checks.332/332 tests and build PASS; all10 actual mouse +all10 touch runs earn3stars with source-aligned configs and replayable traces; legacy progress/reload retained. Final review tracked in `spider/task-07-report.md` and `spider/task-07-qa-report.md`.
+- Final reference regression50desktop/6mobile PASS with preserved progress/no errors or overflow. Independent QA PASS; TASK07 is WAITING_APPROVAL. No commit, deploy, production migration or player data operation. TASK08 requires PO approval of TASK07.
+
+## 2026-12-10 - Lever TASK06 Forest chapter
+
+- Redesign only Forest11–20: consecutive/moving mushroom bounces, horizontal/reversing/opposing winds, bubble lift/pop, spikes, leaf gap and combined finale. Fixed configs retain three stars,20seconds, IDs and current unreleasedv2 rules. Existing physics, ranking/progress policy, protected Garden and chapters3–5 remain unchanged.
+- Add cached/batched lavender/teal Three.js forest scenery with clear central gameplay space. Stabilize developer sandbox examples on frozen-v1 fixtures so campaign redesign does not change their mechanics.
+- Real mouse/touch exposed timing sensitivity in13/14/19/20; adjust only chapter data and record bounded timing probes. Final319/319 tests and build pass. All10 mouse+all10 touch native runs earn3stars, with full final configs and replayable traces; legacy progress stays intact after replay/reload. Final reference/independent QA gate tracked in `spider/task-06-report.md` and `spider/task-06-qa-report.md`.
+- Final reference regression:50 desktop +6 mobile PASS with no errors/overflow and preserved progress. Independent QA PASS; TASK06 is WAITING_APPROVAL. No commit, deploy, database migration or production data operation. TASK07 requires PO approval of TASK06.
+
+## 2026-12-10 - Lever TASK05 Garden chapter and approved v2 continuity
+
+- Redesign only Garden01–10 with ten distinct low-pressure physical puzzles, Vietnamese names/hints and exact three-star witnesses; retain01geometry and11–50configs. Final-cut±100ms wins3stars acrossall10. New softmint/cached/batched garden scenery keeps central interaction area clear; other environments unchanged.
+- Following PO's explicit choice, introduce currentv2 rounds while frozenv1 remains valid; retain savekeys/unlocks/beststars and merge current ranking over verifiedv1+v2 best per player/level, preserving original tie time/history and historicalv1 query. No database rewrite or migration.
+-307/307 tests/build pass, actualmouse+touch solve10each, desktop50/mobile6 reference regression passes, and replaying2stars preserves prior3/unlock27 afterreload. Independent QA PASS with10/10 exact reset/reapply checks; state WAITING_APPROVAL. Evidence/contracts: `spider/task-05-report.md`, `spider/task-05-qa-report.md`, `spider/GARDEN_LEVELS.md`. Local game opened in Chrome on PO request; no commit/deploy. TASK06 pending.
+
+## 2026-12-09 - Lever TASK04 configurable Spider mechanics
+
+- Following TASK03 PO approval, add reusable portal/cooldown/rearm/momentum handling, SpikeTrap/PatrolBee colliders, safe-warning-active ElectricTrap cycles and timed-star windows. Extend validation with explicit actor collider shape and defaulted star-window start; preserve old50 configs/results and frozen historical verifier.
+- Add pooled Three.js portal/spike/electric/bee art, reduced-motion readable states and event cues. Reuse existing elastic/mushroom/wind/bubble/platform/rock/pulley/switch/door/conveyor/gravity/timedrope/multifly/moving-spider mechanics. No new gameplay renderer/RAF.
+- Add20 separately gated local-editor sandbox samples with real win/3star witnesses, portal JSON/pair authoring lifecycle and existing fixed-step clock. Sandbox is never registered in map/catalog or online scoring. 298/298 tests/build pass, browserdesktop20/mobile6 plus oldeditor regression pass. Independent QA PASS after reproducing/fixing sub-tick electric warning schema gap; supported warning>=.1s, active/safe>=1tick. State WAITING_APPROVAL. Details: `spider/task-04-report.md`, `spider/task-04-qa-report.md`, `spider/MECHANICS_LIBRARY.md`. TASK05 pending; no commit, migration or deployment.
+
+## 2026-12-09 - Lever TASK03 Spider physics/input hardening
+
+- After TASK02 approval, separate fixed1/60 simulation scheduling from capped visual delta; retain full10/15FPS frame time with a bounded15-tick catch-up. Preserve existing simulation rules and historical verifier.
+- Fix reproduced fast moving thin hazard passing stationary prey by adding authored collider travel/rotation/door speed to adaptive substeps. All50 current object bounds retain old minimum budget; exact golden replay/physics results unchanged.
+- Process coalesced swipe samples and clear held pointer paths on pause/load. Add explicitly local developer+physics diagnostics: pooled3D collider/anchor/velocity/tension/trajectory lines, detached prediction, R reset, no extra renderer/RAF or normal-play debug download.
+- 276/276 tests and build PASS; all50×6 frame rates exact, desktop50/mobile6 reference, mouse/touch/chapter/pause/debug/coalesced swipe/Home cleanup PASS. Independent Reviewer PASS, including150 normal/delayed trace comparisons and active debug visual evidence; state WAITING_APPROVAL. Details/limits: `spider/task-03-report.md`, `spider/task-03-qa-report.md`, `spider/PHYSICS_NOTES.md`. No production writes, commit or deployment; TASK04 not started.
+
+## 2026-12-09 - Lever TASK 02 Spider level schema and historical replay
+
+- Following PO approval of TASK01, add schemaVersion1 metadata, detached legacy normalization and complete-chapter validation before catalog publication; retain lazy imports/cache. Extend existing validator and reject invalid reset/load before state mutation. Keep all50 authored configs, physics equations, controls, IDs, timers, progression and leaderboard semantics.
+- Add guarded async engine Next across chapter boundaries; preserve existing UI flow. Freeze Git32cffce v1 engine/physics/fifty-level snapshot, route server v1 replay there to protect historical/pending rounds without changing rules/rankgroup or player data.
+- Add schema/JSON roundtrip/golden50/history/API tests. 263/263 full regression and local build PASS; browser desktop50/mobile6, real mouse/touch chapter/pause and editor record/export/import/verify PASS. Independent QA Reviewer PASS; state WAITING_APPROVAL, TASK03 not started. No commit, migration or deploy. Details: `spider/task-02-report.md`, `spider/task-02-qa-report.md`, `spider/LEVEL_SCHEMA.md`.
+
+## 2026-12-09 - Lever TASK 01 Spider audit
+
+- Initialize isolated branch/workflow; audit existing Spider architecture and 50 level configurations without changing runtime/gameplay or player data. Add GAME_AUDIT, LEVEL_AUDIT (50 rows), UPGRADE_PLAN and task/reviewer reports under docs/spider.
+- Actual evidence: all50 simulator/reference/server replays win3stars, deterministic repeats/restart comparisons, 160 narrow timing probes, desktop50/mobile6 rendered references, real touch/mouse chapter transition/pause, 250/250 full regression tests and build PASS. Not a human difficulty playtest or production Google/Supabase verification.
+- Record future prerequisites: immutable replay/version compatibility before redesign; verified zero-star completions excluded from current leaderboard; cloud map-progress hydration and authoritative unlock absent; first-action timer contract differs from baseline. No changes applied to these rules. Independent QA and PO approval gate control the next task; no commit/deploy/migration.
+- Independent QA Reviewer PASS for TASK 01 audit only; workflow set to WAITING_APPROVAL. TASK 02–12 remain PENDING until the corresponding PO approval gates.
+
 ## 2026-12-09 - 45-second Defender waves and mosquito titles
 
 - Set the current Muỗi đột kích wave duration to 45s; retain a 60s spawn reference to avoid unintentionally increasing spawn frequency by 33%. Damage, HP, economy, upgrades and rules for Boss phases remain unchanged.

@@ -1,0 +1,32 @@
+[
+  {
+    "game": "gecko",
+    "mobile": false,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  },
+  {
+    "game": "gecko",
+    "mobile": false,
+    "guest": true,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": false,
+    "verifiedSaveRequests": 0,
+    "errors": []
+  },
+  {
+    "game": "gecko",
+    "mobile": true,
+    "guest": false,
+    "pauseResume": true,
+    "escape": true,
+    "failedSaveRetained": true,
+    "verifiedSaveRequests": 2,
+    "errors": []
+  }
+]

@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 38,
-  "name": "Floating Bubble",
+  "name": "Khe đá di động",
+  "hint": "Theo nhịp hai mỏm đá. Thả ruồi khi khe đá đi qua đường rơi.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
+        6
       ]
     }
   ],
@@ -27,8 +31,9 @@ export default {
       "id": "spider",
       "position": [
         0,
-        5.956177461652835
-      ]
+        1.8203465561192458
+      ],
+      "radius": 0.52
     }
   ],
   "ropes": [
@@ -37,68 +42,92 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.4
       ],
-      "length": 1.8,
+      "length": 1.4000000000000004,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.9,
+        7.3
+      ],
+      "length": 1.8311388300841895,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "bubble",
-      "type": "FloatingBubble",
+      "id": "left-jaw",
+      "type": "CrystalObstacle",
       "position": [
-        0,
-        3.1
+        -1.05,
+        3.3
       ],
-      "radius": 0.55,
-      "lift": 18
+      "w": 1.2,
+      "h": 0.5,
+      "motion": {
+        "x": 0.65,
+        "speed": 0.5,
+        "phase": 1.2
+      }
+    },
+    {
+      "id": "right-jaw",
+      "type": "CrystalObstacle",
+      "position": [
+        1.05,
+        3.3
+      ],
+      "w": 1.2,
+      "h": 0.5,
+      "motion": {
+        "x": 0.65,
+        "speed": 0.5,
+        "phase": 1.2
+      }
     }
   ],
   "stars": [
     [
       0,
-      3.42279
+      5.47311
     ],
     [
       0,
-      2.73993
+      4.82689
     ],
     [
       0,
-      4.1709
+      2.60321
     ]
   ],
-  "hint": "Cắt tơ, để bong bóng nâng ruồi rồi chạm bong bóng để thả.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
-        "tick": 0
+        "id": "b",
+        "tick": 20
       },
       {
-        "kind": "pop",
-        "id": "bubble",
-        "tick": 110
+        "kind": "cut",
+        "id": "a",
+        "tick": 170
       }
     ],
-    "durationTicks": 117,
-    "expectedEvents": [
-      "bubble:bubble",
-      "pop:bubble"
-    ],
-    "verifiedStars": 3
+    "durationTicks": 245,
+    "verifiedStars": 3,
+    "expectedEvents": []
   },
+  "optimalCuts": 2,
   "prey": [
     0,
-    4.5
+    6
   ],
   "target": [
     0,
-    5.956177461652835
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Expert"
+    1.8203465561192458
+  ]
 };

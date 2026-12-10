@@ -1,10 +1,10 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Forest v2 authored configuration; actual fixed-step replay verified offline.
 export default {
   "id": 15,
-  "name": "Around the Giant Cap",
+  "name": "Bóng nâng lên cao",
   "world": 2,
   "chapter": 2,
-  "worldName": "Rừng nấm",
+  "worldName": "Rừng nấm kỳ bí",
   "worldTone": "#9b7ac9",
   "environment": "forest",
   "roundSeconds": 20,
@@ -17,7 +17,7 @@ export default {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
+        -0.6,
         4.5
       ]
     }
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        1.9147981771091636,
-        1.3551256327165762
-      ]
+        -0.6,
+        6.265180786242356
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,77 +37,85 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        -0.6,
+        6.3
       ],
-      "length": 2.66,
+      "length": 1.7999999999999998,
       "type": "distance"
     },
     {
       "id": "b",
       "body": "fly",
       "anchor": [
-        2,
-        6.25
+        -1.4,
+        6.4
       ],
-      "length": 2.66,
+      "length": 2.3615528128088306,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "giant",
-      "type": "MushroomBouncePad",
+      "id": "bubble",
+      "type": "FloatingBubble",
       "position": [
-        0,
-        2.5
+        -0.6,
+        3.1
       ],
-      "w": 2,
-      "h": 1,
-      "boost": 1
+      "radius": 0.55,
+      "lift": 18
     }
   ],
   "stars": [
     [
-      0.50752,
-      4.04816
+      -0.6,
+      4.00365
     ],
     [
-      1.09279,
-      3.34846
+      -0.6,
+      2.46037
     ],
     [
-      1.50585,
-      2.49677
+      -0.6,
+      5.26374
     ]
   ],
-  "hint": "Đu sang bên phải để tránh mũ nấm lớn.",
+  "hint": "Thả ruồi vào bong bóng. Khi bóng đã nâng qua các sao, chạm để làm vỡ.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
       },
       {
         "kind": "cut",
-        "id": "b",
-        "tick": 25
+        "id": "a",
+        "tick": 12
+      },
+      {
+        "kind": "pop",
+        "id": "bubble",
+        "tick": 122
       }
     ],
-    "durationTicks": 57,
-    "expectedEvents": [],
-    "verifiedStars": 3
+    "durationTicks": 130,
+    "verifiedStars": 3,
+    "expectedEvents": [
+      "bubble:bubble",
+      "pop:bubble"
+    ]
   },
   "prey": [
-    0,
+    -0.6,
     4.5
   ],
   "target": [
-    1.9147981771091636,
-    1.3551256327165762
+    -0.6,
+    6.265180786242356
   ],
   "optimalCuts": 2,
   "special": false,
-  "difficulty": "Normal"
+  "difficulty": "Normal",
+  "contentVersion": "forest-v2"
 };

@@ -1,0 +1,18 @@
+.exit-confirm-dialog{border:0;padding:134px 0 12px;background:transparent;width:min(460px,calc(100vw - 32px));max-height:none;overflow:visible;color:#5a3b22;box-shadow:none}
+.exit-confirm-dialog::backdrop{background:rgba(0,0,0,.7)}
+.exit-confirm-dialog .exit-confirm-card{width:100%;margin:0;padding:0}
+.exit-confirm-dialog .game-popup-inner{padding:20px 24px 24px}
+.exit-confirm-dialog .game-popup-header h2{font-size:clamp(23px,5vw,29px);line-height:1.2;margin:0 0 18px;text-align:center;color:#5a3b22}
+.exit-confirm-dialog .exit-confirm-title-art{display:block;width:100%;height:auto;object-fit:contain}
+.exit-confirm-dialog .game-popup-content{font-size:15px;line-height:1.55;text-align:center;margin:0 0 20px}
+.exit-confirm-dialog p{margin:0 0 12px}
+.exit-confirm-dialog .exit-confirm-guest{font-size:12px;color:#74634e}
+.exit-confirm-dialog .exit-confirm-status{font-size:13px;font-weight:800}
+.exit-confirm-dialog .game-popup-actions{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+.exit-confirm-dialog .game-button-3d{font-size:16px!important;min-height:48px;gap:6px!important;padding-inline:8px}
+.exit-confirm-dialog [hidden]{display:none!important}
+@media(max-width:420px){.exit-confirm-dialog .game-popup-content{font-size:14px}.exit-confirm-dialog .game-button-3d{font-size:14px!important}.exit-confirm-dialog .game-button-3d svg{width:21px!important;height:21px!important}}
+@media(max-width:380px){.exit-confirm-dialog{padding-top:102px}.exit-confirm-dialog .game-popup-inner{padding:16px}}
+@media(max-height:600px){.exit-confirm-dialog{padding-top:84px}.exit-confirm-dialog .game-popup-inner{padding:12px 20px 16px}}
+@media(max-height:430px){.exit-confirm-dialog{padding-top:62px}.exit-confirm-dialog .game-popup-inner{padding-bottom:12px}}
+@media(max-height:500px){.exit-confirm-dialog .game-popup-content{font-size:13px;line-height:1.4;margin-bottom:12px}.exit-confirm-dialog p{margin-bottom:8px}.exit-confirm-dialog .exit-confirm-guest{font-size:11px}}

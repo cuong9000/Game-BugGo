@@ -10,7 +10,10 @@ export async function mountRegisteredGame(manifest,context){
   cleanup?.();
   cleanup=null;
  };
- stop.pause=()=>{if(!disposed)cleanup?.pause?.();};
+ stop.pause=()=>{if(!disposed)return cleanup?.pause?.();};
+ stop.resume=()=>{if(!disposed)return cleanup?.resume?.();};
+ stop.getExitState=()=>!disposed?cleanup?.getExitState?.()??{active:false}:({active:false});
+ stop.saveAndExit=()=>!disposed?cleanup?.saveAndExit?.():undefined;
  context.signal.addEventListener('abort',stop,{once:true});
  try{
   const module=await manifest.load();

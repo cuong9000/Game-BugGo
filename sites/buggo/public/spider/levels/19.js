@@ -1,10 +1,10 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Forest v2 authored configuration; actual fixed-step replay verified offline.
 export default {
   "id": 19,
-  "name": "Swing Bounce Window",
+  "name": "Hai dòng gió ngược",
   "world": 2,
   "chapter": 2,
-  "worldName": "Rừng nấm",
+  "worldName": "Rừng nấm kỳ bí",
   "worldTone": "#9b7ac9",
   "environment": "forest",
   "roundSeconds": 20,
@@ -18,7 +18,7 @@ export default {
       "type": "Fly",
       "position": [
         0,
-        4.5
+        4.7
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        2.276975929266649,
-        5.252905317174225
-      ]
+        0.40428966155630175,
+        0.9761141626721995
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,89 +37,98 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        0,
+        6.5
       ],
-      "length": 2.66,
+      "length": 1.7999999999999998,
       "type": "distance"
     },
     {
       "id": "b",
       "body": "fly",
       "anchor": [
-        2,
-        6.25
+        -0.8,
+        6.6
       ],
-      "length": 2.66,
+      "length": 2.3615528128088292,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "m1",
-      "type": "MushroomBouncePad",
+      "id": "rightward",
+      "type": "WindFan",
       "position": [
-        1.8,
-        1.9
+        -0.6,
+        3
       ],
-      "w": 1.7,
-      "h": 0.18,
-      "boost": 8
+      "w": 2.8,
+      "h": 2,
+      "force": [
+        4,
+        0
+      ]
     },
     {
-      "id": "fence",
-      "type": "WoodenBlock",
+      "id": "leftward",
+      "type": "WindFan",
       "position": [
-        0.6,
-        2.8
+        1.45,
+        1.9
       ],
-      "w": 0.25,
-      "h": 0.8
+      "w": 2.3,
+      "h": 2,
+      "force": [
+        -4.5,
+        0
+      ]
     }
   ],
   "stars": [
     [
-      0.84297,
-      3.71909
+      0,
+      4.20365
     ],
     [
-      1.54693,
-      2.3956
+      0.04237,
+      3.34158
     ],
     [
-      1.91384,
-      3.46588
+      0.23746,
+      2.06049
     ]
   ],
-  "hint": "Đu qua khe rồi đáp lên mũ nấm để lấy độ cao.",
+  "hint": "Hai luồng gió cố định đẩy ngược chiều nhau. Thả ruồi đi qua cả hai vùng.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
       },
       {
         "kind": "cut",
-        "id": "b",
-        "tick": 25
+        "id": "a",
+        "tick": 12
       }
     ],
-    "durationTicks": 67,
+    "durationTicks": 58,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "bounce:m1"
-    ],
-    "verifiedStars": 3
+      "wind:rightward",
+      "wind:leftward"
+    ]
   },
   "prey": [
     0,
-    4.5
+    4.7
   ],
   "target": [
-    2.276975929266649,
-    5.252905317174225
+    0.40428966155630175,
+    0.9761141626721995
   ],
   "optimalCuts": 2,
   "special": false,
-  "difficulty": "Normal"
+  "difficulty": "Normal",
+  "contentVersion": "forest-v2"
 };

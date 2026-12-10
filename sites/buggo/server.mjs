@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { spiderLeaderboardQuery } from "./spider-leaderboard.mjs";
 import { createSupabaseAuth } from "./supabase-auth.mjs";
 import { replayClassic } from "./classic-replay.mjs";
+import { replayEarlyExit } from "./early-exit-replay.mjs";
 import { replayProgression } from "./progression-replay.mjs";
 import { isProgressionRules, PREVIOUS_PROGRESSION_RULES, PROGRESSION_RULES, PROGRESSION_VERSIONS } from "./public/gameplay/levels.js";
 import { connectPostgres } from "./postgres-database.mjs";
@@ -23,7 +24,9 @@ import { DEFENDER_RULES as DEFENDER_V2_RULES, replayHomeDefender as replayDefend
 import { DEFENDER_RULES as DEFENDER_PREVIOUS_RULES, replayHomeDefender as replayPreviousDefender } from "./public/home-defender/engine-v1.js";
 import { MOUSE_GAME, CHEESE_RACING_RULES } from "./public/mouse/engine.js";
 import { replayCombatRacing } from "./public/mouse/combat-racing.js";
+// Historical v1 rounds must never replay against mutable, redesigned campaign data.
 import { SPIDER_GAME, SPIDER_RULES, replaySpider } from "./public/spider/engine.js";
+import { SPIDER_RULES as SPIDER_LEGACY_RULES, replaySpider as replaySpiderLegacy } from "./public/spider/legacy-v1/engine.js";
 
 const root = fileURLToPath(new URL("./public", import.meta.url));
 const hash = value => createHash("sha256").update(value).digest("hex");
@@ -43,22 +46,23 @@ const replayGames = new Map([
   [DEFENDER_V2_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV2}],
   [DEFENDER_PREVIOUS_RULES, {gameId:DEFENDER_GAME,replay:replayPreviousDefender}],
   [CHEESE_RACING_RULES, {gameId:MOUSE_GAME,replay:replayCombatRacing}],
-  [SPIDER_RULES, {
+  ...[[SPIDER_LEGACY_RULES,replaySpiderLegacy],[SPIDER_RULES,replaySpider]].map(([rules,replay])=>[rules, {
     gameId:SPIDER_GAME,
-    replay:replaySpider,
+    replay,
     getSeed:data=>{
       if(!Number.isInteger(data.level)||data.level<1||data.level>50) {
         throw new RequestError(400,"Màn chơi Nhện không hợp lệ.");
       }
       return data.level;
     }
-  }]
+  }])
 ]);
 const groupFor = rules => replayGames.has(rules) ? rules : isProgressionRules(rules) ? "progression" : "classic";
+const isSpiderRules=rules=>rules===SPIDER_RULES||rules===SPIDER_LEGACY_RULES;
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg",
-  ".webp": "image/webp", ".png": "image/png", ".svg": "image/svg+xml", ".wav": "audio/wav",
+  ".webp": "image/webp", ".png": "image/png", ".gif": "image/gif", ".svg": "image/svg+xml", ".wav": "audio/wav",
   ".glb": "model/gltf-binary", ".woff2": "font/woff2", ".txt": "text/plain; charset=utf-8"
 };
 
@@ -157,14 +161,19 @@ export async function createBuggo({
     }
   }
   const query = async (statement, ...parameters) => (await db.query(statement, parameters)).rows;
+  let completionCapability;
+  const hasCompletionColumn=()=>completionCapability??=(async()=>{
+    const [row]=await query("SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='scores' AND column_name='completed') AS supported");
+    return Boolean(row.supported);
+  })();
 
   const placement = `
     SELECT users.id, users.name, users.avatar, users.avatar_url, best.score,
       ROW_NUMBER() OVER (ORDER BY best.score DESC, best.played_at, users.id)::int AS rank
     FROM best JOIN users ON users.id = best.user_id`;
   async function rankedRounds(start, rules, game, userId) {
-    if(game===SPIDER_GAME&&rules===SPIDER_RULES){
-      const {statement,parameters}=spiderLeaderboardQuery(start,game,rules,userId);
+    if(game===SPIDER_GAME&&isSpiderRules(rules)){
+      const {statement,parameters}=spiderLeaderboardQuery(start,game,rules,userId,{completionColumn:await hasCompletionColumn()});
       return query(statement,...parameters);
     }
     const window = start === 0 ? `
@@ -308,7 +317,7 @@ export async function createBuggo({
         if (!/^[a-z][a-z0-9-]{0,47}$/.test(game)) throw new RequestError(400, "Mã trò chơi không hợp lệ.");
         const rows = (await rankedRounds(periodStart(period, now), rules, game, user?.id ?? -1))
           .map(row => ({ ...publicUser(row), score: row.score, rank: row.rank,
-            ...(game===SPIDER_GAME&&rules===SPIDER_RULES?{levels:row.levels,perfects:row.perfects}:{}) }));
+            ...(game===SPIDER_GAME&&isSpiderRules(rules)?{levels:row.levels,perfects:row.perfects}:{}) }));
         return { entries: rows.filter(row => row.rank <= 25), me: rows.find(row => row.id === user?.id) ?? null };
       }
       case "POST /api/rounds": {
@@ -349,30 +358,38 @@ export async function createBuggo({
           throw new RequestError(403, "Phiên chơi không thuộc tài khoản hoặc trình duyệt này.");
         }
         const ranking = async () => (await rankedRounds(0, round.rules, round.game_id, user.id)).find(row => row.id === user.id)?.rank ?? null;
+        const completionColumn=await hasCompletionColumn();
         const readScore = async () => (await query(`
           SELECT user_id, game_id AS "gameId", score, caught, level, duration_ms AS "durationMs"
-            ${round.rules===SPIDER_RULES?", perfect":""},
+            ${isSpiderRules(round.rules)?', perfect':''}, ${completionColumn?'completed':'TRUE AS completed'},
             played_at::double precision AS "playedAt" FROM scores WHERE round_id = $1
         `, round.id))[0];
         let saved = await readScore();
-        if (!saved) {
+        if (!saved || saved.completed===false) {
           const duration = now - round.started_at;
           if (duration > roundLifetime || (round.rules === "classic" && duration < 44_750)) {
             throw new RequestError(422, "Phiên chơi chưa kết thúc hoặc đã hết hạn.");
           }
-          const result = replayGames.has(round.rules) ? await replayGames.get(round.rules).replay(data.trace, round.seed) : isProgressionRules(round.rules)
+          const result = Object.hasOwn(data,"endTick") ? await replayEarlyExit(round.rules,data.trace,round.seed,data.endTick) : replayGames.has(round.rules) ? await replayGames.get(round.rules).replay(data.trace, round.seed) : isProgressionRules(round.rules)
             ? replayProgression(data.trace, round.seed, { insectRain: round.rules !== PREVIOUS_PROGRESSION_RULES, modernInsects: round.rules === PROGRESSION_RULES })
             : replayClassic(data.trace);
           if (!result) throw new RequestError(422, "Dữ liệu lượt chơi không hợp lệ.");
           const durationMs = Math.round(result.seconds * 1000);
           if (duration < durationMs - 750) throw new RequestError(422, "Phiên chơi chưa kết thúc.");
-          const spiderScore=round.rules===SPIDER_RULES;
+          const spiderScore=isSpiderRules(round.rules);
+          if(result.completed===false&&!completionColumn)throw new RequestError(503,"Cần áp dụng migration 012 để lưu lượt chơi chưa hoàn thành. Điểm chưa được lưu.");
           const scoreValues=[round.id,user.id,result.score,result.caught,now,round.game_id,result.level??1,durationMs,groupFor(round.rules)];
           if(spiderScore)scoreValues.push(Boolean(result.perfect));
+          if(completionColumn)scoreValues.push(result.completed!==false);
           await query(`
             WITH inserted AS (
-              INSERT INTO scores(round_id, user_id, score, caught, played_at, game_id, level, duration_ms${spiderScore?", perfect":""})
-              VALUES ($1, $2, $3, $4, $5, $6, $7, $8${spiderScore?", $10":""}) ON CONFLICT (round_id) DO NOTHING
+              INSERT INTO scores(round_id, user_id, score, caught, played_at, game_id, level, duration_ms${spiderScore?", perfect":""}${completionColumn?", completed":""})
+              VALUES ($1, $2, $3, $4, $5, $6, $7, $8${spiderScore?", $10":""}${completionColumn?`, $${spiderScore?11:10}`:""}) ON CONFLICT (round_id) ${completionColumn?`DO UPDATE SET
+                score=GREATEST(scores.score,EXCLUDED.score),caught=GREATEST(scores.caught,EXCLUDED.caught),
+                level=GREATEST(scores.level,EXCLUDED.level),duration_ms=GREATEST(scores.duration_ms,EXCLUDED.duration_ms),
+                played_at=CASE WHEN EXCLUDED.score>scores.score THEN EXCLUDED.played_at ELSE scores.played_at END,
+                completed=scores.completed OR EXCLUDED.completed${spiderScore?',perfect=scores.perfect OR EXCLUDED.perfect':''}
+              WHERE scores.completed=FALSE AND scores.user_id=EXCLUDED.user_id`:'DO NOTHING'}
               RETURNING round_id, user_id, score, played_at, game_id
             )
             INSERT INTO high_scores (round_id, user_id, score, played_at, game_id, rule_group)

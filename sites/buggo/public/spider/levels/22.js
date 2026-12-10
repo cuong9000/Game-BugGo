@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 22,
-  "name": "Workshop Spring",
+  "name": "Chạm nút mở cửa",
+  "hint": "Đu qua nút bên cạnh rồi cắt tơ cuối. Nút mở cửa phía dưới.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,15 +11,18 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -1.3,
+        5.5
       ]
     }
   ],
@@ -26,9 +30,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0,
-        5.560368112083226
-      ]
+        2.1751953511117037,
+        1.758444407124381
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -37,63 +42,93 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7
       ],
-      "length": 1.8,
+      "length": 1.9849433241279208,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -2.2,
+        7
+      ],
+      "length": 2.0492855684535902,
       "type": "distance"
     }
   ],
   "objects": [
     {
-      "id": "spring",
-      "type": "Spring",
+      "id": "switch",
+      "type": "PressureSwitch",
       "position": [
-        0,
-        2
+        -0.65,
+        4.9
       ],
-      "w": 1.2,
-      "h": 0.18,
-      "boost": 8
+      "w": 0.7,
+      "h": 0.65,
+      "activates": [
+        "door"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "MovingDoor",
+      "position": [
+        0.6,
+        2.8
+      ],
+      "w": 3,
+      "h": 0.25,
+      "requires": "switch",
+      "offset": [
+        3.4,
+        0
+      ],
+      "openSpeed": 2
     }
   ],
   "stars": [
     [
-      0,
-      3.39658
+      -0.90374,
+      5.23273
     ],
     [
-      0,
-      2.46236
+      -0.32202,
+      5.04135
     ],
     [
-      0,
-      3.78817
+      0.20771,
+      4.77925
     ]
   ],
-  "hint": "Lò xo tạo cú bật mạnh hơn một mặt sàn thường.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "b",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 60
       }
     ],
-    "durationTicks": 54,
+    "durationTicks": 123,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "bounce:spring"
-    ],
-    "verifiedStars": 3
+      "switch:switch"
+    ]
   },
+  "optimalCuts": 2,
   "prey": [
-    0,
-    4.5
+    -1.3,
+    5.5
   ],
   "target": [
-    0,
-    5.560368112083226
-  ],
-  "optimalCuts": 1,
-  "special": false,
-  "difficulty": "Hard"
+    2.1751953511117037,
+    1.758444407124381
+  ]
 };

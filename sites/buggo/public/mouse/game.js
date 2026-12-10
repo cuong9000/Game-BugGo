@@ -78,7 +78,7 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
  function releaseControls(){keys.clear();touch.clear();lastInput='';}
  function pause(){if(game.state!=='playing')return;releaseControls();phase('paused');showCard();}
  async function finish(){if(finished)return;finished=true;const current=game;setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),game.score));phase('over');showCard();tone('finish');
-  if(!onlineRound||owner!==getUser?.()?.id||!api)return;try{const saved=await api('scores','POST',{id:onlineRound,trace:current.trace});if(!disposed&&game===current){const label=card.querySelector('[data-save]');if(label)label.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}}
+  if(!onlineRound||owner!==getUser?.()?.id||!api)return;try{const saved=await submitScore(current);if(!disposed&&game===current){const label=card.querySelector('[data-save]');if(label)label.textContent=`Đã lưu online · hạng ${saved.rank??'—'}`;}}
   catch(error){if(!disposed&&game===current){const label=card.querySelector('[data-save]');if(label)label.textContent=`Chưa lưu online: ${error.message}`;}}
  }
  function control(){if(game.state!=='playing')return;const active=name=>Object.entries(keyMap).some(([code,action])=>action===name&&keys.has(code))||[...touch.values()].includes(name);
@@ -138,5 +138,23 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
  if(['localhost','127.0.0.1'].includes(location.hostname))root.raceDiagnostics=()=>({...lighting?.stats(),...art.stats});
  reset();
  function dispose(){if(disposed)return;disposed=true;abort.abort();stop();raceHud.dispose();gameHud.dispose();combatVisuals.dispose();kitchen.dispose();kartFactory.dispose();art.dispose();for(const item of Object.values(geo))item.dispose();for(const item of materials.values())item.dispose();void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
- return Object.assign(dispose,{pause});
+ const exitSaves=new WeakMap(),scoreRequests=new WeakMap();let exitPaused=false;
+ function submitScore(current,endTick){
+  const key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=scoreRequests.get(current);if(cached?.key===key)return cached.promise;
+  if(!getUser?.()?.id)return Promise.resolve();
+  if(!onlineRound||owner!==getUser?.()?.id||!api)return Promise.reject(new Error('Chưa thể lưu online cho lượt chơi này.'));
+  const roundOwner=owner,payload={id:onlineRound,trace:structuredClone(current.trace),...(endTick===undefined?{}:{endTick})};
+  const request=Promise.resolve().then(()=>{if(roundOwner!==getUser?.()?.id)throw new Error('Tài khoản đã thay đổi.');return api('scores','POST',payload);});
+  scoreRequests.set(current,{key,promise:request});void request.catch(()=>{if(scoreRequests.get(current)?.promise===request)scoreRequests.delete(current);});return request;
+ }
+ function getExitState(){return {active:['playing','paused','over'].includes(game.state),guest:!getUser?.()?.id};}
+ function exitPause(){exitPaused=game.state==='playing';if(exitPaused)pause();return exitPaused;}
+ function resume(){if(!exitPaused)return;exitPaused=false;if(game.state!=='paused')return;phase('playing');overlay.hidden=true;last=0;input.focus();tip.hidden=false;}
+ function saveAndExit(){
+  const current=game;if(!getExitState().active)return Promise.resolve();
+  const endTick=current.state==='over'?undefined:current.tick,key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=exitSaves.get(current);if(cached?.key===key)return cached.promise;
+  const request=(async()=>{setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),current.score));if(endTick===undefined&&resultSave)await resultSave;await submitScore(current,endTick);})();
+  exitSaves.set(current,{key,promise:request});void request.catch(()=>{if(exitSaves.get(current)?.promise===request)exitSaves.delete(current);});return request;
+ }
+ return Object.assign(dispose,{pause:exitPause,resume,getExitState,saveAndExit});
 }

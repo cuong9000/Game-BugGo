@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Warehouse v2; fixed authored data verified offline.
 export default {
   "id": 27,
-  "name": "Counterweight Lift",
+  "name": "Hai công tắc nối tiếp",
+  "hint": "Thả kiện trái để mở cửa trên. Kiện phải mới tới được nút mở cửa dưới.",
   "world": 3,
   "chapter": 3,
   "worldName": "Nhà kho bỏ hoang",
@@ -10,35 +11,49 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Hard",
+  "contentVersion": "warehouse-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
         0,
-        4.5
+        5.8
       ]
     },
     {
-      "id": "counter",
+      "id": "left-weight",
       "type": "Counterweight",
-      "position": [
-        3.2,
-        5
-      ],
       "role": "weight",
-      "radius": 0.26
+      "position": [
+        -2.5,
+        5.7
+      ],
+      "radius": 0.24
+    },
+    {
+      "id": "right-weight",
+      "type": "Counterweight",
+      "role": "weight",
+      "position": [
+        2.5,
+        5.7
+      ],
+      "radius": 0.24
     }
   ],
   "targets": [
     {
       "id": "spider",
       "position": [
-        0.421039721107007,
-        2.83252601591635
-      ]
+        0,
+        1.722522738854766
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -47,17 +62,37 @@ export default {
       "body": "fly",
       "anchor": [
         0,
-        6.3
+        7.3
       ],
-      "length": 1.8,
+      "length": 1.5,
       "type": "distance"
     },
     {
-      "id": "weight",
-      "body": "counter",
+      "id": "b",
+      "body": "fly",
       "anchor": [
-        3.2,
-        6.5
+        -0.8,
+        7.4
+      ],
+      "length": 2.088854381999832,
+      "type": "distance"
+    },
+    {
+      "id": "left-weight-rope",
+      "body": "left-weight",
+      "anchor": [
+        -2.5,
+        7.2
+      ],
+      "length": 1.5,
+      "type": "distance"
+    },
+    {
+      "id": "right-weight-rope",
+      "body": "right-weight",
+      "anchor": [
+        2.5,
+        7.2
       ],
       "length": 1.5,
       "type": "distance"
@@ -65,71 +100,115 @@ export default {
   ],
   "objects": [
     {
-      "id": "lift",
-      "type": "MovingPlatform",
+      "id": "switch-a",
+      "type": "PressureSwitch",
       "position": [
-        0,
-        1.6
+        -2.5,
+        3.6
       ],
-      "w": 2.2,
-      "h": 0.22,
-      "linkWeight": "counter",
-      "linkY": 0.7,
-      "linkX": 0.3
+      "w": 0.8,
+      "h": 0.2,
+      "activates": [
+        "access-door"
+      ]
     },
     {
-      "id": "pulley",
-      "type": "Pulley",
+      "id": "access-door",
+      "type": "MovingDoor",
       "position": [
-        3.2,
-        6.5
+        2.5,
+        4.4
+      ],
+      "w": 1.2,
+      "h": 0.25,
+      "requires": "switch-a",
+      "offset": [
+        1.8,
+        0
+      ],
+      "openSpeed": 2
+    },
+    {
+      "id": "switch-b",
+      "type": "PressureSwitch",
+      "position": [
+        2.5,
+        2.9
+      ],
+      "w": 0.8,
+      "h": 0.2,
+      "activates": [
+        "final-door"
       ]
+    },
+    {
+      "id": "final-door",
+      "type": "MovingDoor",
+      "position": [
+        0,
+        2.6
+      ],
+      "w": 3,
+      "h": 0.25,
+      "requires": "switch-b",
+      "offset": [
+        3.4,
+        0
+      ],
+      "openSpeed": 2
     }
   ],
   "stars": [
     [
       0,
-      3.82769
+      5.34478
     ],
     [
       0,
-      2.95703
+      4.73462
     ],
     [
       0,
-      1.98313
+      2.58655
     ]
   ],
-  "hint": "Thả ruồi lên bệ, rồi cắt tơ giữ đối trọng.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "a",
+        "id": "left-weight-rope",
         "tick": 0
       },
       {
         "kind": "cut",
-        "id": "weight",
-        "tick": 65
+        "id": "right-weight-rope",
+        "tick": 45
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 100
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 170
       }
     ],
-    "durationTicks": 91,
+    "durationTicks": 243,
+    "verifiedStars": 3,
     "expectedEvents": [
-      "platform:lift",
-      "pulley:lift"
-    ],
-    "verifiedStars": 3
+      "switch:switch-a",
+      "switch:switch-b"
+    ]
   },
+  "optimalCuts": 4,
   "prey": [
     0,
-    4.5
+    5.8
   ],
   "target": [
-    0.421039721107007,
-    2.83252601591635
-  ],
-  "optimalCuts": 2,
-  "special": false,
-  "difficulty": "Hard"
+    0,
+    1.722522738854766
+  ]
 };

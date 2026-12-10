@@ -1,7 +1,7 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Garden v2 authored configuration; physical replay verified offline.
 export default {
   "id": 2,
-  "name": "Three Garden Stars",
+  "name": "Bên trái trước",
   "world": 1,
   "chapter": 1,
   "worldName": "Khu vườn xanh",
@@ -10,15 +10,15 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0.4,
-        5.2
+        0,
+        4.5
       ]
     }
   ],
@@ -26,9 +26,10 @@ export default {
     {
       "id": "spider",
       "position": [
-        0.4,
-        1.3277020580768117
-      ]
+        1.072614307807427,
+        1.6351886407190228
+      ],
+      "radius": 0.6
     }
   ],
   "ropes": [
@@ -36,50 +37,66 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        0.4,
-        6.8
+        -2,
+        6.25
       ],
-      "length": 1.6,
+      "length": 2.6575364531836625,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        2,
+        6.25
+      ],
+      "length": 2.6575364531836625,
       "type": "distance"
     }
   ],
   "objects": [],
   "stars": [
     [
-      0.4,
-      4.46316
+      0.18159,
+      4.29546
     ],
     [
-      0.4,
-      3.5604
+      0.60117,
+      3.53699
     ],
     [
-      0.4,
-      2.68313
+      0.8954,
+      2.48188
     ]
   ],
-  "hint": "Ba sao nằm trên đường rơi. Hãy thả ruồi từ phía trên.",
+  "hint": "Cắt tơ trái trước. Đợi ruồi nghiêng sang phải rồi cắt sợi còn lại.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
         "id": "a",
         "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 24
       }
     ],
-    "durationTicks": 49,
+    "durationTicks": 70,
     "expectedEvents": [],
     "verifiedStars": 3
   },
   "prey": [
-    0.4,
-    5.2
+    0,
+    4.5
   ],
   "target": [
-    0.4,
-    1.3277020580768117
+    1.072614307807427,
+    1.6351886407190228
   ],
-  "optimalCuts": 1,
+  "optimalCuts": 2,
   "special": false,
-  "difficulty": "Easy"
+  "difficulty": "Easy",
+  "contentVersion": "garden-v2"
 };

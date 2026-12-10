@@ -1,7 +1,8 @@
-// Authored level; reference inputs verified with the fixed-step simulator.
+// Cave v2; fixed authored data verified offline.
 export default {
   "id": 36,
-  "name": "Release the Rock",
+  "name": "Giọt tơ ngược trọng lực",
+  "hint": "Rơi qua tinh thể đảo trọng lực. Ruồi chậm lại rồi bay lên nhện ở trần hang.",
   "world": 4,
   "chapter": 4,
   "worldName": "Hang động tơ nhện",
@@ -10,35 +11,29 @@ export default {
   "roundSeconds": 20,
   "gravity": [
     0,
-    -10.8
+    -4.8
   ],
+  "difficulty": "Expert",
+  "contentVersion": "cave-v2",
+  "special": false,
   "bodies": [
     {
       "id": "fly",
       "type": "Fly",
       "position": [
-        0,
-        4.5
+        -0.8,
+        6
       ]
-    },
-    {
-      "id": "rock",
-      "type": "FallingRock",
-      "position": [
-        1.9,
-        3.6
-      ],
-      "role": "weight",
-      "radius": 0.38
     }
   ],
   "targets": [
     {
       "id": "spider",
       "position": [
-        1.916000252753221,
-        1.3559980654964874
-      ]
+        -0.8,
+        6.6716762066936095
+      ],
+      "radius": 0.52
     }
   ],
   "ropes": [
@@ -46,80 +41,99 @@ export default {
       "id": "a",
       "body": "fly",
       "anchor": [
-        -2,
-        6.25
+        -0.8,
+        7.4
       ],
-      "length": 2.66,
+      "length": 1.4000000000000004,
       "type": "distance"
     },
     {
       "id": "b",
       "body": "fly",
       "anchor": [
-        2,
-        6.25
+        -1.7000000000000002,
+        7.3
       ],
-      "length": 2.66,
-      "type": "distance"
-    },
-    {
-      "id": "rock-thread",
-      "body": "rock",
-      "anchor": [
-        1.9,
-        6.3
-      ],
-      "length": 2.7,
+      "length": 1.8311388300841895,
       "type": "distance"
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "id": "gravity",
+      "type": "GravitySwitch",
+      "position": [
+        -0.8,
+        3.4
+      ],
+      "w": 0.9,
+      "h": 0.24,
+      "gravity": [
+        0,
+        4.8
+      ]
+    },
+    {
+      "id": "left-tooth",
+      "type": "CrystalObstacle",
+      "position": [
+        -1.8,
+        4.3
+      ],
+      "w": 0.4,
+      "h": 1.5
+    },
+    {
+      "id": "right-tooth",
+      "type": "CrystalObstacle",
+      "position": [
+        0.2,
+        4.3
+      ],
+      "w": 0.4,
+      "h": 1.5
+    }
+  ],
   "stars": [
     [
-      0.50933,
-      4.04693
+      -0.8,
+      5.47311
     ],
     [
-      1.09435,
-      3.34811
+      -0.8,
+      4.82689
     ],
     [
-      1.50723,
-      2.49703
+      -0.8,
+      4.11539
     ]
   ],
-  "hint": "Thả hòn đá khỏi đường đi trước khi cắt tơ ruồi.",
   "solution": {
     "actions": [
       {
         "kind": "cut",
-        "id": "rock-thread",
-        "tick": 0
+        "id": "b",
+        "tick": 20
       },
       {
         "kind": "cut",
         "id": "a",
-        "tick": 15
-      },
-      {
-        "kind": "cut",
-        "id": "b",
-        "tick": 40
+        "tick": 100
       }
     ],
-    "durationTicks": 72,
-    "expectedEvents": [],
-    "verifiedStars": 3
+    "durationTicks": 302,
+    "verifiedStars": 3,
+    "expectedEvents": [
+      "gravity:gravity"
+    ]
   },
+  "optimalCuts": 2,
   "prey": [
-    0,
-    4.5
+    -0.8,
+    6
   ],
   "target": [
-    1.916000252753221,
-    1.3559980654964874
-  ],
-  "optimalCuts": 3,
-  "special": false,
-  "difficulty": "Expert"
+    -0.8,
+    6.6716762066936095
+  ]
 };
