@@ -1,4 +1,28 @@
 /* Platform dialogs share the game's green frame and warm cream surface. */
+/* Logged-in account only: compact identity row and independently scrolling history. */
+dialog#dialog[open]:has(.account-page){display:flex;flex-direction:column;overflow:visible}
+dialog#dialog:has(.account-page)>[data-hub-panel="profile"]{display:flex;flex-direction:column;min-height:0;flex:1}
+dialog#dialog .account-page{display:flex;flex-direction:column;min-height:0;width:100%;padding:0}
+dialog#dialog .account-page .page-intro{flex:none;margin:0;padding:0 0 8px}
+dialog#dialog .account-page .account-profile{width:100%;flex:none;margin:0;padding:12px;background:#fff9e9}
+dialog#dialog .account-page .account-summary-row{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:10px;margin:0;text-align:left}
+dialog#dialog .account-summary-row>.avatar{width:42px;height:42px;flex:0 0 42px;font-size:18px}
+dialog#dialog .account-summary-row h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(16px,3vw,22px);line-height:1.3;letter-spacing:0}
+dialog#dialog .account-summary-row [data-logout]{flex:none;min-height:36px;padding:7px 10px;gap:5px;font-size:13px;white-space:nowrap;border:1px solid #dcc99c;background:#fff9eb;box-shadow:none}
+dialog#dialog .account-page .account-history{display:flex;flex-direction:column;min-height:0;flex:1;width:100%;margin:12px 0 0;padding:0;background:none}
+dialog#dialog .account-history>h2{display:flex;align-items:center;gap:7px;flex:none;margin:0 0 10px;font-size:18px;letter-spacing:0;line-height:1.4}
+dialog#dialog .account-history #history{display:flex;flex-direction:column;min-height:0}
+dialog#dialog .history-scroll{min-height:0;max-height:min(42dvh,360px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a2b76b #fff5d8;border-radius:14px;background:#fff9eb}
+.account-history-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:left;color:#65432e;font-size:14px;line-height:1.4}
+.account-history-table .history-game-column{width:50%}.account-history-table .history-time-column{width:30%}.account-history-table .history-score-column{width:20%}
+.account-history-table th{position:sticky;top:0;z-index:1;background:#e3edc9;color:#3f5933;padding:11px 10px;font-size:13px;font-weight:800}
+.account-history-table td{padding:12px 10px;border-bottom:1px solid #e8dbbb;vertical-align:middle;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.account-history-table tbody tr:last-child td{border-bottom:0}.account-history-table :is(th,td):last-child{text-align:right}.account-history-table td:last-child{font-weight:800}
+.history-game{display:flex;align-items:center;gap:7px;min-width:0;font-weight:700}.history-game img{flex:none;width:28px;height:28px;object-fit:contain}.history-game>span{min-width:0;overflow-wrap:anywhere}
+.account-history-table time>span{display:block}.account-history-table .history-date{font-size:12px;color:#866949}
+dialog#dialog:has(.account-page)>.platform-popup-footer{flex:none}
+@media(max-width:420px){dialog#dialog .account-page .account-profile{padding:9px}dialog#dialog .account-summary-row>.avatar{width:36px;height:36px;flex-basis:36px}dialog#dialog .account-page .account-summary-row{gap:7px}.account-history-table{font-size:12px}.account-history-table :is(th,td){padding:10px 7px}.history-game{gap:5px}.history-game img{width:23px;height:23px}.account-history-table .history-date{font-size:11px}}
+@media(max-height:500px){dialog#dialog [data-hub-panel="profile"] .account-page .platform-title-art{width:220px;margin-left:calc((100% - 220px)/2)!important;margin-bottom:6px!important}dialog#dialog .account-page .account-profile{padding:7px 10px}dialog#dialog .account-summary-row>.avatar{width:34px;height:34px;flex-basis:34px}dialog#dialog .account-page .account-history{margin-top:8px}dialog#dialog .account-history>h2{font-size:15px;margin-bottom:6px}}
 dialog:is(#dialog:has(>[data-hub-panel]),.hub-settings){
   box-sizing:border-box;
   width:min(560px,calc(100% - 32px));

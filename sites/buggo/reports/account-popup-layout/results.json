@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "ratio": "50/30/20",
+    "sixGameNames": true,
+    "timeZone": "Asia/Ho_Chi_Minh",
+    "independentHistoryScroll": true,
+    "identitySingleRow": true,
+    "emptyAndError": true,
+    "logoutRetry": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "ratio": "50/30/20",
+    "sixGameNames": true,
+    "timeZone": "Asia/Ho_Chi_Minh",
+    "independentHistoryScroll": true,
+    "identitySingleRow": true,
+    "emptyAndError": true,
+    "logoutRetry": true,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "ratio": "50/30/20",
+    "sixGameNames": true,
+    "timeZone": "Asia/Ho_Chi_Minh",
+    "independentHistoryScroll": true,
+    "identitySingleRow": true,
+    "emptyAndError": true,
+    "logoutRetry": true,
+    "errors": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "ratio": "50/30/20",
+    "sixGameNames": true,
+    "timeZone": "Asia/Ho_Chi_Minh",
+    "independentHistoryScroll": true,
+    "identitySingleRow": true,
+    "emptyAndError": true,
+    "logoutRetry": true,
+    "errors": []
+  }
+]

@@ -5,7 +5,7 @@ import { houseState } from "./house/states.js";
 import { AUDIO_STATE, getSiteAudio, SOUND_KEY } from "./audio/audio-manager.js";
 import { PROGRESSION_RULES } from "./gameplay/levels.js";
 import { BEE_PENALTY_SECONDS, BONUS_BEE_PENALTY } from "./gameplay/round-state.js";
-import { gameForRoom } from "./framework/registry.js";
+import { gameForRoom, gameForScore } from "./framework/registry.js";
 import { mountRegisteredGame } from "./framework/session.js";
 import { withRestoredAccount } from "./framework/account-ready.js";
 import {BugGoGameTabs,updateGameTabs} from './framework/buggo-game-tabs.js';
@@ -247,7 +247,7 @@ function detail() {
 
 function pageIntro(glyph, title, copy, panel = false) {
   const art=panel?({trophy:'leaderboard',user:'account'})[glyph]:null;
-  if(art)return `<div class="page-intro platform-art-intro"><h1 id="dialog-title" class="platform-title-art"><img src="/assets/platform-titles/${art}-v1.webp" alt="${safe(title)}" width="1080" height="360"></h1><p>${copy}</p></div>`;
+  if(art)return `<div class="page-intro platform-art-intro"><h1 id="dialog-title" class="platform-title-art"><img src="/assets/platform-titles/${art}-v1.webp" alt="${safe(title)}" width="1080" height="360"></h1>${copy?`<p>${copy}</p>`:''}</div>`;
   return `<div class="page-intro"><div class="dialog-symbol lime">${icon(glyph, 38)}</div><h1${panel ? ' id="dialog-title"' : ""}>${title}</h1><p>${copy}</p></div>`;
 }
 
@@ -344,16 +344,22 @@ function auth(root) {
     </div></section>`;
 }
 
-const dateFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Ho_Chi_Minh" });
+const historyTimeFormat = new Intl.DateTimeFormat("vi-VN", {hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Ho_Chi_Minh'});
+const historyDateFormat = new Intl.DateTimeFormat("vi-VN", {day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Ho_Chi_Minh'});
+
+function historyRow(entry){
+  const game=gameForScore(entry.gameId)??gameForRoom(entry.gameId);
+  return `<tr><td><span class="history-game">${game?`<img src="/assets/ranking-characters/${safe(game.id)}.webp" width="28" height="28" alt="" loading="lazy">`:''}<span>${safe(game?.name??entry.gameId??'Trò chơi')}</span></span></td><td><time datetime="${new Date(entry.playedAt).toISOString()}"><span>${historyTimeFormat.format(entry.playedAt)}</span><span class="history-date">${historyDateFormat.format(entry.playedAt)}</span></time></td><td>${safe(entry.score)}</td></tr>`;
+}
 
 async function showHistory(root = main) {
   const target = root.querySelector("#history");
   try {
-    const { entries, best } = await api("history");
+    const { entries } = await api("history");
     if (!target.isConnected) return;
-    target.innerHTML = `<p class="notice">Kỷ lục tài khoản <b>${best} điểm</b></p>` + (entries.length ?
-      `<ul class="history-list">${entries.map(entry => `<li><span>${dateFormat.format(entry.playedAt)}${entry.rules === "mvp" ? ' <small class="tag">Luật 60 giây</small>' : ""}</span><span>${entry.caught} ruồi</span><strong>${entry.score} điểm</strong></li>`).join("")}</ul>` :
-      `<div class="empty"><h3>Chưa có lượt chơi đã lưu</h3>${action("Chơi Tắc kè săn mồi", activePath, "quiet", "play")}</div>`);
+    target.innerHTML = entries.length ?
+      `<div class="history-scroll" role="region" aria-label="Lịch sử chơi đã lưu" tabindex="0"><table class="account-history-table"><colgroup><col class="history-game-column"><col class="history-time-column"><col class="history-score-column"></colgroup><thead><tr><th scope="col">Tên game</th><th scope="col">Thời gian</th><th scope="col">Điểm</th></tr></thead><tbody>${entries.map(historyRow).join('')}</tbody></table></div>` :
+      `<div class="empty"><h3>Chưa có lượt chơi đã lưu</h3>${action("Chơi Tắc kè săn mồi", activePath, "quiet", "play")}</div>`;
   } catch (error) {
     if (target.isConnected) target.textContent = error.message;
   }
@@ -361,18 +367,14 @@ async function showHistory(root = main) {
 
 function profile(root) {
   if (!user) return auth(root);
-  root.innerHTML = `<section class="wrap narrow page">
-    ${pageIntro("user", "Hồ sơ người chơi", "Thông tin và lịch sử săn ruồi của bạn.", root !== main)}
-    <div class="sheet form-sheet profile">
-      <div class="profile-head">${avatar(user.name, user.avatar, user.avatarUrl)}<h2>${safe(user.name)}</h2></div>
-      <p class="ranking-privacy">Tên và ảnh đại diện Google hiển thị công khai khi bạn có điểm đã lưu.</p>
-      <div class="actions">
-        ${pending ? '<button type="button" class="button button-quiet" data-save-score>Lưu điểm lượt gần nhất</button>' : ""}
-        <button type="button" class="button button-quiet" data-logout>Đăng xuất</button>
-      </div>
+  root.innerHTML = `<section class="wrap narrow page account-page">
+    ${pageIntro("user", "Tài khoản", "", root !== main)}
+    <div class="sheet form-sheet profile account-profile">
+      <div class="profile-head account-summary-row">${avatar(user.name, user.avatar, user.avatarUrl)}<h2 title="${safe(user.name)}">${safe(user.name)}</h2><button type="button" class="button button-quiet" data-logout>${icon('exit',16)}<span>Đăng xuất</span></button></div>
+      ${pending ? '<div class="actions profile-pending-actions"><button type="button" class="button button-quiet" data-save-score>Lưu điểm lượt gần nhất</button></div>' : ""}
       <p id="profile-status" class="form-status" role="status"></p>
     </div>
-    <section class="sheet history"><h2>Lịch sử chơi</h2><div id="history" role="status">Đang tải lịch sử…</div></section>
+    <section class="sheet history account-history"><h2>${icon('clock',18)}<span>Lịch sử chơi</span></h2><div id="history" role="status">Đang tải lịch sử…</div></section>
     </section>`;
   showHistory(root);
 }

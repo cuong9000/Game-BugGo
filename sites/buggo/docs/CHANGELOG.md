@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-10 - Compact logged-in account popup
+
+- Align avatar/name/logout on one row. Remove logged-in privacy/subtitle copy and account-best UI. Replace fly count with registered game name/art in a50/30/20 Game/Time/Score table; preserve API data, auth/logout and sign-in disclosure.
+- Independently scroll history under a sticky header while keeping account/title/footer in view. Local Chrome4/4 viewports PASS, including30 rows, short/empty/error history and logout retry.359/359 regression PASS; historical app hashes normalize only four exact authorized presentation hunks. No gameplay/server/database changes or deployment. Evidence:`../reports/account-popup-layout/README.md`.
+
 ## 2026-12-10 - Production release8da9e7d
 
 - Owner explicitly requested Vercel release. Publish exact Git commit8da9e7d to game-bug-go.vercel.app; production deployment dpl_BQsAAbg273LeFXtJKsJtQ4wXt6bX is READY, existing env and database retained. No main merge or new Spider task execution.

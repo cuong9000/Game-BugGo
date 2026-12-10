@@ -1,5 +1,11 @@
 # BugGO — Backlog & Phase Gates
 
+## Logged-in account popup (2026-12-10)
+
+- [x] Avatar/name/logout single row; remove logged-in privacy copy and account-best box; semantic Game/Time/Score columns50/30/20 with existing game icons and Vietnam date/time.
+- [x] Independent history scrolling, fixed footer, responsive desktop/mobile/landscape. Browser4/4 fixture scenarios and359/359 regression PASS. Evidence:`../reports/account-popup-layout/README.md`.
+- Local implementation only; no account data, Supabase schema or production release changes.
+
 ## Shared Home exit confirmation (2026-12-10; direct user request)
 
 - [x] Stack both actions vertically: Continue above Save & Exit, equal full widths. Responsive4/4 PASS with vertical-placement assertions; CSS-only update.
