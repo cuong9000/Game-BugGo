@@ -1,5 +1,7 @@
 # Git delivery and hosted database status
 
+Latest update2026-12-10: after the explicit release request, commit8da9e7d is now deployed production/READY at https://game-bug-go.vercel.app/. Guest Chrome flows12/12 and6 leaderboard APIs PASS. No main merge or additional Spider task execution. Details:`../release-8da9e7d/README.md`. Earlier deployment-pending notes below describe the pre-release status.
+
 ## Current status: migration applied
 
 2026-12-10. Owner completed official Supabase CLI login directly in the local PowerShell/browser flow. No verification code or token passed through chat or Git. Project `aabbjysxevyoroxbpcwq` (dashboard name BugGO Local, hosted production branch) matches the server configuration and the main Vercel site's Google OAuth redirect host.

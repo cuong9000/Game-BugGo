@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 - Production release8da9e7d
+
+- Owner explicitly requested Vercel release. Publish exact Git commit8da9e7d to game-bug-go.vercel.app; production deployment dpl_BQsAAbg273LeFXtJKsJtQ4wXt6bX is READY, existing env and database retained. No main merge or new Spider task execution.
+- Production Chrome guest flows12/12 PASS across6 games desktop/mobile: start, exit confirmation, Continue and Save&Exit→House; no pageerrors or online guest scores. Assets match committed source, Google endpoint enabled, unauthenticated score401, all6 leaderboard APIs200. Supabase runtime upsert planning PASS;26 existing scores unchanged. Real Google-authenticated partial save E2E remains unverified.
+- Source suite359/359 had already passed; Vercel production build successful. Evidence/screenshots/rollback metadata:`../reports/release-8da9e7d/README.md`.
+
 ## 2026-12-10 - Real Supabase unfinished-score migration
 
 - Applied migration012 on the verified BugGO Supabase project through the official CLI after owner login. The website's Google redirect confirms the same project. Add completed BOOLEAN NOT NULL DEFAULT TRUE; preserve all26 existing scores as completed.

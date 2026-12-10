@@ -12,7 +12,8 @@
 - [x] Server-authoritative exact-tick partial replay, duplicate protection and improved-snapshot retries; preserve scoring/gameplay. Spider partial stars retained separately from completion/unlock and merged by best stars per level, as explicitly approved.
 - [x] Regression358/358 PASS; local Chrome18/18 desktop/mobile/guest fixtures PASS. Reports: `../reports/exit-confirm/README.md`, `../reports/exit-confirm/qa-report.md`.
 - [x] Supabase migration012 applied to the real BugGO project after CLI administrator login. Added completion flag, column-scoped backend update and restrictive RLS for incomplete scores only. Existing26 scores preserved; real runtime upsert planning PASS; all6 production leaderboard APIs200. Regression359/359 PASS; local server restarted. Evidence:`../reports/exit-confirm/GIT_AND_HOSTED_STATUS.md`.
-- [ ] Release the approved application code to the main website and verify a real authenticated partial save/continue/improved save. Database is migrated; main/Vercel application release has not been performed. Browser save-flow evidence still uses fixtures.
+- [x] Explicit owner request: released8da9e7d to main Vercel website, READY. Real production guest browser flows12/12 PASS, all6 leaderboards200, exact assets and auth rejection verified. Report:`../reports/release-8da9e7d/README.md`. No main merge or advancement of Spider chapter tasks.
+- [ ] Verify a real Google-authenticated hosted partial save/continue/improved save. Production database and application are now released; browser release tests use real APIs as guests, while authenticated saving has fixture/backend-role and hosted permission coverage.
 - This user-requested feature does not advance the Spider chapter workflow. TASK08 remains awaiting approval; TASK09 has not started.
 
 ## Loading backdrop (2026-12-10)

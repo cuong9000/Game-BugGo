@@ -1,0 +1,33 @@
+{
+  "assets": [
+    {
+      "file": "framework/exit-confirm.js",
+      "status": 200,
+      "matchesRelease": true
+    },
+    {
+      "file": "framework/exit-confirm.css",
+      "status": 200,
+      "matchesRelease": true
+    },
+    {
+      "file": "spider/online-round.js",
+      "status": 200,
+      "matchesRelease": true
+    },
+    {
+      "file": "assets/platform-titles/exit-confirm-gecko-v2.webp",
+      "status": 200,
+      "matchesRelease": true
+    },
+    {
+      "file": "assets/buggo-game-loading.gif",
+      "status": 200,
+      "matchesRelease": true
+    }
+  ],
+  "authAvailable": true,
+  "newSpiderRules": "spider-web-master-v2",
+  "newRulesLeaderboard": 200,
+  "unauthenticatedScoreRejected": 401
+}
