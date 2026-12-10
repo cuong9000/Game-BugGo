@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-10 - Google popup login production publication
+
+- Push028038a and deploy exact source to game-bug-go.vercel.app,production READY. Includes Google OAuth without main-page reload and the shared mosquito icon replacement. Keep existing environment/database/gameplay.
+- Production assets match source; real OAuth startup and canceled callback PASS, no login on failure. Production Chrome5/5 scenarios PASS with successful identity simulated:main document/House/game iframe/route preserved. Real6-game leaderboard APIs200. Build and pre-release364/364 suite PASS. No real Google-success/account-write claim. Evidence:`../reports/google-login-release/README.md`.
+
 ## 2026-12-10 - In-place Google account refresh
 
 - Open Google OAuth from the existing Account action in a secondary window and refresh only account/ranking UI after server session verification. Preserve current House/camera/gameplay/route without main-page navigation or scene remount. Same Supabase PKCE callback and HttpOnly login retained; no schema/provider-console change.

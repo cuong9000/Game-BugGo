@@ -1,0 +1,52 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "house",
+    "noMainNavigation": true,
+    "sameScene": true,
+    "realFailureCallback": true,
+    "simulatedSuccessfulIdentity": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "house",
+    "noMainNavigation": true,
+    "sameScene": true,
+    "realFailureCallback": true,
+    "simulatedSuccessfulIdentity": true,
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "mode": "game",
+    "noMainNavigation": true,
+    "sameScene": true,
+    "realFailureCallback": true,
+    "simulatedSuccessfulIdentity": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "game",
+    "noMainNavigation": true,
+    "sameScene": true,
+    "realFailureCallback": true,
+    "simulatedSuccessfulIdentity": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "mode": "blocked",
+    "noMainNavigation": true,
+    "sameScene": true,
+    "realFailureCallback": false,
+    "simulatedSuccessfulIdentity": false,
+    "errors": []
+  }
+]

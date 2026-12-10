@@ -1,5 +1,7 @@
 # Google login without reloading BugGO
 
+Release update: explicit owner request published028038a to production/READY. Real OAuth startup/cancellation and5 production-asset Chrome scenarios verified; successful Google identity remains simulated. See ../google-login-release/README.md. The local implementation evidence below retains its original scope.
+
 2026-12-10. User requests keeping the current position/scene when Google login completes.
 
 ## Behavior

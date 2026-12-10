@@ -2,14 +2,16 @@
 
 ## Google login without page reload (2026-12-10)
 
+- [x] Owner-requested Git push/deploy:028038a is production READY. Source hashes, actual OAuth startup/failure and6 leaderboard APIs verified; Chrome5/5 production-asset scenarios PASS with successful identity simulated. Report:`../reports/google-login-release/README.md`.
+
 - [x] Secondary-window OAuth with server-bound attempt and existing PKCE/session; refresh current account UI without main-page navigation, House remount or gameplay reset.
 - [x] Desktop/mobile House/gameplay, error/retry, detached opener and blocked popup6/6 browser fixture scenarios PASS;364/364 regression PASS. Exact authorized app diff retained in baseline checks. Report:`../reports/google-popup-login/README.md`.
-- [ ] Verify real Google/provider/browser behavior after a separately authorized production release. No hosted account/data changes in this implementation.
+- [ ] Verify success with a real Google account/physical browser. Publication is complete; no hosted account/data mutations were made by these checks.
 
 ## Mosquito popup icon (2026-12-10)
 
 - [x] Replace the old fly image with the existing3D mosquito in leaderboard tabs and account history through their shared asset. Desktop/mobile2/2 fixture scenarios PASS; other5 icons unchanged. Report:`../reports/mosquito-popup-icon/README.md`.
-- Local only; no gameplay, database or production changes.
+- [x] Icon included in production source028038a; served asset hash verified. No gameplay or database changes.
 
 ## Logged-in account popup (2026-12-10)
 

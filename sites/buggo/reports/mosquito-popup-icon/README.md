@@ -1,5 +1,7 @@
 # Mosquito icon in leaderboard and account history
 
+Release update: the icon was published in source028038a with the Google popup-login release. Its production bytes match the local source. See ../google-login-release/README.md.
+
 2026-12-10. Replace the stale blue fly art for Muỗi đột kích in both popup surfaces with the current House mosquito.
 
 - Regenerated only `public/assets/ranking-characters/crazy-fly.webp` from the existing Three.js House GLB character. Transparent256x256 WebP,8,672 bytes. Coral body, long proboscis and slender legs distinguish it from the old round blue fly. No AI image generation or new model was needed.

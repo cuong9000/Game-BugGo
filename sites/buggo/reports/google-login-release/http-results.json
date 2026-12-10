@@ -1,0 +1,33 @@
+{
+  "assets": [
+    {
+      "file": "app.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "framework/google-login.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "framework/google-login-complete.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "auth-complete.html",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "assets/ranking-characters/crazy-fly.webp",
+      "status": 200,
+      "matchesCommit": true
+    }
+  ],
+  "realPopupOAuthStart": 302,
+  "correctSupabaseProject": true,
+  "realFailureCallbackToBridge": true,
+  "noLoginIssuedOnFailure": true
+}
