@@ -6,6 +6,8 @@ export async function createTestDatabase() {
   await client.waitReady;
   // PGlite fixtures only. Hosted database migrations remain a manual owner operation.
   await client.exec(readFileSync(new URL('../migrations/003-postgres.sql',import.meta.url),'utf8'));
+  await client.exec(readFileSync(new URL('../migrations/004-supabase.sql',import.meta.url),'utf8'));
+  await client.exec(readFileSync(new URL('../migrations/010-spider-web-master.sql',import.meta.url),'utf8'));
   await client.exec(readFileSync(new URL('../migrations/012-early-exit.sql',import.meta.url),'utf8'));
   return {
     query: (statement, parameters) => client.query(statement, parameters),

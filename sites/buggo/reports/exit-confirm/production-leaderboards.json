@@ -1,0 +1,32 @@
+[
+  {
+    "game": "hungry-gecko",
+    "status": 200,
+    "valid": true
+  },
+  {
+    "game": "ant-colony",
+    "status": 200,
+    "valid": true
+  },
+  {
+    "game": "cockroach-survival",
+    "status": 200,
+    "valid": true
+  },
+  {
+    "game": "home-defender",
+    "status": 200,
+    "valid": true
+  },
+  {
+    "game": "cheese-heist",
+    "status": 200,
+    "valid": true
+  },
+  {
+    "game": "spider-web-master",
+    "status": 200,
+    "valid": true
+  }
+]

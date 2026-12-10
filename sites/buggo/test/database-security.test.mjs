@@ -42,6 +42,25 @@ test("Supabase roles cannot read account data or write scores directly and the b
     VALUES ('ok', 1, 20, 2, 100, 1, 45000);
   `);
   assert.deepEqual((await database.query("SELECT score, duration_ms FROM scores")).rows, [{ score: 20, duration_ms: 45000 }]);
-  await assert.rejects(database.query("UPDATE scores SET score = 9999"), { code: "42501" });
+  await database.query("UPDATE scores SET score = 9999");
+  assert.deepEqual((await database.query("SELECT score FROM scores")).rows,[{score:20}], 'completed scores remain immutable through backend RLS');
   await database.exec("RESET ROLE");
+});
+
+test('backend can upgrade only unfinished scores and cannot rewrite ownership or completed results',async t=>{
+ const database=await createTestDatabase();t.after(()=>database.close());
+ await database.exec(`
+  INSERT INTO users(google_sub,handle,name) VALUES('partial','partial','Player');
+  INSERT INTO rounds(id,seed,visitor_hash,started_by,started_at,rules) VALUES('partial',1,'fixture',1,1,'progression-v3');
+  SET ROLE buggo_backend;
+  INSERT INTO scores(round_id,user_id,score,caught,played_at,completed) VALUES('partial',1,5,1,1,FALSE);
+ `);
+ await database.query('UPDATE scores SET score=10, completed=TRUE WHERE round_id=$1',['partial']);
+ assert.deepEqual((await database.query('SELECT score,completed FROM scores')).rows,[{score:10,completed:true}]);
+ await database.query('UPDATE scores SET score=999 WHERE round_id=$1',['partial']);
+ assert.equal((await database.query('SELECT score FROM scores')).rows[0].score,10);
+ await assert.rejects(database.query('UPDATE scores SET user_id=2'),{code:'42501'});
+ await assert.rejects(database.query('UPDATE scores SET round_id=$1',['other']),{code:'42501'});
+ await assert.rejects(database.query('DELETE FROM scores'),{code:'42501'});
+ await database.exec('RESET ROLE');
 });

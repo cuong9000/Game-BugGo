@@ -65,6 +65,14 @@ Riêng Nhện giăng tơ: SQL trên Supabase đếm màn hoàn thành duy nhất
 
 ## 6. Kiểm thử bàn giao
 
+### Lưu lượt đang dở (migration012)
+
+Áp dụng `migrations/012-early-exit.sql` bằng tài khoản quản trị, không dùng tài khoản runtime. Migration gồm cột `scores.completed`, quyền UPDATE giới hạn theo cột cho `buggo_backend`, và RLS chỉ cho sửa lượt chưa hoàn thành. Không cấp UPDATE cho `anon`/`authenticated`, không cấp quyền đổi user_id/round_id. Chỉ thêm cột mà thiếu phần cấp quyền sẽ làm câu upsert lỗi permission denied.
+
+Ngày2026-12-10 đã áp dụng trên dự án BugGO thực tế;26 bản ghi cũ được giữ nguyên. Sau migration cần restart/redeploy ứng dụng để làm mới cache schema. Xác minh quyền thực tế bằng `reports/exit-confirm/verify-runtime-upsert.mjs` (EXPLAIN không ANALYZE, không ghi điểm). Chi tiết và giới hạn kiểm thử: `reports/exit-confirm/GIT_AND_HOSTED_STATUS.md`.
+
+Đăng nhập CLI bằng `npx supabase login`; hoàn tất xác thực trực tiếp trong trình duyệt/terminal, không gửi mã hoặc token vào chat/Git. [Tài liệu Supabase CLI login](https://supabase.com/docs/reference/cli/supabase-login).
+
 - 25 bài test tự động cho replay, tác vụ API, phiên đăng nhập, migration và quyền RLS. Kiểm thử migration với dữ liệu tài khoản cũ và điểm đã lưu, rồi đăng nhập trên hai phiên trình duyệt.
 - Chrome desktop và mobile mô phỏng đã kiểm tra vị trí nút Google, giữ phiên sau reload, ghi điểm khi Game Over, loại lượt khách, hiển thị avatar từ bảng xếp hạng và đăng xuất.
 - OAuth và database trong kiểm thử là fixture riêng, chỉ dùng khi chạy test. Kiểm thử với tài khoản Google thật và Supabase/Vercel thật cần các cấu hình ở trên.

@@ -11,7 +11,8 @@
 - [x] Shared cozy popup for all six game Home actions; exact requested copy and Continue / Save & Exit; pause/restore, error retry, guest notice, no forced login.
 - [x] Server-authoritative exact-tick partial replay, duplicate protection and improved-snapshot retries; preserve scoring/gameplay. Spider partial stars retained separately from completion/unlock and merged by best stars per level, as explicitly approved.
 - [x] Regression358/358 PASS; local Chrome18/18 desktop/mobile/guest fixtures PASS. Reports: `../reports/exit-confirm/README.md`, `../reports/exit-confirm/qa-report.md`.
-- [ ] Release prerequisite: PO review/manual application of `migrations/012-early-exit.sql`, then restart/redeploy and verify real Google account + hosted persistence. No production migration or deployment performed. Browser APIs used fixtures; current hosted readiness is unverified.
+- [x] Supabase migration012 applied to the real BugGO project after CLI administrator login. Added completion flag, column-scoped backend update and restrictive RLS for incomplete scores only. Existing26 scores preserved; real runtime upsert planning PASS; all6 production leaderboard APIs200. Regression359/359 PASS; local server restarted. Evidence:`../reports/exit-confirm/GIT_AND_HOSTED_STATUS.md`.
+- [ ] Release the approved application code to the main website and verify a real authenticated partial save/continue/improved save. Database is migrated; main/Vercel application release has not been performed. Browser save-flow evidence still uses fixtures.
 - This user-requested feature does not advance the Spider chapter workflow. TASK08 remains awaiting approval; TASK09 has not started.
 
 ## Loading backdrop (2026-12-10)

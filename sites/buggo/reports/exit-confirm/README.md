@@ -1,6 +1,6 @@
 # Shared Home exit confirmation
 
-Date: 2026-12-10. Local implementation complete; hosted migration and deployment not performed.
+Date: 2026-12-10. Latest operational update: hosted migration012 has now been applied and the backend permission gap fixed;359/359 tests PASS. Application deployment remains pending. See `GIT_AND_HOSTED_STATUS.md`. The original fixture/browser results below retain their original scope.
 
 ## Behavior
 
@@ -23,7 +23,7 @@ Not run against hosted Supabase, real Google authentication, physical mobile har
 
 ## Database release prerequisite
 
-Review and manually run `migrations/012-early-exit.sql` against the intended database, then restart the server/redeploy to refresh its cached schema capability. The migration adds only `public.scores.completed BOOLEAN NOT NULL DEFAULT TRUE`; existing records remain completed. Production runtime migration lists are unchanged. No migration was applied by this implementation.
+`migrations/012-early-exit.sql` was applied to hosted BugGO after explicit owner authorization and official CLI login. It adds `public.scores.completed BOOLEAN NOT NULL DEFAULT TRUE`, grants column-scoped updates to the trusted backend and adds a restrictive policy locking completed results. Existing26 records remain completed; RLS stays enabled. Production runtime migration lists are unchanged. Local server was restarted; the main application release is still pending.
 
 Until this column exists, an authenticated partial save returns an explicit HTTP503 migration-required error and the confirmation stays open. Existing completed-round saving and ranking continue to work with the old schema. Never treat this local fixture QA as confirmation that production is migrated. Roll back application code first if necessary; retaining the additive column is safe and avoids deleting saved results.
 

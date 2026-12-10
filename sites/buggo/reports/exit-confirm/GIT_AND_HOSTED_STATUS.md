@@ -1,4 +1,23 @@
-# Git delivery and hosted database check
+# Git delivery and hosted database status
+
+## Current status: migration applied
+
+2026-12-10. Owner completed official Supabase CLI login directly in the local PowerShell/browser flow. No verification code or token passed through chat or Git. Project `aabbjysxevyoroxbpcwq` (dashboard name BugGO Local, hosted production branch) matches the server configuration and the main Vercel site's Google OAuth redirect host.
+
+Applied only migration012 through `supabase db query --remote=<verified ref> --file migrations/012-early-exit.sql --yes`; no bulk db push/reset or unrelated migration ran.
+
+- `scores.completed`: boolean, NOT NULL, default true.
+- Live audit found missing runtime UPDATE rights. Grant column-only UPDATE to trusted buggo_backend: score,caught,level,duration_ms,played_at,completed,perfect. No table-wide UPDATE or permission to rewrite user_id/round_id.
+- Restrictive UPDATE RLS policy allows only existing rows with completed=false; completed rows stay immutable. Browser write restrictions remain in place and RLS remains enabled.
+-26 existing scores before and after; all26 still completed,0 null flags. No player scores rewritten/deleted or synthetic leaderboard entries created.
+- Real buggo_runtime EXPLAIN of upsert PASS without ANALYZE or executing writes. Metadata evidence: `hosted-before.json`, `hosted-after.json`, `hosted-runtime.json`.
+- Main site's Google redirect matches migrated project (`production-target.json`); all6 production leaderboard APIs200/valid after migration (`production-leaderboards.json`). No private player identities recorded.
+- Full regression359/359 PASS,0 failures/skips,30.4s; focused permission/early-exit6/6 PASS. Tests include actual endpoint partial INSERT→completed UPDATE under buggo_backend in PostgreSQL fixtures, immutable completed scores and denied ownership/round/delete permissions.
+- Local server restarted at http://127.0.0.1:4173 to refresh cached schema capability.
+
+Git snapshot1db6222 is already on `feature/spider-level-upgrade`; this follow-up carries the permission fix and hosted evidence on the same branch. Main merge/Vercel application deployment was NOT performed. Database prerequisites are now ready; the main site still needs an approved application release. A real Google-authenticated hosted partial save/Continue/improved save remains unverified. Spider TASK08/release gates remain unchanged.
+
+## Earlier pre-migration snapshot (historical; superseded above)
 
 2026-12-10, Asia/Saigon. Owner explicitly requested Git push and enabling unfinished-round saves on real Supabase.
 

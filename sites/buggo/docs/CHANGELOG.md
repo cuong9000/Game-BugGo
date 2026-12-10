@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 - Real Supabase unfinished-score migration
+
+- Applied migration012 on the verified BugGO Supabase project through the official CLI after owner login. The website's Google redirect confirms the same project. Add completed BOOLEAN NOT NULL DEFAULT TRUE; preserve all26 existing scores as completed.
+- Live audit exposed a missing permission: runtime had INSERT but no UPDATE on scores. Grant only score/caught/level/duration/played_at/completed/perfect updates to trusted buggo_backend. A restrictive UPDATE RLS policy allows only unfinished rows; ownership/round identifiers and browser access stay locked. No table-wide UPDATE grant.
+- Actual buggo_runtime EXPLAIN of the upsert succeeds without executing writes; production leaderboard APIs for all6 games return200. Backend-role endpoint and immutability tests added; full359/359 PASS. Local server restarted to refresh cached schema capability. No application merge/deploy or player score rewrite. Evidence:`../reports/exit-confirm/GIT_AND_HOSTED_STATUS.md`.
+
 ## 2026-12-10 - Git delivery and real Supabase prerequisite verification
 
 - Owner requested Git push and actual hosted unfinished-round support. Prepare the current source on `feature/spider-level-upgrade`, preserving the separate Spider approval/release gates. Pre-push suite358/358 PASS.

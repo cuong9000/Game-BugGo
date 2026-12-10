@@ -66,13 +66,17 @@ test('authenticated early-exit endpoint validates wall time, browser, forged tra
  assert.equal((await post('scores',{id:ant.data.id,trace:[]})).status,422);now+=150000;
  const antComplete=await post('scores',{id:ant.data.id,trace:[]});assert.equal(antComplete.status,200);assert.equal(antComplete.data.completed,true);assert.ok(antComplete.data.score>=antSaved.data.score);
  assert.equal((await post('scores',{...payload,trace:[{tick:0,kind:'cut',id:'fake'}]})).status,422);
- const saved=await post('scores',payload);assert.equal(saved.status,200);assert.equal(saved.data.completed,false);assert.equal(saved.data.perfect,false);assert.equal(saved.data.score,g.stars.filter(s=>s.collected).length);
+ await database.exec('SET ROLE buggo_backend');
+ let saved;try{saved=await post('scores',payload);}finally{await database.exec('RESET ROLE');}
+ assert.equal(saved.status,200);assert.equal(saved.data.completed,false);assert.equal(saved.data.perfect,false);assert.equal(saved.data.score,g.stars.filter(s=>s.collected).length);
  assert.deepEqual((await post('scores',{id:opened.data.id,trace:[],endTick:0})).data,saved.data);
  let q=spiderLeaderboardQuery(0,'spider-web-master',SPIDER_RULES,user),rows=(await database.query(q.statement,q.parameters)).rows;assert.equal(rows[0].levels,0);assert.equal(rows[0].score,saved.data.score);
  // A lost response may let the client resume. The same verified provisional round can finish once.
  assert.equal((await post('scores',{...payload,trace:[{tick:0,kind:'cut',id:'forged'}]})).status,422);
  const resumedWin=replaySolution(SPIDER_LEVELS[0]).game;
- const resumed=await post('scores',{id:opened.data.id,trace:resumedWin.trace});assert.equal(resumed.status,200);assert.equal(resumed.data.completed,true);assert.equal(resumed.data.score,3);
+ await database.exec('SET ROLE buggo_backend');
+ let resumed;try{resumed=await post('scores',{id:opened.data.id,trace:resumedWin.trace});}finally{await database.exec('RESET ROLE');}
+ assert.equal(resumed.status,200);assert.equal(resumed.data.completed,true);assert.equal(resumed.data.score,3);
  assert.deepEqual((await post('scores',{id:opened.data.id,trace:[],endTick:0})).data,resumed.data);
  assert.equal((await database.query('SELECT COUNT(*)::int AS n FROM scores WHERE round_id=$1',[opened.data.id])).rows[0].n,1);
  const wonRound=await post('rounds',{gameId:'spider-web-master',rules:SPIDER_RULES,level:1});now+=30000;
@@ -93,7 +97,7 @@ test('Spider SQL best partial stars never stack, invent completions or move earl
 });
 
 test('unmigrated hosted schema keeps completed Spider scores and rankings but explicitly refuses partial save',async t=>{
- const database=await createTestDatabase();await database.exec('ALTER TABLE scores DROP COLUMN completed');
+ const database=await createTestDatabase();await database.exec('DROP POLICY buggo_incomplete_score_update ON scores; ALTER TABLE scores DROP COLUMN completed');
  let now=100000;const server=await createBuggo({database,clock:()=>now,supabaseAuth:null});server.listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>new Promise(resolve=>server.close(resolve)));
  const token='b'.repeat(64),hash=createHash('sha256').update(token).digest('hex');
  const user=(await database.query("INSERT INTO users(google_sub,handle,name) VALUES('old','old','Old') RETURNING id")).rows[0].id;
