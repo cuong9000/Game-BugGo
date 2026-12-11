@@ -841,3 +841,9 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 
 - [x] Hiện lại nút Home chung khi Muỗi đột kích ở trạng thái playing, dùng vị trí cạnh Pause và handler về House hiện có. Tiếp tục ẩn Home trên ready/pause/result và các popup khác.
 - [x] Chrome desktop 1440x900 và mobile 390x844 PASS: Home/Pause cùng hàng, không chồng lấn, pause/resume, Home về House, loop cũ dừng, vào lại HP50, không lỗi JS. Evidence: reports/defender-gameplay-home/results.json.
+
+## Six-game Hard release (2026-12-11)
+
+- [x] Commit dad5ae9 pushed to feature/spider-level-upgrade; existing Vercel project production deployment dpl_EiEhURaAeWi934DWMmyosvUN8zd9 READY at https://game-bug-go.vercel.app/.
+- [x] Production build and 416/416 regression tests PASS. Nine production runtime assets match committed Git blobs; six current-rules leaderboard GET endpoints return200 with valid entries. No database migration or player-data mutation.
+- Release evidence, browser smoke results and verification limits: ../reports/hard-release-20261211/README.md.

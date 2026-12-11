@@ -1,0 +1,110 @@
+[
+  {
+    "mobile": false,
+    "game": "gecko",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": false,
+    "game": "mouse",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": false,
+    "game": "ant",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": false,
+    "game": "defender",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": false,
+    "game": "roach",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": false,
+    "game": "spider",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "game": "gecko",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "game": "mouse",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "game": "ant",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "game": "defender",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "game": "roach",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "game": "spider",
+    "start": true,
+    "pauseResume": true,
+    "returnHome": true,
+    "canvasCount": 1,
+    "errors": []
+  }
+]

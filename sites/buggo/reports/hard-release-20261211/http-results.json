@@ -1,0 +1,93 @@
+{
+  "assets": [
+    {
+      "file": "app.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "arena-engine.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "ants/engine.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "cockroach/runner-engine.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "home-defender/engine.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "mouse/combat-racing.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "spider/engine.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "spider/hard-chapters/5.js",
+      "status": 200,
+      "matchesCommit": true
+    },
+    {
+      "file": "gameplay/levels.js",
+      "status": 200,
+      "matchesCommit": true
+    }
+  ],
+  "leaderboards": [
+    {
+      "game": "hungry-gecko",
+      "rules": "progression-v4",
+      "status": 200,
+      "validEntries": true,
+      "entries": 2
+    },
+    {
+      "game": "ant-colony",
+      "rules": "ant-colony-v3",
+      "status": 200,
+      "validEntries": true,
+      "entries": 2
+    },
+    {
+      "game": "cockroach-survival",
+      "rules": "cockroach-runner-v4",
+      "status": 200,
+      "validEntries": true,
+      "entries": 2
+    },
+    {
+      "game": "home-defender",
+      "rules": "home-defender-v7",
+      "status": 200,
+      "validEntries": true,
+      "entries": 1
+    },
+    {
+      "game": "cheese-heist",
+      "rules": "cheese-racing-v4",
+      "status": 200,
+      "validEntries": true,
+      "entries": 1
+    },
+    {
+      "game": "spider-web-master",
+      "rules": "spider-web-master-v3",
+      "status": 200,
+      "validEntries": true,
+      "entries": 1
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-11 - Six-game Hard production release
+
+- [x] Commit dad5ae9 pushed to feature/spider-level-upgrade; existing Vercel project production deployment dpl_EiEhURaAeWi934DWMmyosvUN8zd9 READY at https://game-bug-go.vercel.app/.
+- [x] Production build and 416/416 regression tests PASS. Nine production runtime assets match committed Git blobs; six current-rules leaderboard GET endpoints return200 with valid entries. No database migration or player-data mutation.
+- Release evidence, browser smoke results and verification limits: ../reports/hard-release-20261211/README.md.
+
+
 ## 2026-12-11 - Spider owner-approved Hard campaign V3
 
 - Keep Garden1-10,50IDs,20s and physics/input/hitbox/scoring rules. New lazy hard-chapters2-5 configs add moving catch targets/timed-star windows. Existing kinematic entities on21-40 accelerate15-25%; retime Cave38 jaws to preserve a safe window. Kingdom41-50 adds one causal support rope per level;44 keeps static catch target with tiny positional adjustment to retain AntCarrier interaction and input tolerance.
