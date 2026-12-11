@@ -1,5 +1,7 @@
 # BUGGO – SPIDER WEB ADVENTURE: 50 LEVELS WITH THREE.JS
 
+> Current difficulty2026-12-11: owner-approved Hard, spider-web-master-v3. Garden1-10 preserved;20s unchanged. Separate lazy hard-chapters11-50 keep3star solutions, add timing/kinematic challenge and Kingdom support ropes. V1/V2 replay and best-per-level stars/unlocks retained; V3 ranking merges all versions. Details: reports/spider-hard/README.md. Older descriptions below are historical.
+
 ## 1. Vai trò
 
 Bạn là Senior Game Developer, Three.js Developer, Physics Programmer, Game Designer và 3D Game Artist.

@@ -9,6 +9,7 @@ import {DEFENDER_RULES as PREVIOUS_RULES,HomeDefender as PreviousHomeDefender} f
 import {DEFENDER_RULES as V2_RULES,HomeDefender as DefenderV2} from '../public/home-defender/engine-v2.js';
 import {DEFENDER_RULES as V3_RULES,HomeDefender as DefenderV3} from '../public/home-defender/engine-v3.js';
 import {DEFENDER_RULES as V4_RULES,HomeDefender as DefenderV4} from '../public/home-defender/engine-v4.js';
+import {DEFENDER_RULES as V6_RULES,HomeDefender as DefenderV6} from '../public/home-defender/engine-v6.js';
 import {DEFENDER_RULES as V5_RULES,HomeDefender as DefenderV5} from '../public/home-defender/engine-v5.js';
 
 test('Muỗi đột kích Google player score is replayed server-side and appears once on its leaderboard',async t=>{
@@ -40,6 +41,10 @@ test('Muỗi đột kích Google player score is replayed server-side and appear
  assert.equal(ranking.data.entries[0].score,game.score);
  const tampered=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:DEFENDER_RULES});assert.equal(tampered.status,200);
  assert.equal((await request('scores','POST',{id:tampered.data.id,trace:[{tick:0,kind:'buy',index:0}]})).status,422);
+ const v6Round=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:V6_RULES});assert.equal(v6Round.status,200);const v6=new DefenderV6(v6Round.data.seed);v6.start();
+ for(let i=0;i<20000&&!['over','victory'].includes(v6.state);i++){if(v6.state==='playing')v6.step();else if(v6.state==='levelup')v6.upgrade(0);else if(v6.state==='shop')v6.nextWave();v6.events.length=0;}
+ now+=Math.ceil(v6.time*1000)+1000;assert.equal((await request('scores','POST',{id:v6Round.data.id,trace:v6.trace})).status,200);
+ const hardBoard=await request(`leaderboard?game=${DEFENDER_GAME}&rules=${DEFENDER_RULES}&period=all`),v6Board=await request(`leaderboard?game=${DEFENDER_GAME}&rules=${V6_RULES}&period=all`);assert.deepEqual(hardBoard.data.entries,v6Board.data.entries);assert.equal(hardBoard.data.entries.length,1);
  const previousRound=await request('rounds','POST',{gameId:DEFENDER_GAME,rules:PREVIOUS_RULES});assert.equal(previousRound.status,200);
  const previous=new PreviousHomeDefender(previousRound.data.seed);previous.start();
  for(let i=0;i<16000&&previous.state!=='over'&&previous.state!=='victory';i++){

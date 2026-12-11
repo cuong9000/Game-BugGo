@@ -1,0 +1,177 @@
+{
+  "id": 42,
+  "name": "Matching Spiders",
+  "world": 5,
+  "chapter": 5,
+  "worldName": "Vương quốc côn trùng",
+  "worldTone": "#e2a84b",
+  "environment": "kingdom",
+  "roundSeconds": 20,
+  "gravity": [
+    0,
+    -10.8
+  ],
+  "bodies": [
+    {
+      "id": "left",
+      "type": "Fly",
+      "position": [
+        -1.3,
+        4.5
+      ],
+      "color": 7973563
+    },
+    {
+      "id": "right",
+      "type": "Fly",
+      "position": [
+        1.3,
+        4.8
+      ],
+      "color": 12358072
+    }
+  ],
+  "targets": [
+    {
+      "id": "spider-left",
+      "position": [
+        -2.35,
+        1.341212117334865
+      ],
+      "accepts": [
+        "left"
+      ],
+      "color": 7973563,
+      "motion": {
+        "x": 1.05,
+        "speed": 2.4,
+        "phase": -0.18920367320510323
+      }
+    },
+    {
+      "id": "spider-right",
+      "position": [
+        0.25,
+        1.3643789471249075
+      ],
+      "accepts": [
+        "right"
+      ],
+      "color": 12358072,
+      "motion": {
+        "x": 1.05,
+        "speed": 2.4,
+        "phase": -0.8692036732051034
+      }
+    }
+  ],
+  "ropes": [
+    {
+      "id": "a",
+      "body": "left",
+      "anchor": [
+        -1.3,
+        6.3
+      ],
+      "length": 1.8,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "right",
+      "anchor": [
+        1.3,
+        6.6
+      ],
+      "length": 1.8,
+      "type": "distance"
+    },
+    {
+      "id": "hard-support",
+      "body": "left",
+      "anchor": [
+        0.3999999999999999,
+        5.9
+      ],
+      "length": 2.3222715545545243,
+      "type": "distance"
+    }
+  ],
+  "objects": [],
+  "stars": [
+    [
+      -1.3,
+      3.05076
+    ],
+    [
+      1.3,
+      3.85199
+    ],
+    [
+      1.3,
+      2.63377
+    ]
+  ],
+  "hint": "Mỗi ruồi có một nhện tương ứng. Quan sát vị trí hai đích.",
+  "solution": {
+    "actions": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "hard-support"
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 15
+      }
+    ],
+    "durationTicks": 61,
+    "expectedEvents": [],
+    "verifiedStars": 3
+  },
+  "prey": [
+    -1.3,
+    4.5
+  ],
+  "target": [
+    -1.3,
+    1.341212117334865
+  ],
+  "optimalCuts": 3,
+  "special": false,
+  "difficulty": "Master",
+  "schemaVersion": 1,
+  "timeLimit": 20,
+  "winCondition": "all-prey-caught",
+  "failConditions": [
+    "timeout",
+    "floor",
+    "hazard",
+    "rock",
+    "order"
+  ],
+  "starWindows": [
+    {
+      "index": 0,
+      "from": 0,
+      "until": 1.5666666666666669
+    },
+    {
+      "index": 1,
+      "from": 0,
+      "until": 1.7000000000000002
+    },
+    {
+      "index": 2,
+      "from": 0,
+      "until": 1.9500000000000002
+    }
+  ],
+  "contentVersion": "hard-v3"
+}

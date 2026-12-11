@@ -1,5 +1,9 @@
 # PHÁT TRIỂN MINI GAME: CHUỘT TRỘM PHÔ MAI V2 – CHEESE RACING
 
+> Current balance2026-12-11: owner-approved Hard, cheese-racing-v4. Firstlap unchanged; AI item rate1.25x fromlap2,25%of centre cheese shifted sideways fromlap2, sweeper gap/1.3 fromlap3. Cats,6racers/5laps, speed caps and score values preserved. V2/V3 replay retained. See reports/cheese-hard/README.md; older notes below historical.
+
+> Runtime update2026-12-11: `cheese-racing-v3`, vẫn6tay đua/5vòng. Xe tự bám hướng cong, trái/phải chọn vị trí mặt đường; còn drift, lùi và vật phẩm. Gia tốc4.6, chạm rào chậm0.7s và đẩy vào trong; đứng kẹt4s hồi xe cùng progress, không thưởng checkpoint. Vòng đầu14phô mai nhỏ ở giữa, mỗi lần nhặt +1energy, đủ10 dùng Turbo3s/khiên3s;18hộp trải cả5vòng. Mèo xuất hiện ở0.4/2.4/4.4vòng, báo trước1.5s tại làn cố định. Thứ hạng theo về đích, điểm vẫn là phần hạng + phô mai mang về + drift +100nếu giao nguyên vẹn. Replay v2 giữ riêng; bảng xếp hạng gộp cùng nhóm cũ không sửa dữ liệu. Chi tiết/bằng chứng:`../../reports/cheese-accessibility/README.md`.
+
 ## 1. Vai trò và nhiệm vụ
 
 Bạn là một đội ngũ phát triển game chuyên nghiệp, bao gồm:

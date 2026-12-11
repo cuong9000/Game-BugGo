@@ -1,0 +1,138 @@
+[
+  {
+    "mobile": false,
+    "actualPointerCatch": true,
+    "pause": true,
+    "levels": [
+      {
+        "level": 3,
+        "state": "playing",
+        "score": 250,
+        "time": 11.82,
+        "targets": 0
+      },
+      {
+        "level": 5,
+        "state": "playing",
+        "score": 700,
+        "time": 27.23,
+        "targets": 0
+      },
+      {
+        "level": 6,
+        "state": "playing",
+        "score": 1570,
+        "time": 42.24,
+        "targets": 0
+      },
+      {
+        "level": 9,
+        "state": "playing",
+        "score": 3060,
+        "time": 72.25,
+        "targets": 4
+      },
+      {
+        "level": 10,
+        "state": "playing",
+        "score": 4280,
+        "time": 93.99,
+        "targets": 1
+      },
+      {
+        "level": 10,
+        "state": "GAME_OVER",
+        "score": 8290,
+        "time": 168.99,
+        "targets": 11
+      }
+    ],
+    "replayVerified": true,
+    "retry": true,
+    "lifecycleCycles": 4,
+    "memory": [
+      {
+        "geometries": 579,
+        "textures": 2
+      },
+      {
+        "geometries": 579,
+        "textures": 2
+      },
+      {
+        "geometries": 579,
+        "textures": 2
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "actualPointerCatch": true,
+    "pause": true,
+    "levels": [
+      {
+        "level": 3,
+        "state": "playing",
+        "score": 250,
+        "time": 11.8,
+        "targets": 0
+      },
+      {
+        "level": 5,
+        "state": "playing",
+        "score": 710,
+        "time": 27.31,
+        "targets": 1
+      },
+      {
+        "level": 6,
+        "state": "playing",
+        "score": 1510,
+        "time": 44.98,
+        "targets": 0
+      },
+      {
+        "level": 9,
+        "state": "playing",
+        "score": 3010,
+        "time": 75.44,
+        "targets": 7
+      },
+      {
+        "level": 10,
+        "state": "playing",
+        "score": 4280,
+        "time": 98.13,
+        "targets": 1
+      },
+      {
+        "level": 10,
+        "state": "GAME_OVER",
+        "score": 8500,
+        "time": 173.13,
+        "targets": 12
+      }
+    ],
+    "replayVerified": true,
+    "retry": true,
+    "lifecycleCycles": 4,
+    "memory": [
+      {
+        "geometries": 577,
+        "textures": 2
+      },
+      {
+        "geometries": 577,
+        "textures": 2
+      },
+      {
+        "geometries": 577,
+        "textures": 2
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  }
+]

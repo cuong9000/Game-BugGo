@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {loadAllChapters,SPIDER_LEVELS} from '../public/spider/levels.js';
+import {loadAllChapters,SPIDER_LEVELS} from '../public/spider/legacy-v2/levels.js';
 import {replaySolution,validateLevel} from '../public/spider/physics.js';
 import {SPIDER_LEVELS as legacy} from '../public/spider/legacy-v1/levels.js';
 await loadAllChapters();

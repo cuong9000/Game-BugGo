@@ -1,0 +1,2 @@
+export const RACE_ASSIST=Object.freeze({acceleration:4.6,lateralSpeed:2.7,driftLateralSpeed:2.1,grip:7,wallSlow:.7,wallSpeed:2.8,recoverySeconds:4,catWarning:1.5,catDuration:3,catProgress:[.4,2.4,4.4],rampFractions:[.73]});
+export const ITEM_HELP=Object.freeze({rocket:'Tăng tốc 2,2 giây',golden:'Tăng tốc và khiên 3 giây',shield:'Chặn đòn trong 5 giây',honey:'Đặt bẫy phía sau',electric:'Đánh xe gần bạn',acorn:'Bắn về phía trước',beetle:'Bám theo xe phía trước',tomato:'Nổ trong vùng va chạm'});

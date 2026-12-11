@@ -1,0 +1,12 @@
+{
+  "entry": "public/cockroach/game.js",
+  "bundler": "esbuild",
+  "success": true,
+  "bundleBytes": 1467297,
+  "sourceHashes": {
+    "public/cockroach/game.js": "83504ad3283bff2b8270b3ac9bee552baebdaaf061b5adecded8e450499d984e",
+    "public/cockroach/runner-art.js": "2a42565a97748308e954691648c7b7d737ece141fb03217f7707c2ed9427b0ab",
+    "public/cockroach/runner-world.js": "251664138d5b2217fbc2fccab21f31b545f4b0a4bbc53c631f11aa7689dc6d2d",
+    "public/house/map-render-session.js": "b02ce22438171356fa1e53561381917212087dec59108aa54f685a131f7012b2"
+  }
+}

@@ -9,23 +9,31 @@ import { createSupabaseAuth } from "./supabase-auth.mjs";
 import { replayClassic } from "./classic-replay.mjs";
 import { replayEarlyExit } from "./early-exit-replay.mjs";
 import { replayProgression } from "./progression-replay.mjs";
-import { isProgressionRules, PREVIOUS_PROGRESSION_RULES, PROGRESSION_RULES, PROGRESSION_VERSIONS } from "./public/gameplay/levels.js";
+import { isProgressionRules, PREVIOUS_PROGRESSION_RULES, PRE_HARD_PROGRESSION_RULES, PROGRESSION_RULES, PROGRESSION_VERSIONS } from "./public/gameplay/levels.js";
 import { connectPostgres } from "./postgres-database.mjs";
 import { ANT_GAME, ANT_RULES, replayAnt } from "./public/ants/engine.js";
+import {ANT_RULES as ANT_V2_RULES,replayAnt as replayAntV2} from './public/ants/engine-v2.js';
+import {ANT_RULES as ANT_V1_RULES,replayAnt as replayAntV1} from './public/ants/engine-v1.js';
 import { ROACH_GAME, ROACH_RULES, replayRoach } from "./public/cockroach/engine.js";
 import { ROACH_RUNNER_RULES, replayRoachRunner } from "./public/cockroach/runner-engine.js";
+import {ROACH_RUNNER_RULES as ROACH_RUNNER_V3_RULES,replayRoachRunner as replayRoachRunnerV3} from "./public/cockroach/runner-engine-v3.js";
+import { ROACH_RUNNER_RULES as ROACH_RUNNER_V2_RULES, replayRoachRunner as replayRoachRunnerV2 } from "./public/cockroach/runner-engine-v2.js";
 import { MOSQUITO_GAME, MOSQUITO_RULES, replayMosquito } from "./public/mosquito/engine.js";
 import { MOSQUITO_HEIST_RULES, replayMosquitoHeist } from "./public/mosquito/heist-engine.js";
 import { DEFENDER_GAME, DEFENDER_RULES, replayHomeDefender } from "./public/home-defender/engine.js";
+import {DEFENDER_RULES as DEFENDER_V6_RULES,replayHomeDefender as replayDefenderV6} from './public/home-defender/engine-v6.js';
 import { DEFENDER_RULES as DEFENDER_V5_RULES, replayHomeDefender as replayDefenderV5 } from "./public/home-defender/engine-v5.js";
 import { DEFENDER_RULES as DEFENDER_V4_RULES, replayHomeDefender as replayDefenderV4 } from "./public/home-defender/engine-v4.js";
 import { DEFENDER_RULES as DEFENDER_V3_RULES, replayHomeDefender as replayDefenderV3 } from "./public/home-defender/engine-v3.js";
 import { DEFENDER_RULES as DEFENDER_V2_RULES, replayHomeDefender as replayDefenderV2 } from "./public/home-defender/engine-v2.js";
 import { DEFENDER_RULES as DEFENDER_PREVIOUS_RULES, replayHomeDefender as replayPreviousDefender } from "./public/home-defender/engine-v1.js";
 import { MOUSE_GAME, CHEESE_RACING_RULES } from "./public/mouse/engine.js";
-import { replayCombatRacing } from "./public/mouse/combat-racing.js";
+import { replayCombatRacing,CHEESE_RACING_RULES as CHEESE_CURRENT_RULES } from "./public/mouse/combat-racing.js";
+import {replayCombatRacing as replayCombatV2} from './public/mouse/combat-racing-v2.js';
+import {replayCombatRacing as replayCombatV3,CHEESE_RACING_RULES as CHEESE_V3_RULES} from './public/mouse/combat-racing-v3.js';
 // Historical v1 rounds must never replay against mutable, redesigned campaign data.
 import { SPIDER_GAME, SPIDER_RULES, replaySpider } from "./public/spider/engine.js";
+import {SPIDER_RULES as SPIDER_V2_RULES,replaySpider as replaySpiderV2} from './public/spider/legacy-v2/engine.js';
 import { SPIDER_RULES as SPIDER_LEGACY_RULES, replaySpider as replaySpiderLegacy } from "./public/spider/legacy-v1/engine.js";
 
 const root = fileURLToPath(new URL("./public", import.meta.url));
@@ -35,18 +43,25 @@ const roundLifetime = 2 * 60 * 60 * 1000;
 const gameId = "hungry-gecko";
 const replayGames = new Map([
   [ANT_RULES, {gameId:ANT_GAME,replay:replayAnt}],
+  [ANT_V2_RULES,{gameId:ANT_GAME,replay:replayAntV2}],
+  [ANT_V1_RULES, {gameId:ANT_GAME,replay:replayAntV1}],
   [ROACH_RULES, {gameId:ROACH_GAME,replay:replayRoach}],
   [ROACH_RUNNER_RULES, {gameId:ROACH_GAME,replay:replayRoachRunner}],
+  [ROACH_RUNNER_V3_RULES,{gameId:ROACH_GAME,replay:replayRoachRunnerV3}],
+  [ROACH_RUNNER_V2_RULES, {gameId:ROACH_GAME,replay:replayRoachRunnerV2}],
   [MOSQUITO_RULES, {gameId:MOSQUITO_GAME,replay:replayMosquito}],
   [MOSQUITO_HEIST_RULES, {gameId:MOSQUITO_GAME,replay:replayMosquitoHeist}],
   [DEFENDER_RULES, {gameId:DEFENDER_GAME,replay:replayHomeDefender}],
+  [DEFENDER_V6_RULES,{gameId:DEFENDER_GAME,replay:replayDefenderV6}],
   [DEFENDER_V5_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV5}],
   [DEFENDER_V4_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV4}],
   [DEFENDER_V3_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV3}],
   [DEFENDER_V2_RULES, {gameId:DEFENDER_GAME,replay:replayDefenderV2}],
   [DEFENDER_PREVIOUS_RULES, {gameId:DEFENDER_GAME,replay:replayPreviousDefender}],
-  [CHEESE_RACING_RULES, {gameId:MOUSE_GAME,replay:replayCombatRacing}],
-  ...[[SPIDER_LEGACY_RULES,replaySpiderLegacy],[SPIDER_RULES,replaySpider]].map(([rules,replay])=>[rules, {
+  [CHEESE_RACING_RULES, {gameId:MOUSE_GAME,replay:replayCombatV2}],
+  [CHEESE_CURRENT_RULES, {gameId:MOUSE_GAME,replay:replayCombatRacing}],
+  [CHEESE_V3_RULES,{gameId:MOUSE_GAME,replay:replayCombatV3}],
+  ...[[SPIDER_LEGACY_RULES,replaySpiderLegacy],[SPIDER_V2_RULES,replaySpiderV2],[SPIDER_RULES,replaySpider]].map(([rules,replay])=>[rules, {
     gameId:SPIDER_GAME,
     replay,
     getSeed:data=>{
@@ -57,8 +72,8 @@ const replayGames = new Map([
     }
   }])
 ]);
-const groupFor = rules => replayGames.has(rules) ? rules : isProgressionRules(rules) ? "progression" : "classic";
-const isSpiderRules=rules=>rules===SPIDER_RULES||rules===SPIDER_LEGACY_RULES;
+const groupFor = rules => rules===DEFENDER_RULES?DEFENDER_V6_RULES: [CHEESE_CURRENT_RULES,CHEESE_V3_RULES].includes(rules)?CHEESE_RACING_RULES:[ANT_RULES,ANT_V2_RULES].includes(rules)?ANT_V1_RULES:[ROACH_RUNNER_RULES,ROACH_RUNNER_V3_RULES].includes(rules) ? ROACH_RUNNER_V2_RULES : replayGames.has(rules) ? rules : isProgressionRules(rules) ? "progression" : "classic";
+const isSpiderRules=rules=>[SPIDER_RULES,SPIDER_V2_RULES,SPIDER_LEGACY_RULES].includes(rules);
 const types = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg",
@@ -176,12 +191,13 @@ export async function createBuggo({
       const {statement,parameters}=spiderLeaderboardQuery(start,game,rules,userId,{completionColumn:await hasCompletionColumn()});
       return query(statement,...parameters);
     }
+    const versionRules = isProgressionRules(rules) ? PROGRESSION_VERSIONS : [rules,rules,rules];
     const window = start === 0 ? `
       SELECT user_id, score, played_at FROM high_scores WHERE game_id = $1 AND rule_group = $2
     ` : `
       SELECT DISTINCT ON (s.user_id) s.user_id, s.score, s.played_at
       FROM scores s JOIN rounds r ON r.id = s.round_id
-      WHERE s.game_id = $1 AND s.played_at >= $2 AND r.rules IN ($3, $4, $5)
+      WHERE s.game_id = $1 AND s.played_at >= $2 AND r.rules IN (${versionRules.map((_,i)=>String.fromCharCode(36)+(i+3)).join(', ')})
       ORDER BY s.user_id, s.score DESC, s.played_at, s.round_id
     `;
     const binding = start === 0 ? [game, groupFor(rules), userId] :
@@ -382,7 +398,7 @@ export async function createBuggo({
             throw new RequestError(422, "Phiên chơi chưa kết thúc hoặc đã hết hạn.");
           }
           const result = Object.hasOwn(data,"endTick") ? await replayEarlyExit(round.rules,data.trace,round.seed,data.endTick) : replayGames.has(round.rules) ? await replayGames.get(round.rules).replay(data.trace, round.seed) : isProgressionRules(round.rules)
-            ? replayProgression(data.trace, round.seed, { insectRain: round.rules !== PREVIOUS_PROGRESSION_RULES, modernInsects: round.rules === PROGRESSION_RULES })
+            ? replayProgression(data.trace, round.seed, { insectRain: round.rules !== PREVIOUS_PROGRESSION_RULES, modernInsects: [PRE_HARD_PROGRESSION_RULES,PROGRESSION_RULES].includes(round.rules), hardMode: round.rules === PROGRESSION_RULES })
             : replayClassic(data.trace);
           if (!result) throw new RequestError(422, "Dữ liệu lượt chơi không hợp lệ.");
           const durationMs = Math.round(result.seconds * 1000);

@@ -1,0 +1,50 @@
+{
+  "config": {
+    "aiItemRate": 1.25,
+    "hazardRate": 1.3,
+    "hazardWarning": 1.5,
+    "sideCheeseLane": 1.7
+  },
+  "sweeperPositionsInLaps": [
+    1.68,
+    2.68,
+    3.4492307692307693,
+    4.218461538461539,
+    4.987692307692308
+  ],
+  "oldLateSweeperPositions": [
+    2.68,
+    3.68,
+    4.68
+  ],
+  "newLateCount": 4,
+  "oldLateCount": 3,
+  "cheeseByLap": [
+    {
+      "lap": 1,
+      "previousCentre": 14,
+      "hardCentre": 14
+    },
+    {
+      "lap": 2,
+      "previousCentre": 4,
+      "hardCentre": 3
+    },
+    {
+      "lap": 3,
+      "previousCentre": 4,
+      "hardCentre": 3
+    },
+    {
+      "lap": 4,
+      "previousCentre": 4,
+      "hardCentre": 3
+    },
+    {
+      "lap": 5,
+      "previousCentre": 4,
+      "hardCentre": 3
+    }
+  ],
+  "note": "Configured encounter rate +30%; finite remaining race yields4instead of3 late sweeper encounters (+33.3%). Cats are unchanged. Same scoring and speed caps."
+}

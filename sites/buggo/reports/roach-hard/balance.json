@@ -1,0 +1,186 @@
+{
+  "previous": {
+    "seeds": 100,
+    "patterns": 5300,
+    "twoHazardPatterns": 2317,
+    "combinationShare": 0.4371698113207547
+  },
+  "hard": {
+    "seeds": 100,
+    "patterns": 6600,
+    "twoHazardPatterns": 3971,
+    "combinationShare": 0.6016666666666667,
+    "minimumPatternIntervalSeconds": 1.9965508366861244
+  },
+  "patternIncrease": 0.24528301886792447,
+  "rules": "cockroach-runner-v4",
+  "config": {
+    "step": 0.03333333333333333,
+    "life": 3,
+    "lanes": [
+      -2.35,
+      0,
+      2.35
+    ],
+    "laneSwitch": 0.17,
+    "jumpDuration": 0.86,
+    "jumpHeight": 1.6,
+    "slideDuration": 0.85,
+    "dashDuration": 0.6,
+    "dashCooldown": 4,
+    "invulnerability": 1.8,
+    "jumpClearance": 0.32,
+    "baseSpeed": 5.4,
+    "maxSpeed": 17.6,
+    "speedRamp": [
+      [
+        0,
+        5.4
+      ],
+      [
+        30,
+        7
+      ],
+      [
+        69,
+        11
+      ],
+      [
+        127.5,
+        15
+      ],
+      [
+        205.5,
+        17.6
+      ]
+    ],
+    "segmentLength": 12,
+    "viewAhead": 75,
+    "minPatternGap": 15.2,
+    "reactionSeconds": 1.15,
+    "patternGapFactor": 0.8,
+    "combinationChance": {
+      "initial": 0.5,
+      "maximum": 0.8,
+      "rampSeconds": 300
+    },
+    "tutorial": [
+      {
+        "at": 8,
+        "kind": "slipper",
+        "cue": "lane"
+      },
+      {
+        "at": 17,
+        "kind": "water",
+        "cue": "jump"
+      },
+      {
+        "at": 26,
+        "kind": "beam",
+        "cue": "slide"
+      }
+    ],
+    "practiceUntil": 30,
+    "protectLastTutorialLife": true,
+    "combinationAt": 30,
+    "chaseAt": 95,
+    "chaseEvery": 27,
+    "chaseLength": 3,
+    "dashThrough": [
+      "box",
+      "broom"
+    ],
+    "distancePointEvery": 2,
+    "xp": [
+      0,
+      90,
+      220,
+      410,
+      650,
+      950,
+      1310,
+      1740,
+      2250,
+      2850
+    ],
+    "milestones": [
+      200,
+      500,
+      1000
+    ],
+    "milestoneEvery": 500,
+    "food": [
+      [
+        "Hạt đường",
+        5,
+        16777215,
+        28
+      ],
+      [
+        "Vụn bánh mì",
+        10,
+        14987120,
+        25
+      ],
+      [
+        "Hạt cơm",
+        15,
+        16773581,
+        20
+      ],
+      [
+        "Bánh quy",
+        20,
+        12486482,
+        16
+      ],
+      [
+        "Trái cây",
+        30,
+        15303519,
+        10
+      ],
+      [
+        "Viên kẹo",
+        50,
+        14186681,
+        6
+      ],
+      [
+        "Phô mai",
+        80,
+        16763971,
+        4
+      ],
+      [
+        "Thức ăn vàng",
+        150,
+        16768564,
+        2
+      ],
+      [
+        "Bánh vàng",
+        300,
+        16758784,
+        1
+      ]
+    ],
+    "colors": [
+      12349508,
+      12819034,
+      12149305,
+      7058789,
+      15235906,
+      4427723,
+      4901833,
+      10251194,
+      14989368,
+      4470823
+    ]
+  },
+  "freezeHashes": {
+    "public/cockroach/runner-engine-v3.js": "a2d596213ef0537f61c7aa096dd25b79ee21653aa26f6800cbcf244ec13320b2",
+    "public/cockroach/runner-config-v3.js": "73c70130f9760a44cf5a42d75b7d4295e93e474c7001a716b63e3dd94ab7a20d"
+  }
+}

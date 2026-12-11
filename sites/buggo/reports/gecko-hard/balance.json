@@ -1,0 +1,385 @@
+{
+  "levels": [
+    {
+      "score": 0,
+      "seconds": 0,
+      "interval": 62,
+      "limit": 7,
+      "speed": [
+        46,
+        78
+      ],
+      "size": [
+        0.79,
+        1.02
+      ],
+      "rare": 0,
+      "bee": 0,
+      "pattern": "calm",
+      "beeSpeed": [
+        46,
+        78
+      ],
+      "shieldOdds": [
+        0,
+        0
+      ]
+    },
+    {
+      "score": 100,
+      "seconds": 10,
+      "interval": 53,
+      "limit": 8,
+      "speed": [
+        59,
+        93
+      ],
+      "size": [
+        0.77,
+        1
+      ],
+      "rare": 0,
+      "bee": 0,
+      "pattern": "wave",
+      "beeSpeed": [
+        59,
+        93
+      ],
+      "shieldOdds": [
+        0,
+        0
+      ]
+    },
+    {
+      "score": 250,
+      "seconds": 10,
+      "interval": 46,
+      "limit": 9,
+      "speed": [
+        106.8,
+        154.79999999999998
+      ],
+      "size": [
+        0.76,
+        0.98
+      ],
+      "rare": 0,
+      "bee": 0,
+      "pattern": "fast",
+      "beeSpeed": [
+        89,
+        129
+      ],
+      "shieldOdds": [
+        0.2,
+        0.15000000000000002
+      ]
+    },
+    {
+      "score": 450,
+      "seconds": 10,
+      "interval": 42,
+      "limit": 10,
+      "speed": [
+        99.6,
+        151.2
+      ],
+      "size": [
+        0.75,
+        0.97
+      ],
+      "rare": 0.29,
+      "bee": 0,
+      "pattern": "fast",
+      "beeSpeed": [
+        83,
+        126
+      ],
+      "shieldOdds": [
+        0.25,
+        0.2
+      ]
+    },
+    {
+      "score": 700,
+      "seconds": 15,
+      "interval": 39,
+      "limit": 11,
+      "speed": [
+        104.39999999999999,
+        157.2
+      ],
+      "size": [
+        0.74,
+        0.97
+      ],
+      "rare": 0.28,
+      "bee": 0.15000000000000002,
+      "pattern": "wave",
+      "beeSpeed": [
+        87,
+        131
+      ],
+      "shieldOdds": [
+        0.30000000000000004,
+        0.25
+      ]
+    },
+    {
+      "score": 1000,
+      "seconds": 15,
+      "interval": 78,
+      "limit": 12,
+      "speed": [
+        122.85000000000001,
+        184.95000000000002
+      ],
+      "size": [
+        0.74,
+        0.96
+      ],
+      "rare": 0.29,
+      "bee": 0.15000000000000002,
+      "pattern": "group",
+      "beeSpeed": [
+        91,
+        137
+      ],
+      "shieldOdds": [
+        0.35,
+        0.30000000000000004
+      ]
+    },
+    {
+      "score": 1400,
+      "seconds": 15,
+      "interval": 35,
+      "limit": 13,
+      "speed": [
+        126.9,
+        195.75
+      ],
+      "size": [
+        0.73,
+        0.95
+      ],
+      "rare": 0.32,
+      "bee": 0.16,
+      "pattern": "hide",
+      "beeSpeed": [
+        94,
+        145
+      ],
+      "shieldOdds": [
+        0.4,
+        0.35
+      ]
+    },
+    {
+      "score": 1900,
+      "seconds": 20,
+      "interval": 32,
+      "limit": 14,
+      "speed": [
+        130.95000000000002,
+        203.85000000000002
+      ],
+      "size": [
+        0.73,
+        0.94
+      ],
+      "rare": 0.34,
+      "bee": 0.16999999999999998,
+      "pattern": "dodge",
+      "beeSpeed": [
+        97,
+        151
+      ],
+      "shieldOdds": [
+        0.44999999999999996,
+        0.4
+      ]
+    },
+    {
+      "score": 2500,
+      "seconds": 20,
+      "interval": 33,
+      "limit": 15,
+      "speed": [
+        137.70000000000002,
+        214.65
+      ],
+      "size": [
+        0.72,
+        0.94
+      ],
+      "rare": 0.36,
+      "bee": 0.18,
+      "pattern": "mix",
+      "beeSpeed": [
+        102,
+        159
+      ],
+      "shieldOdds": [
+        0.5,
+        0.44999999999999996
+      ]
+    },
+    {
+      "score": 3200,
+      "seconds": 30,
+      "interval": 31,
+      "limit": 16,
+      "speed": [
+        145.8,
+        222.75000000000003
+      ],
+      "size": [
+        0.71,
+        0.93
+      ],
+      "rare": 0.36,
+      "bee": 0.19,
+      "pattern": "mix",
+      "beeSpeed": [
+        108,
+        165
+      ],
+      "shieldOdds": [
+        0.55,
+        0.5
+      ]
+    }
+  ],
+  "pairedFlightSamples": [
+    {
+      "level": 3,
+      "kind": "normal",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.0982,
+        "meanConfiguredSpeed": 108.87054423847981,
+        "meanChordSpeedAfterExposureFloor": 108.87054423847981
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.195,
+        "meanConfiguredSpeed": 130.64465308617832,
+        "meanChordSpeedAfterExposureFloor": 130.58962852894408
+      }
+    },
+    {
+      "level": 3,
+      "kind": "rare",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.0496,
+        "meanConfiguredSpeed": 108.87054423847981,
+        "meanChordSpeedAfterExposureFloor": 108.86684015214722
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.1442,
+        "meanConfiguredSpeed": 130.64465308617832,
+        "meanChordSpeedAfterExposureFloor": 130.28631209919044
+      }
+    },
+    {
+      "level": 5,
+      "kind": "normal",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.195,
+        "meanConfiguredSpeed": 108.85759866232779,
+        "meanChordSpeedAfterExposureFloor": 108.85759866232779
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.2924,
+        "meanConfiguredSpeed": 130.62911839479338,
+        "meanChordSpeedAfterExposureFloor": 130.51820753182318
+      }
+    },
+    {
+      "level": 5,
+      "kind": "rare",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.1442,
+        "meanConfiguredSpeed": 108.85759866232779,
+        "meanChordSpeedAfterExposureFloor": 108.83106497287484
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.2436,
+        "meanConfiguredSpeed": 130.62911839479338,
+        "meanChordSpeedAfterExposureFloor": 129.965127117705
+      }
+    },
+    {
+      "level": 6,
+      "kind": "normal",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.2436,
+        "meanConfiguredSpeed": 113.85112587425178,
+        "meanChordSpeedAfterExposureFloor": 113.85112587425178
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.3452,
+        "meanConfiguredSpeed": 153.69901993023979,
+        "meanChordSpeedAfterExposureFloor": 152.55506492106704
+      }
+    },
+    {
+      "level": 6,
+      "kind": "rare",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.195,
+        "meanConfiguredSpeed": 113.85112587425178,
+        "meanChordSpeedAfterExposureFloor": 113.7672383204212
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.2924,
+        "meanConfiguredSpeed": 153.69901993023979,
+        "meanChordSpeedAfterExposureFloor": 150.73647675568154
+      }
+    },
+    {
+      "level": 10,
+      "kind": "normal",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.4436,
+        "meanConfiguredSpeed": 136.31552553983371,
+        "meanChordSpeedAfterExposureFloor": 135.95799961231296
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.541,
+        "meanConfiguredSpeed": 184.0259594787772,
+        "meanChordSpeedAfterExposureFloor": 176.74688686368995
+      }
+    },
+    {
+      "level": 10,
+      "kind": "rare",
+      "previous": {
+        "samples": 5000,
+        "shieldShare": 0.3932,
+        "meanConfiguredSpeed": 136.31552553983371,
+        "meanChordSpeedAfterExposureFloor": 134.70186237155798
+      },
+      "hard": {
+        "samples": 5000,
+        "shieldShare": 0.489,
+        "meanConfiguredSpeed": 184.0259594787772,
+        "meanChordSpeedAfterExposureFloor": 170.72093941561897
+      }
+    }
+  ],
+  "note": "Configured +20/+35% speed; existing minimum exposure may cap actual path speed. Shield/contact/hitbox timing unchanged."
+}

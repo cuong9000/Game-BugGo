@@ -25,7 +25,7 @@ for(const spec of SPIDER_LEVELS)test(`level ${spec.id}: reference inputs solve r
 test('all fifty physical solutions provide all 150 stars',()=>assert.equal(SPIDER_LEVELS.reduce((total,spec)=>total+replaySolution(spec).game.result.stars,0),150));
 test('online Spider replay verifies a level result and rejects invalid levels or actions',async()=>{
  const solution=replaySolution(SPIDER_LEVELS[0]).game;
- assert.equal(SPIDER_GAME,'spider-web-master');assert.equal(SPIDER_RULES,'spider-web-master-v2');
+ assert.equal(SPIDER_GAME,'spider-web-master');assert.equal(SPIDER_RULES,'spider-web-master-v3');
  const result=await replaySpider(solution.trace,1);
  assert.deepEqual(result,{score:solution.result.stars,level:1,caught:solution.captureOrder.length,seconds:solution.time,perfect:solution.result.perfect});
  assert.equal(await replaySpider(solution.trace,51),null);
@@ -52,7 +52,7 @@ test('bubble pop releases the captured fly without injecting velocity',()=>{
  const game=new SpiderPuzzle(legacyFixtures[37]);game.start();game.cut('a');for(let i=0;i<60;i++)game.step();assert.equal(game.primary.bubble,'bubble');const velocity=[game.vx,game.vy],bubble=game.objects[0];assert.equal(game.tap([bubble.x,bubble.y]),true);assert.equal(game.primary.bubble,null);assert.deepEqual([game.vx,game.vy],velocity);assert.equal(game.pop('bubble'),false);
 });
 test('golden fly order is enforced and a wrong order cannot award a result',()=>{
- const game=new SpiderPuzzle(43);game.start();game.cut('b');for(let i=0;i<100&&game.state==='playing';i++)game.step();assert.equal(game.state,'lost');assert.equal(game.lossReason,'order');assert.equal(game.result,null);
+ const game=new SpiderPuzzle(legacyFixtures[42]);game.start();game.cut('b');for(let i=0;i<100&&game.state==='playing';i++)game.step();assert.equal(game.state,'lost');assert.equal(game.lossReason,'order');assert.equal(game.result,null);
 });
 test('fast bodies cannot tunnel through a thin crystal collider',()=>{
  const spec=structuredClone(SPIDER_LEVELS[0]);spec.bodies[0].position=[0,3.1];spec.bodies[0].velocity=[0,-14];spec.objects=[{id:'crystal',type:'CrystalObstacle',position:[0,2.8],w:1,h:.03}];const game=new SpiderSimulation(spec);game.start();game.cut('a');for(let i=0;i<10&&game.state==='playing';i++)game.step();assert.equal(game.lossReason,'hazard');

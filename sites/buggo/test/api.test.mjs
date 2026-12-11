@@ -6,16 +6,23 @@ import { fakeSupabase } from "../test-support/supabase-fixture.mjs";
 import { createBuggo } from "../server.mjs";
 import { createTestDatabase } from "../test-support/database.mjs";
 import { recordClassic } from "../test-support/record-classic.mjs";
-import { PREVIOUS_PROGRESSION_RULES, PROGRESSION_RULES, RAIN_PROGRESSION_RULES } from "../public/gameplay/levels.js";
+import { PREVIOUS_PROGRESSION_RULES, PRE_HARD_PROGRESSION_RULES, PROGRESSION_RULES, RAIN_PROGRESSION_RULES } from "../public/gameplay/levels.js";
 import { createProgression } from "../public/gameplay/progression.js";
 import { BEE_PENALTY_SECONDS, GAME_OVER, SHOT_TICKS } from "../public/gameplay/round-state.js";
 import { ANT_GAME, ANT_RULES, replayAnt } from "../public/ants/engine.js";
+import {Colony as AntV1,ANT_RULES as ANT_V1_RULES} from '../public/ants/engine-v1.js';
+import {Colony as AntV2,ANT_RULES as ANT_V2_RULES} from '../public/ants/engine-v2.js';
 import { ROACH_GAME, ROACH_RULES, replayRoach } from "../public/cockroach/engine.js";
 import { ROACH_RUNNER_RULES, RoachRunner } from "../public/cockroach/runner-engine.js";
+import {ROACH_RUNNER_RULES as ROACH_RUNNER_V3_RULES,RoachRunner as RoachRunnerV3} from "../public/cockroach/runner-engine-v3.js";
+import { ROACH_RUNNER_RULES as ROACH_RUNNER_V2_RULES, RoachRunner as RoachRunnerV2 } from "../public/cockroach/runner-engine-v2.js";
 import { MOSQUITO_GAME, MOSQUITO_RULES, MosquitoGame } from "../public/mosquito/engine.js";
 import { MOSQUITO_HEIST_RULES, MosquitoHeist } from "../public/mosquito/heist-engine.js";
-import { MOUSE_GAME, CHEESE_RACING_RULES } from "../public/mouse/engine.js";
+import { MOUSE_GAME } from "../public/mouse/engine.js";
+import {CHEESE_RACING_RULES} from '../public/mouse/combat-racing.js';
 import { CombatRacing, trackPosition } from "../public/mouse/combat-racing.js";
+import {CombatRacing as CombatV2} from '../public/mouse/combat-racing-v2.js';
+import {CombatRacing as CombatV3,CHEESE_RACING_RULES as CHEESE_V3_RULES} from '../public/mouse/combat-racing-v3.js';
 import { SPIDER_GAME, SPIDER_RULES, replaySpider } from "../public/spider/engine.js";
 import { loadChapter, SPIDER_LEVELS } from "../public/spider/levels.js";
 
@@ -144,6 +151,10 @@ test("Supabase Google accounts, guest exclusion, replay, high score and calendar
   assert.equal((await a("leaderboard?period=all&rules=" + PROGRESSION_RULES)).data.me.score, 20);
   assert.equal((await a("history")).data.best, 20);
   assert.equal((await a("leaderboard?period=all&game=mouse-smash&rules=" + PROGRESSION_RULES)).data.entries.length, 0);
+  const {data: historicalGecko}=await a('rounds','POST',{rules:PRE_HARD_PROGRESSION_RULES,seed:1986});
+  assert.ok(historicalGecko.id);const historicalHunt=createProgression(historicalGecko.seed,{hardMode:false});historicalHunt.step(4500);now+=45100;
+  assert.equal((await a('scores','POST',{id:historicalGecko.id,trace:{ticks:4500,shots:[]}})).status,200);
+  assert.deepEqual((await a('leaderboard?period=all&rules='+PRE_HARD_PROGRESSION_RULES)).data.entries,(await a('leaderboard?period=all&rules='+PROGRESSION_RULES)).data.entries);
   const board = await a("leaderboard?period=all&rules=" + PROGRESSION_RULES);
   assert.equal(board.data.entries.length, 1);
   assert.equal(board.data.entries[0].avatarUrl, player.picture);
@@ -236,6 +247,15 @@ test("Supabase Google accounts, guest exclusion, replay, high score and calendar
   assert.equal((await otherDevice('leaderboard?period=all')).data.entries.length,2);
   assert.equal((await otherDevice(`leaderboard?game=${ANT_GAME}&rules=${ANT_RULES}&period=week`)).data.entries.length,1);
   assert.deepEqual((await otherDevice('scores','POST',{id:antRound.data.id,trace:antTrace})).data,storedAnt.data);
+  const v2AntRound=await otherDevice('rounds','POST',{gameId:ANT_GAME,rules:ANT_V2_RULES});assert.equal(v2AntRound.status,200);
+  const v2Ant=new AntV2(v2AntRound.data.seed);v2Ant.state='playing';while(v2Ant.state==='playing')v2Ant.step();now+=Math.ceil(v2Ant.time*1000)+1000;
+  assert.equal((await otherDevice('scores','POST',{id:v2AntRound.data.id,trace:v2Ant.trace})).status,200);
+  const v2AntRank=await otherDevice(`leaderboard?game=${ANT_GAME}&rules=${ANT_V2_RULES}&period=all`);assert.equal(v2AntRank.status,200);assert.equal(v2AntRank.data.entries.length,1);
+  const oldAntRound=await otherDevice('rounds','POST',{gameId:ANT_GAME,rules:ANT_V1_RULES});
+  const oldAnt=new AntV1(oldAntRound.data.seed);oldAnt.state='playing';while(oldAnt.state==='playing')oldAnt.step();now+=Math.ceil(oldAnt.time*1000)+1000;
+  assert.equal((await otherDevice('scores','POST',{id:oldAntRound.data.id,trace:oldAnt.trace})).status,200);
+  const legacyAntRanking=await otherDevice(`leaderboard?game=${ANT_GAME}&rules=${ANT_V1_RULES}&period=all`),currentAntRanking=await otherDevice(`leaderboard?game=${ANT_GAME}&rules=${ANT_RULES}&period=all`);
+  assert.deepEqual(legacyAntRanking.data.entries,currentAntRanking.data.entries);assert.equal(currentAntRanking.data.entries.length,1);
   const roachRound=await otherDevice('rounds','POST',{gameId:ROACH_GAME,rules:ROACH_RULES,seed:7});
   assert.equal(roachRound.status,200);
   const roachTrace=[];
@@ -284,6 +304,23 @@ test("Supabase Google accounts, guest exclusion, replay, high score and calendar
   assert.equal((await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RUNNER_RULES}&period=all`)).data.entries.length,1);
   assert.equal((await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RULES}&period=all`)).data.entries.length,1);
   assert.deepEqual((await otherDevice('scores','POST',{id:runnerRound.data.id,trace:runner.trace})).data,savedRunner.data);
+  // Versioned verification, same existing per-account leaderboard group; retain old scores.
+  const v3Round=await otherDevice('rounds','POST',{gameId:ROACH_GAME,rules:ROACH_RUNNER_V3_RULES});
+  assert.equal(v3Round.status,200);const v3Runner=new RoachRunnerV3(v3Round.data.seed);v3Runner.state='playing';while(v3Runner.state==='playing')v3Runner.step();now+=Math.ceil(v3Runner.time*1000)+1000;
+  assert.equal((await otherDevice('scores','POST',{id:v3Round.data.id,trace:v3Runner.trace})).status,200);
+  assert.equal((await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RUNNER_V3_RULES}&period=all`)).status,200);
+  const v3CheeseRound=await otherDevice('rounds','POST',{gameId:MOUSE_GAME,rules:CHEESE_V3_RULES});assert.equal(v3CheeseRound.status,200);
+  const v3Cheese=new CombatV3(v3CheeseRound.data.seed);v3Cheese.start();while(v3Cheese.state==='playing')v3Cheese.step();now+=Math.ceil(v3Cheese.time*1000)+1000;
+  assert.equal((await otherDevice('scores','POST',{id:v3CheeseRound.data.id,trace:v3Cheese.trace})).status,200);
+  assert.deepEqual((await otherDevice(`leaderboard?game=${MOUSE_GAME}&rules=${CHEESE_V3_RULES}&period=all`)).data.entries,(await otherDevice(`leaderboard?game=${MOUSE_GAME}&rules=${CHEESE_RACING_RULES}&period=all`)).data.entries);
+  const historicalRound=await otherDevice('rounds','POST',{gameId:ROACH_GAME,rules:ROACH_RUNNER_V2_RULES});
+  const oldRunner=new RoachRunnerV2(historicalRound.data.seed);oldRunner.state='playing';while(oldRunner.state==='playing')oldRunner.step();
+  now+=Math.ceil(oldRunner.time*1000)+1000;
+  assert.equal((await otherDevice('scores','POST',{id:historicalRound.data.id,trace:oldRunner.trace})).status,200);
+  const currentRanking=await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RUNNER_RULES}&period=all`);
+  const previousRanking=await otherDevice(`leaderboard?game=${ROACH_GAME}&rules=${ROACH_RUNNER_V2_RULES}&period=all`);
+  assert.deepEqual(currentRanking.data.entries,previousRanking.data.entries);assert.equal(currentRanking.data.entries.length,1);
+  assert.equal(currentRanking.data.entries[0].score,Math.max(oldRunner.score,runner.score,v3Runner.score));
   const heistRound=await otherDevice('rounds','POST',{gameId:MOSQUITO_GAME,rules:MOSQUITO_HEIST_RULES,seed:11});
   assert.equal(heistRound.status,200);
   const heist=new MosquitoHeist(heistRound.data.seed);heist.state='playing';
@@ -309,8 +346,7 @@ test("Supabase Google accounts, guest exclusion, replay, high score and calendar
   assert.equal(cheeseRound.status,200);
   const race=new CombatRacing(cheeseRound.data.seed);race.start();
   for(let i=0;i<6000&&race.state==='playing';i++){
-    const desired=trackPosition(race.progress+2).heading-Math.atan(race.lane*.7),angle=desired-race.position.heading;
-    race.command({kind:'drive',throttle:0,steer:Math.max(-1,Math.min(1,-Math.atan2(Math.sin(angle),Math.cos(angle))*3)),drift:false});
+    race.command({kind:'drive',throttle:0,steer:Math.max(-1,Math.min(1,race.lane*2)),drift:false});
     race.step();
   }
   assert.equal(race.state,'over');
@@ -320,7 +356,11 @@ test("Supabase Google accounts, guest exclusion, replay, high score and calendar
   assert.equal(savedCheese.status,200);
   assert.equal(savedCheese.data.score,race.score);
   assert.equal(savedCheese.data.gameId,MOUSE_GAME);
-  assert.equal((await otherDevice(`leaderboard?game=${MOUSE_GAME}&rules=${CHEESE_RACING_RULES}&period=all`)).data.entries[0].score,race.score);
+  assert.equal((await otherDevice(`leaderboard?game=${MOUSE_GAME}&rules=${CHEESE_RACING_RULES}&period=all`)).data.entries[0].score,Math.max(race.score,v3Cheese.score));
+  const oldRaceRound=await otherDevice('rounds','POST',{gameId:MOUSE_GAME,rules:'cheese-racing-v2'});const oldRace=new CombatV2(oldRaceRound.data.seed);oldRace.start();
+  while(oldRace.state==='playing'&&oldRace.tick<6000){const desired=trackPosition(oldRace.progress+2).heading-Math.atan(oldRace.lane*.7),angle=desired-oldRace.position.heading;oldRace.command({kind:'drive',throttle:0,steer:Math.max(-1,Math.min(1,-Math.atan2(Math.sin(angle),Math.cos(angle))*3)),drift:false});oldRace.step();}
+  assert.equal(oldRace.state,'over');now+=Math.ceil(oldRace.time*1000)+1000;assert.equal((await otherDevice('scores','POST',{id:oldRaceRound.data.id,trace:oldRace.trace})).status,200);
+  const oldRaceRanking=await otherDevice(`leaderboard?game=${MOUSE_GAME}&rules=cheese-racing-v2&period=all`),newRaceRanking=await otherDevice(`leaderboard?game=${MOUSE_GAME}&rules=${CHEESE_RACING_RULES}&period=all`);assert.deepEqual(oldRaceRanking.data.entries,newRaceRanking.data.entries);assert.equal(newRaceRanking.data.entries.length,1);
 
   await loadChapter(1);
   const spiderTrace=SPIDER_LEVELS[0].solution.actions;

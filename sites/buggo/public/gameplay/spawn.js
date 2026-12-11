@@ -13,7 +13,7 @@ const behaviours = {
 };
 const mixedPatterns = ["wave", "fast", "hide", "dodge", "group"];
 
-export function createSpawnManager(random, firstConfig, modern = false) {
+export function createSpawnManager(random, firstConfig, modern = false, configurations = LEVELS) {
   const targets = [];
   let nextSpawn = 55;
   let nextClock = 14 * TICK_RATE;
@@ -43,7 +43,7 @@ export function createSpawnManager(random, firstConfig, modern = false) {
     const count = Math.min(pattern === "group" ? 3 : 1, config.limit - targets.length);
     if (count < 1) return;
     if (modern) {
-      const level = LEVELS.indexOf(config) + 1;
+      const level = configurations.indexOf(config) + 1;
       const rareShare = level === 3 ? SHIELD.level3GoldenShare : config.rare;
       for (let i = 0; i < count; i++) {
         const roll = random();

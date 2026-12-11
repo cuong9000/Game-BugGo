@@ -3,8 +3,8 @@ import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {loadAllChapters,SPIDER_LEVELS} from '../public/spider/levels.js';
-import {SpiderPuzzle,replaySpider,SPIDER_RULES} from '../public/spider/engine.js';
+import {loadAllChapters,SPIDER_LEVELS} from '../public/spider/legacy-v2/levels.js';
+import {SpiderPuzzle,replaySpider,SPIDER_RULES} from '../public/spider/legacy-v2/engine.js';
 import {replaySolution} from '../public/spider/physics.js';
 import {replaySpider as historicalReplay,SPIDER_RULES as historicalRules} from '../public/spider/legacy-v1/engine.js';
 import {SPIDER_LEVELS as legacyLevels} from '../public/spider/legacy-v1/levels.js';
@@ -38,8 +38,8 @@ test('historical v1 replay stays independent when mutable campaign data changes'
  const moduleURL=path=>JSON.stringify(new URL(path,import.meta.url).href);
  execFileSync(process.execPath,['--input-type=module','-e',`
   import assert from 'node:assert/strict';
-  import {SPIDER_LEVELS,loadAllChapters} from ${moduleURL('../public/spider/levels.js')};
-  import {replaySpider} from ${moduleURL('../public/spider/engine.js')};
+  import {SPIDER_LEVELS,loadAllChapters} from ${moduleURL('../public/spider/legacy-v2/levels.js')};
+  import {replaySpider} from ${moduleURL('../public/spider/legacy-v2/engine.js')};
   import {replaySpider as historicalReplay} from ${moduleURL('../public/spider/legacy-v1/engine.js')};
   import {SPIDER_LEVELS as legacy} from ${moduleURL('../public/spider/legacy-v1/levels.js')};
   import {replaySolution} from ${moduleURL('../public/spider/legacy-v1/physics.js')};

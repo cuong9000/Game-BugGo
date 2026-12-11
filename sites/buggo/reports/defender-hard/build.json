@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "bundleBytes": 1495350,
+  "sourceHashes": {
+    "public/home-defender/engine.js": "0a5ff2695a49fb6bef696a70f3cdb9b5acded2108c529843f3fb4d2213946624",
+    "public/home-defender/hard-config.js": "01266732761d0d2305c1f6d0c1dd01bd4d90c58c70bc2d9309f6dab360d62d71",
+    "public/home-defender/gameplay-balance-config.js": "0dcd68e23e51b74488dea463964b86d86778838540dee0de8b41827ac095c126",
+    "public/home-defender/engine-v6.js": "0f6c5c32634ad7ae34d4316911350229f090918256c9ad2518cd49e7b5034c12",
+    "public/home-defender/config-v6.js": "fe9261c3cead3fe51c070b8065a14a11ae475560a0d1d8d7f8f62fdfd7653f1f",
+    "public/home-defender/gameplay-balance-config-v6.js": "9751bec07b5d80756387774b4f604e3a75e6a7e8d8c8553d10bba6d91b6002f8",
+    "server.mjs": "f035a7e4b69a960b271612c4554b511b50d9b81782f94eb6a49f12a465bb9671",
+    "early-exit-replay.mjs": "088dd239f0fcc173f9b1c7e360af6523ea46070730407ddcd07f8c1c2d331f4f"
+  }
+}

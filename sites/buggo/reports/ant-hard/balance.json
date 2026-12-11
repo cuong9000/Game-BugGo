@@ -1,0 +1,27 @@
+{
+  "previous": {
+    "seeds": 64,
+    "warnings": 1152,
+    "meanWarnings": 18,
+    "meanWarningsByPhase": [
+      3,
+      7,
+      8
+    ],
+    "maximumVisibleHazards": 2
+  },
+  "hard": {
+    "seeds": 64,
+    "warnings": 1472,
+    "meanWarnings": 23,
+    "meanWarningsByPhase": [
+      3,
+      9,
+      11
+    ],
+    "maximumVisibleHazards": 2
+  },
+  "increase": 0.2777777777777777,
+  "rules": "ant-colony-v3",
+  "note": "Stationary safe-nest 120-second rounds. High-level invasion tested separately; not human success rates."
+}

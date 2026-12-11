@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "bundleBytes": 1539556,
+  "sourceHashes": {
+    "public/spider/engine.js": "440e9aa8e501375c8051f29f11fd5ffe03607b86a71a9fcb5281e1bbe7cc46f3",
+    "public/spider/adventure-catalog.js": "938ba9c473bd884adce9ca0661025605218b2f7fcf5843d2a5e3ca79edbbaac4",
+    "public/spider/legacy-v2/engine.js": "01d8b4e70f7749fbee6a02a9587fdfac28ca30b514bd6ed222187935eb6dd85f",
+    "public/spider/legacy-v2/levels.js": "2e33942824964d903fd0faa7370b047a12d1562da216c91064f6376d0b37c0dd",
+    "public/spider/hard-chapters/2.js": "066c1be27aa18c2d392ced1dbf3975995c3d0a03af9970b79d7fe12bc2c8171a",
+    "public/spider/hard-chapters/3.js": "4e63cb39c1db1a9b7975d564df061e7dd13afad3729043c7de4b4e1ec14bf4ee",
+    "public/spider/hard-chapters/4.js": "e74015e5d09e66f9bd8a7c6e70afbb23eeb01399b92e2d4f7f3f7829261a68f1",
+    "public/spider/hard-chapters/5.js": "68005bae395cce47e8722c5ab85a3364029ad9ad859c652b0bb2744da3e6cb52",
+    "public/app.js": "fdf436c23283c0332b2e0e819ea1f92412f323c306a0ec2683719a4d70f497a0",
+    "server.mjs": "be18bdb562cdbe8cd763f454ca566db7c8485546531a6fa7dd15bf841aeb5307",
+    "spider-leaderboard.mjs": "6a30caf10cc7925465a53db232201c3f3a596fdcd269efc6c0c260460e8ec35b",
+    "early-exit-replay.mjs": "48f592279c93b847614403e8b64db4f335d9e1239e720af695183c8b46569f21"
+  }
+}

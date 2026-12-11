@@ -1,0 +1,15 @@
+{
+  "success": true,
+  "bundleBytes": 1479700,
+  "legacyMatchesSource": true,
+  "sourceHashes": {
+    "public/ants/engine.js": "cc22173bf773c6c0ef886c5500ff42e8a94a69792dc5522616917673b9d02d9f",
+    "public/ants/engine-v1.js": "9b1a5ccdeac12e0a9d65e36cabb64f65667c604602a83bedef3e45e83a21e61c",
+    "public/ants/nest-config.js": "a15414cdc569f43f607f5cc79213ef259f05b8ae9e461dd5bf04cbcfb329ba3b",
+    "public/ants/game.js": "de649413f36646b9c3457b7a83ff6483566ff39f6500893f2f0b6e9dc11f303b",
+    "public/ants/game.css": "052461b5844b1815e7ef094091ff29e25790ec253cd901f926e800e95ad54660",
+    "public/ants/scene-art.js": "97add786458d9309b23fc7a75eb0ae1dfe350f4c74b459adb511813efb96d084",
+    "server.mjs": "926a0ef1a022213d9dbe770ea5ff0a01ababbbe0bb9baeeca0f30ac86dcfc888",
+    "early-exit-replay.mjs": "f00161e441f15e370601928f8ca8dbe01676a2a8098ec5f1921eaeadfaa2ea13"
+  }
+}

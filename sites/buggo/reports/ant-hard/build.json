@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "bundleBytes": 1494579,
+  "sourceHashes": {
+    "public/ants/engine.js": "014fa023b78624aa6d24eb0f85eb789b9a4cd985a5f7c080736605aeb4e24025",
+    "public/ants/nest-config.js": "7b0456d392f61fcaaa64989871e15815b813b022247d216df7d1ce885e8dcad6",
+    "public/ants/engine-v2.js": "0d7b20130d8ac5e9ae55207e42ecbce7fd2995546e1efe4cd836cc66baf9eb8a",
+    "public/ants/nest-config-v2.js": "a15414cdc569f43f607f5cc79213ef259f05b8ae9e461dd5bf04cbcfb329ba3b",
+    "server.mjs": "6c3ecd8d38091b568a0bb7c05fb2d33bdbfdbce1d838f91bb961466c5414defe",
+    "early-exit-replay.mjs": "f426195a472ec7d4d9f9ad680259c382e2ff202ecee5a8ccd9e4fe486d3a2afa"
+  }
+}

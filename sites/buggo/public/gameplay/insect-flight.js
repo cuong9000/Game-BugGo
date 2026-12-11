@@ -13,9 +13,9 @@ export function sampleInsectScale(random) {
   return SIZE_BANDS.at(-1).range[1];
 }
 
-export function addShield(target, level, random) {
+export function addShield(target, level, random, odds = SHIELD.odds[level - 1]) {
   const durability = SHIELD.hp[target.kind];
-  if (!durability || level < 3 || random() >= SHIELD.odds[level - 1][Number(target.kind === "rare")]) return;
+  if (!durability || level < 3 || random() >= odds[Number(target.kind === "rare")]) return;
   target.hasShield = true;
   target.shieldHP = target.maxShieldHP = durability;
 }
@@ -36,7 +36,7 @@ export function createFlightInsect(random, kind, config, level, { startX, patter
   const chordX = endX - x;
   const chordY = endY - y;
   const length = Math.hypot(chordX, chordY) || 1;
-  const speed = spread(random, config.speed) * (bonus ? spread(random, RAIN_CONFIG.speed) : 1);
+  const speed = spread(random, kind === "bee" && config.beeSpeed ? config.beeSpeed : config.speed) * (bonus ? spread(random, RAIN_CONFIG.speed) : 1);
   const phase = random() * tau;
   const path = style.paths[Math.floor(random() * style.paths.length)];
   const target = {
@@ -51,7 +51,7 @@ export function createFlightInsect(random, kind, config, level, { startX, patter
   } else {
     target.hasShield = false;
     target.shieldHP = target.maxShieldHP = 0;
-    addShield(target, level, random);
+    addShield(target, level, random, config.shieldOdds);
     const minimum = target.hasShield ? FLIGHT.shieldMinimumSeconds[kind] : FLIGHT.minimumSeconds;
     target.flight.duration = Math.max(target.flight.duration, minimum);
   }

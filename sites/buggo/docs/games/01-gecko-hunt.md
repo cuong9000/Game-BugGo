@@ -1,5 +1,7 @@
 # 01 — Tắc kè săn mồi / Gecko Hunt
 
+> Current runtime2026-12-11: owner-approved Hard, progression-v4. Fly configured speed +20% Level3-5/+35% Level6-10; shield odds +10pp Level3+, bees +5pp only Level5+. Original Level1/2, hitboxes, exposure minimums, scores,5s bee penalty and Insect Rain remain intact. Historical v1/v2/v3 replay accepted. Reports/gecko-hard/README.md contains evidence; older requirements below retained for reference.
+
 ID đề xuất: gecko-hunt. Game tham chiếu đã hoàn thành theo thông tin PO; source chưa được xác minh. Không thay đổi gameplay hiện tại nếu chưa duyệt.
 
 ## Yêu cầu đã trao đổi

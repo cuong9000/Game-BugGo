@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HomeDefender,DEFENDER_RULES} from '../public/home-defender/engine.js';
+import {HomeDefender,DEFENDER_RULES} from '../public/home-defender/engine-v6.js';
 import {HomeDefender as DefenderV5,DEFENDER_RULES as V5_RULES} from '../public/home-defender/engine-v5.js';
-import {WAVE_SECONDS} from '../public/home-defender/config.js';
-import {GameplayBalanceConfig,spawnInterval,spawnPace} from '../public/home-defender/gameplay-balance-config.js';
+import {WAVE_SECONDS} from '../public/home-defender/config-v6.js';
+import {GameplayBalanceConfig,spawnInterval,spawnPace} from '../public/home-defender/gameplay-balance-config-v6.js';
 import {GameplayBalanceConfig as OLD,spawnInterval as oldInterval,spawnPace as oldPace} from '../public/home-defender/gameplay-balance-config-v5.js';
 
 test('V6 ends a normal wave exactly at 45s, pauses correctly and resets the next wave',()=>{

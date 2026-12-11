@@ -1,5 +1,103 @@
 # BugGO — Backlog & Phase Gates
 
+## Owner-approved Hard rollout - game6: Spider (2026-12-11)
+
+- [x] Preserve1-10/20s/physics; separate V3 hard-chapters11-50 with timed catches/stars,15-25%existing kinematic speed21-40 and causal support ropes41-50.
+- [x] Preserve V2 catalog/engine + V1 replay; V3 best-per-level SQL merges all versions without resetting stars/unlocks.416/416 tests and scoped build PASS.
+- [x]50reference wins/150stars, timing/restart/causal probes. Chrome50desktop/6mobile reference levels; actual mouse/touch on6representative levels and5entry/exit cycles per mode PASS. Evidence: reports/spider-hard/.
+- [x] All six owner-approved Hard implementations finished in requested order; no production deploy or data rewrite.
+- [ ] Product Owner playtest/review, physical-mobile benchmark and real signed-in cloud verification remain pending. Publishing requires separate instruction. Earlier Lever roadmap tasks are not automatically marked approved by this difficulty rollout.
+
+
+## Owner-approved Hard rollout - game5: Cheese Racing (2026-12-11)
+
+- [x] AI1.25x item cadence fromlap2 with contextual choices; keep firstlap assist, speed caps and6racers/5laps. Move25%of centre cheeses onlap2-5 to side lanes.
+- [x] Sweeper gap /1.3 fromlap3 with warning and2pooled synchronized visuals; cats unchanged. Preserve original scoring/cargo/item effects.
+- [x] Freeze V3; backend full/early replay and same ranking group forV2/V3/V4.410/410 tests and scoped bundle PASS.
+- [x] Desktop/mobile real-time5lap races/replay/pause/retry and4entry/exit cycles each PASS;32paired valid-input bot comparisons. Evidence: reports/cheese-hard/.
+- [ ] Product Owner confirmation required before game6 (Spider). No Spider changes in this step.
+
+
+## Owner-approved Hard rollout - game4: Mosquito Raid (2026-12-11)
+
+- [x] Apply wave-scaled density20/30/40%, HP up to20%, speed up to10%; preserve45s/economy/weapons/Pet/damage/caps and early waves.
+- [x] Freeze V6 engine/config/balance; retain historical replay and v6 account ranking group.406/406 tests and scoped build PASS.
+- [x]32seed spawn scheduling measurements and8paired real-input bot attempts/replays. Bot victories atWave10 not demonstrated; no claim of human balance approval.
+- [x] Chrome desktop/mobile real-input attempt/replay, pause/Shop/lock/reroll/next/result/retry, funded purchase fixture and6entry/exit cycles each PASS. Final returned resource counts stable; no WebGL errors.
+- [ ] Product Owner confirmation required before game5 (Mouse). No other-game difficulty changes in this step.
+
+
+## Owner-approved Hard rollout - game3: Gecko (2026-12-11)
+
+- [x] Separate Hard level profiles; +20/+35% fly configured speed, +10pp shield odds, +5pp bees only at existing bee levels. Keep hitbox/exposure, timers/rewards, bee penalty and rain unchanged.
+- [x] Historical v3 snapshot; v1/v2/v3/v4 replay and shared ranking query, no production mutation. Rebuild arena engine.
+- [x]402/402 regression tests and build PASS. Chrome desktop/mobile click/tap,10level simulation/replay, pause/retry and4entry/exit cycles PASS; resources stable/no WebGL errors. Evidence: reports/gecko-hard/.
+- [ ] Product Owner confirmation required before game4 (Mosquito). No later game difficulty work in this step.
+
+
+## Owner-approved Hard rollout - game2: Ant (2026-12-11)
+
+- [x] Phase2/3 hazard interval5s/3s, cap2visible hazards, bounded placement with return-path check. Preserve120s/tutorial/economy/skills and prior UI.
+- [x] Freeze v2 engine/config; server completed/early-exit replay and ranking support v1/v2/v3.398/398 regression tests and scoped esbuild PASS.
+- [x]64seed full-round density comparison and two-zone/path checks;128high-level invasion/freeze probes PASS. Evidence: reports/ant-hard/.
+- [x] Chrome desktop/mobile pickup/delivery/skill/pause/hit/respawn/120s result/retry and5entry/exit cycles each PASS; one canvas, stable returned GPU counts and no page/WebGL errors.
+- [ ] Product Owner confirmation required before game3 (Gecko). Other game difficulty unchanged in this step.
+
+
+## Owner-approved Hard rollout - game1: Cockroach (2026-12-11)
+
+- [x] Audit current v3 balance and preserve source snapshot; implement v4 post-tutorial acceleration,20% shorter pattern cadence and higher combination probability.
+- [x] Keep reaction guarantees, scoring, controls and historical full/partial replay. API fixtures cover v2/v3/v4 using existing ranking group.
+- [x]394/394 automated regression checks and scoped bundle PASS; measured100-seed pattern comparison in reports/roach-hard/balance.json.
+- [x] Chrome desktop/mobile keyboard/touch, collision/game over/retry, pause and7entry/exit cycles each PASS. No WebGL errors, canvas accumulation or rising returned resource counts.
+- [ ] Product Owner confirmation required before starting game2 (Ant). No other game difficulty changes authorized in this step.
+
+
+## Cheese Racing - primary item button (2026-12-11)
+
+- [x] Replace primary Drift button with existing item button; remove upper duplicate slot and hide Drift. Six-viewport layout and real item pickup/use checks PASS;15related regression checks PASS.
+
+
+## Cheese Combat Racing — assisted first lap (2026-12-11)
+
+- [x] Audit current controls, camera, track sampling, combat/item/HUD/results and server replay. Preserve prior Ant/Roach changes; freeze `combat-racing-v2.js` before introducing rules v3.
+- [x] Track-relative basic auto-follow with real lateral control, gradual acceleration, bounded wall slow/pushback and stalled-progress recovery. Keep6racers/5laps, reverse, checkpoints, drift, items and Turbo.
+- [x] First-lap centre cheese, reachable10energy Turbo, brief contextual lessons,18item boxes across all5laps, fair early AI pacing and3warned cat encounters. Keep race rank based on finish order and explain score components.
+- [x] Spring camera looks ahead along track; per-instance kitchen-prop fade/restoration, capped VFX/quality reduction, clear touch actions and pickup/trick/Turbo feedback. No new renderer/loop or production data migration.
+- [x]391/391 regression tests and scoped build PASS;64seed first-lap/5lap simulations, legacy/new replay and common online ranking fixture checks. Full Chrome desktop/mobile race/lifecycle evidence:`../reports/cheese-accessibility/README.md`.
+- [ ] Physical mobile benchmarking, novice user study and real signed-in production score submission remain unverified. No deployment requested/performed.
+
+- [x] Owner UI correction: hide the Ant information box below the countdown bar on desktop/mobile; gameplay unchanged.
+
+- [x] Owner UI correction: hide Exit in Gián sinh tồn pause popup; retain Resume/Replay and existing navigation/save hooks.
+
+- [x] Owner UI correction: hide Exit in Kiến vận chuyển pause popup; retain Resume/Replay and existing navigation/save hooks.
+
+## Kiến vận chuyển — xây tổ trong120giây (2026-12-11)
+
+- [x] Audit engine/input/renderer/save. Fix undefined floor raycast, hazards targeting the nest, missing respawn/grace protection, moving/pulsing danger footprint and per-frame food-model churn.
+- [x] Intro food/first-delivery guidance once per device,12s grace, safe2.2-unit nest,1.35s warning,3s respawn immunity, dynamic safe tap paths, actual cargo and nutrient/next-level HUD.
+- [x] Three phases at0/40/85s, existing120s finish/score/food/skill rules retained where applicable; deliver-driven nest chambers, teammates, all seven skills and bounded pooled rain/effects. Pause/retry/exit controls cleaned.
+- [x] Immutable v1 full/partial replay and v2 verified saving share existing per-account leaderboard group. No schema/data migration; Roach immutable gameplay checks retained while authorized Ant backend bindings evolve.
+- [x]382/382 regression tests and scoped build PASS; Chrome desktop/mobile real tap/keyboard deliveries/skill, warning/hit/respawn, phases, exact120s engine, result/retry and5 lifecycle cycles each PASS. Evidence:`../reports/ant-nest-upgrade/README.md`.
+- [ ] Physical mobile/long-session/high-level30-ant performance and real Google production score submission are outside current evidence. No deployment performed.
+
+## Gián sinh tồn — Cozy3D visuals and continuous track pool (2026-12-11)
+
+- [x] Read current movement/collision/score/lifecycle. Audit and measure pre-change source; keep engine/config/replay/backend byte hashes unchanged from the gameplay release candidate.
+- [x] Replace all-slot modulo jumps with12 logical segments recycled behind camera and prepared beyond forward view. Share geometry/materials/instance matrices/colors; freeze static transforms, prewarm buffers once, never dispose during travel.
+- [x] Kitchen/living room/storage/sink visuals, continuous floor/light transitions, articulated roach/antennae, matching hazard skins/ground warnings, capped pooled effects and adaptive/coarse-pointer low quality. Keep HUD, controls and score rules.
+- [x] Final scoped build and374/374 regression tests PASS; post-prewarm desktop/mobile UI/input/hit/collect/resize/low-quality and7 lifecycle cycles each PASS. Sequential30s max-speed benchmarks each cross44seams,220→0visible jumps and no frame>25ms. Evidence:`../reports/roach-visuals/README.md`.
+- [ ] Physical-device GPU benchmarking and longer human playtest. No production deployment/database writes.
+
+## Gián sinh tồn — Kitchen Escape upgrade (2026-12-11)
+
+- [x] Audit/play baseline on Chrome: three lives lost at10.23s in the recorded input scenario. Preserve immutable runner-v2 and existing leaderboard group; new deterministic runner-v3 server replay/early exits.
+- [x] Time-based gradual speed,8/17/26s lane/jump/slide lessons, reachable mixed patterns, warned late slipper chase, explicit Dash and1.8s protection. Separate balancing/art configuration; retain original food/distance point formulas.
+- [x] Distinct procedural kitchen hazards/foods, four modular areas, contact shadows, lean/jump/slide, pooled hit/dust/Dash effects, reduced-motion support. Milestones, personal best, actual final collision, pause Exit through shared save confirmation.
+- [x]369/369 automated regression tests PASS;250 seeds ×200 patterns and eight five-minute safe-route simulations. Bundling PASS. Chrome desktop/mobile touch, pause/replay/exit and seven lifecycle cycles each PASS. See `../reports/cockroach-upgrade/README.md` for evidence and limits.
+- [ ] Human novice usability and physical mobile performance validation. No production deployment or database migration requested/performed.
+
 ## Google login without page reload (2026-12-10)
 
 - [x] Owner-requested Git push/deploy:028038a is production READY. Source hashes, actual OAuth startup/failure and6 leaderboard APIs verified; Chrome5/5 production-asset scenarios PASS with successful identity simulated. Report:`../reports/google-login-release/README.md`.

@@ -1,4 +1,6 @@
 # Muỗi đột kích
+
+> Current room game: Muoi dot kich (home-defender-v7), owner-approved Hard2026-12-11.45s x10waves; Wave3-5/6-8/9-10 density+20/+30/+40%; enemy HP/speed ramp Wave4-10 to+20/+10%, boss included. Damage, weapon/Pet stats, Shop/per-enemy rewards unchanged; V6 replay retained. Detailed evidence: reports/defender-hard/README.md. Older Mosquito Mission design below remains historical.
 ## Gameplay Redesign – Brotato-inspired Arena Survival
 
 ### 1. Mục tiêu

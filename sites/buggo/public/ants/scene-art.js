@@ -36,6 +36,7 @@ export function createColonyArt(world,{shape,geo,mat,config}){
  const ringGeo=new RingGeometry(.95,1,48);owned.push(ringGeo);const glowMaterial=new MeshBasicMaterial({color:0xffdb73,transparent:true,opacity:.35,depthWrite:false,side:2});owned.push(glowMaterial);
  const glow=new Mesh(ringGeo,glowMaterial);glow.rotation.x=-Math.PI/2;glow.position.y=.04;glow.scale.setScalar(1.6);nest.add(glow);
  function foodModel(type){const group=new Group();
+  group.userData.halfHeight=[.325,.65,.3,.14,1,.7,.35,1,1][type];
   const body=shape(group,type===0?'box':type===3?'cylinder':'sphere',config.food[type][3],0,0,0);group.userData.body=body;
   if(type===0)body.scale.set(.7,.65,.7);
   else if(type===2){body.scale.set(.48,.3,1.2);body.rotation.z=.2;}
@@ -45,5 +46,6 @@ export function createColonyArt(world,{shape,geo,mat,config}){
   else if(type===5){body.scale.set(.8,.7,.8);for(const s of [-1,1])shape(group,'sphere',0xf1b8e3,s*.95,0,0,.45,.4,.4);}
   return group;
  }
- return {shadow,foodModel,update(time,nearNest){glow.material.opacity=.18+(nearNest?.3:0)+Math.sin(time*4)*.06;glow.scale.setScalar(1.5+Math.sin(time*3)*.05);},dispose(){owned.forEach(r=>r.dispose());textures.forEach(t=>t.dispose());}};
+ const chambers=Array.from({length:6},(_,i)=>{const chamber=new Group(),a=i*2.4;chamber.position.set(Math.cos(a)*1.55,0,Math.sin(a)*1.55);nest.add(chamber);shape(chamber,'sphere',0xba884d,0,.15,0,.55,.25,.5);shape(chamber,'box',0xe3bb70,0,.42,0,.5,.06,.35);chamber.visible=false;return chamber;});
+ return {floor,shadow,foodModel,update(time,nearNest,delivered=0){glow.material.opacity=.18+(nearNest?.3:0)+Math.sin(time*4)*.06;glow.scale.setScalar(1.6);chambers.forEach((m,i)=>m.visible=delivered>=1+i*2);},dispose(){owned.forEach(r=>r.dispose());textures.forEach(t=>t.dispose());}};
 }

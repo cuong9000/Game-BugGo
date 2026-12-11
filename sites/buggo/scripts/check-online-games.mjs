@@ -4,7 +4,7 @@ import {connectPostgres} from '../postgres-database.mjs';
 import {randomBytes} from 'node:crypto';
 import {games} from '../public/framework/registry.js';
 import {PROGRESSION_RULES} from '../public/gameplay/levels.js';
-import {CHEESE_RACING_RULES} from '../public/mouse/engine.js';
+import {CHEESE_RACING_RULES} from '../public/mouse/combat-racing.js';
 import {ANT_RULES} from '../public/ants/engine.js';
 import {DEFENDER_RULES} from '../public/home-defender/engine.js';
 import {SPIDER_RULES} from '../public/spider/engine.js';

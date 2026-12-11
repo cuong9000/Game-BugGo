@@ -10,7 +10,7 @@ import {Colony,ANT_RULES} from '../public/ants/engine.js';
 import {RoachRunner,ROACH_RUNNER_RULES} from '../public/cockroach/runner-engine.js';
 import {HomeDefender,DEFENDER_RULES} from '../public/home-defender/engine.js';
 import {CombatRacing} from '../public/mouse/combat-racing.js';
-import {CHEESE_RACING_RULES} from '../public/mouse/engine.js';
+import {CHEESE_RACING_RULES} from '../public/mouse/combat-racing.js';
 import {PROGRESSION_RULES} from '../public/gameplay/levels.js';
 import {createProgression} from '../public/gameplay/progression.js';
 import {SPIDER_RULES,SpiderPuzzle} from '../public/spider/engine.js';

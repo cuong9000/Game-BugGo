@@ -1,0 +1,164 @@
+{
+  "id": 38,
+  "name": "Khe đá di động",
+  "hint": "Theo nhịp hai mỏm đá. Thả ruồi khi khe đá đi qua đường rơi.",
+  "world": 4,
+  "chapter": 4,
+  "worldName": "Hang động tơ nhện",
+  "worldTone": "#6f83bd",
+  "environment": "cave",
+  "roundSeconds": 20,
+  "gravity": [
+    0,
+    -4.8
+  ],
+  "difficulty": "Expert",
+  "contentVersion": "hard-v3",
+  "special": false,
+  "bodies": [
+    {
+      "id": "fly",
+      "type": "Fly",
+      "position": [
+        0,
+        6
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "spider",
+      "position": [
+        -0.85,
+        1.8203465561192458
+      ],
+      "radius": 0.52,
+      "motion": {
+        "x": 0.85,
+        "speed": 2.1,
+        "phase": -7.004203673205103
+      }
+    }
+  ],
+  "ropes": [
+    {
+      "id": "a",
+      "body": "fly",
+      "anchor": [
+        0,
+        7.4
+      ],
+      "length": 1.4000000000000004,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        -0.9,
+        7.3
+      ],
+      "length": 1.8311388300841895,
+      "type": "distance"
+    }
+  ],
+  "objects": [
+    {
+      "id": "left-jaw",
+      "type": "CrystalObstacle",
+      "position": [
+        -1.05,
+        3.3
+      ],
+      "w": 1.2,
+      "h": 0.5,
+      "motion": {
+        "x": 0.65,
+        "speed": 0.6197368421052631,
+        "phase": 0.8799999999999999
+      }
+    },
+    {
+      "id": "right-jaw",
+      "type": "CrystalObstacle",
+      "position": [
+        1.05,
+        3.3
+      ],
+      "w": 1.2,
+      "h": 0.5,
+      "motion": {
+        "x": 0.65,
+        "speed": 0.6197368421052631,
+        "phase": 0.8799999999999999
+      }
+    }
+  ],
+  "stars": [
+    [
+      0,
+      5.47311
+    ],
+    [
+      0,
+      4.82689
+    ],
+    [
+      0,
+      2.60321
+    ]
+  ],
+  "solution": {
+    "actions": [
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 20
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 170
+      }
+    ],
+    "durationTicks": 245,
+    "verifiedStars": 3,
+    "expectedEvents": []
+  },
+  "optimalCuts": 2,
+  "prey": [
+    0,
+    6
+  ],
+  "target": [
+    0,
+    1.8203465561192458
+  ],
+  "schemaVersion": 1,
+  "timeLimit": 20,
+  "winCondition": "all-prey-caught",
+  "failConditions": [
+    "timeout",
+    "floor",
+    "hazard",
+    "rock",
+    "order"
+  ],
+  "starWindows": [
+    {
+      "index": 0,
+      "from": 0,
+      "until": 4.75
+    },
+    {
+      "index": 1,
+      "from": 0,
+      "until": 5.05
+    },
+    {
+      "index": 2,
+      "from": 0,
+      "until": 5.583333333333334
+    }
+  ]
+}

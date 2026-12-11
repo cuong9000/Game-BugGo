@@ -1,10 +1,11 @@
+import {waveDifficulty} from './hard-config.js';
 import {ScoreBook,levelForXp} from '../framework/core.js';
 import {ARENA,BOSS_TYPES,DEFENDER_STEP,ENEMIES,PET_LEVEL_XP,PLAYER_LEVEL_XP,SHOP_RARITY,UPGRADE_POOL,WAVE_SECONDS,WEAPONS} from './config.js';
 import {GameplayBalanceConfig,enemyExperience,enemyScore,spawnInterval,spawnPace} from './gameplay-balance-config.js';
 import {geckoStage} from './gecko-evolution-config.js';
 
 export const DEFENDER_GAME='home-defender';
-export const DEFENDER_RULES='home-defender-v6';
+export const DEFENDER_RULES='home-defender-v7';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const range=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -34,8 +35,8 @@ export class HomeDefender{
  spawnWarning(type,x,z,elite=false){if(this.enemies.length+this.warnings.length>=ARENA.maxEnemies)return false;
   this.warnings.push({type,x,z,elite,age:0});this.events.push({type:'spawnWarning',x,z,kind:type});return true;}
  spawnEnemy(type,x,z,elite=false){const spec=ENEMIES[type];if(!spec)throw new RangeError('Unknown enemy');
-  const scale=1+Math.min(1.2,(this.wave-1)*.09),maxHp=Math.round(spec.hp*scale*(elite?2.8:1));
-  const enemy={id:this.nextId++,type,x,z,hp:maxHp,maxHp,speed:spec.speed*(elite?1.12:1),damage:spec.damage*(elite?1.4:1),radius:spec.radius*(elite?1.45:1),cooldown:0,slow:0,elite,boss:false};
+  const scale=1+Math.min(1.2,(this.wave-1)*.09),maxHp=Math.round(spec.hp*scale*(elite?2.8:1)*waveDifficulty(this.wave).health);
+  const enemy={id:this.nextId++,type,x,z,hp:maxHp,maxHp,speed:spec.speed*(elite?1.12:1)*waveDifficulty(this.wave).speed,damage:spec.damage*(elite?1.4:1),radius:spec.radius*(elite?1.45:1),cooldown:0,slow:0,elite,boss:false};
   this.enemies.push(enemy);return enemy;
  }
  spawnEdge(){const list=['mosquito','ant',...(this.wave>=2?['fly']:[]),...(this.wave>=3?['cockroach']:[]),...(this.wave>=4?['spider']:[]),...(this.wave>=6?['rat']:[]),...(this.wave>=7?['bee']:[])];
@@ -47,7 +48,7 @@ export class HomeDefender{
   }}
  }
  spawnBoss(){const keys=Object.keys(BOSS_TYPES),type=keys[Math.floor(this.random()*keys.length)],spec=BOSS_TYPES[type];
-  this.boss={id:this.nextId++,type,name:spec.name,x:0,z:-4.4,hp:spec.hp,maxHp:spec.hp,speed:spec.speed,damage:spec.damage,radius:1.05,cooldown:0,slow:0,boss:true,
+  this.boss={id:this.nextId++,type,name:spec.name,x:0,z:-4.4,hp:Math.round(spec.hp*waveDifficulty(this.wave).health),maxHp:Math.round(spec.hp*waveDifficulty(this.wave).health),speed:spec.speed*waveDifficulty(this.wave).speed,damage:spec.damage,radius:1.05,cooldown:0,slow:0,boss:true,
    phase:1,attackIndex:0,attackCooldown:2,warning:null,shield:0};
   this.events.push({type:'bossEnter',name:spec.name,kind:type});
  }
@@ -264,7 +265,7 @@ export class HomeDefender{
    this.miniBossSpawned=true;const elite=this.spawnEnemy('cockroach',this.player.x>0?-ARENA.x+.8:ARENA.x-.8,this.player.z,true);
    elite.hp*=2;elite.maxHp=elite.hp;elite.damage*=1.2;this.events.push({type:'miniBoss',name:'Gián đầu đàn'});
   }
-  this.spawnTimer-=dt;if(this.spawnTimer<=0){this.spawnEdge();this.spawnTimer=spawnInterval(this.wave)+(this.random()-.5)*.15*spawnPace(this.wave)/GameplayBalanceConfig.spawnMultiplier;}
+  this.spawnTimer-=dt;if(this.spawnTimer<=0){this.spawnEdge();this.spawnTimer=spawnInterval(this.wave)+(this.random()-.5)*.15*spawnPace(this.wave)/GameplayBalanceConfig.spawnMultiplier/waveDifficulty(this.wave).density;}
   for(let i=this.warnings.length-1;i>=0;i--){const warning=this.warnings[i];warning.age+=dt;if(warning.age>=ARENA.spawnWarning){this.spawnEnemy(warning.type,warning.x,warning.z,warning.elite);this.warnings.splice(i,1);}}
   this.updateEnemies(dt);if(this.state!=='playing')return;
   this.updateBoss(dt);if(this.state!=='playing')return;

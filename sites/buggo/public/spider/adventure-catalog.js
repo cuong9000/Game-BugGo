@@ -9,5 +9,5 @@ const initialChapter=normalizeChapter(firstChapter,1);
 for(const level of initialChapter)SPIDER_LEVELS[level.id-1]=level;
 export const FIRST_WEB=initialChapter.slice(0,5);
 const loaded=new Map([[1,Promise.resolve(initialChapter)]]);
-export function loadChapter(chapter){if(!Number.isInteger(chapter)||chapter<1||chapter>5)return Promise.reject(Error('Unknown chapter'));if(!loaded.has(chapter))loaded.set(chapter,import('./chapters/'+chapter+'.js').then(({default:levels})=>{const normalized=normalizeChapter(levels,chapter);for(const level of normalized)SPIDER_LEVELS[level.id-1]=level;return normalized;}).catch(error=>{loaded.delete(chapter);throw error;}));return loaded.get(chapter);}
+export function loadChapter(chapter){if(!Number.isInteger(chapter)||chapter<1||chapter>5)return Promise.reject(Error('Unknown chapter'));if(!loaded.has(chapter))loaded.set(chapter,import('./hard-chapters/'+chapter+'.js').then(({default:levels})=>{const normalized=normalizeChapter(levels,chapter);for(const level of normalized)SPIDER_LEVELS[level.id-1]=level;return normalized;}).catch(error=>{loaded.delete(chapter);throw error;}));return loaded.get(chapter);}
 export const loadAllChapters=()=>Promise.all([1,2,3,4,5].map(loadChapter));

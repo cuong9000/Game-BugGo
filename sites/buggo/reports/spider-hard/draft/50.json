@@ -1,0 +1,255 @@
+{
+  "id": 50,
+  "name": "Royal Web Finale",
+  "world": 5,
+  "chapter": 5,
+  "worldName": "Vương quốc côn trùng",
+  "worldTone": "#e2a84b",
+  "environment": "kingdom",
+  "roundSeconds": 20,
+  "gravity": [
+    0,
+    -10.8
+  ],
+  "bodies": [
+    {
+      "id": "gold",
+      "type": "GoldenFly",
+      "position": [
+        -1.6,
+        4.5
+      ]
+    },
+    {
+      "id": "fly",
+      "type": "Fly",
+      "position": [
+        1.6,
+        4.5
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "id": "royal",
+      "position": [
+        -2.6500000000000004,
+        5.956177461652835
+      ],
+      "accepts": [
+        "gold"
+      ],
+      "motion": {
+        "x": 1.05,
+        "speed": 2.4,
+        "phase": -3.109203673205103
+      }
+    },
+    {
+      "id": "regular",
+      "position": [
+        0.29334159564051765,
+        5.219951193382902
+      ],
+      "accepts": [
+        "fly"
+      ],
+      "motion": {
+        "x": 1.05,
+        "speed": 2.4,
+        "phase": -7.069203673205104
+      }
+    }
+  ],
+  "ropes": [
+    {
+      "id": "a",
+      "body": "gold",
+      "anchor": [
+        -1.6,
+        6.3
+      ],
+      "length": 1.8,
+      "type": "distance"
+    },
+    {
+      "id": "b",
+      "body": "fly",
+      "anchor": [
+        1.6,
+        6.3
+      ],
+      "length": 1.8,
+      "type": "distance"
+    },
+    {
+      "id": "hard-support",
+      "body": "gold",
+      "anchor": [
+        0.09999999999999987,
+        5.9
+      ],
+      "length": 2.3222715545545243,
+      "type": "distance"
+    }
+  ],
+  "objects": [
+    {
+      "id": "bubble",
+      "type": "FloatingBubble",
+      "position": [
+        -1.6,
+        3.1
+      ],
+      "radius": 0.55,
+      "lift": 18
+    },
+    {
+      "id": "switch",
+      "type": "PressureSwitch",
+      "position": [
+        1.6,
+        3.7
+      ],
+      "w": 0.8,
+      "h": 0.15,
+      "activates": [
+        "door",
+        "fan"
+      ]
+    },
+    {
+      "id": "door",
+      "type": "MovingDoor",
+      "position": [
+        1.6,
+        2.7
+      ],
+      "w": 1.4,
+      "h": 0.2,
+      "requires": "switch",
+      "offset": [
+        2.2,
+        0
+      ],
+      "openSpeed": 3
+    },
+    {
+      "id": "fan",
+      "type": "WindFan",
+      "position": [
+        1.6,
+        3
+      ],
+      "w": 3,
+      "h": 3,
+      "force": [
+        -1.3,
+        0
+      ],
+      "requires": "switch"
+    },
+    {
+      "id": "spring",
+      "type": "Spring",
+      "position": [
+        1.2,
+        1.7
+      ],
+      "w": 2.3,
+      "h": 0.18,
+      "boost": 7
+    }
+  ],
+  "stars": [
+    [
+      -1.6,
+      2.94569
+    ],
+    [
+      1.56846,
+      2.8604
+    ],
+    [
+      1.4675,
+      3.12349
+    ]
+  ],
+  "hint": "Đưa ruồi vàng lên bằng bong bóng trước. Sau đó cho ruồi thường qua cửa và lò xo.",
+  "solution": {
+    "actions": [
+      {
+        "tick": 0,
+        "kind": "cut",
+        "id": "hard-support"
+      },
+      {
+        "kind": "cut",
+        "id": "a",
+        "tick": 0
+      },
+      {
+        "kind": "pop",
+        "id": "bubble",
+        "tick": 110
+      },
+      {
+        "kind": "cut",
+        "id": "b",
+        "tick": 160
+      }
+    ],
+    "durationTicks": 216,
+    "expectedEvents": [
+      "bubble:bubble",
+      "pop:bubble",
+      "switch:switch",
+      "wind:fan",
+      "bounce:spring"
+    ],
+    "verifiedStars": 3
+  },
+  "captureOrder": [
+    "gold",
+    "fly"
+  ],
+  "prey": [
+    -1.6,
+    4.5
+  ],
+  "target": [
+    -1.6,
+    5.956177461652835
+  ],
+  "optimalCuts": 3,
+  "special": true,
+  "difficulty": "Final Challenge",
+  "schemaVersion": 1,
+  "timeLimit": 20,
+  "winCondition": "all-prey-caught",
+  "failConditions": [
+    "timeout",
+    "floor",
+    "hazard",
+    "rock",
+    "order"
+  ],
+  "starWindows": [
+    {
+      "index": 0,
+      "from": 0,
+      "until": 1.6166666666666667
+    },
+    {
+      "index": 1,
+      "from": 0,
+      "until": 4.266666666666667
+    },
+    {
+      "index": 2,
+      "from": 0,
+      "until": 4.233333333333333
+    }
+  ],
+  "contentVersion": "hard-v3"
+}

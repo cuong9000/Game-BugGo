@@ -21,16 +21,16 @@ export function createMapRenderSession({renderer,scene,hemi,sun,fill,rim,focusLi
    const cap=[.85,1.15,1.5][tier],budget=Math.sqrt(1_800_000/Math.max(1,renderer.domElement.clientWidth*renderer.domElement.clientHeight));
    const pixelRatio=Math.min(devicePixelRatio||1,cap,budget);
    if(Math.abs(renderer.getPixelRatio()-pixelRatio)>.02)renderer.setPixelRatio(pixelRatio);
-   if(tier!==lastTier){renderer.shadowMap.enabled=tier>0;resizeShadow(tier===2?1024:512);lastTier=tier;}
-   if(Math.abs(z-lastZ)>.25||now-lastShadow>.6){const origin=settings.origin??[0,0,0];sun.position.set(origin[0]-10,origin[1]+17,z+9+origin[2]);sun.target.position.set(origin[0],origin[1],z-6+origin[2]);sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=tier>0;lastZ=z;lastShadow=now;}
-   if(settings.dynamicShadows)renderer.shadowMap.needsUpdate=tier>0;
+   if(tier!==lastTier){renderer.shadowMap.enabled=settings.shadows!==false&&tier>0;if(settings.shadows!==false)resizeShadow(tier===2?1024:512);lastTier=tier;}
+   if(Math.abs(z-lastZ)>.25||now-lastShadow>.6){const origin=settings.origin??[0,0,0];sun.position.set(origin[0]-10,origin[1]+17,z+9+origin[2]);sun.target.position.set(origin[0],origin[1],z-6+origin[2]);sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=settings.shadows!==false&&tier>0;lastZ=z;lastShadow=now;}
+   if(settings.dynamicShadows)renderer.shadowMap.needsUpdate=settings.shadows!==false&&tier>0;
   },stats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:renderer.getPixelRatio()};},
   dispose(){
    if(disposed)return;disposed=true;scene.fog=saved.fog;scene.background=saved.background;scene.environment=saved.environment;scene.environmentIntensity=saved.environmentIntensity;
    hemi.color.copy(saved.hemiColor);hemi.groundColor.copy(saved.ground);hemi.intensity=saved.hemi;sun.color.copy(saved.sunColor);sun.intensity=saved.sun;
    sun.position.copy(saved.position);sun.target.position.copy(saved.target);sun.target.updateMatrixWorld();sun.shadow.camera.copy(saved.shadowCamera);sun.shadow.mapSize.copy(saved.shadowSize);sun.shadow.intensity=saved.shadowIntensity;
    // A differently sized map shadow texture must not be reused for the House.
-   sun.shadow.map?.dispose();sun.shadow.map=null;
+   if(settings.shadows!==false){sun.shadow.map?.dispose();sun.shadow.map=null;}
    fill.intensity=saved.fill;rim.intensity=saved.rim;focusLight.intensity=saved.focus;
    renderer.shadowMap.enabled=saved.shadows;renderer.shadowMap.autoUpdate=saved.shadowUpdate;renderer.shadowMap.needsUpdate=true;renderer.toneMappingExposure=saved.exposure;
    renderer.toneMapping=saved.toneMapping;renderer.setPixelRatio(saved.pixelRatio);syncSize();

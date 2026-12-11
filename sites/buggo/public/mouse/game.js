@@ -2,7 +2,10 @@ import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
 import {createForestResult} from '../framework/forest-game-over.js';
 import {BoxGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,Vector3} from '../house/vendor.js';
 import {CombatRacing as CheeseRacing,RACE_CONFIG,TRACK_LENGTH,trackPosition,RACERS,ITEMS} from './combat-racing.js';
-import {MOUSE_GAME,CHEESE_RACING_RULES} from './engine.js';
+import {MOUSE_GAME} from './engine.js';
+import {CHEESE_RACING_RULES} from './combat-racing.js';
+import {ITEM_HELP} from './race-accessibility.js';
+import {createRaceOcclusion} from './race-occlusion.js';
 import {createCombatVisuals} from './combat-visuals.js';
 import {icon,setting,safe} from '../ui.js';
 import {getSiteAudio,SOUND_KEY} from '../audio/audio-manager.js';
@@ -31,7 +34,9 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
  const mat=color=>{if(!materials.has(color))materials.set(color,new MeshStandardMaterial({color,roughness:.75}));return materials.get(color);};
  function shape(parent,type,color,x,y,z,sx=1,sy=sx,sz=sx){const mesh=new Mesh(geo[type],mat(color));mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;}
  const art=createRacingArt(world,{shape,geo,environment:false}),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ art.setQuality(matchMedia('(pointer: coarse)').matches?'low':'medium');
  const kitchen=createKitchenTrack(world,{shape,geo,mat}),kartFactory=createKartFactory(),raceCamera=createRacingCamera();
+ const occlusion=createRaceOcclusion(kitchen.root);
  const player=kartFactory.make(0),opponents=RACE_CONFIG.ai.map((_,i)=>kartFactory.make(i+1));for(const kart of [player,...opponents]){world.add(kart.group);art.shadow(kart.group,.9);}
  const combatVisuals=createCombatVisuals(world,{shape,geo,art,kart:player});
  const cheese=Array.from({length:RACE_CONFIG.laps*14},(_,index)=>{
@@ -57,24 +62,25 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
  const resultUI=createForestResult({root,card,overlay,gameKey:'mouse',signal:abort.signal,reduced:()=>reduced.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onRanking:()=>onPanel?.('leaderboard',MOUSE_GAME),onExtra:null,beforeAction:action=>action==='exit'?resultSave:undefined});
  const keys=new Set(),touch=new Map(),cameraPosition=new Vector3(),cameraLook=new Vector3();
- let game,seed,onlineRound=null,owner=null,onlineUnavailable=false,onlineError='',startRequest=0,starting=false,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext,resultSave=null;
+ let game,seed,onlineRound=null,owner=null,onlineUnavailable=false,onlineError='',startRequest=0,starting=false,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext,resultSave=null,tipUntil=0,lessons=new Set(),previousRank=6,occluded=0,budgetFrames=0,slowFrames=0;
+ function notify(text,seconds=3){tip.textContent=text;tipUntil=game.time+seconds;}
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;
   const osc=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime;
   osc.frequency.setValueAtTime(type==='finish'?880:type==='cheese'?680:420,t);osc.frequency.exponentialRampToValueAtTime(type==='finish'?1200:type==='cheese'?960:640,t+.13);
   gain.gain.setValueAtTime(.025,t);gain.gain.exponentialRampToValueAtTime(.001,t+.18);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(t+.18);
  }catch{}}
  function phase(value){if(value==='ready'){art.reset();combatVisuals.reset();raceCamera.reset();}game.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,game.level);}
- function reset(){startRequest++;starting=false;onlineRound=null;owner=null;onlineUnavailable=false;onlineError='';seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new CheeseRacing(seed);last=0;accumulator=0;animationTime=0;lastHud='';lastInput='';finished=false;resultSave=null;gameHud.reset({score:0,speed:0});keys.clear();touch.clear();phase('ready');showCard();}
+ function reset(){startRequest++;starting=false;onlineRound=null;owner=null;onlineUnavailable=false;onlineError='';seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new CheeseRacing(seed);last=0;accumulator=0;animationTime=0;lastHud='';lastInput='';finished=false;resultSave=null;tipUntil=0;lessons.clear();previousRank=6;gameHud.reset({score:0,speed:0});keys.clear();touch.clear();phase('ready');showCard();}
  function showCard(){clearForestPanel(card,overlay);resultUI.hide();overlay.hidden=false;tip.hidden=true;const best=Number(setting(BEST_KEY)||0);
-  if(game.state==='ready')card.innerHTML=`<p class="mouse-kicker">BUGGO HOUSE · PHÒNG BẾP</p><h1>Cheese Combat Racing</h1><p>6 tay đua · ${RACE_CONFIG.laps} vòng · vật phẩm chiến đấu và phô mai!</p><p class="mouse-help">Xe tự ga và giữ hướng thẳng, không tự ôm cua. A/D, ←/→ hoặc nút trái/phải để tránh thanh chắn.<br>Giữ S/↓ hoặc nút Lùi để giảm tốc rồi lùi; thả ra để tự chạy tới.<br>Space Drift · Shift Nitro · E dùng vật phẩm · Q Cheese Turbo khi đủ 10 năng lượng · F Trick khi nhảy.</p><button class="button button-primary" data-mouse="start">${icon('play')} Đua ngay</button>`;
+  if(game.state==='ready')card.innerHTML=`<h1>Chuột trộm phô mai</h1><p>Trộm phô mai trong bếp và mang về hang qua 5 vòng đua với 6 tay đua.</p><p>Xe tự ga và ôm cua cơ bản; dùng A/D, ←/→ hoặc nút trái/phải để né và nhặt phô mai.</p><p>Mỗi miếng nhặt nạp 1 năng lượng; đủ 10 dùng Q / Cheese Turbo. E dùng vật phẩm.</p><button class="button button-primary" data-mouse="start">${icon('play')} Đua ngay</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Vị trí xe, đối thủ và thời gian được giữ nguyên.</p><button class="button button-primary" data-mouse="resume">${icon('play')} Đua tiếp</button><button class="button button-quiet" data-mouse="restart">${icon('replay')} Đua lại</button><button class="button button-quiet" data-mouse="home">${icon('home')} Về ngôi nhà</button>`;
-  if(game.state==='over')resultUI.show({score:game.score,metricText:'HẠNG '+game.finishRank+'/6',extra:null});
+  if(game.state==='over'){resultUI.show({score:game.score,metricText:'HẠNG '+game.finishRank+'/6',extra:null});const detail=document.createElement('p');detail.className='mouse-result-detail';const position=game.config.positionBonus[game.finishRank-1],perfect=game.perfectDelivery?100:0;detail.textContent=`5/5 vòng · Hạng theo thứ tự về đích. Điểm: ${position} hạng + ${game.deliveredCheese} phô mai + ${game.book.points-position-game.deliveredCheese-perfect} drift + ${perfect} giao nguyên vẹn.`;card.querySelector('.forest-result-summary').append(detail);}
 
   skinForestPanel(card,overlay,{gameKey:'mouse',mode:game.state});card.focus({preventScroll:true});
  }
  async function start(){if(starting||game.state!=='ready')return;try{audioContext??=new AudioContext();void audioContext.resume();}catch{}const current=game,request=++startRequest;owner=getUser?.()?.id??null;onlineRound=null;onlineUnavailable=false;onlineError='';
   if(owner&&api){starting=true;card.innerHTML='<p>Đang chuẩn bị lượt đua…</p>';try{const result=await api('rounds','POST',{gameId:MOUSE_GAME,rules:CHEESE_RACING_RULES});if(disposed||request!==startRequest||game!==current)return;onlineRound=result.id;seed=result.seed;game=new CheeseRacing(seed);}catch(error){if(disposed||request!==startRequest||game!==current)return;onlineUnavailable=true;onlineError=error.message;}finally{if(request===startRequest)starting=false;}}
-  if(disposed||request!==startRequest)return;game.start();raceCamera.reset();phase('playing');overlay.hidden=true;tip.hidden=false;input.focus();last=0;tip.textContent='3 · 2 · 1 · GO!';}
+  if(disposed||request!==startRequest)return;game.start();raceCamera.reset();phase('playing');overlay.hidden=true;tip.hidden=false;input.focus();last=0;notify('← → chọn làn · Nhặt phô mai trên đường về hang',4);}
  function releaseControls(){keys.clear();touch.clear();lastInput='';}
  function pause(){if(game.state!=='playing')return;releaseControls();phase('paused');showCard();}
  async function finish(){if(finished)return;finished=true;const current=game;setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),game.score));phase('over');showCard();tone('finish');
@@ -103,13 +109,23 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
   for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,event=>{if(touch.delete(event.pointerId))control();},options);
  }
  const stop=view.beginMiniGame(world,(now,camera,canvas)=>{
+  if(last&&game.state==='playing'){budgetFrames++;if((now-last)>22)slowFrames++;if(budgetFrames>=120){if(slowFrames>12)art.setQuality('low');budgetFrames=0;slowFrames=0;}}
   const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(game.state==='playing')animationTime+=dt;
   if(game.state==='playing'){accumulator+=dt;while(accumulator>=RACE_CONFIG.step&&game.state==='playing'){game.step();accumulator-=RACE_CONFIG.step;}
-   for(const event of game.events.splice(0)){combatVisuals.event(event,game.position,reduced.matches);if(event.type==='cheese'){const point=trackPosition(event.progress,event.lane);art.burst(point.x,point.z,0xffd35d,reduced.matches?3:16);tone('cheese');tip.textContent=`+${event.value} điểm phô mai đang chờ giao`;}
-    else if(event.type==='drift'){tone('drift');tip.textContent=`Drift cấp ${event.tier} · Nitro đã nạp`;}
-    else if(event.type==='lap')tip.textContent=event.lap>RACE_CONFIG.laps?'Về đích!':`Vòng ${event.lap}/${RACE_CONFIG.laps}`;
-    else if(event.type==='recover')tip.textContent='Xe đã trở lại đường đua';
-    else if(event.type==='full')tip.textContent='Khoang phô mai đã đầy';
+   for(const event of game.events.splice(0)){combatVisuals.event(event,game.position,reduced.matches);if(event.type==='cheese'){const point=trackPosition(event.progress,event.lane);art.burst(point.x,point.z,0xffd35d,reduced.matches?3:10);tone('cheese');if(game.time>tipUntil)notify(`+${event.value} điểm chờ giao · +1 năng lượng`,1);}
+    else if(event.type==='drift'){tone('drift');notify(`Drift cấp ${event.tier} · Shift / Nitro để tăng tốc`);}
+    else if(event.type==='lap')notify(`Vòng ${Math.min(5,event.lap)}/5 · Đưa chiến lợi phẩm về hang!`);
+    else if(event.type==='recover')notify('Đã đưa xe trở lại đường đua');
+    else if(event.type==='full'&&game.time>tipUntil)notify('Khoang đầy · Bảo vệ phô mai về hang',1);
+    else if(event.type==='itemPickup')notify(`${ITEMS[event.kind].name} · E / chạm ô vật phẩm: ${ITEM_HELP[event.kind]}`,3);
+    else if(event.type==='itemUse')notify(`${ITEMS[event.kind].name} đã dùng`,1.5);
+    else if(event.type==='bump')notify('Chạm rào/xe · Đã giảm tốc, thả lái để ổn định',1.5);
+    else if(event.type==='combatHit'&&event.target==='player')notify('Trúng đòn · Giảm tốc và rơi tối đa 3 phô mai',2);
+    else if(event.type==='hazardWarning')notify('Chướng ngại phía trước! Chọn làn trống để né.',1.5);
+    else if(event.type==='catWarning')notify('MÈO TỚI! Đổi sang phía khác trong 1,5 giây',3);
+    else if(event.type==='catDodge')notify('Né mèo thành công!',1.5);
+    else if(event.type==='jump')notify('Đang bay! F / Trick trước khi tiếp đất',1.2);
+    else if(['nitro','combatBoost','rocketStart'].includes(event.type)){tone('drift');notify(event.type==='combatBoost'?'Cheese Turbo! −10 năng lượng · Khiên 3 giây':'Tăng tốc!',1.5);}
    }
    if(game.state==='over'&&!finished)resultSave=finish();
    audioSession.update('playing',null,game.level);
@@ -119,25 +135,27 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
   art.update(game.state==='playing'?dt:0,p,game.state==='playing'?game.speed:0,game.nitroTime>0,game.input.drift,reduced.matches);
   const shake=combatVisuals.update(game,game.state==='playing'?dt:0,animationTime,reduced.matches);player.group.position.y+=Math.sin(game.jump/.95*Math.PI)*1.4;player.group.rotation.x=game.jump>0&&game.trick&&!reduced.matches?(1-game.jump/.95)*Math.PI*2:0;
   if(game.stun>0&&!reduced.matches)player.group.rotation.y+=Math.sin(animationTime*25)*.2;
-  raceHud.update(game);root.querySelector('[data-mouse=cheeseTurbo]').disabled=game.energy<10;root.querySelector('[data-mouse=trick]').disabled=game.jump<=0;
+  raceHud.update(game);root.querySelector('[data-mouse=cheeseTurbo]').disabled=game.energy<10;root.querySelector('[data-mouse=trick]').disabled=game.jump<=.2;
+  root.querySelector('[data-mouse=nitro]').disabled=game.nitro<RACE_CONFIG.nitroUse||game.nitroTime>0;
+  if(game.state==='playing'&&game.countdown===0){const lesson=(id,text)=>{if(lessons.has(id))return;lessons.add(id);notify(text,3);};if(game.time>4&&game.progress>TRACK_LENGTH*.16)lesson('drift','Giữ Space / Drift + trái hoặc phải, rồi thả để nạp Nitro');if(game.energy>=10)lesson('turbo','Đủ 10 năng lượng! Q / Cheese Turbo để tăng tốc và có khiên');if(game.rank<previousRank&&game.time>tipUntil)notify(`Vượt xe! Hạng ${game.rank}/6`,1.2);previousRank=game.rank;}tip.hidden=game.state!=='playing'||game.time>tipUntil;
   player.wheels.forEach((wheel,i)=>{if(game.state==='playing')wheel.rotation.x+=Math.abs(game.speed)*dt*1.5;if(i%2===1)wheel.rotation.y=game.input.steer*.25;});
   player.cargo.forEach((piece,index)=>piece.visible=game.cargoWeight>(index*RACE_CONFIG.cargoCapacity/3));
   opponents.forEach((kart,index)=>{const racer=game.ai[index],pos=trackPosition(racer.progress,racer.lane);kart.group.position.set(pos.x,pos.y+.15,pos.z);kart.group.rotation.y=pos.heading;if(game.state==='playing')kart.wheels.forEach(wheel=>wheel.rotation.x+=racer.speed*dt*1.5);});
-  cheese.forEach((visual,index)=>{const item=game.cheese[index],pos=trackPosition(item.progress,item.lane);visual.group.visible=!item.collected;visual.group.position.set(pos.x,pos.y+.2+Math.sin(animationTime*3+index)*.08,pos.z);visual.group.rotation.y=animationTime*1.8+index;});
+  cheese.forEach((visual,index)=>{const item=game.cheese[index];visual.group.visible=!item.collected&&item.progress>game.progress-2&&item.progress<game.progress+TRACK_LENGTH*.6;if(!visual.group.visible)return;const pos=trackPosition(item.progress,item.lane);visual.group.position.set(pos.x,pos.y+.2+Math.sin(animationTime*3+index)*.08,pos.z);visual.group.rotation.y=animationTime*1.8+index;});
   raceCamera.update(camera,game,room,canvas.clientWidth,canvas.clientHeight,dt,reduced.matches,kitchen.cameraBlockers);
+  occluded=occlusion.update(camera,p,trackPosition(game.progress+5,game.lane*.3),room,game.state==='playing'?dt:0);
   lighting?.update(0,art.stats.quality==='low'?0:art.stats.quality==='high'?2:1,now/1000);
   if(debug)debug.textContent=`VFX ${art.stats.quality} · ${art.stats.active}/${art.stats.budget} particles · ${game.projectiles.length} projectiles · ${game.traps.length} traps · ${dt>0?Math.round(1/dt):0} update FPS (click quality)`;
   if(shake){camera.position.x+=Math.sin(now*.08)*shake*.035;camera.position.y+=Math.cos(now*.1)*shake*.025;}
   const hud=[game.rank,game.lap,Math.floor(game.time),round(game.speed*10),game.cargoWeight,round(game.nitro*100),Math.ceil(game.countdown)].join('|');
-  gameHud.update({score:game.score,resources:{rank:`${game.rank}/6`,lap:`${game.lap}/${RACE_CONFIG.laps}`,elapsed:`${Math.floor(game.time/60)}:${String(Math.floor(game.time%60)).padStart(2,'0')}`,speed:round(Math.abs(game.speed)*10),cargo:`${game.cargoWeight}/${RACE_CONFIG.cargoCapacity}`}},performance.now());
+  gameHud.update({score:game.score,resources:{rank:`${game.rank}/6`,lap:`${game.lap}/${RACE_CONFIG.laps}`,elapsed:`${Math.floor(game.time/60)}:${String(Math.floor(game.time%60)).padStart(2,'0')}`,speed:round(Math.abs(game.speed)*10),cargo:game.picked}},performance.now());
   if(hud!==lastHud){lastHud=hud;nitroMeter.value=game.nitro;
-   if(game.state==='playing'&&game.countdown>0)tip.textContent=String(Math.ceil(game.countdown));else if(game.state==='playing'&&game.tick===Math.ceil(RACE_CONFIG.countdown/RACE_CONFIG.step))tip.textContent='GO!';
   }
  });
- const lighting=view.beginSpiderEnvironment?.({fog:0xe2ece8,density:.008,hemi:0xf0f5ff,ground:0xb7b8aa,ambient:1.2,sun:0xfff1d8,sunIntensity:3,exposure:1.08,toneMapping:ACESFilmicToneMapping,environment:kitchen.environment,shadowExtent:4.5,origin:[room.x,room.y,0],dynamicShadows:true});
- if(['localhost','127.0.0.1'].includes(location.hostname))root.raceDiagnostics=()=>({...lighting?.stats(),...art.stats});
+ const lighting=view.beginSpiderEnvironment?.({fog:0xe2ece8,density:.008,hemi:0xf0f5ff,ground:0xb7b8aa,ambient:1.2,sun:0xfff1d8,sunIntensity:3,exposure:1.08,toneMapping:ACESFilmicToneMapping,environment:kitchen.environment,shadowExtent:4.5,origin:[room.x,room.y,0],shadows:false});
+ if(['localhost','127.0.0.1'].includes(location.hostname))root.raceDiagnostics=()=>({...lighting?.stats(),...art.stats,occluded});
  reset();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();raceHud.dispose();gameHud.dispose();combatVisuals.dispose();kitchen.dispose();kartFactory.dispose();art.dispose();for(const item of Object.values(geo))item.dispose();for(const item of materials.values())item.dispose();void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
+ function dispose(){if(disposed)return;disposed=true;abort.abort();stop();raceHud.dispose();gameHud.dispose();combatVisuals.dispose();occlusion.dispose();kitchen.dispose();kartFactory.dispose();art.dispose();for(const item of Object.values(geo))item.dispose();for(const item of materials.values())item.dispose();void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
  const exitSaves=new WeakMap(),scoreRequests=new WeakMap();let exitPaused=false;
  function submitScore(current,endTick){
   const key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=scoreRequests.get(current);if(cached?.key===key)return cached.promise;

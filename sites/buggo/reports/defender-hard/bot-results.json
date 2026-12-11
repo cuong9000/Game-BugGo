@@ -1,0 +1,479 @@
+[
+  {
+    "seed": 3,
+    "name": "previous",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 121.533333333329,
+    "score": 214,
+    "kills": 47,
+    "coins": 10,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 33,
+        "kills": 12,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 13,
+        "hp": 7,
+        "kills": 33,
+        "weapons": 1
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "name": "hard",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 107.36666666666314,
+    "score": 203,
+    "kills": 43,
+    "coins": 6,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 33,
+        "kills": 12,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 13,
+        "hp": 7,
+        "kills": 33,
+        "weapons": 1
+      }
+    ],
+    "replayVerified": true
+  },
+  {
+    "seed": 11,
+    "name": "previous",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 134.79999999999492,
+    "score": 287,
+    "kills": 65,
+    "coins": 12,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 7,
+        "hp": 50,
+        "kills": 18,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 12,
+        "hp": 34,
+        "kills": 45,
+        "weapons": 2
+      }
+    ]
+  },
+  {
+    "seed": 11,
+    "name": "hard",
+    "state": "over",
+    "wave": 4,
+    "completed": 3,
+    "time": 154.33333333332715,
+    "score": 366,
+    "kills": 70,
+    "coins": 14,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 7,
+        "hp": 50,
+        "kills": 18,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 12,
+        "hp": 34,
+        "kills": 45,
+        "weapons": 2
+      },
+      {
+        "wave": 3,
+        "coins": 12,
+        "hp": 8,
+        "kills": 62,
+        "weapons": 2
+      }
+    ],
+    "replayVerified": true
+  },
+  {
+    "seed": 29,
+    "name": "previous",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 119.93333333332909,
+    "score": 227,
+    "kills": 50,
+    "coins": 12,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 6,
+        "hp": 32,
+        "kills": 14,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 10,
+        "hp": 17,
+        "kills": 39,
+        "weapons": 2
+      }
+    ]
+  },
+  {
+    "seed": 29,
+    "name": "hard",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 103.99999999999666,
+    "score": 215,
+    "kills": 45,
+    "coins": 12,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 6,
+        "hp": 32,
+        "kills": 14,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 10,
+        "hp": 17,
+        "kills": 39,
+        "weapons": 2
+      }
+    ],
+    "replayVerified": true
+  },
+  {
+    "seed": 57,
+    "name": "previous",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 120.63333333332905,
+    "score": 255,
+    "kills": 59,
+    "coins": 16,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 8,
+        "hp": 33,
+        "kills": 19,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 12,
+        "hp": 28,
+        "kills": 44,
+        "weapons": 2
+      }
+    ]
+  },
+  {
+    "seed": 57,
+    "name": "hard",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 111.9999999999962,
+    "score": 249,
+    "kills": 57,
+    "coins": 15,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 8,
+        "hp": 33,
+        "kills": 19,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 12,
+        "hp": 28,
+        "kills": 44,
+        "weapons": 2
+      }
+    ],
+    "replayVerified": true
+  },
+  {
+    "seed": 91,
+    "name": "previous",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 117.03333333332925,
+    "score": 229,
+    "kills": 51,
+    "coins": 12,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 34,
+        "kills": 12,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 15,
+        "hp": 36,
+        "kills": 37,
+        "weapons": 1
+      }
+    ]
+  },
+  {
+    "seed": 91,
+    "name": "hard",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 128.36666666666196,
+    "score": 249,
+    "kills": 57,
+    "coins": 11,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 34,
+        "kills": 12,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 15,
+        "hp": 36,
+        "kills": 37,
+        "weapons": 1
+      }
+    ],
+    "replayVerified": true
+  },
+  {
+    "seed": 123,
+    "name": "previous",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 125.5666666666621,
+    "score": 253,
+    "kills": 58,
+    "coins": 9,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 7,
+        "hp": 23,
+        "kills": 16,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 11,
+        "hp": 14,
+        "kills": 41,
+        "weapons": 2
+      }
+    ]
+  },
+  {
+    "seed": 123,
+    "name": "hard",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 123.03333333332891,
+    "score": 262,
+    "kills": 62,
+    "coins": 10,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 7,
+        "hp": 23,
+        "kills": 16,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 11,
+        "hp": 14,
+        "kills": 41,
+        "weapons": 2
+      }
+    ],
+    "replayVerified": true
+  },
+  {
+    "seed": 1986,
+    "name": "previous",
+    "state": "over",
+    "wave": 4,
+    "completed": 3,
+    "time": 158.69999999999357,
+    "score": 316,
+    "kills": 59,
+    "coins": 6,
+    "pet": false,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 38,
+        "kills": 11,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 13,
+        "hp": 26,
+        "kills": 31,
+        "weapons": 1
+      },
+      {
+        "wave": 3,
+        "coins": 13,
+        "hp": 9,
+        "kills": 49,
+        "weapons": 1
+      }
+    ]
+  },
+  {
+    "seed": 1986,
+    "name": "hard",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 132.73333333332837,
+    "score": 248,
+    "kills": 58,
+    "coins": 14,
+    "pet": false,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 38,
+        "kills": 11,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 13,
+        "hp": 26,
+        "kills": 31,
+        "weapons": 1
+      }
+    ],
+    "replayVerified": true
+  },
+  {
+    "seed": 7001,
+    "name": "previous",
+    "state": "over",
+    "wave": 4,
+    "completed": 3,
+    "time": 148.4666666666608,
+    "score": 335,
+    "kills": 64,
+    "coins": 4,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 50,
+        "kills": 13,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 14,
+        "hp": 51,
+        "kills": 35,
+        "weapons": 1
+      },
+      {
+        "wave": 3,
+        "coins": 16,
+        "hp": 15,
+        "kills": 58,
+        "weapons": 2
+      }
+    ]
+  },
+  {
+    "seed": 7001,
+    "name": "hard",
+    "state": "over",
+    "wave": 3,
+    "completed": 2,
+    "time": 130.26666666666185,
+    "score": 266,
+    "kills": 63,
+    "coins": 16,
+    "pet": true,
+    "waves": [
+      {
+        "wave": 1,
+        "coins": 5,
+        "hp": 50,
+        "kills": 13,
+        "weapons": 1
+      },
+      {
+        "wave": 2,
+        "coins": 14,
+        "hp": 51,
+        "kills": 35,
+        "weapons": 1
+      }
+    ],
+    "replayVerified": true
+  }
+]

@@ -1,0 +1,155 @@
+{
+  "note": "Spawn scheduling isolation over45s, identical seeds/timer. Counts are edge requests, not kills or visible enemies; Wave9 creates groups and live enemies remain capped75.",
+  "rows": [
+    {
+      "wave": 1,
+      "density": 1,
+      "health": 1,
+      "speed": 1,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 21.875
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 21.875
+      },
+      "measuredIncrease": 0
+    },
+    {
+      "wave": 2,
+      "density": 1,
+      "health": 1,
+      "speed": 1,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 29
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 29
+      },
+      "measuredIncrease": 0
+    },
+    {
+      "wave": 3,
+      "density": 1.2,
+      "health": 1,
+      "speed": 1,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 38
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 45.15625
+      },
+      "measuredIncrease": 0.18832236842105265
+    },
+    {
+      "wave": 4,
+      "density": 1.2,
+      "health": 1.0285714285714285,
+      "speed": 1.0142857142857142,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 48.65625
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 58
+      },
+      "measuredIncrease": 0.1920359666024405
+    },
+    {
+      "wave": 5,
+      "density": 1.2,
+      "health": 1.0571428571428572,
+      "speed": 1.0285714285714285,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 61.53125
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 73.5
+      },
+      "measuredIncrease": 0.19451498222447938
+    },
+    {
+      "wave": 6,
+      "density": 1.3,
+      "health": 1.0857142857142856,
+      "speed": 1.042857142857143,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 77.625
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 99.90625
+      },
+      "measuredIncrease": 0.287037037037037
+    },
+    {
+      "wave": 7,
+      "density": 1.3,
+      "health": 1.1142857142857143,
+      "speed": 1.0571428571428572,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 98.21875
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 125.9375
+      },
+      "measuredIncrease": 0.28221444479796376
+    },
+    {
+      "wave": 8,
+      "density": 1.3,
+      "health": 1.1428571428571428,
+      "speed": 1.0714285714285714,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 125.375
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 160.8125
+      },
+      "measuredIncrease": 0.2826520438683948
+    },
+    {
+      "wave": 9,
+      "density": 1.4,
+      "health": 1.1714285714285715,
+      "speed": 1.0857142857142856,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 164.71875
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 224.9375
+      },
+      "measuredIncrease": 0.3655852779358755
+    },
+    {
+      "wave": 10,
+      "density": 1.4,
+      "health": 1.2,
+      "speed": 1.1,
+      "previous": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 296.78125
+      },
+      "hard": {
+        "seeds": 32,
+        "meanScheduledSpawnRequests": 396.9375
+      },
+      "measuredIncrease": 0.3374749921027693
+    }
+  ]
+}

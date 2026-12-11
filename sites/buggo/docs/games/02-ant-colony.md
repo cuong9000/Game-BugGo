@@ -1,5 +1,9 @@
 # 02 — Kiến vận chuyển / Ant Colony Adventure
 
+> Current balance2026-12-11: owner-approved Hard, ant-colony-v3. Phase2/3 hazards every5s/3s, max2visible hazards including invasion and freeze. Candidate must leave a return route for leader/loaded teammates.120s,12s learning, warning1.35s, food/skill/score and protection unchanged. v1/v2 replay preserved. See reports/ant-hard/README.md. Older notes below are historical.
+
+> Cập nhật đã triển khai2026-12-11 theo yêu cầu “Xây tổ kiến trong120giây”: runtime `ant-colony-v2`, cùng gameId/route hiện có. Bảo toàn replay v1 và thành tích cũ. Food điểm/sức nặng, mốc XP và bảy skill cấp2–8 giữ giá trị cũ; thêm ba mẩu gần tổ (gạo15, bánh mì10, bánh quy25/cần2kiến),12s học an toàn, tổ an toàn bán kính2.2, cảnh báo1.35s, hồi sinh tại tổ miễn thương3s, bảo vệ giao hàng0.8s. Chạm sàn tránh vùng cảnh báo; WASD vẫn do người chơi quyết định. Phase0–40/40–85/85–120; mưa cao trào ở85s. Không cộng XP khi mới nhặt; XP/dinh dưỡng chỉ từ đồ giao. Progress bar dinh dưỡng không phải số lượng món. Tổ/đồng đội/skill mở theo giao thành công, UI hướng dẫn chỉ lần đầu trên thiết bị. Chi tiết và bằng chứng:`../../reports/ant-nest-upgrade/README.md`.
+
 ID: ant-colony (đề xuất). Resource Management / Survival Arcade. Bối cảnh phòng kho, top-down/isometric 3D, 120s, 3 mạng, 10 level (đề xuất).
 
 ## Core loop & controls

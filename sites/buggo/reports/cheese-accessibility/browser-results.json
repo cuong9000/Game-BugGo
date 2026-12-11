@@ -1,0 +1,101 @@
+[
+  {
+    "mobile": false,
+    "lap": 5,
+    "time": 45.2,
+    "picked": 25,
+    "score": 390,
+    "rank": 6,
+    "events": [
+      "cheese",
+      "itemPickup",
+      "itemUse",
+      "checkpoint",
+      "catWarning",
+      "catDodge",
+      "jump",
+      "landing",
+      "combatBoost",
+      "lap",
+      "catEnd",
+      "trick",
+      "drift",
+      "combatHit",
+      "nitro",
+      "bump",
+      "full",
+      "finish"
+    ],
+    "frames": 3428,
+    "fps": 71.57667034850319,
+    "p95": 13.89999999999418,
+    "max": 53.5,
+    "occlusionFrames": 197,
+    "memory": [
+      {
+        "geometries": 499,
+        "textures": 3
+      },
+      {
+        "geometries": 499,
+        "textures": 3
+      },
+      {
+        "geometries": 499,
+        "textures": 3
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "lap": 5,
+    "time": 44.93333333333333,
+    "picked": 27,
+    "score": 420,
+    "rank": 6,
+    "events": [
+      "cheese",
+      "itemPickup",
+      "checkpoint",
+      "itemUse",
+      "catWarning",
+      "catDodge",
+      "jump",
+      "landing",
+      "combatBoost",
+      "lap",
+      "catEnd",
+      "bump",
+      "trick",
+      "drift",
+      "nitro",
+      "full",
+      "combatHit",
+      "shieldBreak",
+      "finish"
+    ],
+    "frames": 3582,
+    "fps": 74.90621039819779,
+    "p95": 13.5,
+    "max": 40,
+    "occlusionFrames": 266,
+    "memory": [
+      {
+        "geometries": 499,
+        "textures": 3
+      },
+      {
+        "geometries": 499,
+        "textures": 3
+      },
+      {
+        "geometries": 499,
+        "textures": 3
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  }
+]

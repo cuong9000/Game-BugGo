@@ -1,7 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {CombatRacing,ITEMS,TRACK_LENGTH,trackPosition,replayCombatRacing} from '../public/mouse/combat-racing.js';
+// Immutable legacy controls/replay contract; current assisted driving has its own suite.
+import {CombatRacing,ITEMS,TRACK_LENGTH,trackPosition,replayCombatRacing} from '../public/mouse/combat-racing-v2.js';
 import {advanceRacerSpeed} from '../public/mouse/speed-rules.js';
-import {RACE_CONFIG} from '../public/mouse/combat-racing.js';
+import {RACE_CONFIG} from '../public/mouse/combat-racing-v2.js';
 const start=()=>{const g=new CombatRacing(42);g.start();while(g.countdown>0)g.step();return g;};
 test('steering turns toward vehicle left/right from the chase view at every world orientation',()=>{for(const heading of [0,Math.PI/2,Math.PI,-Math.PI/2])for(const steer of [-1,1]){const g=start();g.heading=heading;g.speed=3;g.command({kind:'drive',throttle:0,steer,drift:false});g.step();const rightX=-Math.cos(heading),rightZ=Math.sin(heading),turnToRight=(Math.sin(g.heading)-Math.sin(heading))*rightX+(Math.cos(g.heading)-Math.cos(heading))*rightZ;assert.ok(turnToRight*steer>0,`steer ${steer} at heading ${heading}`);}});
 // Test driver issues the same steering commands as a player; no pose/progress overrides.

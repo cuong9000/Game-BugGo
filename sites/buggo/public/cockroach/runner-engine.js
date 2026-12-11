@@ -1,20 +1,11 @@
 import {ScoreBook,levelForXp} from '../framework/core.js';
 
-export const ROACH_RUNNER_RULES='cockroach-runner-v2';
-export const RUNNER_CONFIG=Object.freeze({
- step:1/30,life:3,lanes:[-2.35,0,2.35],laneSwitch:.17,jumpDuration:.78,jumpHeight:1.5,
- slideDuration:.72,dashDuration:.45,dashCooldown:3.2,invulnerability:1.5,
- baseSpeed:8,maxSpeed:17.6,speedByLevel:[1,1.08,1.16,1.24,1.32,1.42,1.52,1.62,1.75,1.9],
- segmentLength:12,viewAhead:75,minPatternGap:19,reactionSeconds:.72,
- distancePointEvery:2,xp:[0,90,220,410,650,950,1310,1740,2250,2850],
- food:[['Hạt đường',5,0xffffff,28],['Vụn bánh mì',10,0xe4af70,25],['Hạt cơm',15,0xfff1cd,20],
-  ['Bánh quy',20,0xbe8752,16],['Trái cây',30,0xe9835f,10],['Viên kẹo',50,0xd878b9,6],
-  ['Phô mai',80,0xffcc43,4],['Thức ăn vàng',150,0xffde34,2],['Bánh vàng',300,0xffb800,1]],
- colors:[0xbc7044,0xc39a5a,0xb96239,0x6bb565,0xe87b42,0x438fcb,0x4acbc9,0x9c6bba,0xe4b838,0x443827]
-});
+import {RUNNER_CONFIG,speedAt,distanceAt,timeAt,areaAt,RUNNER_AREAS,nextMilestone} from './runner-config.js';
+export {RUNNER_CONFIG} from './runner-config.js';
+export const ROACH_RUNNER_RULES='cockroach-runner-v4';
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-const TYPES=['box','beam','gap','slipper','broom','water'];
-const avoid=(kind,game)=>kind==='beam'?game.slideTime>0:kind==='gap'||kind==='broom'||kind==='box'?game.jumpTime>0:false;
+const avoid=(kind,game)=>game.dashTime>0&&RUNNER_CONFIG.dashThrough.includes(kind)||
+ (kind==='beam'?game.slideTime>0:kind!=='hand'&&game.y>=RUNNER_CONFIG.jumpClearance);
 
 export function validatePattern(pattern,previousSafe,speed){
  if(!pattern||!Array.isArray(pattern.hazards)||pattern.hazards.some(item=>item.lane<0||item.lane>2))return false;
@@ -31,13 +22,16 @@ export class RoachRunner{
   this.lane=1;this.targetLane=1;this.x=0;this.jumpTime=0;this.slideTime=0;this.dashTime=0;this.dashCooldown=0;this.invulnerable=0;
   this.lastLaneDistance=-100;this.lastActionDistance=-100;this.combo=0;this.bestCombo=0;this.comboAt=0;
   this.perfectDodge=0;this.obstacles=[];this.food=[];this.events=[];this.trace=[];this.serial=0;
-  this.nextPattern=25;this.lastSafeLane=1;this.patterns=[];
+  this.nextPattern=distanceAt(35);this.lastSafeLane=1;this.patterns=[];this.lastCollision=null;
+  this.nextGoal=nextMilestone(0);this.area=0;this.chaseNext=RUNNER_CONFIG.chaseAt;this.chaseRemaining=0;
+  for(const lesson of RUNNER_CONFIG.tutorial){const distance=distanceAt(lesson.at);this.obstacles.push({id:++this.serial,lane:1,kind:lesson.kind,distance,resolved:false,cue:lesson.cue});
+   this.food.push(...[7,4].map(offset=>({id:++this.serial,lane:1,distance:distance-offset,type:1,collected:false})));}
   this.generateAhead();
  }
  random(){this.seed=(Math.imul(this.seed,1664525)+1013904223)>>>0;return this.seed/4294967296;}
  get time(){return this.tick*RUNNER_CONFIG.step;}
  get score(){return this.book.points;}
- get speed(){const c=RUNNER_CONFIG;return Math.min(c.maxSpeed,c.baseSpeed*c.speedByLevel[this.level-1]+Math.min(2.4,this.distance/1800));}
+ get speed(){return speedAt(this.time);}
  get y(){if(!this.jumpTime)return 0;const progress=1-this.jumpTime/RUNNER_CONFIG.jumpDuration;return Math.sin(progress*Math.PI)*RUNNER_CONFIG.jumpHeight;}
  command(command,record=true){if(this.state!=='playing')return;
   if(command.kind==='lane'&&Number.isInteger(command.direction)&&Math.abs(command.direction)===1){
@@ -55,16 +49,18 @@ export class RoachRunner{
  foodType(){let weight=this.random()*RUNNER_CONFIG.food.reduce((sum,item)=>sum+item[3],0);
   let type=RUNNER_CONFIG.food.findIndex(item=>(weight-=item[3])<0);return type<0?0:type;}
  makePattern(){
-  const c=RUNNER_CONFIG,speed=this.speed,spacing=Math.max(c.minPatternGap,speed*(c.reactionSeconds+2*c.laneSwitch+.36));
+  const c=RUNNER_CONFIG,at=timeAt(this.nextPattern),speed=speedAt(at+4),cadence=at<90?3.3-(at-30)/60*.6:Math.max(2.15,2.7-(at-90)/240*.55),spacing=Math.max(c.minPatternGap,speed*cadence*c.patternGapFactor);
   const choices=[this.lastSafeLane,clamp(this.lastSafeLane+(this.random()<.5?-1:1),0,2)];
   const safeLane=choices[Math.floor(this.random()*choices.length)];
-  const available=TYPES.filter((kind,index)=>this.level>=([1,3,3,2,3,3][index]));
-  const kind=available[Math.floor(this.random()*available.length)];
+  const available=RUNNER_AREAS[areaAt(this.nextPattern)].kinds;
+  if(at>=this.chaseNext&&!this.chaseRemaining){this.chaseRemaining=c.chaseLength;this.chaseNext=at+c.chaseEvery;}
+  const chase=this.chaseRemaining>0,kind=chase?'hand':available[Math.floor(this.random()*available.length)];
+  if(chase)this.chaseRemaining--;
   const lanes=[0,1,2].filter(lane=>lane!==safeLane);
-  const blocked=this.level>=5&&this.random()<.32?lanes:[lanes[Math.floor(this.random()*lanes.length)]];
-  const pattern={distance:this.nextPattern,spacing,safeLane,kind,hazards:blocked.map(lane=>({id:++this.serial,lane,kind,distance:this.nextPattern,resolved:false}))};
+  const blocked=!chase&&at>=c.combinationAt&&this.random()<Math.min(c.combinationChance.maximum,c.combinationChance.initial+(at-30)/c.combinationChance.rampSeconds)?lanes:[lanes[Math.floor(this.random()*lanes.length)]];
+  const pattern={distance:this.nextPattern,spacing,safeLane,kind,hazards:blocked.map((lane,index)=>({id:++this.serial,lane,kind:index?available[(available.indexOf(kind)+1)%available.length]:kind,distance:this.nextPattern,resolved:false,chase}))};
   if(!validatePattern(pattern,this.lastSafeLane,speed))throw new Error('Unreachable runner pattern');
-  this.lastSafeLane=safeLane;this.nextPattern+=spacing;this.patterns.push({distance:pattern.distance,safeLane,kind});
+  this.lastSafeLane=safeLane;this.nextPattern+=spacing;this.patterns.push({distance:pattern.distance,safeLane,kind,spacing});
   this.obstacles.push(...pattern.hazards);
   for(const offset of [9,6,3])this.food.push({id:++this.serial,lane:safeLane,distance:pattern.distance-offset,type:this.foodType(),collected:false});
  }
@@ -76,8 +72,9 @@ export class RoachRunner{
  }
  hit(obstacle){
   if(this.invulnerable>0)return;
-  if(obstacle.kind==='water'){this.combo=0;this.events.push({type:'slow',lane:obstacle.lane});return;}
+  if(obstacle.cue&&this.time<RUNNER_CONFIG.practiceUntil&&RUNNER_CONFIG.protectLastTutorialLife&&this.life===1){this.invulnerable=RUNNER_CONFIG.invulnerability;this.combo=0;this.events.push({type:'practice',kind:obstacle.cue});return;}
   this.life--;this.invulnerable=RUNNER_CONFIG.invulnerability;this.combo=0;
+  this.lastCollision=obstacle.kind;
   this.events.push({type:'hit',lane:obstacle.lane,kind:obstacle.kind});
   if(!this.life){this.state='over';this.events.push({type:'end'});}
  }
@@ -88,8 +85,14 @@ export class RoachRunner{
   this.dashTime=Math.max(0,this.dashTime-dt);this.dashCooldown=Math.max(0,this.dashCooldown-dt);
   this.invulnerable=Math.max(0,this.invulnerable-dt);
   if(this.combo&&this.time-this.comboAt>4)this.combo=0;
-  const speed=this.speed*(this.dashTime>0?1.48:1);
+  // Dash breaks light obstacles instead of accelerating into unseen hazards.
+  const speed=this.speed;
   this.distance+=speed*dt;
+  if(this.distance>=this.nextGoal){this.events.push({type:'milestone',value:this.nextGoal});this.nextGoal=nextMilestone(this.distance);}
+  const area=areaAt(this.distance);if(area!==this.area){this.area=area;this.events.push({type:'area',value:area});}
+  for(const obstacle of this.obstacles)if(!obstacle.warned&&!obstacle.resolved&&obstacle.distance-this.distance<this.speed*(obstacle.chase?3.2:2.8)){
+   obstacle.warned=true;if(obstacle.cue||obstacle.chase)this.events.push({type:'cue',kind:obstacle.cue??'chase',lane:obstacle.lane});
+  }
   const desired=c.lanes[this.targetLane],step=(c.lanes[1]-c.lanes[0])/c.laneSwitch*dt;
   this.x+=clamp(desired-this.x,-step,step);if(Math.abs(this.x-desired)<.001){this.x=desired;this.lane=this.targetLane;}
   const marker=Math.floor(this.distance/c.distancePointEvery),previous=Math.floor(oldDistance/c.distancePointEvery);

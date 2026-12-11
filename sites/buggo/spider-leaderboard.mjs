@@ -4,7 +4,7 @@ export function spiderLeaderboardQuery(start,game,rules,userId,{completionColumn
  const parameters=start===0?[game,rules,userId]:[game,rules,start,userId];
  // PO approved v2 continuity: one best result per level across both campaigns.
  // Explicit v1 queries retain the historical view. Values remain parameterized.
- const acceptedRules=rules==='spider-web-master-v2'?"r.rules IN ($2,'spider-web-master-v1')":'r.rules=$2';
+ const acceptedRules=rules==='spider-web-master-v3'?"r.rules IN ($2,'spider-web-master-v2','spider-web-master-v1')":rules==='spider-web-master-v2'?"r.rules IN ($2,'spider-web-master-v1')":'r.rules=$2';
  return {parameters,statement:`
  WITH attempts AS (
    SELECT s.user_id,s.level,s.score,s.perfect,${completionColumn?'s.completed':'TRUE AS completed'},s.played_at,

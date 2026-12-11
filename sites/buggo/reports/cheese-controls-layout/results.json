@@ -1,0 +1,378 @@
+{
+  "passed": true,
+  "errors": [],
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "boxes": [
+        {
+          "x": 1276,
+          "y": 492.359375,
+          "right": 1426,
+          "bottom": 664,
+          "width": 150,
+          "height": 171.640625
+        },
+        {
+          "x": 1347,
+          "y": 700,
+          "right": 1405,
+          "bottom": 758,
+          "width": 58,
+          "height": 58
+        },
+        {
+          "x": 1250,
+          "y": 730,
+          "right": 1314,
+          "bottom": 794,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 1332,
+          "y": 788,
+          "right": 1420,
+          "bottom": 876,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "x": 1244,
+          "y": 814,
+          "right": 1302,
+          "bottom": 872,
+          "width": 58,
+          "height": 58
+        }
+      ],
+      "labels": [
+        "Trick",
+        "Turbo",
+        "?Vật phẩm",
+        "Nitro"
+      ],
+      "circles": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clickable": true,
+      "overflow": false
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "boxes": [
+        {
+          "x": 604,
+          "y": 616.359375,
+          "right": 754,
+          "bottom": 788,
+          "width": 150,
+          "height": 171.640625
+        },
+        {
+          "x": 675,
+          "y": 824,
+          "right": 733,
+          "bottom": 882,
+          "width": 58,
+          "height": 58
+        },
+        {
+          "x": 578,
+          "y": 854,
+          "right": 642,
+          "bottom": 918,
+          "width": 64,
+          "height": 64
+        },
+        {
+          "x": 660,
+          "y": 912,
+          "right": 748,
+          "bottom": 1000,
+          "width": 88,
+          "height": 88
+        },
+        {
+          "x": 572,
+          "y": 938,
+          "right": 630,
+          "bottom": 996,
+          "width": 58,
+          "height": 58
+        }
+      ],
+      "labels": [
+        "Trick",
+        "Turbo",
+        "?Vật phẩm",
+        "Nitro"
+      ],
+      "circles": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clickable": true,
+      "overflow": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "boxes": [
+        {
+          "x": 272,
+          "y": 511.5625,
+          "right": 384,
+          "bottom": 640,
+          "width": 112,
+          "height": 128.4375
+        },
+        {
+          "x": 314,
+          "y": 660,
+          "right": 364,
+          "bottom": 710,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "x": 224,
+          "y": 694,
+          "right": 280,
+          "bottom": 750,
+          "width": 56,
+          "height": 56
+        },
+        {
+          "x": 302,
+          "y": 748,
+          "right": 378,
+          "bottom": 824,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "x": 220,
+          "y": 773,
+          "right": 270,
+          "bottom": 823,
+          "width": 50,
+          "height": 50
+        }
+      ],
+      "labels": [
+        "Trick",
+        "Turbo",
+        "?Vật phẩm",
+        "Nitro"
+      ],
+      "circles": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clickable": true,
+      "overflow": false
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "boxes": [
+        {
+          "x": 202,
+          "y": 235.5625,
+          "right": 314,
+          "bottom": 364,
+          "width": 112,
+          "height": 128.4375
+        },
+        {
+          "x": 244,
+          "y": 384,
+          "right": 294,
+          "bottom": 434,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "x": 154,
+          "y": 418,
+          "right": 210,
+          "bottom": 474,
+          "width": 56,
+          "height": 56
+        },
+        {
+          "x": 232,
+          "y": 472,
+          "right": 308,
+          "bottom": 548,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "x": 150,
+          "y": 497,
+          "right": 200,
+          "bottom": 547,
+          "width": 50,
+          "height": 50
+        }
+      ],
+      "labels": [
+        "Trick",
+        "Turbo",
+        "?Vật phẩm",
+        "Nitro"
+      ],
+      "circles": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clickable": true,
+      "overflow": false
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "boxes": [
+        {
+          "x": 718,
+          "y": 98.125,
+          "right": 830,
+          "bottom": 197,
+          "width": 112,
+          "height": 98.875
+        },
+        {
+          "x": 760,
+          "y": 214,
+          "right": 810,
+          "bottom": 264,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "x": 670,
+          "y": 248,
+          "right": 726,
+          "bottom": 304,
+          "width": 56,
+          "height": 56
+        },
+        {
+          "x": 748,
+          "y": 302,
+          "right": 824,
+          "bottom": 378,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "x": 666,
+          "y": 327,
+          "right": 716,
+          "bottom": 377,
+          "width": 50,
+          "height": 50
+        }
+      ],
+      "labels": [
+        "Trick",
+        "Turbo",
+        "?Vật phẩm",
+        "Nitro"
+      ],
+      "circles": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clickable": true,
+      "overflow": false
+    },
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "boxes": [
+        {
+          "x": 541,
+          "y": 83.125,
+          "right": 653,
+          "bottom": 182,
+          "width": 112,
+          "height": 98.875
+        },
+        {
+          "x": 583,
+          "y": 199,
+          "right": 633,
+          "bottom": 249,
+          "width": 50,
+          "height": 50
+        },
+        {
+          "x": 493,
+          "y": 233,
+          "right": 549,
+          "bottom": 289,
+          "width": 56,
+          "height": 56
+        },
+        {
+          "x": 571,
+          "y": 287,
+          "right": 647,
+          "bottom": 363,
+          "width": 76,
+          "height": 76
+        },
+        {
+          "x": 489,
+          "y": 312,
+          "right": 539,
+          "bottom": 362,
+          "width": 50,
+          "height": 50
+        }
+      ],
+      "labels": [
+        "Trick",
+        "Turbo",
+        "?Vật phẩm",
+        "Nitro"
+      ],
+      "circles": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "clickable": true,
+      "overflow": false
+    }
+  ]
+}

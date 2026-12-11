@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "bundleBytes": 1492819,
+  "legacyUnchanged": true,
+  "sourceHashes": {
+    "public/mouse/combat-racing.js": "3670d220112e3840166a5fe0db80751f69c140912f5037a74e1f13fb5583916c",
+    "public/mouse/combat-racing-v2.js": "79a1cb736b15bf4eb13f281e48881e0148835dc212a0184c4022005e66266c71",
+    "public/mouse/race-accessibility.js": "c5056e49d4582c0c2bb1c4747aff52339a14fc288193a58d153dd2ea6413cb2b",
+    "public/mouse/game.js": "e7cafef7c501368f1b4de7a6d3e1b1f4763ae6c2508fc3e708eab95c3231df3b",
+    "public/mouse/racing-camera.js": "cbf4ac1f368d5d8144c2be2a6bfb05603b5bb1fe1ee3bf10ef033505e188ffd7",
+    "public/mouse/race-occlusion.js": "1934c275eaca7e22beb35a3273d224caa06fba4882deaea8e6ad373e4af1d02e",
+    "public/mouse/combat-visuals.js": "ecb69bf048f0e30b15f92820545a91b305c66130071444c83a5e5fe9b7c85976",
+    "public/mouse/race-hud.js": "9340de89ff86bd7c64dc34c64486700f99229507b2ee573af20df279e369b333",
+    "public/mouse/game.css": "89c81ff04dc1cc7411a68e478b050280dc6e97dd48292eafd8e943fd7397c3c3",
+    "public/mouse/kitchen-track.js": "3889ce4d811e49ae067b79a99b6fe55107359e83d7087d4de168282030715c1d",
+    "server.mjs": "e3b87a74e6ed70478d49294e6b1d63f524a6efb85d0510b117dcac48718cb83e",
+    "early-exit-replay.mjs": "39b192cfa84d84726a2c5cde841ca11607ddcb04d11561c5dedfc1b8664ce200"
+  }
+}

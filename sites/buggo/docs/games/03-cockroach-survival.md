@@ -1,5 +1,13 @@
 # PHÁT TRIỂN MINI GAME: GIÁN SINH TỒN V2 – COCKROACH SURVIVAL
 
+> Current balance2026-12-11: owner-approved Hard, cockroach-runner-v4. Tutorial0-30s retained; post-tutorial acceleration compressed35%, max17.6 reached205.5s; pattern cadence20% shorter, combination odds .5?.8. Three lives, all score values, control timings and warning/reaction guarantees unchanged. v3 and v2 replay kept independently. See reports/roach-hard/README.md. Older descriptions below remain historical.
+
+> Visual update2026-12-11: thêm bếp/phòng khách/nhà kho/bồn rửa, ring pool12 đoạn liên tục và skin vật cản mới. Đây chỉ là lớp hiển thị: `runner-engine.js`, `runner-config.js`, replay và backend giữ nguyên từng byte so với bản gameplay-v3 đã kiểm thử. `beam` được vẽ thành vợt ngang (vẫn trượt), `broom` thành bình xịt thấp (vẫn nhảy/Dash), `gap` thành bẫy dính (vẫn nhảy). Không thêm loại va chạm, trạng thái, sát thương hay điểm mới. Bằng chứng:`../../reports/roach-visuals/README.md`.
+
+> Cập nhật triển khai2026-12-11 theo yêu cầu Kitchen Escape mới: runtime dùng `cockroach-runner-v3`. Nội dung bên dưới giữ làm đặc tả lịch sử; các thay đổi hiện hành và bằng chứng nằm tại `../../reports/cockroach-upgrade/README.md`.
+>
+> Tốc độ5.4→7→11→15→17.6 tại0/30/90/180/300 giây, độc lập XP. Làm quen đổi làn/nhảy/trượt tại8/17/26 giây, có bảo vệ mạng cuối khi va chạm vật cản hướng dẫn trước30 giây; tổ hợp từ35 giây; đuổi bắt ba cú đập từ95 giây. Dash0.6s xuyên thùng/chổi, hồi4s; không xuyên dép/nước/khe. Nhảy né dép/nước, trượt qua khe, đổi làn luôn có đường thoát. Miễn thương1.8s. Khu vực đổi mỗi250m; mốc200/500/1000m rồi mỗi500m. Giữ giá trị điểm thức ăn/quãng đường/combo cũ và bảng xếp hạng cá nhân; replay v2 được đóng băng riêng. Pause thêm Thoát game qua xác nhận Lưu & Thoát chung.
+
 ## 1. Vai trò và nhiệm vụ
 
 Bạn là Senior Game Developer, Game Designer, 3D Technical Artist và UI/UX Designer chuyên phát triển game trình duyệt 3D.

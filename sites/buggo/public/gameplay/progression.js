@@ -1,3 +1,4 @@
+import {HARD_LEVELS} from './hard-config.js';
 import { LEVELS, createLevelManager } from "./levels.js";
 import { createSpawnManager } from "./spawn.js";
 import { BONUS_RAIN, createInsectRain } from "./insect-rain.js";
@@ -8,11 +9,12 @@ import { BEE_PENALTY_SECONDS, FIELD, GAME_OVER, SHOT_SECONDS, SHOT_TICKS, TICK_R
 
 const shieldReach = Math.round(SHOT_TICKS * TONGUE_TIMING[1]);
 
-export function createProgression(seed, { insectRain = true, modernInsects = insectRain } = {}) {
-  const levels = createLevelManager();
+export function createProgression(seed, { insectRain = true, modernInsects = insectRain, hardMode = modernInsects } = {}) {
+  const profiles = hardMode ? HARD_LEVELS : LEVELS;
+  const levels = createLevelManager(profiles);
   const timer = createTimerManager();
   const scores = createScoreManager();
-  const spawns = createSpawnManager(seededRandom(seed), LEVELS[0], modernInsects);
+  const spawns = createSpawnManager(seededRandom(seed), profiles[0], modernInsects, profiles);
   const rain = createInsectRain(seededRandom(seed ^ 0x69bb17), spawns.targets, modernInsects);
   const effects = [];
   let tick = 0;
@@ -163,7 +165,7 @@ export function createProgression(seed, { insectRain = true, modernInsects = ins
       while (steps-- > 0 && state === "playing") {
         tick++;
         if (rain.event.phase) {
-          if (rain.step(levels.config)) {
+          if (rain.step(LEVELS[levels.level - 1])) {
             scores.endBonus();
             advanceLevel();
           }

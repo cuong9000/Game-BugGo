@@ -1,0 +1,8992 @@
+[
+  {
+    "id": 1,
+    "unchanged": true
+  },
+  {
+    "id": 2,
+    "unchanged": true
+  },
+  {
+    "id": 3,
+    "unchanged": true
+  },
+  {
+    "id": 4,
+    "unchanged": true
+  },
+  {
+    "id": 5,
+    "unchanged": true
+  },
+  {
+    "id": 6,
+    "unchanged": true
+  },
+  {
+    "id": 7,
+    "unchanged": true
+  },
+  {
+    "id": 8,
+    "unchanged": true
+  },
+  {
+    "id": 9,
+    "unchanged": true
+  },
+  {
+    "id": 10,
+    "unchanged": true
+  },
+  {
+    "id": 11,
+    "win": 1,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "win": 2,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "win": 0.9333333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "win": 2.0833333333333335,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 2,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "win": 2.1666666666666665,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "win": 2.2333333333333334,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "win": 1,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 1,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "win": 1.3333333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "win": 0.9666666666666667,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "win": 2.8666666666666667,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "win": 2.8833333333333333,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1.15,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "win": 2.05,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.1552631578947368,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "win": 3.05,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1.1605263157894736,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "win": 3.05,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1.1657894736842105,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "win": 1.6333333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 2,
+    "speedFactor": 1.1710526315789473,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "win": 3.216666666666667,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.1763157894736842,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "win": 4.05,
+    "stars": 3,
+    "cuts": 4,
+    "moving": 0,
+    "speedFactor": 1.181578947368421,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "win": 2.5833333333333335,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.1868421052631577,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "win": 3.216666666666667,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1.1921052631578946,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "win": 3.9,
+    "stars": 3,
+    "cuts": 4,
+    "moving": 0,
+    "speedFactor": 1.1973684210526314,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "win": 2.7333333333333334,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 1,
+    "speedFactor": 1.2026315789473683,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "win": 2.683333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 1,
+    "speedFactor": 1.2078947368421051,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "win": 2.8,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.213157894736842,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "win": 2.716666666666667,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.2184210526315788,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "win": 3.8333333333333335,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.2236842105263157,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "win": 5.033333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.2289473684210526,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "win": 3.283333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.2342105263157894,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "win": 4.083333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 2,
+    "speedFactor": 1.2394736842105263,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "win": 2.35,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1.2447368421052631,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "win": 5.133333333333333,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 1,
+    "speedFactor": 1.25,
+    "newMovingTargets": 1,
+    "supportNecessary": null,
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "win": 0.75,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "win": 1.0166666666666666,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 2,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "win": 1.3833333333333333,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 2,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "win": 1.4166666666666667,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 1,
+    "speedFactor": 1,
+    "newMovingTargets": 0,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "win": 0.7333333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 1,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "win": 0.8166666666666667,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 1,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 2,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 1,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 1,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "won",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "won",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "win": 1.3666666666666667,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "win": 1.2333333333333334,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 1,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "win": 1.6833333333333333,
+    "stars": 3,
+    "cuts": 2,
+    "moving": 1,
+    "speedFactor": 1,
+    "newMovingTargets": 1,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "win": 3.6,
+    "stars": 3,
+    "cuts": 3,
+    "moving": 0,
+    "speedFactor": 1,
+    "newMovingTargets": 2,
+    "supportNecessary": {
+      "state": "lost",
+      "stars": 0
+    },
+    "searched": 0,
+    "timing": [
+      {
+        "delay": 0,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 0,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 6,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": -3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 0,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 3,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 12,
+        "jitter": 6,
+        "state": "won",
+        "stars": 3,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 18,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 30,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": -3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 0,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 3,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      },
+      {
+        "delay": 60,
+        "jitter": 6,
+        "state": "lost",
+        "stars": 0,
+        "invalid": false
+      }
+    ]
+  }
+]

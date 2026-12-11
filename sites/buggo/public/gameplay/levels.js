@@ -1,7 +1,8 @@
 export const PREVIOUS_PROGRESSION_RULES = "progression-v1";
 export const RAIN_PROGRESSION_RULES = "progression-v2";
-export const PROGRESSION_RULES = "progression-v3";
-export const PROGRESSION_VERSIONS = [PREVIOUS_PROGRESSION_RULES, RAIN_PROGRESSION_RULES, PROGRESSION_RULES];
+export const PRE_HARD_PROGRESSION_RULES = "progression-v3";
+export const PROGRESSION_RULES = "progression-v4";
+export const PROGRESSION_VERSIONS = [PREVIOUS_PROGRESSION_RULES, RAIN_PROGRESSION_RULES, PRE_HARD_PROGRESSION_RULES, PROGRESSION_RULES];
 export const isProgressionRules = rules => PROGRESSION_VERSIONS.includes(rules);
 
 export const LEVELS = Object.freeze([
@@ -17,21 +18,21 @@ export const LEVELS = Object.freeze([
   { score: 3200, seconds: 30, interval: 31, limit: 16, speed: [108, 165], size: [.71, .93], rare: .36, bee: .14, pattern: "mix" }
 ]);
 
-export function createLevelManager() {
+export function createLevelManager(configurations = LEVELS) {
   let index = 0;
   return {
     get level() { return index + 1; },
-    get config() { return LEVELS[index]; },
+    get config() { return configurations[index]; },
     progress(score) {
-      const next = LEVELS[index + 1];
+      const next = configurations[index + 1];
       if (!next) return { percent: 100, next: null };
-      const floor = LEVELS[index].score;
+      const floor = configurations[index].score;
       return { percent: Math.max(0, Math.min(100, (score - floor) * 100 / (next.score - floor))), next: next.score };
     },
     advance(score) {
       let reward = 0;
       const previous = index;
-      while (LEVELS[index + 1]?.score <= score) reward += LEVELS[++index].seconds;
+      while (configurations[index + 1]?.score <= score) reward += configurations[++index].seconds;
       return index === previous ? null : { level: index + 1, reward };
     }
   };

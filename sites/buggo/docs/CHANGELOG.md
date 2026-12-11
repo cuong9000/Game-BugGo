@@ -1,5 +1,104 @@
 # Changelog
 
+## 2026-12-11 - Spider owner-approved Hard campaign V3
+
+- Keep Garden1-10,50IDs,20s and physics/input/hitbox/scoring rules. New lazy hard-chapters2-5 configs add moving catch targets/timed-star windows. Existing kinematic entities on21-40 accelerate15-25%; retime Cave38 jaws to preserve a safe window. Kingdom41-50 adds one causal support rope per level;44 keeps static catch target with tiny positional adjustment to retain AntCarrier interaction and input tolerance.
+- Preserve all original authored files via separate legacy-v2 catalog/engine. Current spider-web-master-v3 replay, V1/V2 full and V2partial replay remain accepted. V3 board merges best stars once/level across V1/V2/V3 and retains completion/tie semantics; historical explicit V1/V2 views stay unchanged. No player reset or database mutation/migration.
+-416/416 regression tests and scoped build PASS. All50reference wins150stars under20s;40Hard levels tolerate final-action +/-3ticks and initial0.2s delay.1200timing perturbations per version:3star outcomes1110old?865Hard (not human winrate).
+- Chrome50desktop +6mobile reference levels PASS; native mouse/touch on11/21/31/41/44/50 with fixed-tick QA scheduling and5entry/exit cycles each PASS. Stable returned GPU counts/no WebGL errors; old guest achievements retained. Evidence: ../reports/spider-hard/README.md. Six-game Hard rollout implementation complete; no deploy, human/physical-device and production account acceptance pending.
+
+
+## 2026-12-11 - Cheese Racing owner-approved Hard balance
+
+- Keep6racers/5laps, first-lap assist/cheese, score/cargo/item values, controls and speed caps. Fromlap2 AI item cooldowns /1.25, contextual offensive/defensive choices, finished AI stop firing. Move one of four centre cheeses each lap2-5 to alternating side lane1.7; same quantity/type/progress.
+- Retain cats unchanged; fromlap3 sweeper encounters spacedTRACK_LENGTH/1.3,4late encounters instead of3. Add warning event and synchronize absolute-progress collision with2reused sweeper meshes; at least one lateral escape always remains.
+- New cheese-racing-v4; frozen v3 and v2 full/partial replay accepted in existing v2 ranking group without score rewrite.410/410 tests and bundle PASS.
+- Chrome keyboard/touch full5lap races, server replay, pause/retry and4entry/exit cycles each PASS.32paired bot seeds finish; wins32/32old vs31/32hard. Details: ../reports/cheese-hard/README.md. Stop before Spider pending owner approval; no deploy.
+
+
+## 2026-12-11 - Mosquito Raid owner-approved Hard balance
+
+- Keep45s x10waves, player/enemy damage, warning/cap75, weapon/Pet stats, Shop prices and per-enemy score/crystal/XP rewards. Wave1/2 unchanged; density multipliers1.2 at3-5,1.3 at6-8,1.4 at9-10. FromWave4 enemy HP/speed ramp linearly to1.2/1.1 atWave10, including final boss.
+- New home-defender-v7; immutable engine/config/balance v6 snapshots and historical full/partial replay remain accepted. v7 uses existing v6 high-score group; one row/account, no migration/production writes.
+-406/406 regression tests and scoped build PASS.32seed per-wave spawn scheduling metrics and8seed paired legitimate-input bot runs/replays in ../reports/defender-hard/. Bots reachedWave3-4, not full10wave victory evidence. Browser real/controlled fixtures documented separately. Stop before Mouse pending approval; no deploy.
+
+
+## 2026-12-11 - Gecko Hunt owner-approved Hard balance
+
+- Preserve Level1/2. Fly configured speed +20% at Level3-5 and +35% at Level6-10; bee speed unchanged. Shield odds +10percentage points from Level3; bee share +5points only at existing bee levels (5+). Keep hitboxes, scale, shield durability/contact and exposure floors.
+- Keep original score/time rewards, bee penalty5s and both Insect Rain events using original bonus profiles. Freeze2s/rain5s and bonus-only score remain unchanged; no Game Over UI edits.
+- New progression-v4 with pre-hard progression-v3 simulation snapshot and historical v1/v2/v3 verification. Early exits support v3/v4; ranking retains existing group with parameterized four-version query. No migration/production writes.
+- Rebuilt arena-engine.js from source.402/402 tests PASS; Chrome desktop/mobile actual click/tap,10level simulated runs and server replay, pause/retry and4entry/exit cycles PASS. Details: ../reports/gecko-hard/README.md. Wait for owner confirmation before Mosquito; no deploy.
+
+
+## 2026-12-11 - Ant Colony owner-approved Hard balance
+
+- Retain120s, first12s learning, phase1 interval12s,1.35s warning, safe nest,3s respawn immunity and existing food/skill/score rules. Phase2 interval7?5s; phase3 interval4.5?3s.
+- Cap all visible hazards at2 including invasion/freeze. Validate candidate position and return route for leader/loaded teammates before spawning; skip blocked candidates with bounded20attempts. No added per-frame route scan.
+- New ant-colony-v3 with immutable v2 engine/config; preserve v1/v2 completed and partial replay and existing account ranking group. No production DB migration or score rewrites.
+-398/398 regression tests and scoped bundle PASS.64seed120s warning comparison18?23 (+27.78%);128invasion/freeze probes PASS. Browser evidence in ../reports/ant-hard/README.md. Stop for owner approval before Gecko; no deploy.
+
+
+## 2026-12-11 - Cockroach Survival owner-approved Hard balance
+
+- Keep first30s, three lives, score/combo/food values, hitboxes, jump/slide/Dash, warnings and maximum17.6speed unchanged. Compress post-tutorial acceleration timeline by35%: speed7/11/15/17.6 at30/69/127.5/205.5s instead of30/90/180/300s.
+- Reduce pattern cadence/distance floor20%; raise existing two-obstacle combination probability from .3?.65 to .5?.8. Safe-lane and reaction validation remains mandatory. No new hazard type or unavoidable damage.
+- New cockroach-runner-v4; preserve immutable v3 engine/config and v2 verifier. Server and early exits accept all versions using existing per-account ranking group without production migrations/data rewrite.
+-394/394 regression tests PASS; scoped esbuild PASS. Detailed browser QA and measured density evidence: ../reports/roach-hard/README.md. No other-game balance changes or deployment. Stop for Product Owner confirmation before Ant.
+
+
+## 2026-12-11 - Cheese Racing primary item action
+
+- Move the existing item button into the large circular primary action in place of Drift. Remove the upper item slot and hide the Drift button; keep existing keyboard/input and item-use logic.
+- Rechecked six responsive viewports, button hit regions, actual pickup/use and15related regression checks: PASS. No other games or production data changed.
+
+
+## 2026-12-11 - Cheese Racing circular action controls
+
+- Replace racing controls with circular buttons; use large primary Drift and smaller Turbo, Nitro and Trick arranged around it. Keep cream/gold styling, existing action bindings, disabled states and focus indicators.
+- Put dashboard and action cluster in the same layout flow; adapt to portrait/landscape and move the item slot beside the dashboard on short screens. No engine, scoring or other-game changes.
+- Chrome checked1440x900,768x1024,390x844,320x568,844x390 and667x375: no overlapping dashboard/item/action bounds, no overflow, circular proportions and hit regions PASS.15related regression checks PASS; evidence:`../reports/cheese-controls-layout/`.
+
+
+## 2026-12-11 - Cheese Combat Racing assisted controls and first lap
+
+- Auto-follow the racing-line tangent while A/D/arrows/touch select lateral position. Keep manual avoidance/drift/reverse/Turbo. Reduce launch acceleration to4.6, add0.7s wall slowdown/inward rebound and4s stalled-progress recovery without awarding checkpoints.
+- Keep6racers/5laps and existing food/finish/drift score formulas. Place14small cheeses on the first-lap centre line,18boxes across all laps, add1.5s warned cat encounters and early AI gap pacing. New rules `cheese-racing-v3`; immutable v2 replay and early exits remain accepted, using the existing leaderboard group with no stored-score rewrite.
+- Add short contextual instruction/feedback, explicit result score breakdown and den at finish; enable matching touch Drift/Nitro controls, correct Trick availability, hide future-lap duplicate pickup meshes. Camera predicts track curvature and smoothly fades occluding prop instances with bounded opaque dither instead of sudden camera displacement. Shared resources released by ownership; no extra renderer/game loop.
+-391/391 automated checks and build PASS. Browser full-race, replay, touch/keyboard, pause/retry/exit/lifecycle and measured frame-time evidence in `../reports/cheese-accessibility/README.md`. Local only; no production deployment or database writes.
+
+## 2026-12-11 - Kiến gameplay information box
+
+- Hide the information box below the Ant time bar on all viewport sizes; retain timer, skills and gameplay state.
+
+## 2026-12-11 - Gián pause popup
+
+- Remove Exit from the Roach pause popup at the owner's request; keep Resume/Replay, gameplay Home and result Exit unchanged.
+
+## 2026-12-11 - Kiến pause popup
+
+- Remove the Exit action from the Ant pause popup at the owner's request. Keep Resume/Replay, gameplay Home and result Exit unchanged. Adjust the browser QA exit flow to use gameplay Home.
+
+## 2026-12-11 - Kiến vận chuyển: xây tổ trong120giây
+
+- Add deterministic nearby starter food, once-per-device onboarding, safe nest/grace/respawn/delivery protection and fixed1.35s danger telegraph. Tap paths now avoid/replan around warned zones; fix missing floor raycast reference and clear held controls on pause/respawn/retry.
+- Three phases0–40/40–85/85–120, nutrient-based progression using existing XP thresholds, actual cargo/next-reward HUD, delivered-food nest growth, existing teammates and seven skills. Keep food point values/combo/survival rewards and120s clock; explain end bonus. Prebuild food skins/rain/growth models and cap concurrent sounds/effects.
+- Freeze ant-colony-v1 replay; current ant-colony-v2 shares prior ranking group, preserving stored scores/accounts and supporting full/early-exit validation. No production SQL/data updates. Update prior Roach hash test scope to permit the authorized Ant backend version bindings while retaining exact Roach engine/config checks.
+-382/382 tests, scoped esbuild and Chrome desktop/mobile input/delivery/hit/respawn/retry/lifecycle checks PASS. Evidence/performance limits:`../reports/ant-nest-upgrade/README.md`. Local only.
+
+## 2026-12-11 - Gián sinh tồn Cozy3D render upgrade
+
+- Keep deterministic runner-v3, configuration, scoring, replay, online saving and all other games' gameplay unchanged. Add separate visual-world configuration and12-slot logical track ring: recycle one segment outside the view instead of jumping every slot12 units at each seam.
+- Add BugGO kitchen/living/storage/sink dressing, smooth palette/light blending, custom shell/antennae/articulated legs, distinct slipper/racket/spray/sticky-trap/falling-box skins and bounded contact shadows/VFX. Keep existing input/HUD/popups; visual labels describe the new skins of existing collision kinds.
+- Batch by geometry using per-instance colors, share identical instance buffers, prepare GPU buffers once, freeze static transforms and cap pixel ratio/particles on weaker/touch devices. Add optional shadow-map opt-out to the existing render session; default callers retain previous behavior and House-owned shadow targets survive the opt-out session.
+- Build and374/374 tests PASS; desktop/mobile input/hit/collect/Game Over/retry/resize/low quality/lifecycle QA and raw before/after seam measurements in `../reports/roach-visuals/README.md`. Local only; no deployment/migration.
+
+## 2026-12-11 - Gián sinh tồn Kitchen Escape
+
+- Replace XP-driven early acceleration with gradual survival-time speed. Introduce lane/jump/slide at8/17/26s, then mixed obstacles and warned late hand/slipper chases. Dash crosses boxes/brooms for0.6s with4s cooldown;1.8s hit protection prevents chains. Slippers and puddles are jumpable. Food values, distance points and combo multipliers retained.
+- Add pooled recognizable3D hazards/foods and four250m kitchen areas, lane shadows, hit feedback, dust/Dash visuals, distance milestones and accurate result details. Pause Exit uses existing save-before-exit confirmation/idempotency. Preserve other games and shared popup art.
+- Freeze runner-v2 for historical verification; runner-v3 supports full/partial replay and the existing per-account ranking group without rewriting stored scores.369/369 suite PASS, bundle PASS and Chrome desktop/mobile touch/lifecycle checks. Report:`../reports/cockroach-upgrade/README.md`. Local only; no production database writes/deployment.
+
 ## 2026-12-10 - Google popup login production publication
 
 - Push028038a and deploy exact source to game-bug-go.vercel.app,production READY. Includes Google OAuth without main-page reload and the shared mosquito icon replacement. Keep existing environment/database/gameplay.

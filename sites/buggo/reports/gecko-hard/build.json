@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "arenaBundleBytes": 66218,
+  "sourceHashes": {
+    "public/gameplay/hard-config.js": "04e709f6eb904f6f529ffd18265b49deaed4944a16b5d22bab8405fbe5562f7c",
+    "public/gameplay/levels.js": "6c9d6f776750a22232ea223a5bcf0dcb4d1caaec9db22247ccc5fad7939c5b95",
+    "public/gameplay/progression.js": "e1bd74e182b3321a63c10563c5862d3b58135782cba3079f58651433b0e4d80e",
+    "public/gameplay/progression-v3.js": "29c9682149986420da6d76941652235f2dd20e50cc956d8a7d164f56adb82679",
+    "public/gameplay/spawn.js": "824fd31c8e6d0fc20f2c65a39558759c3d6b3b3456a6a33a7d999350d64c3439",
+    "public/gameplay/insect-flight.js": "cff64268b20263e5007aa2da4bc2948baf9af3b62d97051e080906b5e309c0d7",
+    "public/arena-engine.js": "5efd4ceb57d2516e5972b2a1fe1ebd7fa0544d40d13c75eb027e3f8b9a5c126a",
+    "progression-replay.mjs": "90e45b57ee1db34d13813edaf439a7e0223bff3eca4296baba15a3b65d219a54",
+    "early-exit-replay.mjs": "634476b49c3290285e237a42af63bb26668e2092b9118955b17c4c5ccf139a46",
+    "server.mjs": "8069d2761124b32e369a760bbbe7a8a4dea72057932ea9f4fae00aae210d1283"
+  }
+}

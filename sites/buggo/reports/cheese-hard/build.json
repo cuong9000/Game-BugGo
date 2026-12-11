@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "bundleBytes": 1498162,
+  "sourceHashes": {
+    "public/mouse/combat-racing.js": "cfd85bdec03befe7f52578a9b3a620b6b563bebdbd64d45ae652df6b6a8d1063",
+    "public/mouse/combat-racing-v3.js": "3670d220112e3840166a5fe0db80751f69c140912f5037a74e1f13fb5583916c",
+    "public/mouse/hard-config.js": "95bbeb54f4ce82fc2bfeac2bf0d963e54903e01cd4b207ef66a59482bd9d4efc",
+    "public/mouse/combat-visuals.js": "c9d2ea3d4a701c179860ca55d09c9f1060bbdd792d5adb0d466d4b3378fe8220",
+    "public/mouse/game.js": "d63c4675cc456a90e2065058b2c6f216606aa5ac27f85cd8f651eeff78e96253",
+    "server.mjs": "fec02bff3e0a61720f8be9adcd358ba71a8d05385f0c54e8bcb5499b342d5601",
+    "early-exit-replay.mjs": "e670dfdede01da4bdcbda8b77a8ce32946ac90d196fd537d3be7782bc5d008ce"
+  }
+}

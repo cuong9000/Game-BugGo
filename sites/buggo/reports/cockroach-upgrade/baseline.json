@@ -1,0 +1,19 @@
+{
+  "time": 10.233333333333333,
+  "distance": 82.09905954398366,
+  "score": 41,
+  "level": 1,
+  "trace": [
+    {
+      "tick": 1,
+      "kind": "lane",
+      "direction": -1
+    },
+    {
+      "tick": 9,
+      "kind": "jump"
+    }
+  ],
+  "canvas": 1,
+  "errors": []
+}

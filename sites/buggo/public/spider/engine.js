@@ -2,7 +2,7 @@ import {SpiderSimulation} from './physics.js';
 import {SPIDER_LEVELS,loadChapter} from './levels.js';
 
 export const SPIDER_GAME='spider-web-master';
-export const SPIDER_RULES='spider-web-master-v2';
+export const SPIDER_RULES='spider-web-master-v3';
 
 export class SpiderPuzzle extends SpiderSimulation{
  constructor(level=1){const spec=typeof level==='object'?level:SPIDER_LEVELS[level-1];if(!spec||spec.pending)throw Error('Load the chapter before creating its puzzle');super(spec);}

@@ -33,6 +33,12 @@ test('closing a map preserves an originally disabled shadow configuration',()=>{
 });
 test('racing tone mapping and close shadow extent restore the original renderer settings',()=>{const data=fixture();data.renderer.toneMapping=7;const previous=data.sun.shadow.camera.clone();const session=createMapRenderSession({...data,settings:{toneMapping:4,shadowExtent:4.5}});assert.equal(data.renderer.toneMapping,4);assert.equal(data.sun.shadow.camera.left,-4.5);session.dispose();assert.equal(data.renderer.toneMapping,7);assert.equal(data.sun.shadow.camera.left,previous.left);});
 test('racing environment map is temporary and does not replace the House environment on return',()=>{const data=fixture(),original={house:true},race={race:true};data.scene.environment=original;data.scene.environmentIntensity=.7;const session=createMapRenderSession({...data,settings:{environment:race}});assert.equal(data.scene.environment,race);assert.equal(data.scene.environmentIntensity,.35);session.dispose();assert.equal(data.scene.environment,original);assert.equal(data.scene.environmentIntensity,.7);});
+
+test('contact-shadow runner can opt out of shadow-map work without changing other callers',()=>{
+ const previous=globalThis.devicePixelRatio;globalThis.devicePixelRatio=1;
+ try{const data=fixture();let released=0;const houseMap={dispose(){released++;}};data.sun.shadow.map=houseMap;const session=createMapRenderSession({...data,settings:{shadows:false}});for(let i=0;i<20;i++)session.update(0,1,i);assert.equal(data.renderer.shadowMap.enabled,false);assert.equal(data.renderer.shadowMap.needsUpdate,false);assert.equal(data.sun.shadow.mapSize.x,1024);session.dispose();assert.equal(data.renderer.shadowMap.enabled,true);assert.equal(data.sun.shadow.map,houseMap);assert.equal(released,0);}
+ finally{if(previous===undefined)delete globalThis.devicePixelRatio;else globalThis.devicePixelRatio=previous;}
+});
 test('map instancing preserves local transforms and leaves custom shader transforms intact',()=>{
  const art=createMapArt(),root=new Group();root.position.set(3,0,1);root.rotation.y=.2;
  art.mesh(root,'box',0xff0000,2,.5,0);art.mesh(root,'box',0xff0000,-1,.5,0);

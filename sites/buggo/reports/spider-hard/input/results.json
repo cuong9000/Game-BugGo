@@ -1,0 +1,304 @@
+[
+  {
+    "mobile": false,
+    "nativePointerSamples": [
+      {
+        "id": 11,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 12,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 60
+      },
+      {
+        "id": 21,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "counterweight-rope"
+          },
+          {
+            "tick": 45,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 100,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 173
+      },
+      {
+        "id": 31,
+        "trace": [
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 90,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 164
+      },
+      {
+        "id": 41,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "hard-support"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "a"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "b"
+          }
+        ],
+        "stars": 3,
+        "ticks": 45
+      },
+      {
+        "id": 44,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "hard-support"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 85
+      },
+      {
+        "id": 50,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "hard-support"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "a"
+          },
+          {
+            "tick": 110,
+            "kind": "pop",
+            "id": "bubble"
+          },
+          {
+            "tick": 160,
+            "kind": "cut",
+            "id": "b"
+          }
+        ],
+        "stars": 3,
+        "ticks": 216
+      }
+    ],
+    "pause": true,
+    "progressPreserved": true,
+    "lifecycleCycles": 5,
+    "memory": [
+      {
+        "geometries": 490,
+        "textures": 2
+      },
+      {
+        "geometries": 490,
+        "textures": 2
+      },
+      {
+        "geometries": 490,
+        "textures": 2
+      },
+      {
+        "geometries": 490,
+        "textures": 2
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0,
+    "clock": "QA freezes auto ticks and advances real physics to each native input timestamp; not human real-time play"
+  },
+  {
+    "mobile": true,
+    "nativePointerSamples": [
+      {
+        "id": 11,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 12,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 60
+      },
+      {
+        "id": 21,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "counterweight-rope"
+          },
+          {
+            "tick": 45,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 100,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 173
+      },
+      {
+        "id": 31,
+        "trace": [
+          {
+            "tick": 20,
+            "kind": "cut",
+            "id": "b"
+          },
+          {
+            "tick": 90,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 164
+      },
+      {
+        "id": 41,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "hard-support"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "a"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "b"
+          }
+        ],
+        "stars": 3,
+        "ticks": 45
+      },
+      {
+        "id": 44,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "hard-support"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "a"
+          }
+        ],
+        "stars": 3,
+        "ticks": 85
+      },
+      {
+        "id": 50,
+        "trace": [
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "hard-support"
+          },
+          {
+            "tick": 0,
+            "kind": "cut",
+            "id": "a"
+          },
+          {
+            "tick": 110,
+            "kind": "pop",
+            "id": "bubble"
+          },
+          {
+            "tick": 160,
+            "kind": "cut",
+            "id": "b"
+          }
+        ],
+        "stars": 3,
+        "ticks": 216
+      }
+    ],
+    "pause": true,
+    "progressPreserved": true,
+    "lifecycleCycles": 5,
+    "memory": [
+      {
+        "geometries": 490,
+        "textures": 2
+      },
+      {
+        "geometries": 490,
+        "textures": 2
+      },
+      {
+        "geometries": 490,
+        "textures": 2
+      },
+      {
+        "geometries": 490,
+        "textures": 2
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0,
+    "clock": "QA freezes auto ticks and advances real physics to each native input timestamp; not human real-time play"
+  }
+]

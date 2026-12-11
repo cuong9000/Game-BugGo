@@ -3,7 +3,7 @@ import {preLoadingArtSource} from '../test-support/pre-loading-art-source.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {loadAllChapters,SPIDER_LEVELS} from '../public/spider/levels.js';
+import {loadAllChapters,SPIDER_LEVELS} from '../public/spider/legacy-v2/levels.js';
 import {SpiderSimulation,replaySolution,validateLevel} from '../public/spider/physics.js';
 import {SPIDER_LEVELS as historical} from '../public/spider/legacy-v1/levels.js';
 await loadAllChapters();

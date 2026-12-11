@@ -259,7 +259,7 @@ const rankingRules = Object.freeze({
   "cockroach-survival": "cockroach-runner-v2",
   "home-defender": "home-defender-v6",
   "cheese-heist": "cheese-racing-v2",
-  "spider-web-master": "spider-web-master-v2"
+  "spider-web-master": "spider-web-master-v3"
 });
 function rankingRow(entry, gameId) {
   if(gameId === "spider-web-master")return spiderRankingRow(entry,user?.id);

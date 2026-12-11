@@ -1,0 +1,16 @@
+{
+  "entry": "public/cockroach/game.js",
+  "bundler": "esbuild",
+  "success": true,
+  "bundleBytes": 1454278,
+  "sourceHashes": {
+    "public/cockroach/game.js": "8a50f6b23ea4e16292ca784e9d46167dd42918b6b72543ffa9dd7398d306b146",
+    "public/cockroach/game.css": "8b1a91129e7f0b9334f0e8cb0bac006a9cb1226aec86c0b78256d7f21cf6f39c",
+    "public/cockroach/runner-config.js": "73c70130f9760a44cf5a42d75b7d4295e93e474c7001a716b63e3dd94ab7a20d",
+    "public/cockroach/runner-art.js": "f1027c90aa9359e8a547ee357c0e18ed2278aa46d86168f81f29c0fabea85772",
+    "public/cockroach/runner-engine.js": "b96d06cfd51425cd220906e3e6009379d7244e7972427f648d4849e0154e0aa0",
+    "public/cockroach/runner-engine-v2.js": "c79f9a90b84008431c1e851819dfeeadc7b571454212aeadce2fdf42b608d58d",
+    "server.mjs": "3dedf22d28b2f90b18d08089b9a9144d03fd90e470851c738d632e0a45b758f2",
+    "early-exit-replay.mjs": "48bbef5ab6d7f6d44bf39a7e7c236258b1f6e33c983da4daeeee99cd2d91724e"
+  }
+}

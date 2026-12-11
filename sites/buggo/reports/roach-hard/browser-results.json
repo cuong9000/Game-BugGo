@@ -1,0 +1,124 @@
+[
+  {
+    "mobile": false,
+    "keyboardOrTouch": true,
+    "pause": true,
+    "restart": true,
+    "confirmExit": true,
+    "lifecycleCycles": 7,
+    "canvasCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "memory": [
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      }
+    ],
+    "performanceSample": {
+      "fps": 75.53670819021694,
+      "p95FrameMs": 13.5,
+      "drawCalls": 123,
+      "triangles": 28732,
+      "memory": {
+        "geometries": 498,
+        "textures": 2
+      }
+    },
+    "late": {
+      "time": 210.2,
+      "distance": 2651.823333333323,
+      "score": 20950,
+      "level": 10
+    },
+    "errors": [],
+    "overflow": false,
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "keyboardOrTouch": true,
+    "pause": true,
+    "restart": true,
+    "confirmExit": true,
+    "lifecycleCycles": 7,
+    "canvasCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "memory": [
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      },
+      {
+        "geometries": 491,
+        "textures": 2
+      }
+    ],
+    "performanceSample": {
+      "fps": 75.38685359079483,
+      "p95FrameMs": 13.400000000001455,
+      "drawCalls": 122,
+      "triangles": 28720,
+      "memory": {
+        "geometries": 498,
+        "textures": 2
+      }
+    },
+    "late": {
+      "time": 210.2,
+      "distance": 2651.823333333323,
+      "score": 25005,
+      "level": 10
+    },
+    "errors": [],
+    "overflow": false,
+    "guestScorePosts": 0
+  }
+]

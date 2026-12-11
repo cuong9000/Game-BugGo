@@ -1,3 +1,4 @@
+import {createProgression as createHistoricalProgression} from './public/gameplay/progression-v3.js';
 import { createProgression } from "./public/gameplay/progression.js";
 import { FIELD, GAME_OVER, MAX_ROUND_TICKS, SHOT_TICKS } from "./public/gameplay/round-state.js";
 
@@ -6,7 +7,7 @@ export function replayProgression(trace, seed, options) {
       trace.ticks > MAX_ROUND_TICKS || !Array.isArray(trace.shots) ||
       trace.shots.length > Math.floor(trace.ticks / SHOT_TICKS) + 1) return null;
 
-  const round = createProgression(seed, options);
+  const round = options?.hardMode === false ? createHistoricalProgression(seed, options) : createProgression(seed, options);
   let last = -SHOT_TICKS;
   for (const shot of trace.shots) {
     if (!Array.isArray(shot) || shot.length !== 3) return null;
