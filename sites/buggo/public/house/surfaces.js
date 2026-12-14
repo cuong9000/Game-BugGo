@@ -15,11 +15,38 @@ const wood = `
   if (detail > .01) {
     float band = surfaceNoise(timberCoord * vec3(.18, .4, .45));
     float grain = surfaceNoise(timberCoord + band * .62);
-    diffuseColor.rgb *= 1.0 + (.17 * (grain - .5) + .08 * (band - .5)) * detail;
+    diffuseColor.rgb *= 1.0 + (.32 * (grain - .5) + .14 * (band - .5)) * detail;
   }
 `;
 
+const mineral = `{
+  vec3 p = vSurfacePosition;
+  float fleck = surfaceNoise(p * 59.0) - .5;
+  float cloud = surfaceNoise(p * 4.2) - .5;
+  diffuseColor.rgb *= 1. + cloud * .115 + fleck * .19 * (1. - smoothstep(.02,.06,length(fwidth(p)))); }
+`;
+
+// Local room coordinates are retained when batching each GLB shell.
+// Bake the skirting, wall corners and the warm window pool into the surface.
+const room = `
+  vec3 p = vSurfacePosition;
+  float wallDist = abs(p.z+2.23);
+  float floorDist = abs(p.y);
+  float ao = min(2.13-abs(p.x), max(floorDist,wallDist));
+  float glow = exp(-.68*dot(p.xy-vec2(-.72,2.25),p.xy-vec2(-.72,2.25)));
+  diffuseColor.rgb *= (.78+.22*smoothstep(.0,.48,ao)) * (vec3(.87,.89,.94) + vec3(.38,.28,.13)*glow);
+  if(p.y<.01 && p.y>-.02){
+    vec2 plank = vec2(p.x*2.4,p.z*.74);
+    plank.y += .5*mod(floor(plank.x),2.);
+    vec2 seam = abs(fract(plank)-.5);
+    diffuseColor.rgb *= 1.-.22*smoothstep(.472,.5,max(seam.x,seam.y));
+  }
+`;
 const finishes = {
+  "BugGO plaster": mineral,
+  "BugGO stone": mineral,
+  "BugGO shell": room + mineral,
+  "BugGO flooring": room + wood,
   "BugGO velvet": velvet,
   "BugGO wood": wood,
   "BugGO door wood": wood

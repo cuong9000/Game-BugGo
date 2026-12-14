@@ -1,5 +1,5 @@
 import {
-  BoxGeometry, CircleGeometry, DirectionalLight, FogExp2, GLTFLoader, Group, HemisphereLight,
+  BoxGeometry, SRGBColorSpace, DirectionalLight, FogExp2, GLTFLoader, HemisphereLight,
   Mesh, MeshBasicMaterial, NeutralToneMapping, OrbitControls, PCFSoftShadowMap, Color,
   PerspectiveCamera, PointLight, Raycaster, Scene, Vector2, Vector3, WebGLRenderer, gsap
 } from "./vendor.js";
@@ -7,7 +7,7 @@ import { entryCurve, overview, roomCamera, welcomeCurve, welcomeLook, welcomePos
 import { prepareWelcomeGate } from "./gate.js";
 import { gateLayout } from "./gate-layout.js";
 import { houseRooms, roomDepth, roomWidth } from "./rooms.js";
-import { gameForRoom } from "../framework/registry.js";
+
 import { houseState as state } from "./states.js";
 import { createAmbient } from "./ambient.js";
 import { finishSurface } from "./surfaces.js";
@@ -16,24 +16,17 @@ import { createArenaActors } from "./arena-actors.js";
 import { createArenaPortrait } from "./arena-portrait.js";
 import { createMapRenderSession } from "./map-render-session.js";
 
-function playMarker(scene, room) {
-  const marker = new Group();
-  for (const [radius, segments, depth, color] of [
-    [.415, 32, 0, 0x6a5a37], [.381, 32, .012, 0xffe19a], [.158, 3, .024, 0x475439]
-  ]) {
-    const disc = new Mesh(new CircleGeometry(radius, segments), new MeshBasicMaterial({ color, fog: false }));
-    disc.position.z = depth;
-    marker.add(disc);
-  }
-  marker.position.set(room.x, room.y + .66, 2.44);
-  scene.add(marker);
-  return marker;
-}
+import {daylightProbe,qualityControl,addLightPools} from "./daylight.js";
+import {createResidents} from "./residents.js";
+import {medallion,woodPlaque} from "./medallion.js";
+
 
 export async function createHouseView(surface, { signal, reduced, onLoss, projectLabel, startAtGate }) {
   const renderer = new WebGLRenderer({ alpha: false, antialias: true, powerPreference: "high-performance" });
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
+  renderer.outputColorSpace = SRGBColorSpace;
+  const probe=daylightProbe();
   renderer.toneMapping = NeutralToneMapping;
   renderer.toneMappingExposure = 1.01;
   renderer.shadowMap.enabled = true;
@@ -48,11 +41,11 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   const sky = addSky(scene);
   sky.material.depthTest = false;
 
-  const hemi = new HemisphereLight(0xffead0, 0xd6b0a2, 1.16);
-  const sun = new DirectionalLight(0xffe3c2, 2.58);
+  const hemi = new HemisphereLight(0xdcf2ff, 0xffccb0, 1.35);
+  const sun = new DirectionalLight(0xffead0, 2.42);
   sun.position.set(-6.7, 12.8, 12.2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  const graphics=qualityControl(renderer,sun);
   Object.assign(sun.shadow.camera, { left: -10, right: 10, top: 8.1, bottom: -7.5, near: 1, far: 29 });
   sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.bias = -.00075;
@@ -66,7 +59,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   if (startAtGate) centerSun(gateLayout.x, gateLayout.z);
   else centerSun(0, 0);
 
-  const fill = new DirectionalLight(0xfff4e9, .76);
+  const fill = new DirectionalLight(0xcbe7ff, .61);
   fill.position.set(8, 5.8, 8);
   const rim = new DirectionalLight(0xffca93, 1.15);
   rim.position.set(2, 6.8, -5);
@@ -103,24 +96,27 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     proxy(room, 1.50, -2.29, roomWidth - .06, 3.02, .21);
     proxy(room, 1.09, -.31, 2.63, 2.06, 1.79);
   }
-  const playableRooms = houseRooms.filter(room => gameForRoom(room.id)?.status === "active");
-  const markers = playableRooms.map(room => {
-    const marker = playMarker(scene, room);
-    proxy(room, .66, 2.44, .84, .84, .28);
-    return marker;
-  });
-  const markerProxies = proxies.slice(-markers.length);
-  const gateHit = new Mesh(new BoxGeometry(5.65, 4.68, .68), pickMaterial);
-  gateHit.position.set(gateLayout.x, gateLayout.y + 2.34, gateLayout.z + .20);
+  const {root:marker}=medallion(probe);
+  const plaque=woodPlaque();
+  finishSurface(plaque.material);
+  scene.add(marker,plaque);
+  const gateHit = new Mesh(new BoxGeometry(1.55, 1.55, .5), pickMaterial);
+  gateHit.position.set(gateLayout.x, gateLayout.y + 1.8, gateLayout.z + .44);
   gateHit.updateMatrixWorld();
 
   const rooms = new Map();
   let mode = state.loading;
-  let ambient;
+  let ambient, residents, lightPools, clock = 0;
+  const drift = new Vector2();
+  surface.addEventListener("pointermove", e=>{
+    if(mode!==state.gate || e.pointerType!=="mouse")return;
+    drift.set(e.clientX/surface.clientWidth-.5,e.clientY/surface.clientHeight-.5);
+  },{signal});
   let motionEnabled = true;
   let frame = 0;
   let dirty = false;
   let lastTick = 0;
+  let nextLowFrame = 0;
   let lastShadow = 0;
   let restoredAspect;
   let timeline;
@@ -152,6 +148,12 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   let lastArenaFrame = 0;
   const resize = new ResizeObserver(syncSize);
   const anchor = new Vector3();
+
+  // Warm both sets on the first draw, then cull the hidden dollhouse until entry.
+  let dollhouse = [];
+  function showDollhouse(visible) {
+    for (const node of dollhouse) node.visible=visible;
+  }
 
   function setWelcomeMeshes(visible) {
     if (!model) return;
@@ -197,26 +199,40 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
 
   function draw() {
     sky.position.copy(camera.position);
+    lightPools(!arena && !miniGame);
     if (shadowWarmupFrames > 0) {
       // A few forced updates prevent an empty shadow texture from presenting
       // as a large black polygon on browsers that restore WebGL asynchronously.
       renderer.shadowMap.needsUpdate = true;
       shadowWarmupFrames -= 1;
     }
-    for (const marker of markers) {
-      marker.visible = mode === state.overview;
+    marker.visible = mode === state.overview && Boolean(highlighted);
+    plaque.visible = false;
+    if(marker.visible){
+      marker.position.set(highlighted.x,highlighted.y+.66,2.44);
+      marker.scale.setScalar(Math.max(.59, 51*camera.position.distanceTo(marker.position)*Math.tan(camera.fov*Math.PI/360)/surface.clientHeight));
       marker.quaternion.copy(camera.quaternion);
     }
-    renderer.render(scene, camera);
-    if(mode===state.gameplay&&!surface.hasAttribute('data-game-scene-ready'))surface.dataset.gameSceneReady=String(performance.now());
     if (mode === state.overview && highlighted) {
-      anchor.set(highlighted.x, highlighted.y + 1.94, .74).project(camera);
+      camera.updateMatrixWorld();
+      anchor.set(highlighted.x, highlighted.y + 2.36, .74).project(camera);
       const onscreen = anchor.z >= -1 && anchor.z <= 1 && Math.abs(anchor.x) <= 1 && Math.abs(anchor.y) <= 1;
-      projectLabel(onscreen ? {
+      const frame=projectLabel(onscreen ? {
         x: (anchor.x + 1) * surface.clientWidth / 2,
         y: (1 - anchor.y) * surface.clientHeight / 2
       } : null);
+      if(frame) {
+        const pixels=2*Math.tan(camera.fov*Math.PI/360)/surface.clientHeight;
+        plaque.visible=true;
+        plaque.position.set((frame.x-surface.clientWidth/2)*pixels,(surface.clientHeight/2-frame.y)*pixels,-1)
+          .applyQuaternion(camera.quaternion).add(camera.position);
+        plaque.scale.set(frame.width*pixels/3,frame.height*pixels,frame.height*pixels);
+        plaque.quaternion.copy(camera.quaternion);
+      }
     }
+    renderer.render(scene, camera);
+    if (mode===state.gate && !shadowWarmupFrames && dollhouse[0]?.visible) showDollhouse(false);
+    if(mode===state.gameplay&&!surface.hasAttribute('data-game-scene-ready'))surface.dataset.gameSceneReady=String(performance.now());
   }
 
   function canAnimate() {
@@ -289,13 +305,27 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       return;
     }
     const animating = canAnimate();
-    const due = animating && now - lastTick >= 1000 / 27;
+    const due = animating && (graphics.tier ? now-lastTick>=10 : now>=nextLowFrame);
     if (due) {
+      // Carry the fractional interval across refreshes, including 75 Hz displays.
+      if (!graphics.tier) nextLowFrame=Math.max(nextLowFrame,now-1000/30)+1000/30;
       const elapsed = lastTick ? (now - lastTick) / 1000 : 0;
+      if ((mode===state.gate || mode===state.overview) && graphics.sample(elapsed*1000)) syncSize();
+      clock += Math.min(.085,elapsed);
       ambient.update(elapsed, highlighted?.id);
+      residents(clock,highlighted?.id,mode===state.gate);
+      if (mode===state.gate) {
+        camera.position.x += (gateLayout.x+drift.x*.48+.048*Math.sin(clock*.76)-camera.position.x)*.07;
+        camera.lookAt(controls.target);
+      }
+      if(mode===state.overview) {
+        const target=defaultPose.fov-(highlighted?1.15:0)+.057*Math.sin(clock*.86);
+        camera.fov+=(target-camera.fov)*.11;
+        camera.updateProjectionMatrix();
+      }
       if (mode === state.gate) gate.updateCue(elapsed);
       lastTick = now;
-      if (mode === state.interior && now - lastShadow > 320) {
+      if (now - lastShadow > [390,180,95][graphics.tier]) {
         renderer.shadowMap.needsUpdate = true;
         lastShadow = now;
       }
@@ -321,13 +351,14 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     const { clientWidth, clientHeight } = surface;
     if (!(clientWidth && clientHeight)) return;
     const pixelBudget = Math.sqrt(2_050_000 / (clientWidth * clientHeight));
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.55, pixelBudget) * (arena ? quality : 1));
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, arena || miniGame ? 1.55 : graphics.ratio, pixelBudget) * (arena ? quality : 1));
     renderer.setSize(clientWidth, clientHeight, false);
     const previous = aspect;
     aspect = clientWidth / clientHeight;
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
     if (aspect !== previous) {
+      gate?.resize(aspect);
       defaultPose = overview(aspect);
       controls.minDistance = defaultPose.distance * .81;
       controls.maxDistance = defaultPose.distance * 1.37;
@@ -360,6 +391,12 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     if (highlighted === room) return;
     paint(highlighted, false);
     paint(room, true);
+    for (const [id,entry] of rooms) {
+      for(const material of entry.paintable) {
+        if(!material.userData.originalColor)material.userData.originalColor=material.color.clone();
+        material.color.copy(material.userData.originalColor).multiplyScalar(room && id!==room.id ? .84 : 1);
+      }
+    }
     highlighted = room;
     focusLight.intensity = room ? 7.5 : 0;
     if (room) focusLight.position.set(room.x - .79, room.y + 2.54, 1.94);
@@ -443,57 +480,67 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     focusLight.position.set(gateLayout.x - .26, gateLayout.y + 1.92, gateLayout.z + 1.55);
     focusLight.intensity = active ? 6.2 : 0;
     gsap.killTweensOf(doors);
-    if (reduced.matches) return invalidate();
+    if (reduced.matches || !motionEnabled) return invalidate();
     gsap.to(doors, { angle: active ? .023 : 0, duration: .22, ease: "sine.out",
       onUpdate: updateDoors });
   }
 
-  function enterWelcome(onDone) {
-    if (mode !== state.gate) return;
+  function enterWelcome(onDone, reverse=false) {
+    if (mode !== (reverse ? state.overview : state.gate)) return;
     mode = state.enteringGate;
     controls.enabled = false;
     gsap.killTweensOf(doors);
-    focusLight.intensity = 0;
+    attention=false;
     gate.setAttention(false);
     gate.clearSweep();
-    const start = welcomePose(aspect);
-    journey = { progress: 0, start, end: defaultPose, curve: welcomeCurve(start, defaultPose) };
-    let litHouse = false;
-    const advance = () => {
-      journey.curve.getPointAt(journey.progress, position);
-      const fov = welcomeLook(position, journey.start, journey.end, look);
-      if (!litHouse && position.z < gateLayout.z - 3.7) {
-        centerSun(0, 0);
-        litHouse = true;
+    setWelcomeMeshes(true);
+    showDollhouse(true);
+    const start=welcomePose(aspect);
+    const end=reverse ? {position:camera.position.clone(),target:controls.target.clone(),fov:camera.fov} : defaultPose;
+    if(!reverse)start.position.copy(camera.position);
+    journey={progress:reverse?1:0,start,end,curve:welcomeCurve(start,end)};
+    let inside=reverse;
+    const advance=()=>{
+      journey.curve.getPoint(journey.progress,position);
+      const fov=welcomeLook(position,journey.start,journey.end,look);
+      const entered=position.z<gateLayout.z-1.75;
+      if(entered!==inside){
+        inside=entered;
+        centerSun(inside?0:gateLayout.x,inside?0:gateLayout.z);
+        setWelcomeMeshes(!inside);
       }
-      setPose({ position, target: look, fov });
+      setPose({position,target:look,fov});
     };
-    const finish = () => {
-      timeline = null;
-      journey = null;
-      mode = state.overview;
-      // The entry gate is only part of the welcome scene. Keep its backdrop
-      // hidden once the camera has arrived at the House overview so it cannot
-      // reappear when a mini-game is closed.
-      setWelcomeMeshes(false);
-      centerSun(0, 0);
-      setPose(defaultPose);
-      controls.enabled = true;
-      controls.update();
+    const tap={value:reverse?1:0};
+    const press=()=>{
+      gate.transition(tap.value);
+      focusLight.position.set(gateLayout.x,gateLayout.y+1.9,gateLayout.z+.9);
+      focusLight.intensity=Math.sin(tap.value*Math.PI)*4;
+      invalidate();
+    };
+    const finish=()=>{
+      timeline=journey=null;
+      mode=reverse?state.gate:state.overview;
+      setWelcomeMeshes(reverse);
+      centerSun(reverse?gateLayout.x:0,reverse?gateLayout.z:0);
+      setPose(reverse?welcomePose(aspect):defaultPose);
+      controls.enabled=!reverse;
+      if(!reverse)controls.update();
+      focusLight.intensity=0;
       onDone();
     };
-    if (reduced.matches) {
-      doors.angle = fullyOpen;
+    if(reduced.matches){
+      doors.angle=reverse?0:fullyOpen;
+      tap.value=reverse?0:1;
+      press();
       updateDoors();
       finish();
       return;
     }
-    timeline = gsap.timeline({ onComplete: finish });
-    timeline.to(doors, {
-      angle: fullyOpen, duration: .88, ease: "power2.inOut", onUpdate: updateDoors,
-      onComplete: () => { renderer.shadowMap.needsUpdate = true; invalidate(); }
-    });
-    timeline.to(journey, { progress: 1, duration: 2.85, ease: "sine.inOut", onUpdate: advance });
+    timeline=gsap.timeline({onComplete:finish});
+    timeline.to(tap,{value:reverse?0:1,duration:.18,onUpdate:press},reverse?2.32:0);
+    timeline.to(doors,{angle:reverse?0:fullyOpen,duration:.63,ease:"power2.inOut",onUpdate:updateDoors},reverse?1.73:.14);
+    timeline.to(journey,{progress:reverse?0:1,duration:2.14,ease:"sine.inOut",onUpdate:advance},reverse?0:.36);
   }
 
   function rayAt(clientX, clientY) {
@@ -503,6 +550,12 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     raycaster.setFromCamera(pointer, camera);
   }
 
+  function stats(){
+    const center=marker.visible && marker.position.clone().project(camera);
+    const play=center && [(1+center.x)*surface.clientWidth/2,(1-center.y)*surface.clientHeight/2];
+    return {play,...renderer.info.memory,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,tier:graphics.tier};
+  }
+  if(new URLSearchParams(location.search).has("houseStats"))window.houseStats=stats;
   function destroy() {
     if (destroyed) return;
     destroyed = true;
@@ -525,6 +578,8 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     const textures = new Set(Array.from(materials, material => material.map).filter(Boolean));
     for (const texture of textures) texture.dispose();
     for (const material of materials) material.dispose();
+    probe.dispose();
+    if (window.houseStats===stats) delete window.houseStats;
     sun.shadow.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
@@ -549,6 +604,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     void preloadEvolution().catch(() => {});
     ({ scene: model } = await house);
     scene.add(model);
+    dollhouse=model.children.filter(part=>!/^welcome-|^landscape$|^clouds$/.test(part.name));
     if (signal.aborted) {
       destroy();
       return null;
@@ -562,6 +618,10 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
         if (mesh.material.name === "BugGO contact shade") mesh.material.depthWrite = false;
         mesh.castShadow = castsShadow && !transparent;
         mesh.receiveShadow = wantsShadow && !transparent;
+        if(mesh.material.metalness>.45 || mesh.material.roughness<.23 || /glass|metal/i.test(mesh.material.name)){
+          mesh.material.envMap=probe;
+          mesh.material.envMapIntensity=1.16;
+        }
         finishSurface(mesh.material);
       });
     }
@@ -593,7 +653,9 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
         ]
       });
     }
-    gate = await prepareWelcomeGate(model);
+    lightPools=addLightPools(model,graphics);
+    gate = await prepareWelcomeGate(model,probe);
+    residents = createResidents(model,model.getObjectByName("welcome-gate-garden"));
     if (signal.aborted) {
       destroy();
       return null;
@@ -605,6 +667,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       setWelcomeMeshes(false);
     }
     ambient = createAmbient(model);
+    residents(0,null,startAtGate);
     shadowWarmupFrames = 4;
     renderer.shadowMap.needsUpdate = true;
   } catch (error) {
@@ -666,14 +729,19 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       rayAt(clientX, clientY);
       return raycaster.intersectObject(gateHit, false).length > 0;
     },
+    pressGate(value){ gate.press(value); invalidate(); },
     setGateHover,
     enterWelcome,
+    hitPlay(clientX,clientY) {
+      rayAt(clientX,clientY);
+      return marker.visible && raycaster.intersectObject(marker,true).length>0;
+    },
     pick(clientX, clientY) {
       if (mode !== state.overview) return null;
       rayAt(clientX, clientY);
       // The 3D play medallion takes precedence over rooms behind it.
-      return (raycaster.intersectObjects(markerProxies, false)[0] ??
-        raycaster.intersectObjects(proxies, false)[0])?.object.userData.room ?? null;
+      if (marker.visible && raycaster.intersectObject(marker,true).length) return highlighted;
+      return raycaster.intersectObjects(proxies,false)[0]?.object.userData.room ?? null;
     },
     highlight,
     zoom(factor) {
@@ -683,23 +751,6 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       camera.position.copy(controls.target).addScaledVector(offset.normalize(), distance);
       controls.update();
       invalidate();
-    },
-    reset(onDone) {
-      controls.enabled = false;
-      mode = state.returning;
-      const from = camera.position.clone();
-      const target = controls.target.clone();
-      const progress = { value: 0 };
-      animateProgress(progress, 1, .54, () => {
-        position.lerpVectors(from, defaultPose.position, progress.value);
-        look.lerpVectors(target, defaultPose.target, progress.value);
-        setPose({ position, target: look, fov: defaultPose.fov });
-      }, () => {
-        mode = state.overview;
-        controls.enabled = true;
-        controls.update();
-        onDone();
-      });
     },
     enter(room, onInterior, onDone) {
       surface.removeAttribute('data-game-scene-ready');

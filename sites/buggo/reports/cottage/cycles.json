@@ -1,0 +1,269 @@
+{
+  "samples": [
+    {
+      "name": "welcome",
+      "renderFps": 0,
+      "rafHz": 74.2,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 27593967,
+      "canvas": 1,
+      "overflow": false,
+      "state": "WELCOME_GATE",
+      "metrics": {
+        "play": false,
+        "geometries": 404,
+        "textures": 5,
+        "calls": 514,
+        "triangles": 630154,
+        "tier": 2
+      }
+    },
+    {
+      "name": "home",
+      "renderFps": 0,
+      "rafHz": 75.6,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 27831089,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": [
+          608.1983934304131,
+          593.7104140310051
+        ],
+        "geometries": 409,
+        "textures": 5,
+        "calls": 315,
+        "triangles": 352538,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return0",
+      "renderFps": 0,
+      "rafHz": 74,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 30011218,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 440,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return1",
+      "renderFps": 0,
+      "rafHz": 75.9,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 30305452,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 440,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return2",
+      "renderFps": 0,
+      "rafHz": 75.9,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 31275523,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 438,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return3",
+      "renderFps": 0,
+      "rafHz": 74.2,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 31750158,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 438,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return4",
+      "renderFps": 0,
+      "rafHz": 76.3,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 32477436,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 437,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return5",
+      "renderFps": 0,
+      "rafHz": 76,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 32778054,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 437,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return6",
+      "renderFps": 0,
+      "rafHz": 76.3,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 32862066,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 437,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return7",
+      "renderFps": 0,
+      "rafHz": 75.8,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 32915714,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 437,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return8",
+      "renderFps": 0,
+      "rafHz": 74.4,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 33041354,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 438,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return9",
+      "renderFps": 0,
+      "rafHz": 75.4,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 33324089,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 438,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return10",
+      "renderFps": 0,
+      "rafHz": 75.6,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 33407262,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 437,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    },
+    {
+      "name": "return11",
+      "renderFps": 0,
+      "rafHz": 75.2,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 33500362,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 437,
+        "textures": 5,
+        "calls": 310,
+        "triangles": 345318,
+        "tier": 2
+      }
+    }
+  ],
+  "errors": [
+    [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "http://127.0.0.1:4173/api/rounds"
+    ],
+    [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "http://127.0.0.1:4173/api/rounds"
+    ]
+  ]
+}

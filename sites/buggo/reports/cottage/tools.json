@@ -1,0 +1,73 @@
+{
+  "samples": [
+    {
+      "name": "profile",
+      "opened": true
+    },
+    {
+      "name": "leaderboard",
+      "opened": true
+    },
+    {
+      "sound": true
+    },
+    {
+      "name": "welcome",
+      "renderFps": 61.8,
+      "rafHz": 61.8,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 33257685,
+      "canvas": 1,
+      "overflow": false,
+      "state": "WELCOME_GATE",
+      "metrics": {
+        "play": false,
+        "geometries": 405,
+        "textures": 5,
+        "calls": 237,
+        "triangles": 321022,
+        "tier": 2
+      }
+    },
+    {
+      "name": "home",
+      "renderFps": 61.9,
+      "rafHz": 61.9,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 40117435,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 405,
+        "textures": 5,
+        "calls": 309,
+        "triangles": 343652,
+        "tier": 2
+      }
+    },
+    {
+      "title": "Phòng khách\nTắc kè săn mồi",
+      "coords": [
+        682.9827943944215,
+        675.4797476485044
+      ],
+      "returned": true
+    },
+    {
+      "reverse": true,
+      "settings": true
+    }
+  ],
+  "errors": [
+    [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "http://127.0.0.1:4173/api/leaderboard?period=all&game=hungry-gecko&rules=progression-v3"
+    ],
+    [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "http://127.0.0.1:4173/api/rounds"
+    ]
+  ]
+}

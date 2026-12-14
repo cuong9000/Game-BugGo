@@ -30,7 +30,7 @@ body.hub-route {
 .hub-stage:is([data-house-state="ROOM_FOCUS"], [data-house-state="RETURN_TO_HOUSE"]) canvas { cursor: progress; }
 .hub-surface:focus-visible { outline-offset: -4px; }
 
-.hub-stage:is([data-house-state="LOADING"], [data-house-state="WELCOME_GATE"], [data-house-state="GATE_ARRIVAL"]) :is(.hub-hud, .hub-home) {
+.hub-stage:is([data-house-state="LOADING"], [data-house-state="GATE_ARRIVAL"]) :is(.hub-hud, .hub-home) {
   display: none;
 }
 .hub-stage[data-house-state="WELCOME_GATE"] .hub-surface[data-gate-hit] canvas { cursor: pointer; }
@@ -73,7 +73,10 @@ body.hub-route {
   background: #fbdf8e;
   color: #4d3a21;
 }
-.hub-stage[data-house-state="HOUSE_OVERVIEW"] .hub-home { display: none; }
+.hub-stage[data-house-state="WELCOME_GATE"] :is(.hub-logo,.hub-home) { display:none; }
+.hub-stage[data-house-state="WELCOME_GATE"] .hub-hud { justify-content:flex-end; }
+.hub-stage[data-house-state="RETURN_TO_HOUSE"] .hub-home { visibility:hidden; }
+.hub-stage .hub-tools .hub-tool svg { filter:drop-shadow(0 1px 0 #fff7cf) drop-shadow(0 2px 1px #7c451d4a); }
 .hub-stage[data-house-state="GAMEPLAY"] .hub-tools { display: none; }
 .hub-stage[data-house-state="GAMEPLAY"] .hub-home {
   top: var(--hud-top);
@@ -101,11 +104,11 @@ body.hub-route {
   padding: 7px 13px 8px;
   border: 1px solid #776244;
   border-radius: 13px;
-  background: #fff8de;
-  color: #342d20;
-  box-shadow: 0 3px 0 #59452f5c, 0 8px 20px #2d3b2533;
+  color: #493326;
+  box-shadow: inset 0 0 0 2px #ffedbe, 0 4px 0 #89512d, 0 8px 20px #2d3b2533;
   pointer-events: none;
   line-height: 1.2;
+  text-shadow: 0 1px #fff1d6;
 }
 .hub-room-label::after {
   content: "";
@@ -116,7 +119,7 @@ body.hub-route {
   height: 10px;
   border: solid #776244;
   border-width: 0 1px 1px 0;
-  background: #fff8de;
+  background: #f3c17d;
   transform: translateX(-50%) rotate(45deg);
 }
 .hub-room-label span { color: #655937; font-size: .8125rem; font-weight: 850; }

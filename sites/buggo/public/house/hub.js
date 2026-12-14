@@ -1,3 +1,4 @@
+import { getSiteAudio } from "../audio/audio-manager.js";
 import { games, icon, setting } from "../ui.js";
 import { houseRooms } from "./rooms.js";
 import { houseState as state } from "./states.js";
@@ -47,7 +48,7 @@ function content() {
         <span>Chuyển động môi trường</span><span class="hub-switch" aria-hidden="true"></span>
       </button>
       <h3>Điều khiển</h3>
-      <p>Kéo để xoay, cuộn hoặc chụm hai ngón tay để thu phóng. Chạm hoặc bấm vào phòng để vào.</p>
+      <p>Kéo để xoay, cuộn hoặc chụm hai ngón tay để thu phóng. Trên điện thoại, chạm phòng rồi chạm nút tam giác để chơi.</p>
       <p>Dùng phím mũi tên để chọn phòng và Enter để mở.</p>
       <footer class="platform-popup-footer"><button type="button" class="button platform-exit" data-hud="close-settings">${icon('exit',22)}<span>Thoát</span></button></footer>
     </dialog>
@@ -85,7 +86,6 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   let stopGame;
   let gameSession;
   let fallback = false;
-  let welcomeTimer;
   let ignoreSelectionUntil=0;
   let exitPaused=false;
   const exitConfirm=createExitConfirm(stage,{signal,
@@ -100,13 +100,11 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   }
 
   function setPhase(value, announcement = "") {
-    clearTimeout(welcomeTimer);
-    welcomeTimer = undefined;
     phase = value;
     if(value===state.gate||value===state.enteringGate||value===state.overview){
       if(!navigator.connection?.saveData)for(const game of games)void preloadGame(game).catch(()=>{});
     }
-    if (value === state.gate) welcomeTimer = setTimeout(openWelcome, 5000);
+
     stage.dataset.houseState = value;
     onHousePhase?.(value);
     if (value !== state.gameplay) pauseButton.hidden = true;
@@ -119,6 +117,8 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
       : "Dùng các phím mũi tên để đổi phòng, Enter để vào phòng, dấu cộng và dấu trừ để thu phóng.";
     const moving = value === state.enteringGate || value === state.focus || value === state.returning ||
       (value === state.interior && !interiorReady);
+    returnButton.title = value===state.overview ? "Về cửa chính" : "Về toàn cảnh ngôi nhà";
+    returnButton.setAttribute("aria-label",returnButton.title);
     returnButton.disabled = value === state.loading || moving;
     for (const button of stage.querySelectorAll(".hub-tools button:not([data-hud=sound])")) button.disabled = moving;
     if (value !== state.overview) label.hidden = true;
@@ -152,6 +152,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     view?.highlight(room);
     label.hidden = !room;
     if (!room) return;
+    getSiteAudio().roomCue();
     label.querySelector("span").textContent = room.game.room;
     label.querySelector("strong").textContent = room.game.name;
     if (announce) feedback.textContent = room.game.room + ". " + room.game.name;
@@ -167,8 +168,9 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     if (!point) return;
     const half = label.offsetWidth / 2;
     const left = Math.max(half + 10, Math.min(point.x, stage.clientWidth - half - 10));
-    const top = Math.max(label.offsetHeight + 80, Math.min(point.y, stage.clientHeight - 26));
+    const top = Math.max(label.offsetHeight + 72, Math.min(point.y, stage.clientHeight - 26));
     label.style.transform = `translate(${left}px, ${top}px) translate(-50%, -100%)`;
+    return { x:left, y:top-label.offsetHeight/2, width:half*2, height:label.offsetHeight };
   }
 
   function updateAmbient() {
@@ -261,7 +263,10 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
       if (view) {
         highlight(null);
         setPhase(state.returning);
-        view.reset(() => setPhase(state.overview));
+        view.enterWelcome(() => {
+          passedWelcome = false;
+          setPhase(state.gate,"Cửa chính BugGO");
+        }, true);
       }
       return;
     }
@@ -331,13 +336,14 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
       if (signal.aborted || !view) return;
       notice.hidden = true;
       setPhase(startAtGate ? state.gate : state.overview,
-        startAtGate ? "Cổng chào BugGO. Chạm vào cổng hoặc nhấn Enter để mở." : "Toàn cảnh ngôi nhà BugGO");
+        startAtGate ? "Cổng chào BugGO. Chạm nút tam giác hoặc nhấn Enter để mở." : "Toàn cảnh ngôi nhà BugGO");
       updateAmbient();
       if (directPlay) {
         passedWelcome = true;
         select(playable);
       }
-    } catch {
+    } catch (error) {
+      console.error(error);
       showFallback();
     }
   }
@@ -405,9 +411,10 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     pointers.add(event.pointerId);
     if (pointers.size === 1) dragging = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
     else if (dragging) dragging.moved = true;
-    highlight(null);
-    surface.removeAttribute("data-room-hit");
-    if (phase === state.gate) markGate(Boolean(gateHit(event)));
+    if (phase === state.gate) {
+      markGate(Boolean(gateHit(event)));
+      view.pressGate(Boolean(gateHit(event)));
+    }
   }, { signal });
   surface.addEventListener("pointermove", event => {
     if (phase !== state.overview && phase !== state.gate) return;
@@ -422,24 +429,29 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
       highlight(room);
     }
   }, { signal });
-  surface.addEventListener("pointerleave", () => {
+  surface.addEventListener("pointerleave", event => {
     markGate(false);
     surface.removeAttribute("data-room-hit");
-    if (!surface.matches(":focus-visible")) highlight(null);
+    if (!surface.matches(":focus-visible") && event.pointerType!=="touch") highlight(null);
   }, { signal });
   window.addEventListener("pointerup", event => {
     if (!pointers.delete(event.pointerId) || dragging?.id !== event.pointerId) return;
     const selectRoom = !dragging.moved && surface.contains(event.target);
     dragging = null;
     if (phase === state.gate) {
+      view.pressGate(false);
       if (selectRoom && gateHit(event)) openWelcome();
       else markGate(false);
-    } else if (selectRoom) select(pick(event));
+    } else if (selectRoom && phase===state.overview) {
+      const room=pick(event);
+      if (event.pointerType!=="touch" || (highlighted && view.hitPlay(event.clientX,event.clientY))) select(room);
+      else highlight(room);
+    }
   }, { signal });
   window.addEventListener("pointercancel", event => {
     pointers.delete(event.pointerId);
     if (dragging?.id === event.pointerId) dragging = null;
-    if (phase === state.gate) markGate(false);
+    if (phase === state.gate) {view.pressGate(false);markGate(false);}
   }, { signal });
 
   paintSound(sound);
@@ -447,7 +459,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   void loadScene();
 
   return () => {
-    clearTimeout(welcomeTimer);
+
     abort.abort();
     if (popup.open) popup.close();
     if (settings.open) settings.close();

@@ -879,3 +879,14 @@
 
 - Hiện nút Home bên trái nút Pause khi đang chơi Muỗi đột kích, tái sử dụng navigation/cleanup hiện có. Home vẫn ẩn ở popup.
 - Kiểm tra Chrome desktop/mobile, pause/resume, thoát và vào lại: PASS; reports/defender-gameplay-home.
+
+## 2026-12-14 · BugGO House V2
+
+- Thay cổng chào bằng nhà sân vườn. Nút Play mở cửa, nút nhà ở Home quay ra sân. Bỏ tự động vào sau năm giây.
+- Bổ sung hoạt cảnh, vật liệu và ánh sáng cho sáu phòng. Chạm để chọn rồi chạm Play. Hỗ trợ quality=low, medium, high và tự điều chỉnh mặc định.
+- [Ảnh, đo hiệu năng và giới hạn nghiệm thu](../reports/cottage/README.md).
+
+## 2026-12-14 · Vườn trước nhà V2
+
+- Thêm hai cây cam và bốn cây nền với thân phân nhánh, lá có gân nổi, màu theo hướng nắng và tán rung nhẹ theo gió. Làm mới bụi cây, bồn hoa, chậu cây và thảm cỏ viền lối đi.
+- Tạo mô hình trực tiếp trong scripts/welcome-garden.mjs và đóng gói cùng GLB của ngôi nhà. Chỉ áp dụng cho sân ở màn hình chờ.

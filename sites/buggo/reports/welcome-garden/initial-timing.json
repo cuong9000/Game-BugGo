@@ -1,0 +1,71 @@
+{
+  "samples": [
+    {
+      "width": 1280,
+      "height": 800,
+      "fps": 3.2,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 402,
+      "textures": 5,
+      "calls": 249,
+      "triangles": 385730,
+      "tier": 2
+    },
+    {
+      "width": 1920,
+      "height": 900,
+      "fps": 2.5,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 248,
+      "triangles": 387102,
+      "tier": 2
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "fps": 3.5,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 235,
+      "triangles": 380666,
+      "tier": 2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "fps": 6.7,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 233,
+      "triangles": 379998,
+      "tier": 2
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "fps": 4.6,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 239,
+      "triangles": 371922,
+      "tier": 2
+    }
+  ],
+  "errors": [],
+  "roundTrip": true
+}

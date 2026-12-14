@@ -1,0 +1,25 @@
+{
+  "samples": [
+    {
+      "name": "welcome",
+      "renderFps": 25.6,
+      "rafHz": 75.2,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 53116982,
+      "canvas": 1,
+      "overflow": false,
+      "state": "WELCOME_GATE"
+    },
+    {
+      "name": "home",
+      "renderFps": 24.6,
+      "rafHz": 75.5,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 32389442,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW"
+    }
+  ],
+  "errors": []
+}

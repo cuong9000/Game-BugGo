@@ -5,8 +5,10 @@ import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { houseRooms, roomDepth, roomHeight, roomWidth } from "../public/house/rooms.js";
 import { gateLayout, trailX } from "../public/house/gate-layout.js";
-import { buildGardenGate, buildWelcomeDecor, buildWelcomeGate, extendTrail } from "./welcome-art.mjs";
+import { dressHouse, buildGardenGate } from "./welcome-art.mjs";
 import { ball, box, buildEvolutionGecko, characterSet, disk, group, motionGroup, motionPivot, stick } from "./house-art.mjs";
+
+import { enrichRoom } from "./interior.mjs";
 
 const house = new T.Scene();
 const halfDepth = roomDepth / 2;
@@ -19,7 +21,6 @@ const sky = 0x9bd9ed;
 const leaf = 0x83b84d;
 const cream = 0xffefd2;
 const teal = 0x509281;
-const roof = 0xcd7356;
 const groups = [];
 
 function layer(name, x = 0, y = 0, z = 0) {
@@ -206,10 +207,9 @@ for (const room of houseRooms) {
   const frontInset = room.level === 2 ? .32 : 0;
   const shell = layer("shell-" + id, x, y, 0);
   const flooring = box(shell, 0, -.12, -frontInset / 2, roomWidth, .24, roomDepth - frontInset, floor);
-  if (id === "jumping-box") {
-    flooring.material = new T.MeshStandardMaterial({ name: "BugGO wood", color: floor, roughness: .71 });
-  }
-  box(shell, 0, 1.56, -halfDepth, roomWidth, 3.13, .18, wall);
+  flooring.material = new T.MeshStandardMaterial({ name: "BugGO flooring", color: floor, roughness: id === "jumping-box" ? .28 : .67 });
+  box(shell, 0, 1.56, -halfDepth, roomWidth, 3.13, .18, wall).material =
+    new T.MeshStandardMaterial({ name: "BugGO shell", color: wall, roughness: .87 });
   box(shell, 0, .1, -halfDepth + .1, roomWidth, .2, .11, accent);
   box(shell, 0, -.183, halfDepth + .059 - frontInset, roomWidth - .1, .14, .13, accent);
   box(shell, 0, -.26, halfDepth + .075 - frontInset, roomWidth + .11, .09, .2, trim);
@@ -218,6 +218,7 @@ for (const room of houseRooms) {
   }
   const inside = layer("interior-" + id, x, y, 0);
   interiors[id](inside);
+  enrichRoom(inside,id);
   characterSet(layer("characters-" + id, x, y, 0), id);
 }
 
@@ -239,26 +240,8 @@ box(framing, 0, .25, 0, roomWidth * 3 + .42, .105, roomDepth + .33, trim);
 box(framing, 0, .38 + roomHeight * 2 - .249, -2.35, roomWidth * 3 + .37, .26, .36, trim);
 
 const top = layer("roof");
-const ridge = { y: 8.53, z: -1.99 };
-const ends = [{ y: 7.06, z: -3.23 }, { y: 7.45, z: -.85 }];
-for (const end of ends) {
-  const y = (ridge.y + end.y) / 2;
-  const z = (ridge.z + end.z) / 2;
-  const angle = Math.atan2(ridge.y - end.y, end.z - ridge.z);
-  const length = Math.hypot(end.z - ridge.z, ridge.y - end.y);
-  box(top, 0, y, z, roomWidth * 3 + .82, .2, length, roof).rotation.x = angle;
-  for (let i = 0; i < 28; i++) {
-    const x = (i - 13.5) * .465;
-    box(top, x, y + .095, z, .345, .09, length + .03, i % 5 === 0 ? 0xe59972 : 0xdb8966).rotation.x = angle;
-  }
-  box(top, 0, end.y + .015, end.z, roomWidth * 3 + .99, .205, .16, 0xc9654d);
-}
-box(top, 0, ridge.y + .072, ridge.z, roomWidth * 3 + .82, .22, .29, 0xee8b65);
-box(top, 3.82, 8.44, -2.24, .64, 1.21, .56, 0xd78368);
-box(top, 3.82, 9.046, -2.24, .82, .2, .7, 0xf5ad87);
-box(top, 3.82, 9.147, -2.24, .47, .026, .43, darkWood);
-
 const garden = layer("garden");
+dressHouse(top,garden);
 const terrace = new T.Group();
 garden.add(terrace);
 disk(terrace, 0, -.547, .08, 8.28, .82, 4.61, 0xc6a47b);
@@ -266,14 +249,6 @@ disk(terrace, 0, -.178, .08, 8.39, .31, 4.71, 0xaad176);
 disk(terrace, 0, -.037, .08, 8.29, .065, 4.62, 0xc4df8e);
 for (const [x, z, sx, sz] of [[0, 2.63, 1.01, .34], [.11, 3.14, 1.07, .35], [.48, 3.63, 1.12, .34], [.94, 4.08, 1.17, .32]]) {
   disk(garden, x, .022, z, sx, .072, sz, 0xf3d9a5);
-}
-for (const [x, z, scale] of [[-7.01, -.99, 1.26], [6.94, -.98, 1.3], [-6.63, -2.64, 1.4], [6.73, 2.54, .88], [-7, 2.17, .79]]) {
-  const tree = group(garden, x, 0, z, scale);
-  stick(tree, [0, 0, 0], [0, 1.19, 0], .13, 0xa77d57);
-  const crown = motionPivot(tree, "tree-sway", [0, .91, 0]);
-  ball(crown, 0, 1.31, 0, .65, .71, .61, leaf, true);
-  ball(crown, -.29, 1.1, .21, .51, .53, .43, 0xa8c866, true);
-  ball(crown, .29, 1.49, -.19, .47, .52, .46, 0x93be63, true);
 }
 for (const [x, z] of [[-5.84, 2.78], [-5.46, 2.93], [-3.01, 3.59], [-3.24, 3.71], [4.77, 3.28], [5.08, 3.08], [6.15, 1.59], [-6.25, .92]]) {
   const flower = group(garden, x, 0, z);
@@ -299,9 +274,7 @@ for (const [x, y, z, scale] of [
 }
 
 const { x: gateX, y: gateY, z: gateZ } = gateLayout;
-buildWelcomeGate(layer("welcome-gate", gateX, gateY, gateZ));
 buildGardenGate(layer("welcome-gate-garden", gateX, gateY, gateZ));
-buildWelcomeDecor(layer("welcome-decor", gateX, gateY, gateZ));
 
 const meadow = layer("landscape");
 const field = new T.PlaneGeometry(240, 240, 60, 60);
@@ -322,6 +295,7 @@ for (let i = 0; i < ground.count; i++) {
   if (z >= 12) {
     const corridor = 1 - T.MathUtils.smoothstep(Math.abs(x - trailX(z)), 1.82, 6.6);
     y = T.MathUtils.lerp(y, gateLayout.y, corridor);
+    if (z>=20) y=gateLayout.y-.065;
   }
   ground.setY(i, y);
   grassTone.copy(lightGrass).lerp(darkGrass, .48 + ripple * .38);
@@ -363,7 +337,6 @@ for (let index = 0; index < 16; index++) {
   disk(meadow, x, -.982, z, 1.03 + .034 * index, .068, .57, index % 3 === 1 ? 0xe6ce98 : 0xe9d39f);
 }
 
-extendTrail(meadow);
 
 for (let i = 0; i < 36; i++) {
   const angle = i * 2.39996;

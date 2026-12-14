@@ -1,0 +1,41 @@
+{
+  "samples": [
+    {
+      "name": "welcome",
+      "renderFps": 61.5,
+      "rafHz": 61.5,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 40856230,
+      "canvas": 1,
+      "overflow": false,
+      "state": "GATE_ARRIVAL",
+      "metrics": {
+        "geometries": 398,
+        "textures": 5,
+        "calls": 497,
+        "triangles": 621726,
+        "tier": 2
+      }
+    },
+    {
+      "name": "home",
+      "renderFps": 68.3,
+      "rafHz": 68.3,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 38051003,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "geometries": 402,
+        "textures": 5,
+        "calls": 300,
+        "triangles": 315326,
+        "tier": 2
+      }
+    }
+  ],
+  "errors": [
+    "THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false\n\nMaterial Name: BugGO shell\nMaterial Type: MeshStandardMaterial\n\nProgram Info Log: Fragment shader is not compiled.\n\nFRAGMENT\n\nERROR: 0:1613: 'p' : redefinition\n\n  1608:     plank.y += .5*mod(floor(plank.x),2.);\n  1609:     vec2 seam = abs(fract(plank)-.5);\n  1610:     diffuseColor.rgb *= 1.-.22*smoothstep(.472,.5,max(seam.x,seam.y));\n  1611:   }\n  1612: \n> 1613:   vec3 p = vSurfacePosition;\n  1614:   float fleck = surfaceNoise(p * 59.0) - .5;\n  1615:   float cloud = surfaceNoise(p * 4.2) - .5;\n  1616:   diffuseColor.rgb *= 1. + cloud * .115 + fleck * .19 * (1. - smoothstep(.02,.06,length(fwidth(p))));\n  1617: \n  1618: #ifdef USE_ALPHAMAP\n  1619: \tdiffuseColor.a *= texture2D( alphaMap, vAlphaMapUv ).g;"
+  ]
+}

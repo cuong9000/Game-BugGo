@@ -847,3 +847,15 @@ Sau mỗi phase ghi bằng chứng, file thay đổi, lệnh test và kết qu�
 - [x] Commit dad5ae9 pushed to feature/spider-level-upgrade; existing Vercel project production deployment dpl_EiEhURaAeWi934DWMmyosvUN8zd9 READY at https://game-bug-go.vercel.app/.
 - [x] Production build and 416/416 regression tests PASS. Nine production runtime assets match committed Git blobs; six current-rules leaderboard GET endpoints return200 with valid entries. No database migration or player-data mutation.
 - Release evidence, browser smoke results and verification limits: ../reports/hard-release-20261211/README.md.
+
+## BugGO House V2 · 2026-12-14
+
+- [x] Dựng ngoại thất, nội thất sáu phòng, nhân vật và chuyển cảnh hai chiều. Giữ mapping trong registry.
+- [x] Build GLB và gzip, test tự động, chụp ảnh giao diện, chạy 12 lượt vào và thoát game. Xem [QA](../reports/cottage/README.md).
+- [ ] Xác nhận trên thiết bị thật, theo dõi bộ nhớ dài hạn và kiểm thử tài khoản, điểm, bảng xếp hạng khi có dịch vụ online.
+
+## Cây trong màn hình chờ V2 · 2026-12-14
+
+- [x] Thay sáu cây hai bên và sau nhà, cụm cây bụi, chậu hoa, bồn cửa sổ và cỏ ven lối đi. Tách khỏi cây của Home.
+- [x] Kiểm thử số cây, chuyển động, khôi phục khi tắt hoạt cảnh và đường camera. [Bằng chứng](../reports/welcome-garden/README.md).
+- [ ] Đối chiếu FPS trên thiết bị thật vì các lần đo Chrome headless khác nhau đáng kể.

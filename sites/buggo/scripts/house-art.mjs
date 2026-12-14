@@ -403,7 +403,8 @@ function gecko(g, evolution = false) {
 }
 
 function mouse(g) {
-  tube(g, [[-.37, .25, -.21], [-.91, .14, -.53], [-1.14, .37, -.26], [-1.11, .62, .02]], .064, 0xe7a1a5);
+  const tail = motionPivot(g, "mouse-tail", [-.37, .25, -.21]);
+  tube(tail, [[-.37, .25, -.21], [-.91, .14, -.53], [-1.14, .37, -.26], [-1.11, .62, .02]], .064, 0xe7a1a5);
   ball(g, -.12, .55, -.12, .61, .59, .49, 0x8a88aa);
   ball(g, -.11, .48, .23, .4, .39, .24, 0xd9d0dc);
   ball(g, -.12, 1.04, .17, .57, .49, .45, 0x9e9bb9);
@@ -411,7 +412,8 @@ function mouse(g) {
     const x = -.12 + side * .39;
     ball(g, x, 1.43, .06, .31, .35, .14, 0x7d7b9c).rotation.z = side * -.28;
     ball(g, x, 1.45, .17, .22, .25, .062, 0xf2adb3).rotation.z = side * -.28;
-    ball(g, -.13 + side * .34, .12, .28, .23, .12, .24, 0xa2a0bd);
+    const foot = motionPivot(g, "mouse-foot", [-.13 + side * .34, .12, .28], side);
+    ball(foot, -.13 + side * .34, .12, .28, .23, .12, .24, 0xa2a0bd);
     for (const y of [.9, .99]) {
       stick(g, [-.11 + side * .23, y, .53], [-.11 + side * .61, y + (y - .95), .65], .012, 0x53445b);
     }
@@ -420,10 +422,11 @@ function mouse(g) {
   ball(g, -.115, .9, .54, .29, .16, .17, 0xdfd6e0);
   mouth(g, -.09, .85, .68, .124);
   ball(g, -.07, .967, .69, .113, .072, .079, 0x4b354f);
-  const cheese = disk(g, .62, .42, .55, .42, .25, .42, "gold", 3);
+  const wedge = motionPivot(g, "mouse-cheese", [.62, .42, .55]);
+  const cheese = disk(wedge, .62, .42, .55, .42, .25, .42, "gold", 3);
   cheese.rotation.y = -.35;
   for (const [x, z, r] of [[.56, .51, .074], [.73, .67, .057], [.56, .72, .043]]) {
-    ball(g, x, .548, z, r, .014, r, 0xfa962d, true);
+    ball(wedge, x, .548, z, r, .014, r, 0xfa962d, true);
   }
   stick(g, [.31, .64, .16], [.56, .53, .42], .13, 0x9e9bb9, true);
   stick(g, [-.52, .67, .12], [-.31, .49, .59], .12, 0x9e9bb9, true);
@@ -612,10 +615,12 @@ function roach(g) {
   shell.rotation.x = -.31;
   for (const side of [-1, 1]) {
     ball(g, side * .22, .67, -.25, .256, .48, .43, side === 1 ? 0xa85a30 : 0xbc6b39).rotation.z = side * -.22;
-    for (const y of [.2, .44, .65]) {
+    for (const [i, y] of [.2, .44, .65].entries()) {
       const knee = [side * .59, y + .08, .14];
-      stick(g, [side * .35, y, -.04], knee, .062, 0x723c2e, true);
-      stick(g, knee, [side * .62, y - .085, .3], .052, 0x723c2e, true);
+      const hip = [side * .35, y, -.04];
+      const leg = motionPivot(g, "roach-leg", hip, i === 1 ? -side : side);
+      stick(leg, hip, knee, .062, 0x723c2e, true);
+      stick(leg, knee, [side * .62, y - .085, .3], .052, 0x723c2e, true);
     }
   }
   ball(g, 0, .53, .15, .35, .45, .274, 0xe99136);
@@ -640,6 +645,24 @@ export function buildEvolutionGecko(parent) {
     }
     node.material = clayFinishes.get(source);
   });
+}
+
+// Keep one velvet surface per pivot so stripes and spots batch with each
+// other. Leave polished eyes, silk, wings and the gameplay fly palette intact.
+const fur = new T.MeshPhysicalMaterial({
+  name: "BugGO velvet", vertexColors: true, roughness: .94,
+  sheen: .8, sheenColor: 0xffd7b7, sheenRoughness: .84
+});
+function batchFur(node) {
+  if (!node.isMesh || node.material.name !== "BugGO velvet") return;
+  const color = node.material.color;
+  const geometry = node.geometry.clone();
+  const count = geometry.attributes.position.count;
+  const rgb = new T.BufferAttribute(new Uint8Array(count * 3), 3, true);
+  for (let i = 0; i < count; i++) rgb.setXYZ(i, color.r, color.g, color.b);
+  geometry.setAttribute("color", rgb);
+  node.geometry = geometry;
+  node.material = fur;
 }
 
 export function characterSet(parent, id) {
@@ -669,4 +692,5 @@ export function characterSet(parent, id) {
       spider(motionGroup(parent, "breathe", -.06, 0, -.65, 1.01));
       break;
   }
+  if (id !== "hungry-gecko") parent.traverse(batchFur);
 }

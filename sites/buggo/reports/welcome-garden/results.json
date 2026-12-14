@@ -1,0 +1,80 @@
+{
+  "samples": [
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1280,
+      "height": 800,
+      "fps": 3.1,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 402,
+      "textures": 5,
+      "calls": 245,
+      "triangles": 385714,
+      "tier": 2,
+      "roundTrip": true
+    },
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1920,
+      "height": 900,
+      "fps": 13.5,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 249,
+      "triangles": 387106,
+      "tier": 2,
+      "roundTrip": true
+    },
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 820,
+      "height": 1180,
+      "fps": 18.8,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 235,
+      "triangles": 380666,
+      "tier": 1,
+      "roundTrip": true
+    },
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 390,
+      "height": 844,
+      "fps": 35.4,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 221,
+      "triangles": 364806,
+      "tier": 1,
+      "roundTrip": true
+    },
+    {
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 844,
+      "height": 390,
+      "fps": 22.9,
+      "overflow": false,
+      "canvases": 1,
+      "play": false,
+      "geometries": 405,
+      "textures": 5,
+      "calls": 249,
+      "triangles": 388768,
+      "tier": 1,
+      "roundTrip": true
+    }
+  ],
+  "errors": []
+}

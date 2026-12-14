@@ -1,0 +1,58 @@
+{
+  "samples": [
+    {
+      "name": "welcome",
+      "renderFps": 41.4,
+      "rafHz": 41.4,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 33963132,
+      "canvas": 1,
+      "overflow": false,
+      "state": "WELCOME_GATE",
+      "metrics": {
+        "play": false,
+        "geometries": 413,
+        "textures": 5,
+        "calls": 256,
+        "triangles": 381360,
+        "tier": 2
+      }
+    },
+    {
+      "name": "home",
+      "renderFps": 55.3,
+      "rafHz": 55.3,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 770 (0x00004690) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "heap": 37640187,
+      "canvas": 1,
+      "overflow": false,
+      "state": "HOUSE_OVERVIEW",
+      "metrics": {
+        "play": false,
+        "geometries": 413,
+        "textures": 5,
+        "calls": 309,
+        "triangles": 343652,
+        "tier": 2
+      }
+    },
+    {
+      "title": "Phòng khách\nTắc kè săn mồi",
+      "coords": [
+        682.9253018368283,
+        675.8299471615604
+      ],
+      "returned": true
+    },
+    {
+      "reverse": true,
+      "settings": true
+    }
+  ],
+  "errors": [
+    [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "http://127.0.0.1:4173/api/rounds"
+    ]
+  ]
+}

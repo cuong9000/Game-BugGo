@@ -1,3 +1,4 @@
+import {animateInterior} from "./interior-motion.js";
 const clips = {
   breathe(node, t, base, strength) {
     const swell = Math.sin(t * 2.6) * .015 * strength;
@@ -39,6 +40,11 @@ const clips = {
   "spider-leg"(node, t, base, strength, direction) {
     node.rotation.z = base.rotation.z + Math.sin(t * 4.7) * .073 * direction * strength;
   },
+  "orchard-sway"(node,t,base) {
+    const breeze = Math.sin(t*.83)+.33*Math.sin(t*1.91);
+    node.rotation.z = base.rotation.z + .014*breeze;
+    node.rotation.x = base.rotation.x + .009*Math.cos(t*.79);
+  },
   "tree-sway"(node, t, base) {
     node.rotation.z = base.rotation.z + Math.sin(t * 1.02) * .062;
     node.rotation.x = base.rotation.x + Math.cos(t * .78) * .042;
@@ -53,11 +59,12 @@ export function createAmbient(model) {
   const tracks = [];
   const phases = new WeakMap();
   model.traverse(node => {
-    const run = clips[node.userData.motion];
+    const kind = node.userData.motion;
+    const run = kind?.startsWith("decor-") ? (item,t)=>animateInterior(item,kind,t) : clips[kind];
     if (!run) return;
     let owner = node.parent;
     while (owner && !owner.name.startsWith("characters-")) owner = owner.parent;
-    let phase = tracks.length * 1.618;
+    let phase = /^decor-(drop|ripple)$/.test(kind) ? 0 : tracks.length * 1.618;
     if (node.userData.motion === "fly-wing" || node.userData.motion === "blink") {
       const group = phases.get(node.parent) ?? new Map();
       phase = group.get(node.userData.motion) ?? phase;

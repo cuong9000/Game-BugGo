@@ -2,12 +2,8 @@ export const gateLayout = Object.freeze({
   x: 3.52,
   y: -1.04,
   z: 36.4,
-  opening: 2.06,
-  spring: 2.8,
-  rise: 1.02,
-  postDepth: .7,
-  signHeight: 4.17,
-  signDepth: .58
+  opening: 1.16,
+  spring: 3.35
 });
 
 export function trailX(z) {

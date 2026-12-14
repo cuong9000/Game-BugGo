@@ -271,6 +271,19 @@ function createAudioManager(owner) {
     get state() { return cue(area, game).state; },
     setArea(value) { area = value; reconcile(); },
     setMuted, unlock, detach,
+    roomCue() {
+      if (!context || context.state!=="running" || !canHear() || game) return;
+      const note=context.createOscillator(), volume=context.createGain(), t=context.currentTime;
+      note.frequency.setValueAtTime(620,t);
+      note.frequency.exponentialRampToValueAtTime(846,t+.085);
+      volume.gain.setValueAtTime(.0001,t);
+      volume.gain.exponentialRampToValueAtTime(.026,t+.012);
+      volume.gain.exponentialRampToValueAtTime(.0001,t+.128);
+      note.connect(volume).connect(context.destination);
+      note.onended=()=>{note.disconnect();volume.disconnect();};
+      note.start(t);
+      note.stop(t+.13);
+    },
     bindGestures(doc) {
       if (documents.has(doc)) return;
       documents.add(doc);

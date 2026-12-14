@@ -1,7 +1,7 @@
 import { CatmullRomCurve3, Vector3 } from "./vendor.js";
 import { gateLayout as gate, trailX } from "./gate-layout.js";
 
-const overviewFov = 38;
+const overviewFov = 33;
 const overviewTarget = new Vector3(0, 4.02, 0);
 const framing = [
   [-6.94, 8.75, -1.98], [6.94, 8.75, -1.98], [3.83, 9.25, -2.22],
@@ -18,7 +18,7 @@ export function overviewDistance(aspect, direction) {
   const up = new Vector3().crossVectors(direction, right);
   const tanY = Math.tan(overviewLens(aspect) / 2 * Math.PI / 180);
   const tanX = tanY * aspect;
-  const margin = aspect < 1.13 ? .89 : .88;
+  const margin = aspect < 1.13 ? .96 : .94;
   return Math.max(...framing.map(point => {
     const offset = point.clone().sub(overviewTarget);
     return offset.dot(direction) + Math.max(
@@ -29,7 +29,7 @@ export function overviewDistance(aspect, direction) {
 }
 
 export function overview(aspect) {
-  const direction = new Vector3(aspect < 1.1 ? .27 : .61, aspect < 1.1 ? .37 : .43, 1).normalize();
+  const direction = new Vector3(aspect < 1.1 ? .09 : .245, aspect < 1.1 ? .27 : .31, 1).normalize();
   const distance = overviewDistance(aspect, direction);
   return {
     position: overviewTarget.clone().addScaledVector(direction, distance),
@@ -68,19 +68,16 @@ export function entryCurve(room, start, end) {
 }
 
 export function welcomePose(aspect) {
-  const near = 8.8;
-  const portraitFraming = Math.max(0, Math.min(1, (.96 - aspect) / .45));
-  const halfWidth = .438 + .083 * portraitFraming;
-  const fov = Math.max(39.5, 2 * Math.atan(halfWidth / aspect) * 180 / Math.PI);
+  const near = Math.max(14.6, 16.7 / aspect);
   return {
-    position: new Vector3(gate.x - .33, gate.y + 2.24, gate.z + near),
-    target: new Vector3(gate.x, gate.y + 2.40, gate.z - .16),
-    fov
+    position: new Vector3(gate.x, gate.y + 3.5 + near * .082, gate.z + near),
+    target: new Vector3(gate.x, gate.y + 3.5, gate.z),
+    fov: 39
   };
 }
 
 export function welcomeCurve(start, end) {
-  const height = gate.y + 2.24;
+  const height = gate.y + 1.82;
   const after = gate.z - 4.8;
   const climb = Math.max(end.position.z + 1.12, gate.z - 8.6);
   return new CatmullRomCurve3([
@@ -104,7 +101,7 @@ export function welcomeLook(position, start, end, target) {
   const next = position.z - (start.position.z - start.target.z);
   target.set(
     (start.target.x + (trailX(next) - start.target.x) * t) * (1 - blend) + end.target.x * blend,
-    start.target.y * (1 - blend) + end.target.y * blend,
+    (gate.y + 1.86 + 1.64 * Math.min(1, Math.max(0, -after / (start.position.z - gate.z)))) * (1 - blend) + end.target.y * blend,
     next * (1 - blend) + end.target.z * blend
   );
   return start.fov + (end.fov - start.fov) * blend;

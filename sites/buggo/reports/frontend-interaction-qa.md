@@ -23,3 +23,7 @@
 `public/hero-motion.js` quản lý timeline và vòng đời. `public/hero-motion.css` chứa mặt nạ tách chú ruồi. `public/index.html`, `public/app.js` và `public/home.css` nạp tài nguyên, khởi tạo theo màn và bỏ hiệu ứng khởi động cũ.
 
 Các lệnh kiểm thử trong workspace là `node .taste-skill/hero-motion-qa.mjs`, `node .taste-skill/home-qa.mjs` và `node --test --test-isolation=none`. Số liệu khung hình là mẫu của môi trường kiểm thử desktop. Tốc độ trên thiết bị di động vật lý và các cấu hình GPU khác chưa được đo.
+
+## 2026-12-14 · BugGO House V2
+
+[Ảnh và báo cáo Chrome](cottage/README.md). Welcome và Home là cảnh toàn màn hình, không có slider hoặc scroll reveal. Kiểm tra click liên tiếp, quay lại, hover, bàn phím, reduced motion, chạm chọn và bỏ chọn, mở từng game và trở về. Chưa xác minh trên điện thoại thật và môi trường online. Dịch vụ cục bộ trả 503 cho lượt chơi và bảng xếp hạng.
