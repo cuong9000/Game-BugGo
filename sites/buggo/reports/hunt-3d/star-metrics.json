@@ -1,0 +1,402 @@
+{
+  "after-1440": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 853,
+          "colorEntropyBits": 6.98,
+          "edgeDensity": 0.409,
+          "luminance": {
+            "mean": 83.2,
+            "p5": 20.5,
+            "p95": 216.4,
+            "contrast": 196
+          },
+          "dominantColorShare": 0.053,
+          "nonBackgroundShare": 0.947
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 552,
+          "colorEntropyBits": 6.15,
+          "edgeDensity": 0.317,
+          "luminance": {
+            "mean": 76.8,
+            "p5": 16.7,
+            "p95": 186,
+            "contrast": 169.3
+          },
+          "dominantColorShare": 0.098,
+          "nonBackgroundShare": 0.902
+        }
+      },
+      {
+        "name": "level-5",
+        "metrics": {
+          "colorBuckets": 593,
+          "colorEntropyBits": 6.19,
+          "edgeDensity": 0.317,
+          "luminance": {
+            "mean": 77.3,
+            "p5": 16.7,
+            "p95": 187.8,
+            "contrast": 171.2
+          },
+          "dominantColorShare": 0.09,
+          "nonBackgroundShare": 0.91
+        }
+      },
+      {
+        "name": "level-10",
+        "metrics": {
+          "colorBuckets": 842,
+          "colorEntropyBits": 6.78,
+          "edgeDensity": 0.395,
+          "luminance": {
+            "mean": 82,
+            "p5": 16.7,
+            "p95": 211.9,
+            "contrast": 195.3
+          },
+          "dominantColorShare": 0.086,
+          "nonBackgroundShare": 0.914
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 103,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 181034,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 469,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 7,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "star-1440": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 977,
+          "colorEntropyBits": 7.44,
+          "edgeDensity": 0.422,
+          "luminance": {
+            "mean": 85.7,
+            "p5": 20.3,
+            "p95": 217.3,
+            "contrast": 197
+          },
+          "dominantColorShare": 0.044,
+          "nonBackgroundShare": 0.956
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 639,
+          "colorEntropyBits": 6.52,
+          "edgeDensity": 0.305,
+          "luminance": {
+            "mean": 78.5,
+            "p5": 16.7,
+            "p95": 178.6,
+            "contrast": 161.9
+          },
+          "dominantColorShare": 0.093,
+          "nonBackgroundShare": 0.907
+        }
+      },
+      {
+        "name": "level-5",
+        "metrics": {
+          "colorBuckets": 675,
+          "colorEntropyBits": 6.63,
+          "edgeDensity": 0.312,
+          "luminance": {
+            "mean": 79.7,
+            "p5": 16.7,
+            "p95": 196.6,
+            "contrast": 179.9
+          },
+          "dominantColorShare": 0.09,
+          "nonBackgroundShare": 0.91
+        }
+      },
+      {
+        "name": "level-10",
+        "metrics": {
+          "colorBuckets": 836,
+          "colorEntropyBits": 6.96,
+          "edgeDensity": 0.356,
+          "luminance": {
+            "mean": 83,
+            "p5": 16.7,
+            "p95": 211.2,
+            "contrast": 194.5
+          },
+          "dominantColorShare": 0.083,
+          "nonBackgroundShare": 0.917
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 93,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 191964,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 469,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 7,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "after-390": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 1110,
+          "colorEntropyBits": 7.48,
+          "edgeDensity": 0.481,
+          "luminance": {
+            "mean": 93.4,
+            "p5": 22.5,
+            "p95": 219.2,
+            "contrast": 196.8
+          },
+          "dominantColorShare": 0.034,
+          "nonBackgroundShare": 0.966
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 865,
+          "colorEntropyBits": 6.79,
+          "edgeDensity": 0.378,
+          "luminance": {
+            "mean": 92.4,
+            "p5": 23.5,
+            "p95": 229.6,
+            "contrast": 206.1
+          },
+          "dominantColorShare": 0.078,
+          "nonBackgroundShare": 0.922
+        }
+      },
+      {
+        "name": "level-5",
+        "metrics": {
+          "colorBuckets": 933,
+          "colorEntropyBits": 6.95,
+          "edgeDensity": 0.391,
+          "luminance": {
+            "mean": 93.6,
+            "p5": 23,
+            "p95": 229.7,
+            "contrast": 206.6
+          },
+          "dominantColorShare": 0.069,
+          "nonBackgroundShare": 0.931
+        }
+      },
+      {
+        "name": "level-10",
+        "metrics": {
+          "colorBuckets": 1005,
+          "colorEntropyBits": 7.32,
+          "edgeDensity": 0.421,
+          "luminance": {
+            "mean": 97.1,
+            "p5": 21.3,
+            "p95": 230.3,
+            "contrast": 209
+          },
+          "dominantColorShare": 0.049,
+          "nonBackgroundShare": 0.951
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 97,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 169880,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 459,
+          "limit": 200,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 7,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "star-390": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 1197,
+          "colorEntropyBits": 7.82,
+          "edgeDensity": 0.493,
+          "luminance": {
+            "mean": 97.8,
+            "p5": 22,
+            "p95": 226.6,
+            "contrast": 204.5
+          },
+          "dominantColorShare": 0.034,
+          "nonBackgroundShare": 0.966
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 1000,
+          "colorEntropyBits": 7.33,
+          "edgeDensity": 0.383,
+          "luminance": {
+            "mean": 93.4,
+            "p5": 23.5,
+            "p95": 229.6,
+            "contrast": 206.1
+          },
+          "dominantColorShare": 0.073,
+          "nonBackgroundShare": 0.927
+        }
+      },
+      {
+        "name": "level-5",
+        "metrics": {
+          "colorBuckets": 1030,
+          "colorEntropyBits": 7.52,
+          "edgeDensity": 0.396,
+          "luminance": {
+            "mean": 95.6,
+            "p5": 22.5,
+            "p95": 229.6,
+            "contrast": 207.1
+          },
+          "dominantColorShare": 0.063,
+          "nonBackgroundShare": 0.937
+        }
+      },
+      {
+        "name": "level-10",
+        "metrics": {
+          "colorBuckets": 1098,
+          "colorEntropyBits": 7.75,
+          "edgeDensity": 0.42,
+          "luminance": {
+            "mean": 99.4,
+            "p5": 22.4,
+            "p95": 229.6,
+            "contrast": 207.2
+          },
+          "dominantColorShare": 0.041,
+          "nonBackgroundShare": 0.959
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 96,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 197320,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 459,
+          "limit": 200,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 7,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  }
+}

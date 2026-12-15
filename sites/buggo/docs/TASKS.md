@@ -1,5 +1,58 @@
 # BugGO — Backlog & Phase Gates
 
+## Chuột trộm phô mai · 15/12/2026
+
+- [x] Đưa mẫu Chuột Xám ở bếp lên xe phô mai. Màn chờ và đường đua dùng chung nhân vật, đổi tư thế và góc máy khi xuất phát.
+- [x] Kiểm tra bố cục 7 kích thước, chạy đủ 5 vòng bằng tài khoản khách trên Chrome máy tính và điện thoại giả lập, xác minh điểm qua phát lại. [Ảnh so sánh](../reports/mouse-3d/compare.html) · [Báo cáo và giới hạn hiệu năng](../reports/frontend-interaction-qa.md#mouse-house-driver).
+
+## Đồng bộ nhân vật với ngôi nhà · 15/12/2026
+
+- [x] Nhện bụng sọc cầm mạng tơ, Kiến đỏ cam cầm bánh ở màn chờ và Tắc kè xanh với đốm tự nhiên. Giữ nguyên bối cảnh, điều khiển, điểm và luật chơi.
+- [x] Kiểm tra mô hình, chuyển động và tương tác bằng Chrome trên máy tính và điện thoại giả lập. [Đối chiếu với ngôi nhà](../reports/mascots.html) · [Kết quả kiểm thử](../reports/frontend-interaction-qa.md#house-mascots).
+
+## Tắc kè săn mồi · Chiến binh nhỏ · 15/12/2026
+
+- [x] Kết hợp nét mặt dễ thương với trang bị qua 10 cấp. Đồng bộ màn chờ, cảnh chơi, côn trùng và bảng màu. Giữ luật chơi và cơ chế phát lại hiện tại.
+- [x] Kiểm tra chuyển động chào, vị trí phóng lưỡi, chơi lại, góc nhìn dọc và ngang cùng chế độ giảm chuyển động. [Xem kết quả](../reports/frontend-interaction-qa.md#gecko-star).
+
+## Tắc kè săn mồi · Phế tích dưới trăng · 15/12/2026
+
+- [x] Dựng lại cảnh săn và màn chờ bằng Three.js, bổ sung chuyển động mắt, hàm, đuôi, cánh và hình dáng qua 10 cấp.
+- [x] Kiểm tra chuột, chạm giả lập, tạm dừng, tiếp tục, chơi lại, về nhà, giảm chuyển động, phát lại ván và so sánh số lệnh vẽ. [Báo cáo và video](../reports/frontend-interaction-qa.md#gecko-hunt-3d).
+- [ ] Chưa đo trên điện thoại thật. Số hình học được giữ trong bộ nhớ của renderer chung vẫn trên mức tham khảo, đã giảm so với bản cũ và ổn định qua các lần vào lại.
+
+## Kiến vận chuyển · Kho ngầm 3D · 15/12/2026
+
+- [x] Dựng kiến giáp đỏ và khu giao hàng bằng Three.js. Cập nhật màn hình chờ, cảnh chơi, vật phẩm, cảnh báo và thanh kỹ năng.
+- [x] Kiểm tra màn chơi bằng bàn phím, chuột và cảm ứng giả lập, kiểm tra khi có 30 kiến cùng 48 món hàng và kiểm tra tài nguyên qua năm lần vào game.
+- [x] Build thành công, 432/432 bài kiểm thử đạt. [Xem báo cáo](../reports/frontend-interaction-qa.md) · [Số liệu](../reports/ants-3d/after-browser-results.json)
+- [ ] Đo trên điện thoại thật và theo dõi số hình học của cảnh ngôi nhà dùng chung.
+
+## Muỗi đột kích · Tắc kè 3D · 15/12/2026
+
+- [x] Tạo mô hình riêng, bốn ngoại hình tiến hóa và ảnh đại diện đồng bộ. Giữ nguyên luật mua, bán, tăng cấp và chiến đấu.
+- [x] Kiểm tra di chuyển, đổi hướng, bốn kỹ năng, rút lui, giảm chuyển động, tạm dừng, hiển thị chi tiết khi chạm và giải phóng tài nguyên.
+- [x] Build và 429/429 bài kiểm thử đạt. Xem [báo cáo](../reports/frontend-interaction-qa.md), [video](../reports/raid-pet/follow.webm) và [số đo](../reports/raid-pet/metrics.json).
+- [ ] Đo trên điện thoại thật. Ngân sách hình học tham khảo của toàn cảnh vẫn bị vượt.
+
+## Muỗi đột kích · Trang bị 3D · 15/12/2026
+
+- [x] Dựng 8 mẫu bằng Three.js, gộp chi tiết theo vật liệu, dùng chung hình học giữa các cấp và đồng bộ với nhân vật.
+- [x] Kiểm tra màu và khung ảnh của 40 biểu tượng trong suốt. Kiểm tra cửa hàng ở 4 kích thước cùng 8 mẫu trong phòng chơi.
+- [x] Build thành công, 424/424 bài kiểm thử đạt. Xem [báo cáo](../reports/frontend-interaction-qa.md) và [kết quả cửa hàng](../reports/raid-gear/shop/results.json).
+
+## Muỗi đột kích · 15/12/2026
+
+- [x] Cập nhật phòng chơi, nhân vật và màn chờ bằng Three.js trong module home-defender.
+- [x] Kiểm tra đủ 75 muỗi trong cùng cảnh, chế độ giảm chuyển động và giải phóng tài nguyên. Build thành công, 422/422 bài kiểm thử đạt.
+- [x] Kiểm tra điều khiển, cửa hàng, phát lại, chơi lại và 6 lượt vào thoát trên mỗi cấu hình desktop và điện thoại giả lập. Xem [báo cáo](../reports/frontend-interaction-qa.md) và [ảnh](../reports/raid-3d/).
+
+## Nhện giăng tơ · 15/12/2026
+
+- [x] Cập nhật màn chờ, bản đồ và cảnh chơi bằng Three.js, giữ nguyên các cảnh gốc dùng chung.
+- [x] Kiểm tra mô hình trên 50 màn và thao tác cắt tơ trong Chrome ở 4 kích thước màn hình.
+- [x] Build thành công và 419/419 bài kiểm thử đạt. Xem [báo cáo tương tác](../reports/frontend-interaction-qa.md) và [ảnh chụp](../reports/spider-3d/).
+
 ## Owner-approved Hard rollout - game6: Spider (2026-12-11)
 
 - [x] Preserve1-10/20s/physics; separate V3 hard-chapters11-50 with timed catches/stars,15-25%existing kinematic speed21-40 and causal support ropes41-50.

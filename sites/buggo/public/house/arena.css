@@ -340,3 +340,54 @@ dialog.arena-over .arena-over-shared {
   }
   .arena-hud .progression-hud { display: none; }
 }
+
+/* The intro is a live view of the hunting ground. Its anchor doubles as
+   the fly rendezvous point and the beginning of the swallow animation. */
+.hub-game-slot[data-arena-state=menu] .evolution-badge{visibility:hidden}
+.arena-card.hunt-title{
+  top:49%;left:26%;width:42vw;max-height:none;overflow:visible;padding:0;
+  background:none;border:0;box-shadow:none;color:white;text-shadow:0 2px 4px #02091d;
+}
+.arena-card.hunt-title h1{
+  font:1000 min(6.85vw,12.4vh)/.99 Nunito,sans-serif;letter-spacing:-.052em;
+  text-transform:uppercase;color:#8effc8;-webkit-text-stroke:.115em #201945;
+  paint-order:stroke fill;transform:rotate(-5deg) skewX(-7deg);
+  text-shadow:0 .054em #16caaa,0 .105em #11707a,0 .15em #10172e,0 .2em .12em #050d27;
+}
+.arena-card.hunt-title h1 em{
+  display:block;color:#ffdc50;white-space:nowrap;
+  text-shadow:0 .057em #ff9625,0 .109em #b14513,0 .15em #14162d,0 .205em .12em #070e27;
+}
+.arena-card.hunt-title p{
+  margin:clamp(26px,5.9vh,62px) auto 0;color:#fff8e5;font-size:clamp(13px,1.31vw,23px);
+  font-weight:850;line-height:1.56;text-wrap:balance;text-shadow:0 2px 2px #101433,0 0 6px #12123c,0 0 12px #100e32;
+}
+.hunt-title h1::before,.hunt-title h1::after{
+  content:"";position:absolute;top:3%;left:10%;width:.43em;height:.51em;
+  background:#ffed82;clip-path:polygon(50% 0,62% 36%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 36%);
+  transform:rotate(-12deg)
+}
+.hunt-title h1::after{left:auto;right:10%;top:22%;transform:rotate(15deg) scale(.66);background:#fff2c2}
+.hunt-title strong{color:#ffe064;font-weight:1000}
+.arena-card.hunt-title .button{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(#caff98,#4aea95 66%,#1ec58b);box-shadow:0 5px 0 #09815f,0 8px #15233c,0 12px 25px #07122acc,inset 0 3px #fff9;
+  color:#103e42;text-shadow:0 1px #dbff9e;border:3px solid #e3ffe8;border-radius:25px;
+  font:1000 clamp(17px,1.84vw,32px) Nunito,sans-serif;
+  width:min(75%,340px);margin-top:clamp(15px,3.5vh,42px);padding:clamp(9px,1.32vh,17px);text-transform:uppercase
+}
+.arena-card.hunt-title .button:hover{filter:brightness(1.12)}
+.arena-card.hunt-title .button:focus-visible{outline:3px solid #fff7bb;outline-offset:8px}
+.arena-card.hunt-title .button svg{width:1em;height:1em}
+@media(max-aspect-ratio:105/100){
+ .arena-card.hunt-title{top:29%;left:50%;width:89vw}
+ .arena-card.hunt-title h1{font-size:min(13vw,7.45vh)}
+ .arena-card.hunt-title p{margin-top:3.7vh;font-size:min(3.81vw,1.98vh);line-height:1.33}
+ .arena-card.hunt-title .button{margin-top:1.92vh;padding:8px;font-size:min(4.9vw,2.68vh)}
+}
+@media(min-aspect-ratio:105/100) and (max-height:545px){
+ .arena-card.hunt-title{top:53%;width:44vw;left:26%}
+ .arena-card.hunt-title h1{font-size:min(7.4vw,10.3vh)}
+ .arena-card.hunt-title p{margin-top:5vh;font-size:clamp(11px,2.86vh,14px);line-height:1.31}
+ .arena-card.hunt-title .button{font-size:16px;padding:6px;min-height:38px;margin-top:3vh}
+}

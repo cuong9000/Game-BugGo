@@ -1,0 +1,13 @@
+{
+  "metrics": {
+    "play": false,
+    "geometries": 431,
+    "textures": 11,
+    "calls": 124,
+    "triangles": 68918,
+    "tier": 1,
+    "fps": 74.3,
+    "overflow": false
+  },
+  "errors": []
+}

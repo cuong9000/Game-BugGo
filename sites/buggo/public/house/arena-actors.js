@@ -5,7 +5,9 @@ import { createEvolutionTimeline } from "../gameplay/evolution-stages.js";
 import { createGeckoGaze } from "../gameplay/gecko-gaze.js";
 import { BONUS_FREEZE, LEVEL_TRANSITION } from "../gameplay/insect-rain.js";
 import { makeInsectShield, paintInsectShield } from "./insect-shield.js";
-import { connectEvolutionRig, createGrowthEffects } from "./character-evolution.js";
+import {createHuntGecko,createHuntInsect} from './hunt-models.js';
+import {createHuntTemple} from './hunt-temple.js';
+import { createGrowthEffects } from "./character-evolution.js";
 
 function rig(root, key) {
   const tracks = [];
@@ -15,12 +17,6 @@ function rig(root, key) {
     }
   });
   return tracks;
-}
-
-function restore(track) {
-  track.node.position.copy(track.position);
-  track.node.rotation.copy(track.rotation);
-  track.node.scale.copy(track.scale);
 }
 
 function mesh(geometry, color) {
@@ -46,54 +42,6 @@ function clockActor() {
   return node;
 }
 
-function goldenFly(source) {
-  const model = source.clone();
-  const tinted = new Map();
-  model.traverse(part => {
-    const material = part.material;
-    const color = material?.color;
-    if (!color || color.b <= color.r * 1.35 || color.g <= color.r * 1.25) return;
-    if (!tinted.has(material)) {
-      const gold = material.clone();
-      gold.color.setHex(color.g > .15 ? 0xefb045 : 0xc47e27);
-      tinted.set(material, gold);
-    }
-    part.material = tinted.get(material);
-  });
-  return model;
-}
-
-function beeActor(source) {
-  const bee = new Group();
-  const sphere = new SphereGeometry(1, 15, 12);
-  function ellipsoid(color, x, y, z, w, h, d) {
-    const part = mesh(sphere, color);
-    part.position.set(x, y, z);
-    part.scale.set(w, h, d);
-    bee.add(part);
-  }
-  ellipsoid(0xf4ac31, 0, .5, -.15, .37, .31, .60);
-  for (const [z, radius] of [[-.40, .33], [-.12, .38], [.16, .33]]) {
-    ellipsoid(0x623d28, 0, .50, z, radius, radius * .83, .071);
-  }
-  ellipsoid(0xffcb52, 0, .61, .36, .32, .30, .33);
-  for (const side of [-1, 1]) {
-    ellipsoid(0xfff9e3, side * .13, .70, .61, .082, .107, .054);
-    ellipsoid(0x35251b, side * .13, .70, .65, .040, .061, .027);
-    ellipsoid(0x523425, side * .115, .92, .41, .041, .078, .048);
-  }
-  const sting = mesh(new CylinderGeometry(0, .10, .23, 8), 0x9a482d);
-  sting.rotation.x = -Math.PI / 2;
-  sting.position.set(0, .48, -.82);
-  bee.add(sting);
-  for (const { node } of rig(source, "fly-wing")) {
-    const wing = node.clone();
-    wing.position.y += .08;
-    bee.add(wing);
-  }
-  return bee;
-}
-
 function bossActor(source) {
   const boss = source.clone();
   const gold = new CircleGeometry(1, 16);
@@ -115,38 +63,27 @@ function bossActor(source) {
   return boss;
 }
 
-export function createArenaActors(model, scene, camera, room, evolutionModel) {
+export function createArenaActors(model, scene, camera, room, evolution) {
   const character = model.getObjectByName("characters-" + room.id);
   const originalHero = rig(character, "breathe")[0].node;
-  const body = rig(evolutionModel, "breathe")[0];
-  const head = rig(body.node, "gecko-head")[0];
-  const jaw = rig(head.node, "arena-jaw")[0];
-  const smile = rig(head.node, "arena-smile")[0];
-  const mouth = rig(head.node, "arena-mouth")[0].node;
-  const blinks = rig(head.node, "blink");
-  const eyes = rig(head.node, "gecko-gaze");
-  const prey = rig(originalHero, "fly-bob")[0].node;
-  const root = new Group();
-  root.visible = false;
-  body.node.traverse(node => { if (node.isMesh) node.castShadow = true; });
-  root.add(body.node);
+  const hunter=createHuntGecko(evolution);
+  const {body,head,mouth}=hunter;
+  const root=new Group();
+  root.visible=false;
+  const temple=createHuntTemple(root);
+  root.add(body);
   scene.add(root);
-  const evolution = connectEvolutionRig(body.node);
-  const timeline = createEvolutionTimeline();
-  const paintGrowth = createGrowthEffects(body.node);
-  let lastAge;
-  let shape;
-
-  const fly = prey.clone();
-  const normal = fly.clone();
-  const rare = goldenFly(fly);
+  const timeline=createEvolutionTimeline();
+  const paintGrowth=createGrowthEffects(body);
+  let lastAge,shape;
+  const normal=createHuntInsect('normal'),rare=createHuntInsect('rare');
   normal.add(makeInsectShield(false));
   rare.add(makeInsectShield(true));
   const badge = mesh(new CircleGeometry(.71, 28), 0xffd071);
   badge.position.set(0, .58, -.79);
   rare.add(badge);
   const templates = new Map([
-    ["normal", normal], ["rare", rare], ["bee", beeActor(fly)], ["boss", bossActor(fly)], ["clock", clockActor()]
+    ["normal", normal], ["rare", rare], ["bee", createHuntInsect("bee")], ["boss", bossActor(createHuntInsect("boss"))], ["clock", clockActor()]
   ]);
   for (const template of templates.values()) {
     template.visible = false;
@@ -157,7 +94,7 @@ export function createArenaActors(model, scene, camera, room, evolutionModel) {
   tongue.name = "arena-tongue";
   tongue.visible = false;
   root.add(tongue);
-  const pink = new MeshBasicMaterial({ color: 0xee717e });
+  const pink = new MeshBasicMaterial({ color: 0xf27f96 });
   const length = 12;
   const tube = new CylinderGeometry(1, 1, 1, 10);
   for (let i = 0; i < length; i++) tongue.add(new Mesh(tube, pink));
@@ -282,7 +219,10 @@ export function createArenaActors(model, scene, camera, room, evolutionModel) {
     for (let i = 0; i < length; i++) {
       const t = (i + 1) / length;
       next.lerpVectors(origin, end, t);
-      next.y += Math.sin(t * Math.PI) * .09 * amount;
+      // Bow towards the camera so the tongue clears the upper lip and snout.
+      const arc = Math.sin(t * Math.PI) * amount;
+      next.y += arc * .09;
+      next.lerp(camera.position, arc * .16);
       const segment = tongue.children[i];
       segment.position.lerpVectors(prev, next, .5);
       dist.subVectors(next, prev);
@@ -293,14 +233,14 @@ export function createArenaActors(model, scene, camera, room, evolutionModel) {
       prev.copy(next);
     }
     tip.position.copy(end);
-    tip.scale.setScalar(radius * .72);
+    tip.scale.setScalar(radius * 1.31);
   }
 
   return {
     start() {
       active = true;
       root.visible = true;
-      originalHero.visible = false;
+      model.visible = false;
       timeline.reset();
       lastAge = undefined;
       gaze.reset();
@@ -314,15 +254,14 @@ export function createArenaActors(model, scene, camera, room, evolutionModel) {
       return hero;
     },
     setResult(ended) {
-      body.node.visible = !ended;
+      body.visible = !ended;
       if (!ended) gaze.reset();
     },
     stop() {
       active = false;
-      body.node.visible = true;
+      body.visible = true;
       root.visible = false;
-      originalHero.visible = true;
-      for (const track of [body, head, jaw, smile, ...blinks, ...eyes]) restore(track);
+      model.visible = true;
       for (const [target, actor] of live) release(target, actor);
       disposeFades();
     },
@@ -331,25 +270,28 @@ export function createArenaActors(model, scene, camera, room, evolutionModel) {
       size = layout;
       camera.updateMatrixWorld();
       camera.getWorldDirection(forward);
-      const footRay = ray(size.width / 2, size.feetY ?? size.height * .917);
-      // Place the shared foot anchor on the top surface of the living-room rug.
-      body.node.position.copy(camera.position).addScaledVector(footRay, (room.y + .065 - camera.position.y) / footRay.y);
-      const footZ = body.node.position.z;
-      const { age, progress: growth } = timeline.update(engine.level, engine.elapsed, reduceDecor);
-      const changedShape = age !== lastAge;
-      lastAge = age;
-      if (changedShape || !shape) shape = evolution.pose(age, growth < 1 ? Math.sin(Math.PI * growth) : 0);
-      paintGrowth(growth, age, shape.accent, engine.elapsed, reduceDecor);
-      const height = Math.min(size.height * .216, size.width * .54);
-      const base = scaleFor(footZ, height) * shape.stature / 2.20;
+      const preview=Boolean(welcome);
+      const wide=size.width/size.height>1.05;
+      const centerX=preview && wide ? .71 : .5;
+      const feetY=preview?(wide ? .831 : .908):(size.feetY??size.height*.917)/size.height;
+      const footZ=1.03;
+      point(size.width*centerX,size.height*feetY,footZ,body.position);
+      temple.draw(camera,size,reduceDecor?0:time,centerX,feetY,preview);
+      const {age,progress:growth}=timeline.update(engine.level,engine.elapsed,reduceDecor);
+      const changedShape=age!==lastAge;
+      lastAge=age;
+      if(changedShape||!shape)shape=hunter.pose(age);
+      paintGrowth(growth,age,shape.accent,engine.elapsed,reduceDecor);
+      const height=preview?Math.min(size.height*(wide ? .652 : .415),size.width*(wide ? .475 : .835)):Math.min(size.height*.216,size.width*.472);
+      const base=scaleFor(footZ,height)*(preview?1:shape.stature)/2.46;
       const bounce = Math.sin(Math.PI * clamp((growth - .08) / .79, 0, 1));
-      body.node.position.y += bounce * base * .079;
+      body.position.y += bounce * base * .079;
       const swallow = welcome?.progress ?? 0;
       const gulp = Math.sin(Math.PI * introStep(.72, 1, swallow));
       const gape = introStep(.06, .26, swallow) * (1 - introStep(.74, .91, swallow));
       const swell = reduceDecor ? 0 : Math.sin(time * 2.55) * .014;
-      body.node.scale.set(base * (1 - swell * .4 + gulp * .09), base * (1 + swell - gulp * .055), base * (1 + gulp * .08));
-      body.node.rotation.y = -.08 - (age - 1) * .014;
+      body.scale.set(base * (1 - swell * .4 + gulp * .09), base * (1 + swell - gulp * .055), base * (1 + gulp * .08));
+      body.rotation.y = preview ? -.118 : -.047;
       const stageTargets = engine.targets;
       const rain = engine.insectRain;
       const flightTime = rain?.phase === BONUS_FREEZE ? rain.frozenAt : welcome ? time : engine.elapsed;
@@ -361,30 +303,25 @@ export function createArenaActors(model, scene, camera, room, evolutionModel) {
       const target = welcome?.progress != null
         ? { x: size.width / 2, y: size.height / 2 }
         : look ? { x: size.toScreenX(look.x), y: size.toScreenY(look.y) } : pointer;
-      if (engine.state !== "paused" && body.node.visible) {
-        head.node.getWorldPosition(next).project(camera);
+      if (engine.state !== "paused" && body.visible) {
+        head.getWorldPosition(next).project(camera);
         const center = { x: (next.x + 1) * size.width / 2, y: (1 - next.y) * size.height / 2 - height * .075 };
         gaze.sample(target, center, size.width, size.height, time * 1000, reduceDecor);
       }
       const { x: gazeX, y: gazeY } = gaze.direction;
       const happy = engine.shot ? 0 : Math.sin(Math.PI * clamp((growth - .38) / .62, 0, 1));
       const headFollow = reduceDecor ? 0 : 1;
-      const pitch = head.rotation.x * .35 + shape.headPitch - .14 * happy - .21 * gape + .08 * gulp;
-      head.node.rotation.set(pitch + gazeY * .085 * headFollow, gazeX * .23 * headFollow,
-        head.rotation.z * (.27 + .15 * happy) - gazeX * .035 * headFollow);
-      // Turn the iris, pupil and catchlights together around each eyeball.
-      for (const eye of eyes) {
-        eye.node.position.x = eye.position.x + gazeX * .012;
-        eye.node.rotation.set(eye.rotation.x + .24 + gazeY * .38, eye.rotation.y - .36 + gazeX * .39, eye.rotation.z);
-      }
+      const greeting = preview && welcome.progress == null && !reduceDecor
+        ? Math.max(0, Math.sin(welcome.elapsed * 1.84)) ** 2 : 0;
+      const pitch = -.136 - .1 * happy - .18 * gape + .08 * gulp;
+      head.rotation.set(pitch + gazeY * .09 * headFollow, (preview ? .188 : .044) + gazeX * .24 * headFollow,
+         .101 - gazeX * .043 * headFollow + greeting * .078);
       const blink = reduceDecor ? 0 : Math.max(0, 1 - Math.abs((time % 4.72) - 3.82) / .112);
-      for (const face of blinks) face.node.scale.y = face.scale.y * (1 - .93 * blink);
       const progress = engine.shotProgress;
       const [launch, reach, retracted] = engine.tongueTiming;
       const hunting = clamp(Math.min(progress / launch, (1 - progress) / (1 - retracted)), 0, 1);
       const open = Math.max(engine.shot ? 0 : .26, happy * .6, hunting, gape);
-      smile.node.scale.y = smile.scale.y * (.27 + open * .73);
-      jaw.node.position.y = jaw.position.y - open * .088;
+      hunter.animate(reduceDecor ? 0 : time, open, blink, gazeX, gazeY, greeting);
       mouth.getWorldPosition(origin);
       let welcomeMouth;
       if (welcome) {
@@ -409,7 +346,7 @@ export function createArenaActors(model, scene, camera, room, evolutionModel) {
       }
       tongue.visible = false;
       if (welcome?.progress != null) {
-        const card = paintIntroCard(welcome.card, size, welcomeMouth, swallow);
+        const card = paintIntroCard(welcome.card, size, welcomeMouth, swallow, welcome);
         const reach = introStep(.06, .24, swallow);
         const extension = reach * (1 - introStep(.25, .79, swallow));
         point(card.x, card.y, .66 + (origin.z - .66) * card.pull, world);

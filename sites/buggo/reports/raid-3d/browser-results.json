@@ -1,0 +1,132 @@
+[
+  {
+    "mobile": false,
+    "pause": true,
+    "shop": true,
+    "locked": true,
+    "rerolled": true,
+    "bought": false,
+    "mergeClick": true,
+    "nextWave": true,
+    "completed": 2,
+    "replayVerified": true,
+    "retry": true,
+    "fundedShopFixturePurchase": true,
+    "lateVisualFixtures": [
+      {
+        "wave": 4,
+        "hp": 13,
+        "speed": 2.84,
+        "damage": 5
+      },
+      {
+        "wave": 7,
+        "hp": 17,
+        "speed": 2.96,
+        "damage": 5
+      },
+      {
+        "wave": 9,
+        "hp": 20,
+        "speed": 3.0399999999999996,
+        "damage": 5
+      },
+      {
+        "wave": 10,
+        "hp": 22,
+        "speed": 3.08,
+        "damage": 5
+      }
+    ],
+    "lifecycleCycles": 6,
+    "memory": [
+      {
+        "geometries": 403,
+        "textures": 5
+      },
+      {
+        "geometries": 403,
+        "textures": 5
+      },
+      {
+        "geometries": 403,
+        "textures": 5
+      },
+      {
+        "geometries": 403,
+        "textures": 5
+      },
+      {
+        "geometries": 403,
+        "textures": 5
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "pause": true,
+    "shop": true,
+    "locked": true,
+    "rerolled": true,
+    "bought": false,
+    "mergeClick": true,
+    "nextWave": true,
+    "completed": 2,
+    "replayVerified": true,
+    "retry": true,
+    "fundedShopFixturePurchase": true,
+    "lateVisualFixtures": [
+      {
+        "wave": 4,
+        "hp": 13,
+        "speed": 2.84,
+        "damage": 5
+      },
+      {
+        "wave": 7,
+        "hp": 17,
+        "speed": 2.96,
+        "damage": 5
+      },
+      {
+        "wave": 9,
+        "hp": 20,
+        "speed": 3.0399999999999996,
+        "damage": 5
+      },
+      {
+        "wave": 10,
+        "hp": 22,
+        "speed": 3.08,
+        "damage": 5
+      }
+    ],
+    "lifecycleCycles": 6,
+    "memory": [
+      {
+        "geometries": 391,
+        "textures": 5
+      },
+      {
+        "geometries": 391,
+        "textures": 5
+      },
+      {
+        "geometries": 391,
+        "textures": 5
+      },
+      {
+        "geometries": 391,
+        "textures": 5
+      },
+      {
+        "geometries": 391,
+        "textures": 5
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  }
+]

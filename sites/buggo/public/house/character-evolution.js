@@ -10,7 +10,7 @@ const colorsByPart = new Map([
   [0xf3b04a, "markings"], [0xffc95d, "markings"], [0x8aa749, "crest"], [0xfce098, "crestEdge"]
 ]);
 
-export function connectEvolutionRig(hero) {
+export function connectEvolutionRig(hero, {housePalette = false} = {}) {
   const rest = new Map();
   const tintable = new Map();
   const byPart = new Map();
@@ -77,6 +77,13 @@ export function connectEvolutionRig(hero) {
         const reveal = clamp((age - mark.userData.age + .6) / .6, 0, 1);
         mark.visible = reveal > 0;
         if (mark.visible) mark.scale.copy(rest.get(mark).scale).multiplyScalar(reveal);
+      }
+      if (housePalette) {
+        // Grow the natural markings without replacing the house skin with level colours.
+        for (const fin of fins) fin.visible = false;
+        regalia.visible = false;
+        colors.skin.setHex(0x7dc52e);
+        return shape;
       }
       for (const fin of fins) {
         const reveal = clamp((age - fin.userData.age + .58) / .58, 0, 1);

@@ -1,12 +1,11 @@
 import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
-import {BackSide,BoxGeometry,CircleGeometry,Color,CylinderGeometry,GLTFLoader,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,RingGeometry,SphereGeometry,Vector3} from '../house/vendor.js';
+import {BoxGeometry,CircleGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,RingGeometry,SphereGeometry,Vector3} from '../house/vendor.js';
 import {DEFENDER_STEP,ENEMIES,SHOP_RARITY,WAVE_SECONDS,WEAPONS} from './config.js';
 import {DEFENDER_GAME,DEFENDER_RULES,HomeDefender} from './engine.js';
 import {avatar,icon,safe,setting} from '../ui.js';
 import {getSiteAudio,SOUND_KEY} from '../audio/audio-manager.js';
 import {houseRooms} from '../house/rooms.js';
-import {createEvolutionTimeline} from '../gameplay/evolution-stages.js';
-import {connectEvolutionRig,createGrowthEffects} from '../house/character-evolution.js';
+import {createRaidGecko} from './raid-gecko.js';
 import {crystalIcon,itemArt,itemTypeIcon} from './item-art.js';
 import {createEquipmentSlots,EQUIPMENT_SLOTS,LEVEL_COLORS,placeEquipment,reconcileEquipmentSlots} from './inventory-slots.js';
 import {weaponVisual} from './weapon-visual-config.js';
@@ -45,33 +44,18 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
  motionPreference.addEventListener('change',event=>{combatVFX.reduced=event.matches;},options);
  const basicWeaponMaterial=new MeshBasicMaterial({color:0x000000,wireframe:true});
  const bloodMaterial=new MeshBasicMaterial({color:0xffce88,depthTest:false,depthWrite:false});
- const petOutlineMaterial=new MeshBasicMaterial({color:0x201f1b,side:BackSide});
+
  function material(color,basic=false){const key=`${color}:${basic}`;if(!materials.has(key))materials.set(key,basic?new MeshBasicMaterial({color,side:2}):new MeshStandardMaterial({color,roughness:.75}));return materials.get(key);}
  function shape(parent,type,color,x,y,z,sx=1,sy=sx,sz=sx){const mesh=new Mesh(geometry[type],material(color));mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;}
- const presentation=createDefenderPresentation(),arenaRoom=presentation.room(),hero=presentation.character();world.add(arenaRoom,hero.root);const human=hero.root,actorBatches=new ActorBatchRenderer(world);const crystalFeedback=new CrystalFeedback(world,value=>presentation.crystal(value));
- const contactMaterial=new MeshBasicMaterial({color:0x514437,transparent:true,opacity:.13,depthWrite:false});
+ const presentation=createDefenderPresentation(),arenaRoom=presentation.room(),hero=presentation.character(),mascot=presentation.mascot();world.add(arenaRoom,hero.root,mascot.root);const human=hero.root,actorBatches=new ActorBatchRenderer(world);const crystalFeedback=new CrystalFeedback(world,value=>presentation.crystal(value));
+ const contactMaterial=new MeshBasicMaterial({color:0x061025,transparent:true,opacity:.46,depthWrite:false});
  const playerShadow=new Mesh(geometry.disc,contactMaterial);playerShadow.rotation.x=-Math.PI/2;playerShadow.scale.set(.65,.42,1);world.add(playerShadow);
  const playerHealth=new Group();world.add(playerHealth);playerHealth.rotation.x=-.85;
  shape(playerHealth,'box',0x344a4a,0,0,0,1.12,.15,.055);
  const playerHealthFill=shape(playerHealth,'box',0x76cf75,0,0,.042,1.02,.09,.04);
- const petVisual=new Group();world.add(petVisual);
- function disposeRig(scene){const geometries=new Set(),materials=new Set(),textures=new Set();scene.traverse(node=>{if(node.geometry)geometries.add(node.geometry);const own=node.material;if(own)for(const item of Array.isArray(own)?own:[own]){materials.add(item);if(item.map)textures.add(item.map);}});textures.forEach(item=>item.dispose());materials.forEach(item=>item.dispose());geometries.forEach(item=>item.dispose());}
- const fallback=new Group();petVisual.add(fallback);
- shape(fallback,'sphere',0x6bc35d,0,.37,.1,.45,.38,.53);
- shape(fallback,'sphere',0x8bd65e,0,.62,-.34,.48,.4,.43);
- for(const side of [-1,1]){shape(fallback,'sphere',0xfff8e9,side*.23,.78,-.65,.19,.2,.13);shape(fallback,'sphere',0x332d31,side*.25,.79,-.76,.09,.12,.05);}
- shape(fallback,'sphere',0xbad96a,0,.26,.48,.24,.2,.35);
- let loadedRig=null,evolutionRig=null,paintGrowth=null,mouthNode=null,jawNode=null,jawBase=0,tongueTimer=0,tongueTarget=null,petMouthTimer=0,petLunge=0,petLungeTarget=null,tailReturn=0,tailReturnFrom=null,attackHeading=0,petTintLevel=1;
- const petStageColors=[1,2,3,4].map(level=>new Color(geckoStage(level).color)),petTintFrom=petStageColors[0].clone(),petTintTo=petStageColors[0].clone(),petTintCurrent=petStageColors[0].clone(),petTintMaterials=[];
- const pendingTongues=[],petOutlines=[],evolutionTimeline=createEvolutionTimeline(),loader=new GLTFLoader();
- void loader.loadAsync('/assets/house/gecko-evolution.glb').then(({scene})=>{if(disposed||signal.aborted){disposeRig(scene);return;}
-  loadedRig=scene;scene.scale.setScalar(.82);petVisual.add(scene);fallback.visible=false;
-  let body;const outlineCandidates=[],skinShades=new Map([[0x7dc52e,1],[0x69ad2b,.82],[0x88c937,1.07],[0x93cd38,1.1],[0xa5d542,1.16],[0xa0d43d,1.12]]);
-  scene.traverse(node=>{if(!body&&node.userData?.motion==='breathe')body=node;if(node.userData?.motion==='arena-mouth')mouthNode=node;if(node.userData?.motion==='arena-jaw'){jawNode=node;jawBase=node.position.y;}
-   if(node.isMesh&&node.geometry){outlineCandidates.push(node);const shade=skinShades.get(node.material?.color?.getHex());if(shade!==undefined&&!petTintMaterials.some(item=>item.material===node.material))petTintMaterials.push({material:node.material,shade});}});
-  for(const node of outlineCandidates.slice(0,18)){const outline=new Mesh(node.geometry,petOutlineMaterial);outline.scale.setScalar(1.045);outline.visible=false;node.add(outline);petOutlines.push(outline);}
-  if(body){evolutionRig=connectEvolutionRig(body);paintGrowth=createGrowthEffects(body);evolutionTimeline.reset(game?.pet.level??1);evolutionRig.pose(game?.pet.level??1);}
- }).catch(()=>{ /* Procedural pet remains playable if the optional GLB fails. */ });
+ const gecko=createRaidGecko({compact:innerWidth<650||qualityPreference==='low'});world.add(gecko.root);
+ const pendingTongues=[];
+ let petAim=null,petMouthTimer=0,petLunge=0,tailReturn=0,tailReturnFrom=null,attackHeading=0;
  const enemyVisuals=new Map(),projectileVisuals=new Map(),crystalVisuals=new Map(),warningVisuals=new Map(),effects=[];
  const petRings=Array.from({length:4},()=>{const material=new MeshBasicMaterial({color:0x1976d2,transparent:true,opacity:0,side:2,depthWrite:false}),mesh=new Mesh(geometry.ring,material);mesh.rotation.x=-Math.PI/2;mesh.visible=false;world.add(mesh);return {mesh,life:0,ttl:0,range:0};});
  geometry.tail=new TubeGeometry(new CatmullRomCurve3([new Vector3(0,0,0),new Vector3(.2,.04,.15),new Vector3(.42,.05,.07),new Vector3(.53,0,-.15)]),12,.075,6,false);const tailEnergy=new Mesh(geometry.tail,material(0x9333ea,true));tailEnergy.scale.setScalar(1);tailEnergy.visible=false;world.add(tailEnergy);
@@ -182,8 +166,8 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   osc.frequency.setValueAtTime(kind==='hit'?180:kind==='victory'?900:kind==='tongue'?550:kind==='sonic'?280:kind==='tail'?640:kind==='critical'?760:480,t);osc.frequency.exponentialRampToValueAtTime(kind==='hit'?100:kind==='victory'?1300:kind==='sonic'?120:kind==='tail'?1020:kind==='critical'?1140:680,t+.13);
   gain.gain.setValueAtTime(.021,t);gain.gain.exponentialRampToValueAtTime(.001,t+.16);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(t+.17);
  }catch{}}
- function phase(){const value=game.state;onGamePhase(value==='over'||value==='victory'?'ended':value==='playing'?'playing':value==='ready'?'ready':'paused');audioSession.update(value==='ready'?'menu':value==='playing'?'playing':'paused',null,game.level);}
- function reset(){actorBatches.reset();combatVFX.reset();for(const item of dyingActors)presentation.releaseEnemy(item.actor);dyingActors.length=0;hero.reset();cameraFeedback.reset();crystalFeedback.reset();displayHealth=1;observedHp=0;seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new HomeDefender(seed);observedHp=game.player.hp;slots=createEquipmentSlots(game.weapons);selectedSlot=-1;inspectedSlot=-1;pendingSaleSlot=-1;round=null;owner=null;starting=false;onlineUnavailable=false;last=0;accumulator=0;lastHud='';lastInput='';resourceCounters.crystal.reset(0);resourceCounters.score.reset(0);keys.clear();stick={x:0,z:0};thumb.style.transform='';previousState='';attackPulse=0;tongueTimer=0;petMouthTimer=0;petLunge=0;tailReturn=0;tailReturnFrom=null;attackHeading=0;petTintLevel=1;petTintFrom.copy(petStageColors[0]);petTintTo.copy(petStageColors[0]);petTintCurrent.copy(petStageColors[0]);tailEnergy.visible=false;for(const item of [...petRings,...bloodDrops,...criticalSparks]){item.ttl=0;item.mesh.visible=false;}pendingTongues.length=0;evolutionTimeline.reset(1);
+ function phase(){const value=game.state;root.dataset.raidState=value;onGamePhase(value==='over'||value==='victory'?'ended':value==='playing'?'playing':value==='ready'?'ready':'paused');audioSession.update(value==='ready'?'menu':value==='playing'?'playing':'paused',null,game.level);}
+ function reset(){actorBatches.reset();combatVFX.reset();for(const item of dyingActors)presentation.releaseEnemy(item.actor);dyingActors.length=0;hero.reset();cameraFeedback.reset();crystalFeedback.reset();displayHealth=1;observedHp=0;seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new HomeDefender(seed);observedHp=game.player.hp;slots=createEquipmentSlots(game.weapons);selectedSlot=-1;inspectedSlot=-1;pendingSaleSlot=-1;round=null;owner=null;starting=false;onlineUnavailable=false;last=0;accumulator=0;lastHud='';lastInput='';resourceCounters.crystal.reset(0);resourceCounters.score.reset(0);keys.clear();stick={x:0,z:0};thumb.style.transform='';previousState='';attackPulse=0;petAim=null;petMouthTimer=0;petLunge=0;tailReturn=0;tailReturnFrom=null;attackHeading=0;gecko.reset();tailEnergy.visible=false;for(const item of [...petRings,...bloodDrops,...criticalSparks]){item.ttl=0;item.mesh.visible=false;}pendingTongues.length=0;
   floatingDamage.clear();
   for(const map of [enemyVisuals,projectileVisuals,crystalVisuals,warningVisuals]){for(const mesh of map.values()){if(map===enemyVisuals)presentation.releaseEnemy(mesh);else world.remove(mesh);}map.clear();}for(const effect of effects){world.remove(effect.mesh);if(!weaponEffectPool.release(effect))effect.ownMaterial?.dispose();}effects.length=0;if(bossVisual)bossVisual.visible=false;phase();showCard();}
  function saveBest(){setting(BEST_KEY,Math.max(Number(setting(BEST_KEY)||0),game.score));}
@@ -212,10 +196,10 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   const artLevel=item.type==='pet'?game.pet.owned?Math.min(4,game.pet.level+1):1:rarity.level;
   return `<div class="defender-shop-item defender-shop-item--${item.rarity} ${item.locked?'is-locked':''} ${selectedSlot>=0&&['weapon','pet'].includes(item.type)?'is-selectable':''}" style="--shop-accent:${accent}" data-shop-type="${item.type}" data-shop-index="${index}" data-defender="inspect-offer" tabindex="0" role="group" aria-label="${item.name}, ${kind}, cấp ${artLevel}; chạm để xem thông tin"><span class="defender-shop-kind" aria-label="${kind}">${itemTypeIcon(item.type)}</span><button type="button" class="defender-shop-lock" data-defender="lock" data-index="${index}" aria-label="${item.locked?'Bỏ giữ lại':'Giữ lại'} ${item.name} khi đổi hàng" aria-pressed="${item.locked}">${item.locked?icon('lock',18):unlockedIcon}</button><div class="defender-shop-art">${itemArt(item.id,artLevel)}</div><strong class="defender-shop-name">${item.name}</strong><button type="button" class="defender-shop-price" data-defender="buy" data-index="${index}" aria-label="Mua ${item.name} giá ${item.cost} tinh thể" ${item.cost>game.coins||item.type==='weapon'&&game.weapons.length>=EQUIPMENT_SLOTS||item.type==='pet'&&!game.pet.owned&&game.weapons.length>=EQUIPMENT_SLOTS?'disabled':''}>${crystalIcon()}<span aria-hidden="true">× ${item.cost}</span></button><div class="defender-shop-tooltip" role="tooltip">${offerDetails(item,rarity.level)}</div></div>`;
  }
- function visualSettings(){return `<details class="defender-visual-settings"><summary>Cài đặt đồ họa</summary><label>Chất lượng <select data-defender-quality aria-label="Chất lượng đồ họa">${[['auto','Tự động'],['low','Thấp'],['medium','Vừa'],['high','Cao']].map(([value,label])=>`<option value="${value}" ${qualityPreference===value?'selected':''}>${label}</option>`).join('')}</select></label><label><input type="checkbox" data-defender-camera ${cameraEffects?'checked':''}> Phản hồi camera</label></details>`;}
+ function visualSettings(){return `<details class="defender-visual-settings" hidden><summary>Cài đặt đồ họa</summary><label>Chất lượng <select data-defender-quality aria-label="Chất lượng đồ họa">${[['auto','Tự động'],['low','Thấp'],['medium','Vừa'],['high','Cao']].map(([value,label])=>`<option value="${value}" ${qualityPreference===value?'selected':''}>${label}</option>`).join('')}</select></label><label><input type="checkbox" data-defender-camera ${cameraEffects?'checked':''}> Phản hồi camera</label></details>`;}
  root.addEventListener('change',event=>{if(event.target.matches('[data-defender-quality]')){qualityPreference=event.target.value;setting('buggo.home-defender.graphics',qualityPreference);if(qualityPreference==='auto'){combatVFX.quality=innerWidth<650?'medium':'high';combatVFX.slow=0;}}else if(event.target.matches('[data-defender-camera]')){cameraEffects=event.target.checked;setting('buggo.home-defender.camera',String(cameraEffects));}},{signal:abort.signal});
  function showCard({refreshing=false}={}){card.classList.remove('defender-completion-card');clearForestPanel(card,overlay);gameOverPresentation.close();applyForestResult(card,overlay,game.state==='over');overlay.hidden=false;card.classList.toggle('defender-card--result',game.state==='over');overlay.classList.toggle('is-result',game.state==='over');card.classList.toggle('defender-card--shop',game.state==='shop');card.classList.toggle('defender-card--upgrade',game.state==='levelup');overlay.classList.toggle('is-levelup',game.state==='levelup');if(starting){card.innerHTML='<h2>Đang chuẩn bị lượt chơi…</h2><p>Kết nối phiên chơi của bạn.</p>';return;}
-  if(game.state==='ready')card.innerHTML=`<div class="defender-hero">🧍</div><h1>Muỗi đột kích</h1><p>Di chuyển, né đòn; vũ khí tự dùng khi côn trùng vào tầm. Mua Pet Tắc kè trong Shop để được hỗ trợ.</p><p>10 Wave · Cửa hàng sau mỗi Wave · 5 Boss có thể xuất hiện ở Wave 10.</p><p>Desktop: WASD hoặc phím mũi tên · Mobile: cần điều khiển bên trái.</p><button class="button button-primary" data-defender="start">${icon('play')} Chơi ngay</button>`;
+  if(game.state==='ready')card.innerHTML=`<h1>Muỗi đột kích</h1><div class="raid-brief"><strong>${WAVE_SECONDS.length} đợt · ${WAVE_SECONDS[0]} giây mỗi đợt</strong><p><span class="raid-keys">Dùng WASD hoặc phím mũi tên</span><span class="raid-touch">Kéo cần điều khiển bên trái</span> để né đòn. Nhân vật tự tấn công khi địch vào tầm.</p><p>Nhặt pha lê để nâng cấp và mua Tắc kè trong cửa hàng giữa các đợt.</p></div><button class="button button-primary" data-defender="start">${icon('play')} Chơi ngay</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Wave và tất cả kẻ thù đã dừng.</p><button class="button button-primary" data-defender="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-defender="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-defender="home">${icon('home')} Về ngôi nhà</button>`;
   if(game.state==='levelup')card.innerHTML=`<h2>Lên cấp ${game.level}!</h2><p>Chọn một nâng cấp cho người bảo vệ.</p><div class="defender-upgrade-grid" role="group" aria-label="Chọn một trong ba nâng cấp">${game.levelChoices.map(UpgradeCard).join('')}</div>`;
   if(game.state==='shop'){
@@ -229,7 +213,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   if(game.state==='over'||game.state==='victory')card.innerHTML=`<div class="defender-hero">${game.state==='victory'?'🏆':'🧍'}</div><h2>${game.state==='victory'?'Ngôi nhà an toàn!':'Lượt chơi kết thúc'}</h2><p><strong>${game.score.toLocaleString('vi-VN')} điểm</strong> · Kỷ lục trên máy: ${Number(setting(BEST_KEY)||0).toLocaleString('vi-VN')}</p><p>Qua ${game.completed}/10 Wave · ${game.kills} kẻ địch · Người cấp ${game.level} · ${game.pet.owned?`Pet cấp ${game.pet.level}`:'Chưa có Pet'}</p><p>${Math.floor(game.time)} giây sinh tồn · ${game.totalDamage} sát thương vũ khí · ${game.petDamage} sát thương Pet</p><p data-save role="status">${round?'Đang lưu điểm online…':onlineUnavailable?'Bảng xếp hạng online chưa sẵn sàng · kỷ lục chỉ lưu trên máy':'Chơi trên thiết bị · điểm chưa được ghi lên bảng xếp hạng'}</p><button class="button button-primary" data-defender="restart">${icon('replay')} Chơi lại</button><button class="button button-quiet" data-defender="home">${icon('home')} Về ngôi nhà</button><button class="button button-quiet" data-defender="ranking">${icon('trophy')} Xếp hạng</button>`;
   if(['ready','paused'].includes(game.state))card.insertAdjacentHTML('beforeend',visualSettings());
   if(game.state==='over'){card.innerHTML=gameOverMarkup(game,WAVE_SECONDS.length);gameOverPresentation.open(card,game.score);}
-  skinForestPanel(card,overlay,{gameKey:'defender',mode:game.state});if(['shop','victory'].includes(game.state))skinDefenderCompletion(card,overlay,game.state);card.focus({preventScroll:true});
+  if(game.state!=='ready')skinForestPanel(card,overlay,{gameKey:'defender',mode:game.state});if(['shop','victory'].includes(game.state))skinDefenderCompletion(card,overlay,game.state);card.focus({preventScroll:true});
   if(game.state==='levelup')card.querySelector('.defender-upgrade-card')?.focus({preventScroll:true});
  }
  function animateShopPurchase(source,from,target){
@@ -293,7 +277,11 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   else if(action==='restart')restart();else if(action==='home')onReturnHome();else if(action==='pause')pause();
   else if(action==='upgrade'&&!button.disabled){const from=button.getBoundingClientRect();card.querySelectorAll('.defender-upgrade-card').forEach(item=>{item.disabled=true;});if(game.upgrade(index)){phase();if(game.state==='shop')showCard();else{overlay.hidden=true;last=0;lastInput='';movement();input.focus();}animateUpgradeChoice(button,from);}else card.querySelectorAll('.defender-upgrade-card').forEach(item=>{item.disabled=false;});}
   else if(action==='select-slot'&&game.state==='shop'){selectedSlot=selectedSlot===slot?-1:slot;inspectedSlot=-1;pendingSaleSlot=-1;showCard();}
-  else if(action==='inspect-slot'&&game.state==='shop'){inspectedSlot=inspectedSlot===slot?-1:slot;selectedSlot=-1;pendingSaleSlot=-1;showCard();}
+  else if(action==='inspect-slot'&&game.state==='shop'){
+   inspectedSlot=inspectedSlot===slot?-1:slot;selectedSlot=-1;pendingSaleSlot=-1;showCard();
+   const details=card.querySelector('.defender-slot-details');
+   if(details?.offsetHeight)details.scrollIntoView({block:'nearest'});
+  }
   else if(action==='request-sell'&&game.state==='shop'&&game.weapons.length>1){pendingSaleSlot=slot;inspectedSlot=-1;selectedSlot=-1;showCard();}
   else if(action==='cancel-sell'){pendingSaleSlot=-1;showCard();}
   else if(action==='confirm-sell'&&pendingSaleSlot>=0){const weapon=slots[pendingSaleSlot],weaponIndex=game.weapons.indexOf(weapon);
@@ -330,6 +318,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   if(event.type==='collect'){const entry=[...crystalVisuals].find(([id])=>!claimed.has(id)&&!game.crystals.some(c=>c.id===id));if(entry)claimed.add(entry[0]);crystalFeedback.collect(entry?entry[1].position:game.player);floatingDamage.spawn({...game.player,value:event.value,presentationReward:true},performance.now());}
   if(event.type==='hit'){const lost=Math.max(0,observedHp-event.hp);floatingDamage.spawn({...game.player,value:lost,source:'player',radius:1},performance.now());observedHp=event.hp;}
   if(event.type==='damage'&&event.lethal){const actor=event.boss?bossVisual:enemyVisuals.get(event.enemyId);if(actor){if(event.boss)bossVisual=null;else enemyVisuals.delete(event.enemyId);actor.userData.healthFill.parent.visible=false;if(dyingActors.length<20)dyingActors.push({actor,ttl:.35});else presentation.releaseEnemy(actor);}}
+  if(event.type==='wave')hero.syncLoadout(game.weapons);
   if(event.type==='wave'&&event.wave===1){combatVFX.reset();for(const item of dyingActors)presentation.releaseEnemy(item.actor);dyingActors.length=0;}
   if(['hit','victory','bossEnter','tongue','attack','collect','levelup','shop'].includes(event.type))tone(event.type);
   if(event.type==='hit'){tip.textContent=`Cẩn thận! Còn ${event.hp} HP`;}
@@ -339,12 +328,12 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   else if(event.type==='wave')tip.textContent=`Wave ${event.wave} bắt đầu`;
   else if(event.type==='collect')tip.textContent=`+${event.value} tinh thể`;
   else if(event.type==='petJoin')tip.textContent='Tắc kè đã gia nhập đội!';
-  else if(event.type==='tongue'){pendingTongues.push(event);tongueTarget=event.to;tongueTimer=.24;tone('tongue');}
+  else if(event.type==='tongue'){pendingTongues.push(event);petAim=event.to;petMouthTimer=.25;tone('tongue');}
   else if(event.type==='petSkill'){
-   if(event.phase==='prepare'){tongueTarget=event.to;petMouthTimer=.42;}
+   if(event.phase==='prepare'){petAim=event.to;petMouthTimer=.42;}
    else if(event.phase==='attack'){
-    petMouthTimer=.25;
-    if(event.skill==='bite'){petLunge=.2;petLungeTarget=event.to;tone('tongue');}
+    petAim=event.to;petMouthTimer=.25;
+    if(event.skill==='bite'){petLunge=.2;tone('tongue');}
     if(event.skill==='sonic'){petWave(event.from.x,event.from.z,0x60c9ff,event.range,.48);tone('sonic');}
     if(event.skill==='tail'){tailEnergy.visible=true;petWave(event.from.x,event.from.z,0xa65aff,event.range,.5);tone('tail');}
    }else if(event.phase==='return'){tailReturn=.22;tailReturnFrom=tailEnergy.position.clone();}
@@ -358,33 +347,22 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   for(let i=dyingActors.length-1;i>=0;i--){const item=dyingActors[i];item.ttl=Math.max(0,item.ttl-dt);const t=item.ttl/.35;item.actor.scale.setScalar(t);if(!motionPreference.matches){item.actor.rotation.z=(1-t)*1.5;item.actor.position.y+=dt*.7;}if(!item.ttl){presentation.releaseEnemy(item.actor);dyingActors.splice(i,1);}}
   const facing=attackPulse>0?attackHeading:p.heading,yaw=Math.atan2(Math.sin(facing-human.rotation.y),Math.cos(facing-human.rotation.y));human.rotation.y+=yaw*(motionPreference.matches?1:1-Math.exp(-dt*15));
   playerShadow.position.set(p.x,.052,p.z);
-  const targetHealth=clamp(p.hp/p.maxHp,0,1);displayHealth+=(targetHealth-displayHealth)*(dt?1-Math.exp(-dt*18):1);const healthRatio=displayHealth;playerHealth.position.set(p.x,2.69+Math.sin(animation*7)*.025,p.z+.04);
+  const targetHealth=clamp(p.hp/p.maxHp,0,1);displayHealth+=(targetHealth-displayHealth)*(dt?1-Math.exp(-dt*18):1);const healthRatio=displayHealth;playerHealth.position.set(p.x,2.98+Math.sin(animation*7)*.025,p.z+.04);
   playerHealthFill.scale.x=1.02*healthRatio;playerHealthFill.position.x=-1.02*(1-healthRatio)/2;
   playerHealthFill.material=material(healthRatio>.55?0x76cf75:healthRatio>.25?0xf2c36a:0xed7975,true);
   attackPulse=Math.max(0,attackPulse-dt);
   hero.update(dt,animation,p,game.state,motionPreference.matches);human.scale.setScalar(1);
-  petVisual.visible=game.pet.owned&&game.pet.retreat<=0;petVisual.position.set(game.pet.x,Math.sin(animation*4)*.025,game.pet.z);petVisual.scale.setScalar(1+Math.min(.35,(game.pet.level-1)*.04));
-  if(game.pet.state==='prepare'&&game.pet.level===3&&!motionPreference.matches)petVisual.scale.y*=.9;
-  petLunge=Math.max(0,petLunge-dt);if(petLunge>0&&petLungeTarget&&!motionPreference.matches){const pull=Math.sin(Math.PI*petLunge/.2)*.26;petVisual.position.x+=(petLungeTarget.x-game.pet.x)*pull;petVisual.position.z+=(petLungeTarget.z-game.pet.z)*pull;}
-  tongueTimer=Math.max(0,tongueTimer-dt);petMouthTimer=Math.max(0,petMouthTimer-dt);
-  if(tongueTarget&&tongueTimer>0)petVisual.rotation.y=Math.atan2(tongueTarget.x-game.pet.x,tongueTarget.z-game.pet.z);
-  else{const idleYaw=-.24,difference=Math.atan2(Math.sin(idleYaw-petVisual.rotation.y),Math.cos(idleYaw-petVisual.rotation.y));petVisual.rotation.y+=difference*(1-Math.exp(-dt*5));}
-  if(jawNode)jawNode.position.y=jawBase-((tongueTimer>0||petMouthTimer>0)?.088:0);
-  if(evolutionRig&&game.pet.owned){if(game.pet.level!==petTintLevel){petTintFrom.copy(petTintCurrent);petTintTo.copy(petStageColors[game.pet.level-1]);petTintLevel=game.pet.level;}
-   const stageAges=[1,2,5,9],growth=evolutionTimeline.update(stageAges[game.pet.level-1],animation,motionPreference.matches),shape=evolutionRig.pose(growth.age,growth.progress<1?Math.sin(Math.PI*growth.progress):0);
-   paintGrowth(growth.progress,growth.age,shape.accent,animation,motionPreference.matches);
-   petTintCurrent.copy(petTintFrom).lerp(petTintTo,growth.progress);for(const item of petTintMaterials)item.material.color.copy(petTintCurrent).multiplyScalar(item.shade);
-  }
-  for(const outline of petOutlines)outline.visible=game.pet.owned&&game.pet.level===1;
-  if(game.pet.owned){const tint=Number.parseInt(geckoStage(game.pet.level).color.slice(1),16);fallback.children[0].material=material(game.pet.level===1?0x92d86d:tint);fallback.children[1].material=material(game.pet.level===1?0xa8e285:tint);}
-  tailReturn=Math.max(0,tailReturn-dt);tailEnergy.visible=game.pet.owned&&game.pet.level===4&&(game.pet.state==='prepare'||game.pet.state==='attack'||tailReturn>0);
+  petMouthTimer=Math.max(0,petMouthTimer-dt);petLunge=Math.max(0,petLunge-dt);
+  const mouthOpen=game.pet.state==='prepare'||petMouthTimer>0;
+  gecko.update(game.pet,p,dt,animation,motionPreference.matches,mouthOpen?petAim:null,mouthOpen,petLunge);
+  tailReturn=Math.max(0,tailReturn-dt);tailEnergy.visible=gecko.root.visible&&game.pet.level===4&&(game.pet.state==='prepare'||game.pet.state==='attack'||tailReturn>0);
   if(tailEnergy.visible){tailEnergy.rotation.y=animation*14;if(tailReturn>0&&tailReturnFrom){const progress=1-tailReturn/.22;tailEnergy.position.set(tailReturnFrom.x+(game.pet.x-tailReturnFrom.x)*progress,.72,tailReturnFrom.z+(game.pet.z-tailReturnFrom.z)*progress);}
    else{const radius=game.pet.state==='prepare'?.4:.75;tailEnergy.position.set(game.pet.x+Math.cos(animation*14)*radius,.72,game.pet.z+Math.sin(animation*14)*radius);}}
   for(const ring of petRings){if(ring.ttl<=0)continue;ring.ttl=Math.max(0,ring.ttl-dt);const progress=1-ring.ttl/ring.life;ring.mesh.scale.setScalar(.22+ring.range*progress);ring.mesh.material.opacity=.72*(1-progress);if(ring.ttl===0)ring.mesh.visible=false;}
   for(const pool of particlePools)for(const item of pool){if(item.ttl<=0)continue;item.ttl=Math.max(0,item.ttl-dt);
    item.mesh.position.x+=item.vx*dt;item.mesh.position.y+=item.vy*dt;item.mesh.position.z+=item.vz*dt;item.vy-=7*dt;
    item.mesh.scale.multiplyScalar(Math.max(0,1-dt*2));if(item.ttl===0)item.mesh.visible=false;}
-  if(pendingTongues.length){world.updateMatrixWorld(true);for(const event of pendingTongues){const origin=mouthNode?world.worldToLocal(mouthNode.getWorldPosition(new Vector3())):{x:event.from.x,y:.65,z:event.from.z};beam(origin,{x:event.to.x,y:.65,z:event.to.z},0xee7b9e,.21);}pendingTongues.length=0;}
+  if(pendingTongues.length){world.updateMatrixWorld(true);for(const event of pendingTongues){const origin=world.worldToLocal(gecko.mouth.getWorldPosition(new Vector3()));beam(origin,{x:event.to.x,y:.65,z:event.to.z},0xee7b9e,.21);}pendingTongues.length=0;}
   for(const enemy of game.enemies){let visual=enemyVisuals.get(enemy.id);if(!visual){visual=enemyVisual(enemy);enemyVisuals.set(enemy.id,visual);}
    syncEnemyVisual(visual,enemy,p,dt);
   }
@@ -393,7 +371,7 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
    visual.position.set(projectile.x,.88,projectile.z);visual.rotation.y=Math.atan2(projectile.vx,projectile.vz);}
   removeVisuals(projectileVisuals,new Set(game.projectiles.map(projectile=>projectile.id)));
   for(const crystal of game.crystals){let visual=crystalVisuals.get(crystal.id);if(!visual){visual=crystalVisual(crystal);crystalVisuals.set(crystal.id,visual);}
-   visual.position.set(crystal.x,0,crystal.z);visual.userData.cluster.position.y=Math.sin(animation*4+crystal.id)*.05;
+   visual.position.set(crystal.x,0,crystal.z);visual.userData.cluster.position.y=motionPreference.matches?0:Math.sin(animation*4+crystal.id)*.05;
    if(!motionPreference.matches)visual.userData.cluster.rotation.y=animation*1.2+crystal.id;
   }
   removeVisuals(crystalVisuals,new Set(game.crystals.map(crystal=>crystal.id)));
@@ -428,8 +406,8 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   const hud=[game.wave,game.pet.owned,game.pet.level,game.level,game.bossHp,slots.map(item=>item?item.type+item.level:'-').join(',')].join('|');
   if(hud===lastHud)return;lastHud=hud;
   const bossHud=root.querySelector('.defender-boss');bossHud.hidden=!game.boss;if(game.boss){bossHud.querySelector('strong').textContent=`${game.boss.name} · Giai đoạn ${game.boss.phase}`;bossHud.querySelector('meter').value=game.boss.hp/game.boss.maxHp*100;}
-  const petBadge=root.querySelector('[data-defender-pet]');petBadge.hidden=!game.pet.owned;petBadge.textContent=`Tắc kè · ${game.pet.level}`;
-  root.querySelector('.defender-loadout').innerHTML=slots.map((weapon,index)=>`<div class="defender-slot" style="border-color:${weapon?weaponVisual(weapon.level).color:'#cbbda6'}" title="${weapon?weapon.type==='pet'?'Pet Tắc kè':WEAPONS[weapon.type].name:'Ô trống'}">${weapon?itemArt(weapon.type,weapon.level):'+'}<i class="defender-slot-cooldown" data-weapon-cooldown="${index}"></i></div>`).join('');
+  const petBadge=root.querySelector('[data-defender-pet]');petBadge.hidden=!game.pet.owned;petBadge.innerHTML=game.pet.owned?`${itemArt('pet',game.pet.level)} Tắc kè · ${game.pet.level}`:'';
+  root.querySelector('.defender-loadout').innerHTML=slots.map((weapon,index)=>`<div class="defender-slot" style="border-color:${weapon?.type==='pet'?geckoStage(weapon.level).color:weapon?weaponVisual(weapon.level).color:'#cbbda6'}" title="${weapon?weapon.type==='pet'?'Pet Tắc kè':WEAPONS[weapon.type].name:'Ô trống'}">${weapon?itemArt(weapon.type,weapon.level):'+'}<i class="defender-slot-cooldown" data-weapon-cooldown="${index}"></i></div>`).join('');
  }
  const stop=view.beginMiniGame(world,(now,camera,canvas,renderer)=>{
   const dt=last?Math.min(.1,(now-last)/1000):0;last=now;
@@ -442,17 +420,21 @@ export function mountHomeDefender(host,view,{signal,onReturnHome,onGamePhase,api
   cameraPosition.lerp(desired,1-Math.exp(-dt*5));cameraLook.lerp(target,1-Math.exp(-dt*5));camera.position.copy(cameraPosition);camera.lookAt(cameraLook);
   camera.fov=mobile?54:51;cameraFeedback.update(visualDt,now/1000,camera,{enabled:cameraEffects,reduced:motionPreference.matches});camera.near=.035;camera.far=100;camera.updateProjectionMatrix();
   camera.updateMatrixWorld();world.updateWorldMatrix(true,false);
+  const intro=game.state==='ready';
+  human.visible=playerHealth.visible=playerShadow.visible=!intro;
+  mascot.root.visible=intro;
+  if(intro)mascot.pose(camera,world,now/1000,motionPreference.matches,aspect,canvas.clientHeight<=540&&aspect>1);
   const damageWidth=root.clientWidth,damageHeight=root.clientHeight;
   floatingDamage.update(now,(x,y,z,out)=>{damagePoint.set(x,y,z);world.localToWorld(damagePoint);damagePoint.project(camera);
    out.x=(damagePoint.x+1)*damageWidth/2;out.y=(1-damagePoint.y)*damageHeight/2;
    out.visible=damagePoint.z>=-1&&damagePoint.z<=1&&out.x>=-30&&out.x<=damageWidth+30&&out.y>=-30&&out.y<=damageHeight+30;});
   gameOverPresentation.update(now,renderer);
  });
- const lighting=view.beginSpiderEnvironment?.({fog:0xe9ded0,density:.004,hemi:0xeaf5ff,ground:0xb5a591,ambient:.85,sun:0xfff0d8,sunIntensity:2.5,exposure:1,toneMapping:ACESFilmicToneMapping,environment:presentation.environment,shadowExtent:4.3,origin:[room.x,room.y,0],dynamicShadows:true});
+ const lighting=view.beginSpiderEnvironment?.({fog:0xe9ded0,density:.003,hemi:0xc9e1ff,ground:0xa37189,ambient:.82,sun:0xffebd6,sunIntensity:2.15,exposure:1.04,toneMapping:ACESFilmicToneMapping,environment:presentation.environment,shadowExtent:4.3,origin:[room.x,room.y,0],dynamicShadows:true});
  root.defenderDiagnostics=()=>({quality:combatVFX.quality,particles:combatVFX.pool.filter(p=>p.ttl>0).length,enemies:enemyVisuals.size,dying:dyingActors.length,actorDraws:actorBatches.batches.size,actorParts:actorBatches.visibleParts,...presentation.stats(),render:lighting?.stats()});
  reset();
- function dispose(){if(disposed)return;disposed=true;signal.removeEventListener('abort',dispose);abort.abort();stop();lighting?.dispose();gameOverPresentation.dispose();actorBatches.dispose();weaponEffectPool.dispose();crystalFeedback.dispose();presentation.dispose();combatVFX.dispose();contactMaterial.dispose();floatingDamage.dispose();resourceCounters.crystal.dispose();resourceCounters.score.dispose();for(const effect of effects)effect.ownMaterial?.dispose();for(const ring of petRings)ring.mesh.material.dispose();Object.values(geometry).forEach(item=>item.dispose());materials.forEach(item=>item.dispose());basicWeaponMaterial.dispose();bloodMaterial.dispose();petOutlineMaterial.dispose();
-  if(loadedRig)disposeRig(loadedRig);void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
+ function dispose(){if(disposed)return;disposed=true;signal.removeEventListener('abort',dispose);abort.abort();stop();lighting?.dispose();gameOverPresentation.dispose();actorBatches.dispose();weaponEffectPool.dispose();crystalFeedback.dispose();presentation.dispose();combatVFX.dispose();contactMaterial.dispose();floatingDamage.dispose();resourceCounters.crystal.dispose();resourceCounters.score.dispose();for(const effect of effects)effect.ownMaterial?.dispose();for(const ring of petRings)ring.mesh.material.dispose();Object.values(geometry).forEach(item=>item.dispose());materials.forEach(item=>item.dispose());basicWeaponMaterial.dispose();bloodMaterial.dispose();gecko.dispose();
+  void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
  let exitPaused=false;const exitSaves=new WeakMap();
  function getExitState(){return {active:['playing','paused','shop','levelup','over','victory'].includes(game.state),guest:!getUser?.()?.id};}
  function exitPause(){exitPaused=['playing','shop','levelup'].includes(game.state);if(!exitPaused)return false;if(game.state==='playing')releaseControls();game.pause();phase();showCard();return true;}

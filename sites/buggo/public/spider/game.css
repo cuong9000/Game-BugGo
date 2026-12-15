@@ -27,3 +27,30 @@
 .spider-dev-tools{position:absolute;z-index:30;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:270px;padding:8px;border-radius:12px;background:#fff6e8e8;pointer-events:auto;font-size:10px}
 .spider-dev-tools button,.spider-dev-tools a{border:1px solid #b5ad91;border-radius:7px;padding:5px 7px;background:#f2e7c9;color:#4c5e52;font:700 11px Nunito,sans-serif;text-decoration:none;cursor:pointer}
 .spider-dev-tools span{flex-basis:100%}.spider-dev-note{font-size:11px;color:#7e7769}
+
+/* The hanging spider is rendered by the same Three.js camera as the puzzle. */
+.spider-overlay.silk-ready{display:block;overflow:auto;padding:0;background:linear-gradient(transparent 28%,#062e3433 48%,#05272ecc 100%)}
+.spider-overlay.silk-ready[hidden]{display:none}
+.silk-ready .spider-card{width:min(96%,460px);margin:45dvh auto 0;max-height:none;padding:0 10px 32px;overflow:visible;background:none;border:0;box-shadow:none;color:#fff9de}
+.silk-ready .spider-card h1{margin:0 0 12px;color:#ffdf56;font-size:clamp(36px,min(10vw,6dvh),56px);letter-spacing:-.04em;font-weight:1000;line-height:1.2;paint-order:stroke fill;-webkit-text-stroke:6px #633216;text-shadow:0 -2px #fff7ba,0 4px #df7622,0 7px #673519,0 10px 15px #142a2e99}
+.silk-mission{padding:13px 20px 10px;margin:0 auto 14px;background:#063537e8;border:2px solid #c4eba88c;box-shadow:0 5px 0 #082e32a8,inset 0 1px #fff4;border-radius:26px;width:fit-content;min-width:72%;font-size:16px}
+.silk-mission strong{color:#fff2ad;font-weight:900}
+.silk-mission p{margin:5px auto 3px;font-size:14px;font-weight:700}
+.silk-goal{font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px}
+.silk-goal span,.silk-progress span{color:#ffd039;letter-spacing:.1em;font:900 22px Arial,sans-serif;text-shadow:0 2px #da750d}
+.silk-ready .button{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px auto;width:min(84%,284px);padding:10px 15px;min-height:49px;border:2px solid #ffed9e;border-radius:25px;font:900 18px Nunito,sans-serif;background:linear-gradient(#ffe775,#ffac24);color:#603410;box-shadow:0 5px #ac5117,0 8px 12px #11272766,inset 0 2px #fff6;cursor:pointer;transition:transform .16s,filter .16s}
+.silk-ready .button-quiet{background:linear-gradient(#21837b,#125259);border-color:#85d8b5;color:white;box-shadow:0 4px #092d32,inset 0 2px #fff4;font-size:16px}
+.silk-ready .button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+@media(hover:hover){.silk-ready .button:hover{transform:translateY(-2px);filter:brightness(1.12)}}
+.silk-ready .button:active{transform:translateY(3px)}
+.silk-progress,.spider-game:not([data-spider-state=playing]) :is(.spider-hint,.spider-hud){display:none}
+.spider-game[data-spider-state=playing] .silk-progress,.spider-game .spider-hint{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:6px 14px;border:1px solid #d7ffc199;background:#083c40e8;color:#fffce7;box-shadow:0 3px 0 #10353161;border-radius:22px;font-weight:900;pointer-events:none}
+.spider-game[data-spider-state=playing] .silk-progress{top:calc(var(--hud-top,16px) + var(--hud-size,48px) + 6px);font-size:14px}
+.silk-progress span{--fill:0%;background:linear-gradient(90deg,#ffce28 var(--fill),#86ada4 var(--fill));background-clip:text;color:transparent;text-shadow:none;font-size:19px}
+[data-spider-stars="1"] .silk-progress span{--fill:33.33%}
+[data-spider-stars="2"] .silk-progress span{--fill:66.66%}
+[data-spider-stars="3"] .silk-progress span{--fill:100%}
+.spider-game .spider-hint{width:max-content;margin:0;font-size:clamp(12px,1.6vw,15px);padding:9px 18px}
+@media(max-height:660px){.silk-ready .spider-card{margin-top:42dvh}.silk-ready .spider-card h1{font-size:31px}.silk-ready .button{min-height:40px;padding:5px}.silk-mission{padding:6px 15px}.spider-game[data-spider-state=playing] .silk-progress{top:auto;bottom:10px;left:10px;transform:none}.spider-game .spider-hint{bottom:8px;margin-left:62px;max-width:calc(100% - 158px);font-size:12px}}
+@media(max-height:520px) and (orientation:landscape){.silk-ready .spider-card{margin:16dvh 2% 0 auto;width:48%}.silk-mission p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.silk-ready .button{transition:none;transform:none}}

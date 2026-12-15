@@ -65,11 +65,14 @@
 
 /* The same weapon silhouette receives its level treatment in every Muỗi đột kích UI. */
 .defender-weapon-art{position:relative;isolation:isolate;overflow:visible}
-.defender-weapon-art svg{position:relative;z-index:1}
+.defender-shop-art .defender-weapon-art img{filter:drop-shadow(0 4px 2px #45203938)}
+.defender-game .defender-shop-art .defender-weapon-art{background:radial-gradient(ellipse closest-side,#fffef5 12%,color-mix(in srgb,var(--item-tone) 14%,#fff7e6) 78%,transparent 100%)}
+.defender-game .defender-slot .defender-weapon-art{width:100%;height:100%;border:0;background:transparent}
+.defender-game .defender-slot .defender-weapon-art img{filter:drop-shadow(0 1px 1px #19152952)}
+.defender-game .defender-inventory-slot:has([data-weapon-level="1"]){background:linear-gradient(#fffdf3,#ffdfa3);border-color:#8a582d}
+.defender-game .defender-slot:has([data-weapon-level="1"]){border-color:#573844}
 .defender-weapon-art[data-weapon-level="1"],.defender-shop-art .defender-weapon-art[data-weapon-level="1"],.defender-shop-flyer.defender-weapon-art[data-weapon-level="1"]{border:0;background:none;box-shadow:none;filter:none;color:#000}
-.defender-weapon-art[data-weapon-level="1"] svg,.defender-shop-art .defender-weapon-art[data-weapon-level="1"] svg,.defender-slot-main .defender-weapon-art[data-weapon-level="1"] svg{filter:none}
 .defender-weapon-art[data-weapon-level="2"]{box-shadow:none;filter:none}
-.defender-weapon-art[data-weapon-level="2"] svg,.defender-shop-art .defender-weapon-art[data-weapon-level="2"] svg{filter:none}
 .defender-weapon-art[data-weapon-level="3"]{box-shadow:0 0 8px #1976d249}
 .defender-weapon-art[data-weapon-level="4"]{box-shadow:0 0 13px #9333ea70}
 .defender-weapon-art[data-weapon-level="5"]{box-shadow:0 0 17px #e6a0008c}
@@ -171,8 +174,12 @@
 .defender-damage-number.is-dot{color:#d5a0ff}
 .defender-damage-number.is-lethal{color:#ff7958}
 .defender-overlay{z-index:3}
-.defender-pet-art[data-pet-level="1"],.defender-shop-art .defender-pet-art[data-pet-level="1"]{background:none;border-color:#252525;box-shadow:none;filter:none;color:#161616}
-.defender-pet-art[data-pet-level="1"] svg{filter:none}
+.defender-pet-art img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;filter:drop-shadow(0 2px 1px #1b143845)}
+.defender-shop-art .defender-pet-art img{filter:drop-shadow(0 5px 3px #45203942)}
+.defender-game .defender-slot .defender-pet-art{width:100%;height:100%;border:0;background:transparent;box-shadow:none}
+.defender-pet-badge:not([hidden]){display:flex;align-items:center;gap:4px;padding-block:2px}
+.defender-pet-badge .defender-pet-art{width:28px;height:28px;background:none;border:0;box-shadow:none}
+@media(max-width:640px){.defender-pet-badge .defender-pet-art{width:22px;height:22px}}
 .defender-pet-art[data-pet-level="2"]{border-color:#219653;background:radial-gradient(circle,#e9ffe6,#c1eec2)}
 .defender-pet-art[data-pet-level="3"]{border-color:#1976d2;background:radial-gradient(circle,#e9f8ff,#acd9fa);box-shadow:0 0 10px #1976d253}
 .defender-pet-art[data-pet-level="4"]{border-color:#9333ea;background:radial-gradient(circle,#f9efff,#d8b1fc);box-shadow:0 0 16px #9333ea80}
@@ -210,3 +217,57 @@
 .defender-completion-content>p:first-child strong{font-size:24px;color:#9c671e}
 @media(max-width:720px){.defender-shop-art .defender-weapon-art{width:88px;height:88px}.defender-card--shop.defender-completion-card .game-popup-inner{padding:14px 8px 18px}.defender-shop-toolbar{gap:8px;margin-block:9px 14px}.defender-shop-toolbar .game-button-3d{font-size:12px;padding-inline:10px}.defender-completion-header h2{font-size:23px}}
 @media(max-height:500px){.defender-card--shop.defender-completion-card .game-popup-content{max-height:calc(100dvh - 215px)}.defender-completion-card .game-popup-inner{padding:12px 14px 16px}.defender-completion-cup{width:74px;height:74px;margin-top:-48px}.defender-completion-content>p{font-size:11px}.defender-card.defender-completion-card{margin-top:20px}.defender-card.defender-card--shop.defender-completion-card{margin-top:0}}
+
+
+/* Moonlit room. The title character lives in the shared Three.js scene. */
+.defender-game[data-raid-state=ready] > :not(.defender-overlay){visibility:hidden}
+[data-raid-state=ready] .defender-overlay:not([hidden]){
+ display:block;overflow:auto;padding:0;
+ background:radial-gradient(ellipse 34% 28% at 50% 29%,transparent 45%,#0a14364f 94%,#06132c8f 155%),linear-gradient(transparent 34%,#08112a9e 80%);
+}
+[data-raid-state=ready] .defender-card{
+ width:min(460px,95vw);margin:46dvh auto 0;max-height:none;padding:0 8px 30px;
+ border:0;background:none;box-shadow:none;overflow:visible;color:#fff7dd
+}
+[data-raid-state=ready] .defender-card h1{
+ font:1000 clamp(34px,min(10.1vw,6.5dvh),57px)/1.2 Nunito,sans-serif;letter-spacing:-.045em;
+ margin:0 0 16px;color:#ffdd6a;-webkit-text-stroke:7px #531927;paint-order:stroke fill;
+ text-shadow:0 -2px #fffacc,0 4px #ed742a,0 7px #621d30,0 10px 13px #131429;
+}
+.raid-brief{
+ padding:14px 22px;background:linear-gradient(155deg,#1e3959f5,#0f1b3bf5);
+ border:2px solid #e7b974;border-radius:26px;box-shadow:inset 0 0 0 4px #2c5064,0 5px #10132dcc,0 11px 22px #0b12344d
+}
+.raid-brief strong{font-size:clamp(16px,2.2vh,20px);color:#ffe28c;font-weight:1000}
+.defender-card .raid-brief p{margin:6px auto 0;font-size:clamp(13px,1.72dvh,16px);font-weight:750;line-height:1.34;text-wrap:balance}
+.defender-card .raid-brief p:last-child{color:#a5e4f1}
+.raid-touch{display:none}
+@media(pointer:coarse){.raid-touch{display:inline}.raid-keys{display:none}}
+[data-raid-state=ready] .defender-card .button-primary{
+ display:flex;align-items:center;justify-content:center;gap:9px;width:min(272px,87%);min-height:51px;
+ margin:18px auto 0;padding:9px 16px;color:#61260e;background:linear-gradient(#ffeb84,#ffb92b 65%,#fe981e);border-radius:32px;
+ border:2px solid #fff2a0;box-shadow:0 5px #bb4b21,0 8px #602236,inset 0 3px #fff8,0 11px 18px #0d143970;
+ font:1000 20px Nunito,sans-serif;cursor:pointer;transition:transform .16s,filter .16s
+}
+@media(hover:hover){[data-raid-state=ready] .button-primary:hover{filter:brightness(1.1);transform:translateY(-2px)}}
+[data-raid-state=ready] .button-primary:active{transform:translateY(3px)}
+[data-raid-state=ready] .button-primary:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.defender-game .defender-tip{background:#132444ee;color:#fff0b0;border:1px solid #ffdb94;box-shadow:0 3px 0 #11173255;margin:0;pointer-events:none}
+.defender-game .defender-tip:empty{display:none}
+.defender-game .defender-slot{background:#132540dd;color:#e2cca7;box-shadow:inset 0 2px #ffffff24,0 3px #17143399}
+.defender-game .defender-slot:has(svg),.defender-game .defender-slot:has(img){background:#ffe3a7}
+.defender-game .defender-joystick{background:radial-gradient(#69b6de4d 38%,#152845bb 40%,#28445eaa 64%,#101e3e 68%);border-color:#8cbccb;box-shadow:0 4px #10193677}
+.defender-game .defender-joystick span{background:radial-gradient(circle at 36% 26%,#fff0ab,#ffa237 73%);border-color:#ffda83;box-shadow:0 4px 0 #743430}
+@media(max-height:670px){
+ [data-raid-state=ready] .defender-card{margin-top:44dvh}
+ [data-raid-state=ready] .defender-card h1{font-size:30px;margin-bottom:12px}
+ .defender-card .raid-brief p{font-size:12px}
+ .raid-brief{padding:9px 12px}
+ [data-raid-state=ready] .defender-card .button-primary{min-height:44px;font-size:16px;margin-top:13px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ [data-raid-state=ready] .defender-overlay:not([hidden]){background:linear-gradient(90deg,#12204411 20%,#08122f99 65%)}
+ [data-raid-state=ready] .defender-card{margin:14dvh 2.5% 0 auto;width:47%;padding-bottom:14px}
+ .defender-game .defender-tip{bottom:55px;padding:4px 9px}
+}
+@media(prefers-reduced-motion:reduce){[data-raid-state=ready] .defender-card .button-primary{transition:none;transform:none}}

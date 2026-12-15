@@ -8,6 +8,27 @@ export function createRacingArt(world,{shape,geo,environment=true}){
  if(environment){const floor=shape(world,'box',0xffffff,0,-.32,0,50,.35,50);floor.material=wood;world.add(new HemisphereLight(0xfff4dd,0x9ba9ad,.5));}
  const disc=new CircleGeometry(1,24),shadowMaterial=new MeshBasicMaterial({color:0x514033,transparent:true,opacity:.18,depthWrite:false});owned.push(disc,shadowMaterial);
  function shadow(parent,r=1){const mesh=new Mesh(disc,shadowMaterial);mesh.rotation.x=-Math.PI/2;mesh.position.y=.018;mesh.scale.set(r,r*.8,1);parent.add(mesh);return mesh;}
+ // A single soft footprint combines the chassis and all four tyre contacts.
+ const stamp=document.createElement('canvas');stamp.width=stamp.height=128;
+ const brush=stamp.getContext('2d');
+ function footprint(x,z,w,d,alpha){
+  brush.save();brush.translate(x,z);brush.scale(w,d);
+  const fade=brush.createRadialGradient(0,0,0,0,0,1);
+  fade.addColorStop(0,'rgba(45,15,29,'+alpha+')');
+  fade.addColorStop(.55,'rgba(45,15,29,'+alpha*.63+')');
+  fade.addColorStop(1,'rgba(45,15,29,0)');
+  brush.fillStyle=fade;brush.fillRect(-1,-1,2,2);brush.restore();
+ }
+ footprint(64,64,58,63,.72);
+ for(const x of [27,101])for(const z of [36,92])footprint(x,z,14,19,.84);
+ const map=new CanvasTexture(stamp);map.colorSpace=SRGBColorSpace;
+ const contact=new MeshBasicMaterial({map,transparent:true,depthWrite:false,toneMapped:false});
+ owned.push(map,contact);
+ function kartShadow(parent){
+  const mesh=new Mesh(disc,contact);
+  mesh.rotation.x=-Math.PI/2;mesh.position.y=.017;mesh.scale.set(1.37,1.48,1);
+  parent.add(mesh);return mesh;
+ }
  // Decorative kitchen props are outside the existing racing line.
  if(environment){
  for(const [x,z] of [[-8,-5],[7,6]]){const plate=shape(world,'wheel',0xf1e9d3,x,.03,z,2,.12,2);shape(world,'wheel',0xe0d9c7,x,.1,z,1.8,.04,1.8);for(let i=0;i<4;i++){const a=i*2;shape(world,'sphere',0xcaa16b,x+Math.cos(a),.2,z+Math.sin(a),.4,.13,.4);}}
@@ -32,5 +53,5 @@ export function createRacingArt(world,{shape,geo,environment=true}){
   for(let i=0;i<pool.length;i++){const v=pool[i];v.ttl=Math.max(0,v.ttl-dt);if(v.ttl){v.x+=v.vx*dt;v.z+=v.vz*dt;v.y+=dt*.6;dummy.position.set(v.x,v.y,v.z);dummy.scale.setScalar(.11*v.ttl/v.life);}else dummy.scale.setScalar(0);dummy.updateMatrix();particles.setMatrixAt(i,dummy.matrix);}particles.instanceMatrix.needsUpdate=true;
  }
  function reset(){for(const p of pool)p.ttl=0;update(0,{x:0,z:0},0,false,false,true);}
- reset();return {shadow,enrichMouse,animateMouse,cheeseDetails,burst,update,reset,get stats(){return{quality,active:pool.filter(p=>p.ttl>0).length,budget:budgets[quality]};},setQuality(value){if(budgets[value])quality=value;},dispose(){world.remove(particles);particles.dispose();owned.forEach(r=>r.dispose());}};
+ reset();return {shadow,kartShadow,enrichMouse,animateMouse,cheeseDetails,burst,update,reset,get stats(){return{quality,active:pool.filter(p=>p.ttl>0).length,budget:budgets[quality]};},setQuality(value){if(budgets[value])quality=value;},dispose(){world.remove(particles);particles.dispose();owned.forEach(r=>r.dispose());}};
 }

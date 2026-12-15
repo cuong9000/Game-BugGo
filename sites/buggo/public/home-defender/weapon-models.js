@@ -1,80 +1,127 @@
-import {Color,CylinderGeometry,EdgesGeometry,ExtrudeGeometry,Group,LineBasicMaterial,LineSegments,Mesh,MeshStandardMaterial,Shape,SphereGeometry,TorusGeometry} from '../house/vendor.js';
+import {
+ BufferGeometry,CatmullRomCurve3,CylinderGeometry,ExtrudeGeometry,Float32BufferAttribute,
+ Group,Mesh,MeshStandardMaterial,Object3D,Shape,SphereGeometry,TorusGeometry,TubeGeometry,Vector3
+} from '../house/vendor.js';
 import {weaponVisual} from './weapon-visual-config.js';
+import {basicColors,drawGear} from './gear-art.js';
 
-export const WEAPON_MODEL_TYPES=Object.freeze(['electric','spray','swatter','vacuum','zapper','wind','trap','gun']);
+export const WEAPON_MODEL_TYPES=Object.freeze(Object.keys(basicColors));
+export const weaponPaint=(type,level)=>weaponVisual(level).level===1?basicColors[type]:weaponVisual(level).webglColor;
 export const weaponIconPath=(type,level)=>`/assets/home-defender/weapons/${type}-${weaponVisual(level).level}.webp`;
 
-// One geometry/material library for held weapons, attack props and offline UI art.
-// Never reads game RNG or modifies weapon/combat state.
+// All surface roles are shared across the collection. The first tier has a
+// signature enamel per item. Higher tiers use the existing rarity palette.
+const surfaces={
+ ink:[0x14233f,.48,.12],slate:[0x395579,.44,.2],silver:[0xacc4da,.27,.48],
+ cream:[0xfff0ce,.29,.06],gold:[0xffae19,.3,.33],light:[0x70faff,.18,.08],
+ honey:[0xffdb45,.25,.12],coral:[0xfe4d52,.34,.1]
+};
+
+function extrude(shape,depth,bevel=.013){
+ const g=new ExtrudeGeometry(shape,{depth,bevelSize:bevel,bevelThickness:bevel,bevelSegments:2,curveSegments:4,steps:1});
+ return g.translate(0,0,-depth/2);
+}
+
+function rounded(){
+ const s=new Shape();
+ s.moveTo(-.29,-.44);s.lineTo(.29,-.44);s.quadraticCurveTo(.44,-.44,.44,-.29);
+ s.lineTo(.44,.29);s.quadraticCurveTo(.44,.44,.29,.44);
+ s.lineTo(-.29,.44);s.quadraticCurveTo(-.44,.44,-.44,.29);
+ s.lineTo(-.44,-.29);s.quadraticCurveTo(-.44,-.44,-.29,-.44);
+ return extrude(s,.88,.06);
+}
+
+// Bake the rigid parts of one finish into a single indexed geometry. Cloned
+// instances and all tiers share it, including the temporary effect models.
+function bake(parts){
+ const positions=[],normals=[],indices=[];
+ for(const {geo,pose} of parts){
+  pose.updateMatrix();
+  const g=geo.clone().applyMatrix4(pose.matrix);
+  const base=positions.length/3;
+  positions.push(...g.attributes.position.array);
+  normals.push(...g.attributes.normal.array);
+  const count=g.index?.count??g.attributes.position.count;
+  for(let i=0;i<count;i++)indices.push(base+(g.index?g.index.getX(i):i));
+  g.dispose();
+ }
+ const geometry=new BufferGeometry();
+ geometry.setAttribute('position',new Float32BufferAttribute(positions,3));
+ geometry.setAttribute('normal',new Float32BufferAttribute(normals,3));
+ geometry.setIndex(indices);geometry.computeBoundingSphere();return geometry;
+}
+
+function build(type){
+ const batches=new Map();
+ const sphere=new SphereGeometry(1,16,10),cube=rounded(),cylinder=new CylinderGeometry(1,1,1,20);
+ const sources=new Set([sphere,cube,cylinder]);
+ function put(geo,role,x,y,z,w=1,h=w,d=w){
+  const pose=new Object3D();pose.position.set(x,y,z);pose.scale.set(w,h,d);
+  if(!batches.has(role))batches.set(role,[]);
+  batches.get(role).push({geo,pose});sources.add(geo);return pose;
+ }
+ function ring(role,x,y,z,rx,ry,tube){
+  const r=(rx+ry)/2;
+  return put(new TorusGeometry(r,tube,8,32),role,x,y,z,rx/r,ry/r,1);
+ }
+ function band(role,x,y,z,r,tube){
+  const p=ring(role,x,y,z,r,r,tube);p.rotation.x=Math.PI/2;return p;
+ }
+ function plate(role,points,x,y,z,depth,bevel){
+  const path=new Shape();
+  points.forEach(([a,b],i)=>i?path.lineTo(a,b):path.moveTo(a,b));path.closePath();
+  return put(extrude(path,depth,bevel),role,x,y,z);
+ }
+ function star(role,x,y,z,r){
+  return plate(role,Array.from({length:10},(_,i)=>{
+   const a=i*Math.PI/5,s=i%2?r*.53:r;return [Math.sin(a)*s,Math.cos(a)*s];
+  }),x,y,z,.025,.007);
+ }
+ function path(role,points,r){
+  const curve=new CatmullRomCurve3(points.map(p=>new Vector3(...p)));
+  return put(new TubeGeometry(curve,Math.max(12,points.length*4),r,8,false),role,0,0,0);
+ }
+ drawGear(type,{box:put.bind(null,cube),ball:put.bind(null,sphere),rod:put.bind(null,cylinder),ring,band,plate,path,star});
+ for(const [role,parts] of batches)batches.set(role,bake(parts));
+ for(const geo of sources)geo.dispose();
+ return batches;
+}
+
 export function createWeaponModels(){
- const geometries=new Map(),materials=new Map();let disposed=false;
- function geometry(key,make){if(!geometries.has(key))geometries.set(key,make());return geometries.get(key);}
- const rounded=new Shape();rounded.moveTo(-.34,-.5);rounded.lineTo(.34,-.5);rounded.quadraticCurveTo(.5,-.5,.5,-.34);rounded.lineTo(.5,.34);rounded.quadraticCurveTo(.5,.5,.34,.5);rounded.lineTo(-.34,.5);rounded.quadraticCurveTo(-.5,.5,-.5,.34);rounded.lineTo(-.5,-.34);rounded.quadraticCurveTo(-.5,-.5,-.34,-.5);
- const round=geometry('round',()=>{const g=new ExtrudeGeometry(rounded,{depth:.8,bevelEnabled:true,bevelSize:.08,bevelThickness:.1,bevelSegments:2,steps:1,curveSegments:4});g.translate(0,0,-.4);return g;});
- const sphere=geometry('sphere',()=>new SphereGeometry(1,12,8)),cylinder=geometry('cylinder',()=>new CylinderGeometry(1,1,1,12)),torus=geometry('torus',()=>new TorusGeometry(1,.1,6,24));
- function material(level,role){const key=level+':'+role;if(materials.has(key))return materials.get(key);const v=weaponVisual(level);let m;
-  if(v.outline)m=new LineBasicMaterial({color:0x000000,toneMapped:false});
-  else{const color=role==='accent'?v.color:role==='shade'?new Color(v.color).multiplyScalar(.5):role==='grip'?'#354651':role==='metal'?'#cadfe1':role==='light'?'#fff4cc':role==='energy'?v.color:'#f4eedc';
-   m=new MeshStandardMaterial({color,roughness:role==='grip'?.88:.4,metalness:role==='metal'?.55:.12});if(role==='energy'){m.emissive.set(v.color);m.emissiveIntensity=v.glow*.65;}}
-  materials.set(key,m);return m;
+ const models=new Map(),materials=new Map();let disposed=false;
+ function material(role,paint){
+  const key=role==='paint'?paint:role;
+  if(!materials.has(key)){
+   const [color,roughness,metalness]=surfaces[role]??[paint,.29,.16];
+   const m=new MeshStandardMaterial({color,roughness,metalness});
+   if(role==='light'){m.emissive.setHex(0x0edffe);m.emissiveIntensity=.46;}
+   m.name=role;materials.set(key,m);
+  }
+  return materials.get(key);
  }
  function create(type,level=1){
-  if(disposed)throw Error('Weapon models already disposed');if(!WEAPON_MODEL_TYPES.includes(type))throw Error('Unknown weapon model: '+type);
-  const v=weaponVisual(level),root=new Group();root.name='weapon-'+type;root.userData={weaponType:type,visualLevel:v.level,headY:1.05,outline:v.outline};
-  function part(parent,geo,role,x,y,z,sx,sy=sx,sz=sx){
-   const g=v.outline?geometry('edges:'+geo.uuid,()=>new EdgesGeometry(geo,24)):geo;
-   const node=v.outline?new LineSegments(g,material(v.level,'outline')):new Mesh(g,material(v.level,role));node.position.set(x,y,z);node.scale.set(sx,sy,sz);node.name=role;node.castShadow=!v.outline;node.receiveShadow=!v.outline;parent.add(node);return node;
-  }
-  const box=(role,x,y,z,sx,sy,sz)=>part(root,round,role,x,y,z,sx,sy,sz);
-  const ball=(role,x,y,z,sx,sy=sx,sz=sx)=>part(root,sphere,role,x,y,z,sx,sy,sz);
-  const rod=(role,x,y,z,sx,sy,sz=sx)=>part(root,cylinder,role,x,y,z,sx,sy,sz);
-  const ring=(role,x,y,z,sx,sy=sx,sz=sx)=>part(root,torus,role,x,y,z,sx,sy,sz);
-  if(type==='electric'||type==='swatter'){
-   rod('grip',0,.21,0,.095,.44);rod('accent',0,.49,0,.065,.24);ring('metal',0,.2,0,.1,.1,.1).rotation.x=Math.PI/2;
-   for(const y of [.08,.16,.24])ring('shade',0,y,0,.095,.095,.06).rotation.x=Math.PI/2;
-   ring('accent',0,1.03,0,.36,.45,.75);ring('shade',0,1.03,-.045,.32,.41,.6);
-   if(type==='electric'){
-    for(const x of [-.2,-.1,0,.1,.2])box('metal',x,1.03,0,.013,.68,.025);
-    for(const y of [.78,.91,1.04,1.17,1.3])box('metal',0,y,.018,.52,.013,.025);
-    box('energy',0,.48,.085,.09,.12,.04);ball('light',0,.53,.085,.025);
-   }else{
-    box('accent',0,1.03,-.025,.51,.66,.07);
-    for(const x of [-.15,0,.15])for(const y of [.85,1.02,1.19])ball('grip',x,y,.025,.039,.048,.012);
-   }
-  }else if(type==='spray'){
-   rod('accent',0,.47,0,.24,.77);ball('accent',0,.84,0,.24,.11,.24);rod('metal',0,.12,0,.24,.07);box('cream',0,.46,.217,.3,.3,.025);
-   rod('shade',0,.9,0,.1,.16);box('grip',.08,1.03,0,.3,.13,.19);box('accent',-.07,1.1,0,.2,.07,.17);
-   rod('metal',.26,1.02,0,.055,.2).rotation.z=Math.PI/2;ball('energy',.34,1.02,0,.055);
-   for(const x of [-.065,.065])box('shade',x,.45,.24,.018,.18,.02);
-  }else if(type==='gun'){
-   box('accent',0,.64,.03,.58,.39,.55);box('grip',-.05,.3,-.09,.22,.48,.26).rotation.x=-.18;
-   rod('metal',0,.68,.5,.12,.54).rotation.x=Math.PI/2;ring('shade',0,.68,.79,.12);
-   box('light',0,.91,.05,.2,.09,.2);box('shade',0,.42,.2,.3,.08,.33);ball('energy',0,.7,.8,.07,.07,.025);
-   for(const x of [-.31,.31])box('cream',x,.65,.04,.035,.15,.3);
-   box('energy',0,.66,-.26,.18,.17,.05);
-  }else if(type==='vacuum'){
-   ball('accent',-.12,.49,-.04,.33,.4,.29);box('cream',-.12,.54,.23,.36,.32,.04);
-   for(const x of [-.35,.11])rod('grip',x,.17,-.03,.12,.07).rotation.z=Math.PI/2;
-   ring('grip',.19,.65,.05,.23,.3,.8);box('metal',.36,.55,.05,.13,.6,.13).rotation.z=-.23;
-   const nozzle=rod('accent',.43,.3,.31,.17,.42);nozzle.rotation.x=Math.PI/2;ring('shade',.43,.3,.54,.18);
-   box('grip',-.12,.96,-.02,.34,.12,.16);ball('energy',-.12,.58,.27,.1,.08,.025);
-  }else if(type==='zapper'){
-   rod('shade',0,.12,0,.32,.17);rod('accent',0,.91,0,.3,.15);rod('grip',0,1.06,0,.045,.16);
-   ring('grip',0,1.15,0,.13).rotation.y=Math.PI/2;
-   for(const x of [-.21,.21])for(const z of [-.16,.16])rod('metal',x,.54,z,.025,.72);
-   rod('energy',0,.54,0,.09,.64);for(const y of [.3,.46,.62,.78])ring('accent',0,y,0,.28,.28,.14).rotation.x=Math.PI/2;
-   box('light',0,.12,.29,.11,.07,.025);
-  }else if(type==='wind'){
-   box('grip',0,.11,0,.55,.17,.36);rod('shade',0,.37,0,.07,.44);ring('accent',0,.92,0,.42,.42,1.1);ring('metal',0,.92,.06,.35);
-   for(let i=0;i<3;i++){const a=i*Math.PI*2/3,blade=ball('accent',Math.sin(a)*.17,.92+Math.cos(a)*.17,0,.12,.23,.045);blade.rotation.z=-a+.35;}
-   ball('light',0,.92,.09,.1,.1,.08);for(const x of [-.2,0,.2])box('metal',x,.92,.13,.012,.61,.015);
-  }else if(type==='trap'){
-   box('shade',0,.12,0,.8,.2,.65);box('accent',0,.24,0,.68,.14,.54);box('cream',0,.33,0,.26,.08,.24);
-   for(const x of [-.24,.24])rod('metal',x,.4,0,.04,.63).rotation.x=Math.PI/2;
-   for(const z of [-.18,-.09,0,.09,.18])ring('metal',-.24,.4,z,.1,.1,.3);
-   box('energy',0,.4,.1,.11,.05,.1);
+  if(disposed)throw Error('Weapon models already disposed');
+  if(!WEAPON_MODEL_TYPES.includes(type))throw Error('Unknown weapon model: '+type);
+  const v=weaponVisual(level),root=new Group();
+  const paint=weaponPaint(type,level);
+  root.name='weapon-'+type;
+  root.userData={weaponType:type,visualLevel:v.level,headY:1.05,outline:false,paint};
+  if(!models.has(type))models.set(type,build(type));
+  for(const [role,geometry] of models.get(type)){
+   const node=new Mesh(geometry,material(role,paint));
+   node.name=role;node.castShadow=node.receiveShadow=true;root.add(node);
   }
   return root;
  }
- return {create,stats:()=>({geometries:geometries.size,materials:materials.size}),dispose(){if(disposed)return;disposed=true;for(const g of geometries.values())g.dispose();for(const m of materials.values())m.dispose();geometries.clear();materials.clear();}};
+ function stats(){
+  let geometries=0;for(const model of models.values())geometries+=model.size;
+  return {geometries,materials:materials.size};
+ }
+ function dispose(){
+  if(disposed)return;disposed=true;
+  for(const model of models.values())for(const geo of model.values())geo.dispose();
+  for(const m of materials.values())m.dispose();
+  materials.clear();models.clear();
+ }
+ return {create,stats,dispose};
 }

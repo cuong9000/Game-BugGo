@@ -571,6 +571,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     const materials = new Set([pickMaterial]);
     scene.traverse(node => {
       if (!node.isMesh) return;
+      if (node.isInstancedMesh) node.dispose();
       geometries.add(node.geometry);
       materials.add(node.material);
     });
@@ -586,22 +587,8 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     canvas.remove();
   }
 
-  function preloadEvolution() {
-    evolutionLoad ??= assets.loadAsync("/assets/house/gecko-evolution.glb").then(({ scene: rig }) => {
-      if (destroyed || signal.aborted) return null;
-      rig.visible = false;
-      scene.add(rig);
-      return rig;
-    }).catch(error => {
-      evolutionLoad = null;
-      throw error;
-    });
-    return evolutionLoad;
-  }
-
   try {
     const house = assets.loadAsync("/assets/house/buggo-house.glb");
-    void preloadEvolution().catch(() => {});
     ({ scene: model } = await house);
     scene.add(model);
     dollhouse=model.children.filter(part=>!/^welcome-|^landscape$|^clouds$/.test(part.name));
@@ -766,10 +753,16 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       travel(true, null, onDone);
     },
     async beginArena(driver, gameSignal) {
-      const evolutionModel = await preloadEvolution();
-      if (destroyed || gameSignal.aborted || !activeRoom || !evolutionModel) throw new Error("The 3D room is unavailable");
+      if (destroyed || gameSignal.aborted || !activeRoom) throw new Error("The 3D room is unavailable");
       ambient.reset();
-      actors ??= createArenaActors(model, scene, camera, activeRoom, evolutionModel);
+      // Load the house artist's articulated gecko only when its game opens.
+      evolutionLoad ??= assets.loadAsync("/assets/house/gecko-evolution.glb").catch(error => {
+        evolutionLoad = null;
+        throw error;
+      });
+      const {scene: evolution} = await evolutionLoad;
+      if (destroyed || gameSignal.aborted || !activeRoom) throw new Error("The 3D room is unavailable");
+      actors ??= createArenaActors(model, scene, camera, activeRoom, evolution);
       actors.start();
       arena = driver;
       arenaEnded = false;

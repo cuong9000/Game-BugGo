@@ -1,0 +1,88 @@
+[
+  {
+    "mobile": false,
+    "firstDeliveries": true,
+    "skill": true,
+    "keyboardAndTap": true,
+    "phases": true,
+    "transitions": [
+      {
+        "at": 40,
+        "fps": 75.26058143794329,
+        "p95": 13.5,
+        "max": 13.899999999997817,
+        "cpuP95": 1.6000000014901161,
+        "ants": 2,
+        "food": 32,
+        "drawCalls": 221,
+        "triangles": 28856,
+        "geometries": 413,
+        "textures": 6
+      },
+      {
+        "at": 85,
+        "fps": 75.19297311677396,
+        "p95": 13.5,
+        "max": 14.099999999998545,
+        "cpuP95": 2.100000001490116,
+        "ants": 2,
+        "food": 48,
+        "drawCalls": 240,
+        "triangles": 31268,
+        "geometries": 413,
+        "textures": 6
+      }
+    ],
+    "warningBeforeHit": true,
+    "respawn": true,
+    "exact120": true,
+    "retry": true,
+    "lifecycleCycles": 1,
+    "memory": [],
+    "errors": [],
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "firstDeliveries": true,
+    "skill": true,
+    "keyboardAndTap": true,
+    "phases": true,
+    "transitions": [
+      {
+        "at": 40,
+        "fps": 75.18546857835058,
+        "p95": 13.5,
+        "max": 14,
+        "cpuP95": 2,
+        "ants": 2,
+        "food": 34,
+        "drawCalls": 166,
+        "triangles": 22728,
+        "geometries": 403,
+        "textures": 6
+      },
+      {
+        "at": 85,
+        "fps": 75.27562202300352,
+        "p95": 13.5,
+        "max": 13.600000000002183,
+        "cpuP95": 1.5,
+        "ants": 2,
+        "food": 48,
+        "drawCalls": 195,
+        "triangles": 26664,
+        "geometries": 403,
+        "textures": 6
+      }
+    ],
+    "warningBeforeHit": true,
+    "respawn": true,
+    "exact120": true,
+    "retry": true,
+    "lifecycleCycles": 1,
+    "memory": [],
+    "errors": [],
+    "guestScorePosts": 0
+  }
+]

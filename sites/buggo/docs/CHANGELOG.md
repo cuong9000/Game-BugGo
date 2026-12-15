@@ -1,5 +1,60 @@
 # Changelog
 
+## 2026-12-15 · Chuột trộm phô mai theo mẫu ở gian bếp
+
+- Dựng Chuột Xám bằng Three.js với tai hồng, mắt bóng, mõm sáng màu và đuôi cong. Chuột giơ phô mai trên màn chờ và cầm vô lăng khi đua.
+- Đặt xe tại vạch xuất phát trong bếp, đổi góc máy theo khổ màn hình và giữ nguyên góc đua sau xe. Thêm chi tiết đèn, mui, lốp và bóng tiếp xúc. Gộp lưới bánh xe để giảm số lệnh vẽ.
+- Giữ nguyên đường đua, điều khiển, tính điểm và phát lại. [Ảnh trước và sau](../reports/mouse-3d/compare.html) · [Video](../reports/mouse-3d/driver.webm).
+
+## 2026-12-15 · Nhện, Kiến và Tắc kè theo mẫu ngôi nhà
+
+- Nhện và Kiến dùng chung đường nét nụ cười và bảng màu lấy từ nhân vật ở ngôi nhà. Đổi độ bóng theo chất liệu vỏ và mắt. Sửa phép tính chiều dài các sợi tơ của Nhện.
+- Kiến có ba đốt thân, chân nâu, mắt có điểm sáng và râu chuyển động. Bánh ở màn chờ là chi tiết trang trí. Giữ vòng đánh dấu thủ lĩnh và màu riêng của kiến địch.
+- Dùng lại mô hình Tắc kè có khớp chuyển động trong `gecko-evolution.glb`. Giữ màu xanh lá suốt 10 cấp, thay đổi vóc dáng và đốm da khi lớn lên. [Ảnh đối chiếu](../reports/mascots.jpg).
+
+## 2026-12-15 · Tắc kè săn mồi · Chiến binh nhỏ
+
+- Tăng độ tròn của đầu và bụng, thêm mắt mật ong, má hồng, nanh sữa, nụ cười cong và huy hiệu sao. Tắc kè nghiêng đầu, giơ tay và vẫy đuôi ở màn chờ. Giữ giáp, sừng, diềm gai và vương miện qua 10 cấp.
+- Làm lại mắt côn trùng, hoa, đèn lồng, bầu trời tím hồng và ánh trăng vàng. Tách tỉ lệ đồ trang trí khỏi cột đá khi màn hình hẹp. Đổi màu tiêu đề và nút chơi sang xanh bạc hà. [Hình ảnh và kiểm thử](../reports/frontend-interaction-qa.md#gecko-star).
+
+## 2026-12-15 · Tắc kè săn mồi 3D
+
+- Dựng phế tích dưới trăng bằng Three.js, dùng cùng nhân vật cho màn chờ và màn săn. Bố cục tiêu đề và hiệu ứng kéo nút Chơi ngay theo miệng Tắc kè thích ứng với cả màn dọc và ngang.
+- Tắc kè mắt vàng có đuôi tám đốt, khăn đỏ, nanh, giáp vai, sừng, diềm gai và vương miện thay đổi qua 10 cấp. Làm lại ruồi thường, ruồi vàng, ong và trùm, giữ nguyên điểm chạm và luật chơi.
+- Dùng chung hình học cho các côn trùng cùng loại. Ghép chi tiết theo khớp và dùng InstancedMesh cho phế tích. Giữ giao diện tạm dừng và kết quả chung của BugGO. [Ảnh và kiểm thử](../reports/frontend-interaction-qa.md#gecko-hunt-3d).
+
+## 2026-12-15 · Kiến vận chuyển 3D
+
+- Màn hình chờ dùng chính kiến đầu đàn trong cảnh Three.js. Thêm mũ giáp đỏ, mắt xanh, râu, sáu chân chạy luân phiên và giá chở thức ăn trên lưng.
+- Dựng kho ngầm với sàn thép, thùng vận chuyển, đường ống, vũng nước, khe nứt và vòng giao hàng xanh. Thay hình của 9 loại hàng, 5 mối nguy và 7 kỹ năng.
+- Dùng chung hình học theo nhóm và giảm chi tiết khi máy quay ở xa. Giữ nguyên luật Hard, điều khiển, 120 giây, tính điểm và replay. [Xem màn hình chờ](../reports/ants-3d/after-desktop-ready.jpg) · [Video giao hàng](../reports/ants-3d/delivery.webm)
+
+## 2026-12-15 · Tắc kè đồng hành trong Muỗi đột kích
+
+- Dựng Tắc kè riêng bằng Three.js với mắt vàng, nanh, khăn đỏ, giáp lưng, bốn chân và đuôi sáu đốt. Từ cấp 2 tới 4, Tắc kè mọc thêm sừng, vây rồi chùm gai vàng ở đuôi.
+- Bước chân dựa trên quãng đường đã đi. Tắc kè xoay theo hướng chạy, né chân người chơi khi đổi hướng và quay về mục tiêu khi dùng kỹ năng. Giữ nguyên mô phỏng, điểm số và dữ liệu chơi lại.
+- Kết xuất bốn ảnh WebP từ cùng mô hình cho cửa hàng, kho và thanh trạng thái. Khi mở chi tiết trang bị bằng cảm ứng, nội dung cửa hàng tự cuộn để hiện đủ thông tin.
+- [Xem bốn cấp](../reports/raid-pet/collection.jpg) · [Xem Tắc kè chạy theo nhân vật](../reports/raid-pet/follow.webm). Bản cục bộ, chưa phát hành.
+
+## 2026-12-15 · Bộ trang bị 3D của Muỗi đột kích
+
+- Thay nét viền cấp 1 bằng mô hình đặc có màu riêng cho từng món. Tám thiết kế dùng chung vật liệu men bóng, viền kim loại và họa tiết ngôi sao. Các cấp sau giữ màu nhận biết cũ.
+- Cập nhật tư thế cầm, đồng bộ trang bị sau ghép và bán, kết xuất 40 ảnh WebP từ cùng mô hình dùng trong sân. Xem [bộ sưu tập](../reports/raid-gear/collection.jpg).
+- Chỉ cập nhật hiển thị trên BugGO v2. Giữ nguyên quy tắc ghép, cấp có thể đạt, sát thương, giá và điểm. Chưa phát hành.
+
+## 2026-12-15 · Muỗi đột kích trong BugGO v2
+
+- Màn chờ hiển thị muỗi màu san hô có cánh, mắt, râu và sáu chân dựng bằng Three.js. Hướng dẫn thay đổi theo thiết bị nhập.
+- Dựng lại phòng ngủ ban đêm với cửa sổ trăng, đèn, giường, kệ sách và thảm viền vàng. Các đồ vật tĩnh cùng hình dạng dùng chung lệnh vẽ.
+- Chỉnh tạo hình nhân vật, côn trùng, thanh máu, tinh thể, ô trang bị và cần điều khiển cảm ứng. Giữ nguyên 10 đợt, mỗi đợt 45 giây, cách tính điểm và phát lại.
+- Bản cục bộ này chỉ thay đổi giao diện của home-defender. Bản V3 đã tách riêng được giữ nguyên.
+
+## 2026-12-15 · Nhện giăng tơ trên Three.js
+
+- Dựng nhện treo tơ trong màn chờ, thay mô hình nhện và ruồi trong màn chơi, thêm chuyển động mắt, chân, cánh và vệt vuốt ngắn. Tùy chọn giảm chuyển động tắt hiệu ứng trang trí mới.
+- Cập nhật màu nền, ánh sáng và viền cảnh của 5 chương. Tơ có viền đậm, sao nổi phía trước vật cản. Thanh trạng thái hiển thị màn chơi và số sao đã nhặt.
+- Giữ nguyên dữ liệu 50 màn, mô phỏng, luật 20 giây, lưu tiến trình và xác thực lượt chơi. Bản cập nhật cục bộ, chưa phát hành.
+
 ## 2026-12-11 - Six-game Hard production release
 
 - [x] Commit dad5ae9 pushed to feature/spider-level-upgrade; existing Vercel project production deployment dpl_EiEhURaAeWi934DWMmyosvUN8zd9 READY at https://game-bug-go.vercel.app/.

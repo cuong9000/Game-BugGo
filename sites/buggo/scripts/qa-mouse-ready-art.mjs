@@ -1,14 +1,45 @@
-import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {writeFile,mkdir} from 'node:fs/promises';
-const {chromium}=await import(pathToFileURL(process.env.BUGGO_PLAYWRIGHT_PATH).href);
-const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}),results=[];
-await mkdir('reports/mouse-ready-art',{recursive:true});
-try{for(const[width,height]of[[1440,900],[390,844],[320,640],[844,390]]){
- const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'}),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
- const surface=page.locator('[data-house-surface]');await surface.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.querySelector('.hub-stage')?.dataset.houseState==='HOUSE_OVERVIEW');await surface.focus();await page.keyboard.press('ArrowLeft');await page.keyboard.press('Enter');
- const panel=page.locator('[data-panel-game=mouse][data-game-panel=ready]');await panel.waitFor();await panel.locator('img').evaluate(i=>i.decode());
- const info=await panel.evaluate(c=>{const img=c.querySelector('img'),a=img.getBoundingClientRect(),r=c.getBoundingClientRect();return{src:img.getAttribute('src'),naturalWidth:img.naturalWidth,inside:a.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight};});assert.ok(info.src.endsWith('mouse-ready-v2.webp'));assert.ok(info.naturalWidth>1000&&info.inside);assert.deepEqual(errors,[]);
- await page.screenshot({path:`reports/mouse-ready-art/${width}x${height}.png`});results.push({width,height,...info,errors});await page.close();
-}await writeFile('reports/mouse-ready-art/results.json',JSON.stringify(results,null,2));console.log(JSON.stringify(results));}finally{await browser.close();}
+const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core');
+const dir='reports/mouse-3d/';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';import assert from 'node:assert/strict';
+await mkdir(dir,{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']}),results=[];
+try{
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),errors=[];let posts=0;
+ p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&/WebGL|shader|THREE/.test(m.text()))errors.push(m.text());});await p.route('**/api/me',r=>r.fulfill({json:{user:null,googleEnabled:false}}));await p.route('**/api/scores',r=>{posts++;return r.abort();});
+ const view=(await readFile('public/house/view.js','utf8')).replace('  const controls = new OrbitControls(camera, canvas);','  window.__renderer=renderer;const controls = new OrbitControls(camera, canvas);');await p.route('**/house/view.js',r=>r.fulfill({contentType:'text/javascript',body:view}));await p.goto(process.env.BUGGO_URL||'http://127.0.0.1:4174/',{waitUntil:'networkidle'});
+
+ const surface=p.locator('[data-house-surface]');
+ await surface.focus();
+ await p.keyboard.press('Enter');
+ await p.waitForFunction(()=>document.querySelector('.hub-stage').dataset.houseState==='HOUSE_OVERVIEW');
+ await surface.focus();
+ await p.keyboard.press('ArrowLeft');
+ await p.keyboard.press('Enter');
+ const start=p.locator('.mouse-ready [data-mouse=start]');
+ await start.waitFor();
+ for(const [width,height] of [[1440,900],[1024,768],[768,1024],[390,844],[320,568],[568,320],[844,390]]){
+  await p.setViewportSize({width,height});
+  await p.waitForTimeout(520);
+  const info=await p.evaluate(()=>{
+   const root=document.querySelector('.mouse-ready');
+   const fits=el=>{const b=el.getBoundingClientRect();return b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight;};
+   const btn=root.querySelector('[data-mouse=start]'),b=btn.getBoundingClientRect();
+   return {visible:[...root.querySelectorAll('.mouse-card h1,.mouse-card p,.mouse-card button')].every(fits),
+    active:btn.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)),
+    canvases:document.querySelectorAll('canvas').length,images:root.querySelectorAll('.mouse-card img').length,
+    calls:__renderer.info.render.calls,triangles:__renderer.info.render.triangles};
+  });
+  console.log(width,height,info);
+  await p.screenshot({path:dir+'reduced-'+width+'.jpg',quality:94});
+  results.push({width,height,...info});
+ }
+ await start.tap();
+ await p.locator('[data-mouse=cheeseTurbo]').waitFor();
+ await p.waitForTimeout(400);
+ await p.screenshot({path:dir+'landscape.jpg',quality:94});
+ assert.deepEqual(errors,[]);assert.equal(posts,0);
+ await writeFile(dir+'layout.json',JSON.stringify(results,null,2));
+ assert.ok(results.every(r=>r.visible&&r.active&&r.canvases===1&&r.images===0&&r.calls>0));
+ await p.close();
+}finally{await browser.close();}

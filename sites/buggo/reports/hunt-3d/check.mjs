@@ -1,0 +1,28 @@
+import {pathToFileURL} from 'node:url';
+const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core');
+const phase='house';
+import fs from 'node:fs/promises';import assert from 'node:assert/strict';import {replayProgression} from '../../progression-replay.mjs';
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']}),results=[];
+try{for(const mobile of [false,true]){
+ const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'}),errors=[];let posts=0;
+ p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error'&&/WebGL|shader|THREE/.test(m.text()))errors.push(m.text());});await p.route('**/api/me',r=>r.fulfill({json:{user:null,googleEnabled:false}}));await p.route('**/api/scores',r=>{posts++;return r.abort();});
+ const view=(await fs.readFile('public/house/view.js','utf8')).replace('  const controls = new OrbitControls(camera, canvas);','  window.__renderer=renderer;const controls = new OrbitControls(camera, canvas);');await p.route('**/house/view.js',r=>r.fulfill({contentType:'text/javascript',body:view}));
+ await p.addInitScript(()=>window.addEventListener('message',e=>{if(e.data?.type==='start')window.__seed=e.data.seed;if(e.data?.type==='finish')window.__trace=e.data.trace;}));await p.goto(process.env.BUGGO_URL||'http://127.0.0.1:4174/',{waitUntil:'networkidle'});
+ const surface=p.locator('[data-house-surface]');await surface.focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>document.querySelector('.hub-stage').dataset.houseState==='HOUSE_OVERVIEW');
+ let first=true;
+ const stats=[];
+ async function shot(label){await p.waitForTimeout(420);await p.screenshot({path:`reports/hunt-3d/${phase}-${mobile?'mobile':'desktop'}-${label}.jpg`,quality:95});stats.push({label,...await p.evaluate(()=>({...__renderer.info.memory,...__renderer.info.render}))});}
+ async function enter(){await p.waitForTimeout(350);await surface.focus();await p.keyboard.press('Enter');await p.locator('[data-arena-action=start]').waitFor();if(first){first=false;await shot('ready');}await p.locator('[data-arena-action=start]').click();await p.waitForFunction(()=>document.querySelector('iframe')?.contentWindow?.buggoArena?.state==='playing');}
+ await enter();await shot('start');
+ const point=await p.evaluate(async()=>{const w=document.querySelector('iframe').contentWindow,g=w.buggoArena,t=g.targets.find(t=>t.kind==='normal'&&!t.hidden);const {arenaLayout}=await import('/house/arena-layout.js'),l=arenaLayout(innerWidth,innerHeight,375,812);return {x:l.toScreenX(t.x),y:l.toScreenY(t.y)};});if(mobile)await p.touchscreen.tap(point.x,point.y);else await p.mouse.click(point.x,point.y);assert.ok(await p.evaluate(()=>document.querySelector('iframe').contentWindow.buggoArena.score>=10));
+ await p.keyboard.press('Escape');await p.locator('[data-pause-action=resume]').waitFor();const paused=await p.evaluate(()=>document.querySelector('iframe').contentWindow.buggoArena.elapsed);await p.waitForTimeout(120);assert.equal(await p.evaluate(()=>document.querySelector('iframe').contentWindow.buggoArena.elapsed),paused);await p.locator('[data-pause-action=resume]').click();
+ const levels=[];
+ for(const next of [3,5,6,9,10,11]){
+  const state=await p.evaluate(next=>{const w=document.querySelector('iframe').contentWindow,g=w.buggoArena;let count=0;while(g.state==='playing'&&g.level<next&&count++<30000){if(!g.shot){const t=g.targets.filter(t=>!t.hidden&&t.kind!=='bee'&&t.x>10&&t.x<365).sort((a,b)=>(b.kind==='rare')-(a.kind==='rare'))[0];if(t)g.aim(t.x,t.y);}g.advance(.01);}return {level:g.level,state:g.state,score:g.score,time:g.elapsed,targets:g.targets.length};},next);levels.push(state);await p.waitForTimeout(860);await shot('level-'+next);
+ }
+ await p.locator('[data-game-over][open]').waitFor();const trace=await p.evaluate(()=>({...document.querySelector('iframe').contentWindow.buggoExitSnapshot(),seed:window.__seed,trace:window.__trace}));assert.ok(trace.seed!==undefined);const replay=replayProgression(trace.trace,trace.seed);assert.ok(replay,JSON.stringify({seed:trace.seed,tick:trace.tick,shots:trace.trace?.shots?.length}));assert.equal(replay.score,trace.score);assert.equal(replay.level,10);await fs.writeFile(`reports/hunt-3d/${phase}-${mobile?'mobile':'desktop'}-round.json`,JSON.stringify(trace));
+ await p.locator('[data-game-over] [data-result-action=restart]').click();await p.waitForFunction(()=>document.querySelector('iframe').contentWindow.buggoArena.state==='playing'&&document.querySelector('iframe').contentWindow.buggoArena.score===0);assert.equal(await p.evaluate(()=>document.querySelector('iframe').contentWindow.buggoArena.level),1);
+ async function exit(){await p.locator('[data-hud=home]').click();await p.locator('[data-exit-confirm=save]').click();await p.waitForFunction(()=>document.querySelector('.hub-stage').dataset.houseState==='HOUSE_OVERVIEW');}
+ await exit();const memory=[];for(let i=0;i<3;i++){await enter();await exit();assert.equal(await p.locator('canvas').count(),1);assert.equal(await p.locator('iframe').count(),0);memory.push(await p.evaluate(()=>({...__renderer.info.memory})));}assert.deepEqual(memory.at(-1),memory[1]);assert.deepEqual(errors,[]);assert.equal(posts,0);
+ results.push({mobile,stats,actualPointerCatch:true,pause:true,levels,replayVerified:true,retry:true,lifecycleCycles:4,memory,errors,guestScorePosts:posts});console.log(JSON.stringify(results.at(-1)));await p.close();
+}await fs.writeFile(`reports/hunt-3d/${phase}-results.json`,JSON.stringify(results,null,2));}finally{await browser.close();}

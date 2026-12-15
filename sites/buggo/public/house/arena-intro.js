@@ -18,8 +18,8 @@ const perches = [
 export function introFlyPose(index, source, viewport, intro, mouth) {
   const { width, height } = viewport;
   const { halfWidth, halfHeight, elapsed, progress } = intro;
-  const centerX = width / 2;
-  const centerY = height / 2;
+  const centerX = intro.centerX ?? width / 2;
+  const centerY = intro.centerY ?? height / 2;
   const pixels = clamp(Math.min(width, height) * .077, 18, 56) * (.88 + source.scale * .15);
   const [edgeX, edgeY, offsetX, offsetY, yaw] = perches[index % perches.length];
   const perchX = centerX + edgeX * halfWidth + offsetX * pixels;
@@ -41,9 +41,9 @@ export function introFlyPose(index, source, viewport, intro, mouth) {
   };
 }
 
-export function paintIntroCard(card, viewport, mouth, progress) {
-  const centerX = viewport.width / 2;
-  const centerY = viewport.height / 2;
+export function paintIntroCard(card, viewport, mouth, progress, intro = {}) {
+  const centerX = intro.centerX ?? viewport.width / 2;
+  const centerY = intro.centerY ?? viewport.height / 2;
   const pull = introStep(.23, .79, progress);
   const anticipation = Math.sin(Math.PI * introStep(.04, .24, progress));
   const x = mix(centerX, mouth.x, pull) - Math.sin(pull * Math.PI) * 25;
@@ -82,6 +82,8 @@ export function createArenaIntro(card, redraw) {
       openedAt ??= now;
       return {
         card,
+        centerX: card.offsetLeft,
+        centerY: card.offsetTop,
         halfWidth: halfWidth || card.offsetWidth / 2,
         halfHeight: halfHeight || card.offsetHeight / 2,
         elapsed: reduced ? Infinity : Math.max(0, ((swallowAt ?? now) - openedAt) / 1000),

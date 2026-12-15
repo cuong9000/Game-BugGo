@@ -14,3 +14,6 @@
 @media(max-width:540px){.trail-caption{top:calc(var(--hud-top,10px) + 48px);padding:6px 16px}.trail-caption b{font-size:12px}.trail-caption small{font-size:10px}}
 @media(max-height:500px) and (orientation:landscape){.trail-caption{left:auto;right:calc(var(--hud-right,16px) + 64px);top:var(--hud-top,16px);transform:none}}
 @media(prefers-reduced-motion:reduce){.trail-node b,.trail-node small{transition:none}}
+
+.spider-map .trail-caption{border:2px solid #bcf3d4;border-radius:24px;background:#084649ed;color:#ffffee;box-shadow:0 4px #17454966,inset 0 2px #ffffff26}
+.spider-map .trail-caption small{color:#ffdf73;font-size:12px}

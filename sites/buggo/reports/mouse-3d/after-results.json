@@ -1,0 +1,166 @@
+[
+  {
+    "mobile": false,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 476,
+        "textures": 10,
+        "frame": 353,
+        "calls": 103,
+        "triangles": 363564,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 578,
+        "textures": 10,
+        "frame": 382,
+        "calls": 335,
+        "triangles": 484224,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "race",
+        "geometries": 578,
+        "textures": 10,
+        "frame": 683,
+        "calls": 345,
+        "triangles": 487092,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "lap": 5,
+    "time": 45.1,
+    "picked": 24,
+    "score": 850,
+    "rank": 3,
+    "events": [
+      "cheese",
+      "itemPickup",
+      "itemUse",
+      "checkpoint",
+      "catWarning",
+      "catDodge",
+      "jump",
+      "landing",
+      "combatBoost",
+      "lap",
+      "catEnd",
+      "trick",
+      "shieldBreak",
+      "combatHit",
+      "hazardWarning",
+      "drift",
+      "nitro",
+      "bump",
+      "full",
+      "finish"
+    ],
+    "frames": 2834,
+    "fps": 65.67086706863,
+    "p95": 15.400000000001455,
+    "max": 132.5,
+    "occlusionFrames": 262,
+    "memory": [
+      {
+        "geometries": 405,
+        "textures": 5
+      },
+      {
+        "geometries": 405,
+        "textures": 5
+      },
+      {
+        "geometries": 405,
+        "textures": 5
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 465,
+        "textures": 10,
+        "frame": 387,
+        "calls": 99,
+        "triangles": 361312,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 564,
+        "textures": 10,
+        "frame": 426,
+        "calls": 301,
+        "triangles": 473924,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "race",
+        "geometries": 568,
+        "textures": 10,
+        "frame": 726,
+        "calls": 323,
+        "triangles": 476556,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "lap": 5,
+    "time": 50.4,
+    "picked": 27,
+    "score": 420,
+    "rank": 6,
+    "events": [
+      "cheese",
+      "itemPickup",
+      "checkpoint",
+      "itemUse",
+      "combatHit",
+      "bump",
+      "catWarning",
+      "catDodge",
+      "jump",
+      "landing",
+      "combatBoost",
+      "lap",
+      "catEnd",
+      "trick",
+      "hazardWarning",
+      "shieldBreak",
+      "full",
+      "finish"
+    ],
+    "frames": 3301,
+    "fps": 68.0817888948909,
+    "p95": 15.200000000000728,
+    "max": 29.099999999998545,
+    "occlusionFrames": 392,
+    "memory": [
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 398,
+        "textures": 5
+      },
+      {
+        "geometries": 398,
+        "textures": 5
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  }
+]

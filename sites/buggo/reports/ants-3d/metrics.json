@@ -1,0 +1,370 @@
+{
+  "before-1440": {
+    "frames": [
+      {
+        "name": "intro",
+        "metrics": {
+          "colorBuckets": 260,
+          "colorEntropyBits": 3.63,
+          "edgeDensity": 0.179,
+          "luminance": {
+            "mean": 196.3,
+            "p5": 149.6,
+            "p95": 244,
+            "contrast": 94.4
+          },
+          "dominantColorShare": 0.352,
+          "nonBackgroundShare": 0.648
+        }
+      },
+      {
+        "name": "carry",
+        "metrics": {
+          "colorBuckets": 274,
+          "colorEntropyBits": 3.83,
+          "edgeDensity": 0.209,
+          "luminance": {
+            "mean": 183.3,
+            "p5": 125.8,
+            "p95": 244,
+            "contrast": 118.3
+          },
+          "dominantColorShare": 0.206,
+          "nonBackgroundShare": 0.794
+        }
+      },
+      {
+        "name": "phase-85",
+        "metrics": {
+          "colorBuckets": 301,
+          "colorEntropyBits": 3.79,
+          "edgeDensity": 0.224,
+          "luminance": {
+            "mean": 190.4,
+            "p5": 123.7,
+            "p95": 244,
+            "contrast": 120.4
+          },
+          "dominantColorShare": 0.298,
+          "nonBackgroundShare": 0.702
+        }
+      }
+    ],
+    "at": 85,
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 240,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 31268,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 413,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 6,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "after-1440": {
+    "frames": [
+      {
+        "name": "intro",
+        "metrics": {
+          "colorBuckets": 647,
+          "colorEntropyBits": 6.24,
+          "edgeDensity": 0.527,
+          "luminance": {
+            "mean": 68.9,
+            "p5": 16.3,
+            "p95": 163.9,
+            "contrast": 147.7
+          },
+          "dominantColorShare": 0.111,
+          "nonBackgroundShare": 0.889
+        }
+      },
+      {
+        "name": "carry",
+        "metrics": {
+          "colorBuckets": 652,
+          "colorEntropyBits": 5.9,
+          "edgeDensity": 0.464,
+          "luminance": {
+            "mean": 68.8,
+            "p5": 19.1,
+            "p95": 169.1,
+            "contrast": 150
+          },
+          "dominantColorShare": 0.123,
+          "nonBackgroundShare": 0.877
+        }
+      },
+      {
+        "name": "phase-85",
+        "metrics": {
+          "colorBuckets": 749,
+          "colorEntropyBits": 6.41,
+          "edgeDensity": 0.552,
+          "luminance": {
+            "mean": 73.6,
+            "p5": 18.6,
+            "p95": 197.6,
+            "contrast": 179
+          },
+          "dominantColorShare": 0.11,
+          "nonBackgroundShare": 0.89
+        }
+      },
+      {
+        "name": "crowd",
+        "metrics": {
+          "colorBuckets": 953,
+          "colorEntropyBits": 6.68,
+          "edgeDensity": 0.546,
+          "luminance": {
+            "mean": 84.1,
+            "p5": 23.1,
+            "p95": 207.7,
+            "contrast": 184.6
+          },
+          "dominantColorShare": 0.13,
+          "nonBackgroundShare": 0.87
+        }
+      }
+    ],
+    "at": "stress",
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 25,
+          "limit": 300,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 282014,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 424,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 6,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "before-390": {
+    "frames": [
+      {
+        "name": "intro",
+        "metrics": {
+          "colorBuckets": 359,
+          "colorEntropyBits": 4.43,
+          "edgeDensity": 0.254,
+          "luminance": {
+            "mean": 194.6,
+            "p5": 138.8,
+            "p95": 244.7,
+            "contrast": 105.9
+          },
+          "dominantColorShare": 0.288,
+          "nonBackgroundShare": 0.712
+        }
+      },
+      {
+        "name": "carry",
+        "metrics": {
+          "colorBuckets": 357,
+          "colorEntropyBits": 4.46,
+          "edgeDensity": 0.247,
+          "luminance": {
+            "mean": 184.9,
+            "p5": 139,
+            "p95": 244.7,
+            "contrast": 105.6
+          },
+          "dominantColorShare": 0.171,
+          "nonBackgroundShare": 0.829
+        }
+      },
+      {
+        "name": "phase-85",
+        "metrics": {
+          "colorBuckets": 400,
+          "colorEntropyBits": 4.52,
+          "edgeDensity": 0.246,
+          "luminance": {
+            "mean": 191.5,
+            "p5": 137.6,
+            "p95": 244.7,
+            "contrast": 107.1
+          },
+          "dominantColorShare": 0.247,
+          "nonBackgroundShare": 0.753
+        }
+      }
+    ],
+    "at": 85,
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 195,
+          "limit": 150,
+          "ok": false
+        },
+        {
+          "metric": "triangles",
+          "actual": 26664,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 403,
+          "limit": 200,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 6,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "after-390": {
+    "frames": [
+      {
+        "name": "intro",
+        "metrics": {
+          "colorBuckets": 816,
+          "colorEntropyBits": 6.57,
+          "edgeDensity": 0.499,
+          "luminance": {
+            "mean": 82.4,
+            "p5": 18.8,
+            "p95": 212.2,
+            "contrast": 193.4
+          },
+          "dominantColorShare": 0.087,
+          "nonBackgroundShare": 0.913
+        }
+      },
+      {
+        "name": "carry",
+        "metrics": {
+          "colorBuckets": 858,
+          "colorEntropyBits": 6.38,
+          "edgeDensity": 0.48,
+          "luminance": {
+            "mean": 82.2,
+            "p5": 21.2,
+            "p95": 209.6,
+            "contrast": 188.4
+          },
+          "dominantColorShare": 0.105,
+          "nonBackgroundShare": 0.895
+        }
+      },
+      {
+        "name": "phase-85",
+        "metrics": {
+          "colorBuckets": 874,
+          "colorEntropyBits": 6.82,
+          "edgeDensity": 0.549,
+          "luminance": {
+            "mean": 82.7,
+            "p5": 21.8,
+            "p95": 211.6,
+            "contrast": 189.8
+          },
+          "dominantColorShare": 0.075,
+          "nonBackgroundShare": 0.925
+        }
+      },
+      {
+        "name": "crowd",
+        "metrics": {
+          "colorBuckets": 1208,
+          "colorEntropyBits": 7.68,
+          "edgeDensity": 0.648,
+          "luminance": {
+            "mean": 95.6,
+            "p5": 20.4,
+            "p95": 219.3,
+            "contrast": 198.9
+          },
+          "dominantColorShare": 0.057,
+          "nonBackgroundShare": 0.943
+        }
+      }
+    ],
+    "at": "stress",
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 25,
+          "limit": 150,
+          "ok": true
+        },
+        {
+          "metric": "triangles",
+          "actual": 195806,
+          "limit": 300000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 414,
+          "limit": 200,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 6,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  }
+}

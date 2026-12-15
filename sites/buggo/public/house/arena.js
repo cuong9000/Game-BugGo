@@ -1,4 +1,3 @@
-import {skinForestPanel} from '../framework/forest-panels.js';
 import { connectClassic } from "../game.js";
 import { icon } from "../ui.js";
 import { PROGRESSION_RULES } from "../gameplay/levels.js";
@@ -16,9 +15,9 @@ import { createGameOver, GAME_OVER, gameOverMarkup } from "./game-over.js";
 function interfaceMarkup() {
   return `<div class="forest-panel-backdrop" aria-hidden="true"></div><div class="arena-fx" aria-hidden="true">${'<span hidden></span>'.repeat(6)}</div>
     ${SharedGameHUD({score:0,timer:{timeRemaining:START_SECONDS,waveDuration:START_SECONDS},actions:progressionHudMarkup(),className:'arena-hud',hidden:true})}
-    <section class="arena-card arena-intro" data-arena-screen="menu" aria-labelledby="arena-title">
+    <section class="arena-card arena-intro hunt-title" data-arena-screen="menu" aria-labelledby="arena-title">
       <h1 id="arena-title">Tắc kè <em>săn mồi</em></h1>
-      <p>Chạm hoặc bấm vào vùng săn để phóng lưỡi.<br>Bắt ruồi liên tiếp để tăng combo.<br>Bắt nhầm ong khi săn thường sẽ mất 5 giây.</p>
+      <p>Chạm để phóng lưỡi. Bắt liên tiếp để tăng combo.<br>Săn thường nhớ <strong>né ong</strong> kẻo mất 5 giây!</p>
       <button type="button" class="button button-primary" data-arena-action="start" disabled>${icon("play", 18)} Chơi ngay</button>
     </section>
     ${insectRainMarkup()}
@@ -40,7 +39,6 @@ export async function mountArena(host, view, options) {
   const levelBadge = createLevelBadge(host.querySelector("[data-evolution-badge]"));
   const gameOver = createGameOver(host.querySelector("[data-game-over]"), view.createResultPortrait, signal, {restart:()=>start('restart'),exit:options.onReturnHome,ranking:()=>options.onPanel?.('leaderboard','hungry-gecko')});
   const introCard = host.querySelector(".arena-intro");
-  skinForestPanel(introCard,null,{gameKey:'gecko',mode:'ready'});
   const intro = createArenaIntro(introCard, view.redrawArena);
   const showPause = bindPauseDialog(host.querySelector("[data-pause-dialog]"), {
     resume: () => start("resume"),

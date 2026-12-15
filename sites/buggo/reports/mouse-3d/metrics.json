@@ -1,0 +1,338 @@
+{
+  "before-1440": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 406,
+          "colorEntropyBits": 4.09,
+          "edgeDensity": 0.179,
+          "luminance": {
+            "mean": 99.9,
+            "p5": 62.4,
+            "p95": 224.3,
+            "contrast": 162
+          },
+          "dominantColorShare": 0.247,
+          "nonBackgroundShare": 0.753
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 323,
+          "colorEntropyBits": 4.81,
+          "edgeDensity": 0.226,
+          "luminance": {
+            "mean": 199,
+            "p5": 143.9,
+            "p95": 230.4,
+            "contrast": 86.6
+          },
+          "dominantColorShare": 0.18,
+          "nonBackgroundShare": 0.82
+        }
+      },
+      {
+        "name": "race",
+        "metrics": {
+          "colorBuckets": 295,
+          "colorEntropyBits": 4.69,
+          "edgeDensity": 0.213,
+          "luminance": {
+            "mean": 197.7,
+            "p5": 144.5,
+            "p95": 230.9,
+            "contrast": 86.4
+          },
+          "dominantColorShare": 0.178,
+          "nonBackgroundShare": 0.822
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 459,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "triangles",
+          "actual": 536300,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 555,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 9,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "after-1440": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 439,
+          "colorEntropyBits": 6.84,
+          "edgeDensity": 0.296,
+          "luminance": {
+            "mean": 130.4,
+            "p5": 36.6,
+            "p95": 219.5,
+            "contrast": 182.9
+          },
+          "dominantColorShare": 0.063,
+          "nonBackgroundShare": 0.937
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 325,
+          "colorEntropyBits": 4.83,
+          "edgeDensity": 0.23,
+          "luminance": {
+            "mean": 198.6,
+            "p5": 142.8,
+            "p95": 230.4,
+            "contrast": 87.6
+          },
+          "dominantColorShare": 0.18,
+          "nonBackgroundShare": 0.82
+        }
+      },
+      {
+        "name": "race",
+        "metrics": {
+          "colorBuckets": 314,
+          "colorEntropyBits": 4.7,
+          "edgeDensity": 0.214,
+          "luminance": {
+            "mean": 197,
+            "p5": 143.9,
+            "p95": 230.9,
+            "contrast": 87
+          },
+          "dominantColorShare": 0.18,
+          "nonBackgroundShare": 0.82
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "desktop",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 345,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "triangles",
+          "actual": 487092,
+          "limit": 750000,
+          "ok": true
+        },
+        {
+          "metric": "geometries",
+          "actual": 578,
+          "limit": 300,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 10,
+          "limit": 60,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "before-390": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 663,
+          "colorEntropyBits": 5.72,
+          "edgeDensity": 0.353,
+          "luminance": {
+            "mean": 136.3,
+            "p5": 60.8,
+            "p95": 231.2,
+            "contrast": 170.4
+          },
+          "dominantColorShare": 0.183,
+          "nonBackgroundShare": 0.817
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 398,
+          "colorEntropyBits": 5.36,
+          "edgeDensity": 0.301,
+          "luminance": {
+            "mean": 191.9,
+            "p5": 118.2,
+            "p95": 236.2,
+            "contrast": 118
+          },
+          "dominantColorShare": 0.152,
+          "nonBackgroundShare": 0.848
+        }
+      },
+      {
+        "name": "race",
+        "metrics": {
+          "colorBuckets": 381,
+          "colorEntropyBits": 5.21,
+          "edgeDensity": 0.302,
+          "luminance": {
+            "mean": 189.1,
+            "p5": 115.9,
+            "p95": 232.9,
+            "contrast": 117
+          },
+          "dominantColorShare": 0.159,
+          "nonBackgroundShare": 0.841
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 437,
+          "limit": 150,
+          "ok": false
+        },
+        {
+          "metric": "triangles",
+          "actual": 525764,
+          "limit": 300000,
+          "ok": false
+        },
+        {
+          "metric": "geometries",
+          "actual": 546,
+          "limit": 200,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 9,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  },
+  "after-390": {
+    "frames": [
+      {
+        "name": "ready",
+        "metrics": {
+          "colorBuckets": 542,
+          "colorEntropyBits": 6.21,
+          "edgeDensity": 0.368,
+          "luminance": {
+            "mean": 132.1,
+            "p5": 27.3,
+            "p95": 228.9,
+            "contrast": 201.6
+          },
+          "dominantColorShare": 0.113,
+          "nonBackgroundShare": 0.887
+        }
+      },
+      {
+        "name": "start",
+        "metrics": {
+          "colorBuckets": 405,
+          "colorEntropyBits": 5.43,
+          "edgeDensity": 0.315,
+          "luminance": {
+            "mean": 190.8,
+            "p5": 112.3,
+            "p95": 236,
+            "contrast": 123.7
+          },
+          "dominantColorShare": 0.151,
+          "nonBackgroundShare": 0.849
+        }
+      },
+      {
+        "name": "race",
+        "metrics": {
+          "colorBuckets": 398,
+          "colorEntropyBits": 5.25,
+          "edgeDensity": 0.308,
+          "luminance": {
+            "mean": 188.5,
+            "p5": 112.4,
+            "p95": 233.3,
+            "contrast": 120.9
+          },
+          "dominantColorShare": 0.158,
+          "nonBackgroundShare": 0.842
+        }
+      }
+    ],
+    "at": "max across samples",
+    "budget": {
+      "tier": "mobile",
+      "note": "starting-point budget; adjust per game and document overrides",
+      "rows": [
+        {
+          "metric": "calls",
+          "actual": 323,
+          "limit": 150,
+          "ok": false
+        },
+        {
+          "metric": "triangles",
+          "actual": 476556,
+          "limit": 300000,
+          "ok": false
+        },
+        {
+          "metric": "geometries",
+          "actual": 568,
+          "limit": 200,
+          "ok": false
+        },
+        {
+          "metric": "textures",
+          "actual": 10,
+          "limit": 40,
+          "ok": true
+        }
+      ],
+      "withinBudget": false
+    }
+  }
+}

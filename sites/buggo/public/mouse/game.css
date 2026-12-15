@@ -58,3 +58,71 @@
 @media(max-height:500px){.mouse-game .race-item{right:150px;top:78px;width:53px;height:53px}}
 
 .mouse-game .race-right-controls .mouse-actions [data-hold=drift]{display:none}
+
+/* The driver remains in the same WebGL scene on the starting grid. */
+.mouse-game.mouse-ready > :not(.mouse-overlay){ visibility:hidden }
+.mouse-ready .mouse-overlay{
+ padding:0;
+ background:linear-gradient(90deg,#24142cf5 0%,#432444de 26%,#48233780 44%,transparent 64%),
+  linear-gradient(0deg,#64382b44,transparent 36%);
+}
+.mouse-ready .mouse-card{
+ position:absolute;left:26%;top:51%;transform:translate(-50%,-50%);
+ width:min(44vw,690px);max-height:96dvh;overflow:visible;padding:0;
+ color:#fff8df;background:none;box-shadow:none;border:none;
+ text-shadow:0 2px 3px #24101e;text-align:center;
+}
+.mouse-ready .mouse-card h1{
+ font:1000 min(6.05vw,10.4vh,108px)/1 Nunito,sans-serif;
+ color:#fff6da;white-space:nowrap;text-transform:uppercase;
+ letter-spacing:-.06em;margin:0;transform:rotate(-5deg) skewX(-7deg);
+ -webkit-text-stroke:.108em #451f29;paint-order:stroke fill;
+ text-shadow:0 .058em #efae62,0 .113em #a45339,0 .17em #401a2a,0 .21em .096em #2b1424;
+}
+.mouse-ready .mouse-card em{
+ font-style:normal;display:block;font-size:1.23em;color:#ffdf50;
+ text-shadow:0 .058em #ffa31d,0 .113em #c45813,0 .169em #4b1c26,0 .2em .09em #321529;
+}
+.mouse-ready .mouse-card .race-laps{
+ display:flex;align-items:center;justify-content:center;gap:.65em;
+ font:1000 clamp(13px,1.62vw,25px)/1.25 Nunito,sans-serif;
+ margin:clamp(22px,5.6vh,62px) auto 0;color:#ffe391;
+}
+.mouse-ready .race-laps::before,.mouse-ready .race-laps::after{
+ content:"";width:2.35em;height:.79em;background:conic-gradient(#fff7cb 25%,transparent 0 50%,#fff7cb 0 75%,transparent 0) 0 0/.79em .79em;
+ transform:skew(-18deg);
+}
+.mouse-ready .race-laps span{color:#ffbf39;font-size:.67em}
+.mouse-ready p:is(.race-how,.race-powers){
+ max-width:26em;margin:.65em auto 0;font-size:clamp(13px,1.22vw,21px);
+ font-weight:800;line-height:1.4;text-wrap:balance;
+}
+.mouse-ready p b{font-weight:1000;color:#ffe16c}
+.mouse-ready .mouse-card .button{
+ display:inline-flex;align-items:center;justify-content:center;gap:.48em;
+ width:min(74%,348px);margin:clamp(17px,3.4vh,39px) 0 0;
+ padding:clamp(8px,1.36vh,17px);border:3px solid #f0ffb0;border-radius:28px;
+ background:linear-gradient(#d5fc65,#8ee01e 57%,#5bb810);
+ box-shadow:inset 0 3px #fff9,0 5px #388224,0 8px #27362b,0 14px 24px #1c0f2080;
+ color:#203e18;font:1000 clamp(18px,1.72vw,30px)/1.25 Nunito,sans-serif;text-shadow:0 1px #edff94;text-transform:uppercase;
+}
+.mouse-ready .button svg{width:1em;height:1em}
+.mouse-ready .button:hover{filter:brightness(1.1)}
+.mouse-ready .button:focus-visible{outline:3px solid #fff3ca;outline-offset:8px}
+@media (max-aspect-ratio:105/100){
+ .mouse-ready .mouse-overlay{
+  background:linear-gradient(0deg,#24132b 0%,#391c3cf5 38%,#431d3999 51%,transparent 64%);
+ }
+ .mouse-ready .mouse-card{top:73%;left:50%;width:94vw}
+ .mouse-ready .mouse-card h1{font-size:min(11.4vw,5.49dvh)}
+ .mouse-ready .mouse-card .race-laps{font-size:min(4.6vw,2.26dvh);margin-top:3.2dvh}
+ .mouse-ready p:is(.race-how,.race-powers){font-size:min(3.65vw,1.87dvh);line-height:1.31;margin-top:.48em}
+ .mouse-ready .mouse-card .button{font-size:min(5vw,2.49dvh);margin-top:1.97dvh;padding:1.04dvh;min-height:40px}
+}
+@media (min-aspect-ratio:105/100) and (max-height:580px){
+ .mouse-ready .mouse-card{top:53%;width:46vw}
+ .mouse-ready .mouse-card h1{font-size:min(5.75vw,9.2vh)}
+ .mouse-ready .mouse-card .race-laps{font-size:clamp(12px,3.25vh,18px);margin-top:4.7vh}
+ .mouse-ready p:is(.race-how,.race-powers){font-size:clamp(10px,2.8vh,14px);line-height:1.25;margin-top:.45em}
+ .mouse-ready .mouse-card .button{font-size:clamp(15px,4vh,20px);margin-top:3vh;min-height:36px;padding:5px}
+}

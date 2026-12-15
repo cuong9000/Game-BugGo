@@ -15,3 +15,23 @@ export function createRacingCamera(){
   const fov=(mobile?65:67)+(boost?12:0);camera.fov+=(fov-camera.fov)*(initialized?1-Math.exp(-Math.max(dt,.016)*7):1);camera.updateProjectionMatrix();
  }};
 }
+
+// Front three-quarter view of the actual kart at the starting line.
+// The next chase-camera projection update removes the off-axis framing.
+export function frameMousePortrait(camera,game,room,width,height,time,reduced){
+ const aspect=width/height,wide=aspect>1.05;
+ const p=game.position;
+ const yaw=p.heading+.54+(reduced?0:.038*Math.sin(time*.77));
+ const targetX=room.x+p.x*.12,targetY=room.y+.18+(p.y+1.21)*.12,targetZ=p.z*.12;
+ const distance=.12*5.95;
+ camera.position.set(targetX+Math.sin(yaw)*distance,targetY+.12*1.42,targetZ+Math.cos(yaw)*distance);
+ camera.lookAt(targetX,targetY,targetZ);
+ camera.near=.035;
+ camera.far=80;
+ const span=wide?Math.max(3.68,5.5/aspect):Math.max(5.87,3.6/aspect);
+ camera.fov=2*Math.atan(span/12.23)*180/Math.PI;
+ camera.updateProjectionMatrix();
+ camera.projectionMatrix.elements[8]=wide?-.425:0;
+ camera.projectionMatrix.elements[9]=wide ? .053 : -.418;
+ camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}

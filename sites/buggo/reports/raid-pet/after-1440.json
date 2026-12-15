@@ -1,0 +1,93 @@
+{
+  "metrics": {
+    "play": false,
+    "geometries": 456,
+    "textures": 11,
+    "calls": 83,
+    "triangles": 71306,
+    "tier": 2,
+    "fps": 65.6,
+    "diagnostics": {
+      "quality": "high",
+      "particles": 0,
+      "enemies": 0,
+      "dying": 0,
+      "actorDraws": 0,
+      "actorParts": 0,
+      "geometries": 11,
+      "materials": 38,
+      "weaponResources": {
+        "geometries": 7,
+        "materials": 7
+      },
+      "pooledEnemies": 0,
+      "render": {
+        "calls": 83,
+        "triangles": 71306,
+        "geometries": 456,
+        "textures": 11,
+        "pixelRatio": 1
+      }
+    }
+  },
+  "skills": [
+    {
+      "jaw": 0.39,
+      "heading": -0.9652516631899267,
+      "damage": 6,
+      "skill": 1,
+      "state": "recover"
+    },
+    {
+      "jaw": 0.39,
+      "heading": -1.3204772604992923,
+      "damage": 13,
+      "skill": 2,
+      "state": "recover"
+    },
+    {
+      "jaw": 0.62,
+      "heading": -1.3204772604992923,
+      "damage": 18,
+      "skill": 3,
+      "state": "recover"
+    },
+    {
+      "jaw": 0.39,
+      "heading": -1.3204772604992923,
+      "damage": 24,
+      "skill": 4,
+      "state": "attack"
+    }
+  ],
+  "movement": [
+    {
+      "tick": 327,
+      "hero": 1.198895740742877,
+      "pet": 0.15315832887032804,
+      "visual": -0.38442631752063466,
+      "heading": 1.4818022135848852,
+      "foot": 0.1588310105515677,
+      "tail": 0.11140248779978962
+    },
+    {
+      "tick": 337,
+      "hero": 2.528961657145831,
+      "pet": 1.3531249265432395,
+      "visual": 0.8999237092848309,
+      "heading": 1.5674293569535966,
+      "foot": 0.12452784122327415,
+      "tail": 0.22573055013319948
+    },
+    {
+      "tick": 346,
+      "hero": 3.7289023614623966,
+      "pet": 2.4331247745384204,
+      "visual": 2.0565673934145123,
+      "heading": 1.5704591799696763,
+      "foot": 0.16384425487446824,
+      "tail": 0.31829363072375805
+    }
+  ],
+  "errors": []
+}

@@ -110,7 +110,7 @@ export function adventureMap(panel,spider,progress,options,select){
    }
    for(const p of chunk.pulse){const t=reduced.matches?0:time;p.island.position.y=Math.sin(t*1.5)*.012;p.halo.scale.setScalar(2.2+Math.sin(t*1.2)*.10);p.ring.scale.setScalar(1+(t*.22)%1*.55);p.ring.material.opacity=reduced.matches?.35:.45*(1-(t*.22)%1);}
   }
-  token.position.set(pathX(walker)-.80,.4+(reduced.matches?0:.025*Math.sin(time*2)),pathZ(walker));token.scale.setScalar(.48);token.rotation.x=-.43;
+  token.position.set(pathX(walker)-.98,.51+(reduced.matches?0:.025*Math.sin(time*2)),pathZ(walker));token.scale.setScalar(.64);token.rotation.x=-.43;
   if(time-lastStats>.5){lastStats=time;const stats=environment?.stats();panel.dataset.mapQuality=['low','balanced','high'][quality.tier];panel.dataset.mapFps=String(Math.round(1/quality.average));if(stats){panel.dataset.mapCalls=stats.calls;panel.dataset.mapGeometries=stats.geometries;panel.dataset.mapTextures=stats.textures;panel.dataset.mapDpr=stats.pixelRatio;panel.dataset.mapTriangles=stats.triangles;}}
   if(pending){zoom=Math.min(1,zoom+dt*4);if(zoom===1||reduced.matches){const id=pending;pending=0;zoom=0;close();select(id);}}
  }

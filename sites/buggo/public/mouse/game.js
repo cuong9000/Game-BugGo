@@ -1,6 +1,6 @@
 import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
 import {createForestResult} from '../framework/forest-game-over.js';
-import {BoxGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,Vector3} from '../house/vendor.js';
+import {BoxGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry} from '../house/vendor.js';
 import {CombatRacing as CheeseRacing,RACE_CONFIG,TRACK_LENGTH,trackPosition,RACERS,ITEMS} from './combat-racing.js';
 import {MOUSE_GAME} from './engine.js';
 import {CHEESE_RACING_RULES} from './combat-racing.js';
@@ -15,7 +15,7 @@ import {createRacingArt} from './racing-art.js';
 import {Shape,ExtrudeGeometry} from '../house/vendor.js';
 import {createKartFactory} from './premium-karts.js';
 import {createKitchenTrack} from './kitchen-track.js';
-import {createRacingCamera} from './racing-camera.js';
+import {createRacingCamera,frameMousePortrait} from './racing-camera.js';
 import {ACESFilmicToneMapping} from '../house/vendor.js';
 import {createRaceHUD} from './race-hud.js';
 
@@ -37,7 +37,7 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
  art.setQuality(matchMedia('(pointer: coarse)').matches?'low':'medium');
  const kitchen=createKitchenTrack(world,{shape,geo,mat}),kartFactory=createKartFactory(),raceCamera=createRacingCamera();
  const occlusion=createRaceOcclusion(kitchen.root);
- const player=kartFactory.make(0),opponents=RACE_CONFIG.ai.map((_,i)=>kartFactory.make(i+1));for(const kart of [player,...opponents]){world.add(kart.group);art.shadow(kart.group,.9);}
+ const player=kartFactory.make(0),opponents=RACE_CONFIG.ai.map((_,i)=>kartFactory.make(i+1));for(const kart of [player,...opponents]){world.add(kart.group);art.kartShadow(kart.group);}
  const combatVisuals=createCombatVisuals(world,{shape,geo,art,kart:player});
  const cheese=Array.from({length:RACE_CONFIG.laps*14},(_,index)=>{
   const itemGroup=new Group();world.add(itemGroup);
@@ -61,22 +61,28 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
  root.querySelector('[data-defender-resource="elapsed"] .defender-resource-number').setAttribute('data-mouse-time','');
  const sound=getSiteAudio(),audioOwner=new EventTarget(),audioSession=sound.connectGame(audioOwner);
  const resultUI=createForestResult({root,card,overlay,gameKey:'mouse',signal:abort.signal,reduced:()=>reduced.matches,onRestart:()=>{reset();void start();},onExit:onReturnHome,onRanking:()=>onPanel?.('leaderboard',MOUSE_GAME),onExtra:null,beforeAction:action=>action==='exit'?resultSave:undefined});
- const keys=new Set(),touch=new Map(),cameraPosition=new Vector3(),cameraLook=new Vector3();
- let game,seed,onlineRound=null,owner=null,onlineUnavailable=false,onlineError='',startRequest=0,starting=false,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext,resultSave=null,tipUntil=0,lessons=new Set(),previousRank=6,occluded=0,budgetFrames=0,slowFrames=0;
+ const keys=new Set(),touch=new Map();
+ let lastRaceFrame=false,game,seed,onlineRound=null,owner=null,onlineUnavailable=false,onlineError='',startRequest=0,starting=false,last=0,accumulator=0,animationTime=0,lastHud='',lastInput='',finished=false,audioContext,resultSave=null,tipUntil=0,lessons=new Set(),previousRank=6,occluded=0,budgetFrames=0,slowFrames=0;
  function notify(text,seconds=3){tip.textContent=text;tipUntil=game.time+seconds;}
  function tone(type){if(setting(SOUND_KEY)==='true'||document.hidden)return;try{audioContext??=new AudioContext();if(audioContext.state!=='running')return;
   const osc=audioContext.createOscillator(),gain=audioContext.createGain(),t=audioContext.currentTime;
   osc.frequency.setValueAtTime(type==='finish'?880:type==='cheese'?680:420,t);osc.frequency.exponentialRampToValueAtTime(type==='finish'?1200:type==='cheese'?960:640,t+.13);
   gain.gain.setValueAtTime(.025,t);gain.gain.exponentialRampToValueAtTime(.001,t+.18);osc.connect(gain).connect(audioContext.destination);osc.start();osc.stop(t+.18);
  }catch{}}
- function phase(value){if(value==='ready'){art.reset();combatVisuals.reset();raceCamera.reset();}game.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,game.level);}
+ function phase(value){root.classList.toggle('mouse-ready',value==='ready');if(value==='ready'){art.reset();combatVisuals.reset();raceCamera.reset();}game.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,game.level);}
  function reset(){startRequest++;starting=false;onlineRound=null;owner=null;onlineUnavailable=false;onlineError='';seed=crypto.getRandomValues(new Uint32Array(1))[0];game=new CheeseRacing(seed);last=0;accumulator=0;animationTime=0;lastHud='';lastInput='';finished=false;resultSave=null;tipUntil=0;lessons.clear();previousRank=6;gameHud.reset({score:0,speed:0});keys.clear();touch.clear();phase('ready');showCard();}
  function showCard(){clearForestPanel(card,overlay);resultUI.hide();overlay.hidden=false;tip.hidden=true;const best=Number(setting(BEST_KEY)||0);
-  if(game.state==='ready')card.innerHTML=`<h1>Chuột trộm phô mai</h1><p>Trộm phô mai trong bếp và mang về hang qua 5 vòng đua với 6 tay đua.</p><p>Xe tự ga và ôm cua cơ bản; dùng A/D, ←/→ hoặc nút trái/phải để né và nhặt phô mai.</p><p>Mỗi miếng nhặt nạp 1 năng lượng; đủ 10 dùng Q / Cheese Turbo. E dùng vật phẩm.</p><button class="button button-primary" data-mouse="start">${icon('play')} Đua ngay</button>`;
+  if(game.state==='ready')card.innerHTML=`
+   <h1>Chuột trộm <em>phô mai</em></h1>
+   <p class="race-laps">6 tay đua <span>★</span> 5 vòng đua</p>
+   <p class="race-how">Xe tự chạy và ôm cua. Dùng <b>← →</b> hoặc <b>A/D</b> để đổi làn, nhặt phô mai và né chướng ngại.</p>
+   <p class="race-powers">Nhặt 10 miếng để bật <b>Turbo (Q)</b>.<br>Nhấn <b>E</b> hoặc chạm ô vật phẩm để dùng.</p>
+   <button class="button button-primary" data-mouse="start">${icon('play')} Đua ngay</button>`;
   if(game.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>Vị trí xe, đối thủ và thời gian được giữ nguyên.</p><button class="button button-primary" data-mouse="resume">${icon('play')} Đua tiếp</button><button class="button button-quiet" data-mouse="restart">${icon('replay')} Đua lại</button><button class="button button-quiet" data-mouse="home">${icon('home')} Về ngôi nhà</button>`;
   if(game.state==='over'){resultUI.show({score:game.score,metricText:'HẠNG '+game.finishRank+'/6',extra:null});const detail=document.createElement('p');detail.className='mouse-result-detail';const position=game.config.positionBonus[game.finishRank-1],perfect=game.perfectDelivery?100:0;detail.textContent=`5/5 vòng · Hạng theo thứ tự về đích. Điểm: ${position} hạng + ${game.deliveredCheese} phô mai + ${game.book.points-position-game.deliveredCheese-perfect} drift + ${perfect} giao nguyên vẹn.`;card.querySelector('.forest-result-summary').append(detail);}
 
-  skinForestPanel(card,overlay,{gameKey:'mouse',mode:game.state});card.focus({preventScroll:true});
+  if(game.state!=='ready')skinForestPanel(card,overlay,{gameKey:'mouse',mode:game.state});
+  (game.state==='ready'?card.querySelector('[data-mouse=start]'):card).focus({preventScroll:true});
  }
  async function start(){if(starting||game.state!=='ready')return;try{audioContext??=new AudioContext();void audioContext.resume();}catch{}const current=game,request=++startRequest;owner=getUser?.()?.id??null;onlineRound=null;onlineUnavailable=false;onlineError='';
   if(owner&&api){starting=true;card.innerHTML='<p>Đang chuẩn bị lượt đua…</p>';try{const result=await api('rounds','POST',{gameId:MOUSE_GAME,rules:CHEESE_RACING_RULES});if(disposed||request!==startRequest||game!==current)return;onlineRound=result.id;seed=result.seed;game=new CheeseRacing(seed);}catch(error){if(disposed||request!==startRequest||game!==current)return;onlineUnavailable=true;onlineError=error.message;}finally{if(request===startRequest)starting=false;}}
@@ -130,8 +136,9 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
    if(game.state==='over'&&!finished)resultSave=finish();
    audioSession.update('playing',null,game.level);
   }
-  const p=game.position;player.group.position.set(p.x,p.y+.15,p.z);const desiredYaw=p.heading,yawDifference=Math.atan2(Math.sin(desiredYaw-player.group.rotation.y),Math.cos(desiredYaw-player.group.rotation.y));player.group.rotation.y+=yawDifference*(reduced.matches?1:1-Math.exp(-dt*18));player.group.rotation.z=-game.lateralSpeed*.025;
-  kartFactory.animate(player,{time:animationTime,speed:game.speed,steer:game.input.steer,boost:game.nitroTime>0,hit:game.stun>0,won:game.state==='over'&&game.finishRank<=3,reduced:reduced.matches},dt);opponents.forEach((kart,i)=>kartFactory.animate(kart,{time:animationTime+i,speed:game.ai[i].speed,boost:game.ai[i].nitroTime>0,hit:game.ai[i].stun>0,reduced:reduced.matches},dt));
+  const preview=game.state==='ready';
+  const p=game.position;player.group.position.set(p.x,p.y+.15,p.z);const desiredYaw=p.heading,yawDifference=Math.atan2(Math.sin(desiredYaw-player.group.rotation.y),Math.cos(desiredYaw-player.group.rotation.y));player.group.rotation.y=preview?desiredYaw:player.group.rotation.y+yawDifference*(reduced.matches?1:1-Math.exp(-dt*18));player.group.rotation.z=-game.lateralSpeed*.025;
+  kartFactory.animate(player,{preview,time:preview?now/1000:animationTime,speed:game.speed,steer:game.input.steer,boost:game.nitroTime>0,hit:game.stun>0,won:game.state==='over'&&game.finishRank<=3,reduced:reduced.matches},dt);opponents.forEach((kart,i)=>kartFactory.animate(kart,{time:animationTime+i,speed:game.ai[i].speed,boost:game.ai[i].nitroTime>0,hit:game.ai[i].stun>0,reduced:reduced.matches},dt));
   art.update(game.state==='playing'?dt:0,p,game.state==='playing'?game.speed:0,game.nitroTime>0,game.input.drift,reduced.matches);
   const shake=combatVisuals.update(game,game.state==='playing'?dt:0,animationTime,reduced.matches);player.group.position.y+=Math.sin(game.jump/.95*Math.PI)*1.4;player.group.rotation.x=game.jump>0&&game.trick&&!reduced.matches?(1-game.jump/.95)*Math.PI*2:0;
   if(game.stun>0&&!reduced.matches)player.group.rotation.y+=Math.sin(animationTime*25)*.2;
@@ -140,10 +147,15 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
   if(game.state==='playing'&&game.countdown===0){const lesson=(id,text)=>{if(lessons.has(id))return;lessons.add(id);notify(text,3);};if(game.time>4&&game.progress>TRACK_LENGTH*.16)lesson('drift','Giữ Space / Drift + trái hoặc phải, rồi thả để nạp Nitro');if(game.energy>=10)lesson('turbo','Đủ 10 năng lượng! Q / Cheese Turbo để tăng tốc và có khiên');if(game.rank<previousRank&&game.time>tipUntil)notify(`Vượt xe! Hạng ${game.rank}/6`,1.2);previousRank=game.rank;}tip.hidden=game.state!=='playing'||game.time>tipUntil;
   player.wheels.forEach((wheel,i)=>{if(game.state==='playing')wheel.rotation.x+=Math.abs(game.speed)*dt*1.5;if(i%2===1)wheel.rotation.y=game.input.steer*.25;});
   player.cargo.forEach((piece,index)=>piece.visible=game.cargoWeight>(index*RACE_CONFIG.cargoCapacity/3));
-  opponents.forEach((kart,index)=>{const racer=game.ai[index],pos=trackPosition(racer.progress,racer.lane);kart.group.position.set(pos.x,pos.y+.15,pos.z);kart.group.rotation.y=pos.heading;if(game.state==='playing')kart.wheels.forEach(wheel=>wheel.rotation.x+=racer.speed*dt*1.5);});
-  cheese.forEach((visual,index)=>{const item=game.cheese[index];visual.group.visible=!item.collected&&item.progress>game.progress-2&&item.progress<game.progress+TRACK_LENGTH*.6;if(!visual.group.visible)return;const pos=trackPosition(item.progress,item.lane);visual.group.position.set(pos.x,pos.y+.2+Math.sin(animationTime*3+index)*.08,pos.z);visual.group.rotation.y=animationTime*1.8+index;});
-  raceCamera.update(camera,game,room,canvas.clientWidth,canvas.clientHeight,dt,reduced.matches,kitchen.cameraBlockers);
-  occluded=occlusion.update(camera,p,trackPosition(game.progress+5,game.lane*.3),room,game.state==='playing'?dt:0);
+  opponents.forEach((kart,index)=>{kart.group.visible=!preview;const racer=game.ai[index],pos=trackPosition(racer.progress,racer.lane);kart.group.position.set(pos.x,pos.y+.15,pos.z);kart.group.rotation.y=pos.heading;if(game.state==='playing')kart.wheels.forEach(wheel=>wheel.rotation.x+=racer.speed*dt*1.5);});
+  cheese.forEach((visual,index)=>{const item=game.cheese[index];visual.group.visible=!preview&&!item.collected&&item.progress>game.progress-2&&item.progress<game.progress+TRACK_LENGTH*.6;if(!visual.group.visible)return;const pos=trackPosition(item.progress,item.lane);visual.group.position.set(pos.x,pos.y+.2+Math.sin(animationTime*3+index)*.08,pos.z);visual.group.rotation.y=animationTime*1.8+index;});
+  if(preview)frameMousePortrait(camera,game,room,canvas.clientWidth,canvas.clientHeight,now/1000,reduced.matches);
+  else {
+   if(!lastRaceFrame)camera.fov=canvas.clientWidth<canvas.clientHeight?65:67;
+   raceCamera.update(camera,game,room,canvas.clientWidth,canvas.clientHeight,dt,reduced.matches,kitchen.cameraBlockers);
+  }
+  lastRaceFrame=!preview;
+  occluded=preview?0:occlusion.update(camera,p,trackPosition(game.progress+5,game.lane*.3),room,game.state==='playing'?dt:0);
   lighting?.update(0,art.stats.quality==='low'?0:art.stats.quality==='high'?2:1,now/1000);
   if(debug)debug.textContent=`VFX ${art.stats.quality} · ${art.stats.active}/${art.stats.budget} particles · ${game.projectiles.length} projectiles · ${game.traps.length} traps · ${dt>0?Math.round(1/dt):0} update FPS (click quality)`;
   if(shake){camera.position.x+=Math.sin(now*.08)*shake*.035;camera.position.y+=Math.cos(now*.1)*shake*.025;}

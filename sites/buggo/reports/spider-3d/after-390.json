@@ -1,0 +1,16 @@
+{
+  "metrics": {
+    "level1": {
+      "play": false,
+      "geometries": 434,
+      "textures": 6,
+      "calls": 128,
+      "triangles": 153962,
+      "tier": 1,
+      "fps": 75,
+      "heap": 38.1,
+      "overflow": false
+    }
+  },
+  "errors": []
+}

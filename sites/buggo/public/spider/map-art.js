@@ -18,7 +18,7 @@ export function createMapArt(){
  const shapes={box:rounded,rock:own(new SphereGeometry(1,9,6)),round:own(new SphereGeometry(1,16,10)),stem:own(new CylinderGeometry(1,1,1,10)),cone:own(new CylinderGeometry(.02,1,1,10)),disc:own(new CylinderGeometry(1,1,1,32)),plane:own(new PlaneGeometry(1,1)),leaf,sail:own(new ShapeGeometry(sailShape,5)),star:own(new ExtrudeGeometry(starShape,{depth:.14,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.04,bevelThickness:.035}))};
  function material(color,kind='standard'){
   const key=color+':'+kind;
-  if(!materials.has(key))materials.set(key,kind==='basic'?new MeshBasicMaterial({color,fog:true}):new MeshStandardMaterial({color,roughness:kind==='gold'?.32:.76,metalness:kind==='gold'?.2:0,side:DoubleSide,emissive:kind==='light'?color:0,emissiveIntensity:kind==='light'?.65:0}));
+  if(!materials.has(key))materials.set(key,kind==='basic'?new MeshBasicMaterial({color,fog:true}):new MeshStandardMaterial({color,roughness:kind==='pearl' ? .16 : kind==='chitin' ? .295 : kind==='gold' ? .32 : .76,metalness:kind==='gold'?.2:0,side:DoubleSide,emissive:kind==='light'?color:0,emissiveIntensity:kind==='light'?.65:0}));
   return materials.get(key);
  }
  function mesh(root,type,color,x,y,z,sx=1,sy=sx,sz=sx,kind='standard'){

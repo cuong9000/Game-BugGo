@@ -1,6 +1,6 @@
 import {weaponVisual} from './weapon-visual-config.js';
 import {geckoStage} from './gecko-evolution-config.js';
-import {weaponIconPath,WEAPON_MODEL_TYPES} from './weapon-models.js';
+import {weaponIconPath,weaponPaint,WEAPON_MODEL_TYPES} from './weapon-models.js';
 
 const art={
  electric:{tone:'#36bcb7',drawing:'<ellipse cx="30" cy="24" rx="15" ry="18"/><path d="M23 44 17 58M20 13h20M18 23h24M20 33h20M25 8v32M34 7v35"/><path d="m45 8-4 9h6l-5 9"/>'},
@@ -12,18 +12,17 @@ const art={
  trap:{tone:'#c29a62',drawing:'<path d="M12 41h40l-5 12H17l-5-12ZM18 41V26l14-9 14 9v15"/><path d="m25 34 4-4 4 4 5-5M23 47h18"/>'},
  gun:{tone:'#e8a64a',drawing:'<path d="M10 25h34l7 7-7 7H30l-3 13H17l3-17H10V25ZM34 25v-7h10v7M26 39l-3 8"/><circle cx="40" cy="32" r="2"/>'},
  heal:{tone:'#dd817a',drawing:'<rect x="13" y="21" width="38" height="33" rx="7"/><path d="M25 21v-7h14v7M28 31h8v5h5v8h-5v5h-8v-5h-5v-8h5v-5Z"/>'},
- pet:{tone:'#79b961',drawing:'<path d="M12 38c0-16 10-24 24-22 12 2 19 11 16 24-4 13-18 17-30 12-7-3-10-7-10-14Z"/><circle cx="24" cy="28" r="6"/><circle cx="41" cy="27" r="6"/><circle cx="26" cy="27" r="2"/><circle cx="43" cy="26" r="2"/><path d="M31 43c6 5 12 4 16-1"/>'}
 };
 
 export function itemArt(id,level=1){
  const item=art[id]??art.trap;
  if(id==='pet'){
-  const stage=geckoStage(level),fill=stage.level===1?'none':stage.color,detail=stage.level===2?'<path d="M37 44c7 6 15 2 17-5"/>':stage.level===3?'<path d="M48 8c7 3 10 10 9 17M52 4c10 5 15 13 14 24"/>':stage.level===4?'<path d="M11 48c-6 4-8 10-5 13 4 4 10-2 13-6M49 9l4-5 2 7"/>':'';
-  return `<span class="defender-item-art defender-pet-art" data-pet-level="${stage.level}" style="--item-tone:${stage.color};--pet-color:${stage.color}" aria-hidden="true"><svg viewBox="0 0 68 68" fill="${fill}" fill-opacity="${stage.level===1?0:.72}" stroke="${stage.level===1?'#161616':stage.color}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 38c0-16 10-24 24-22 12 2 19 11 16 24-4 13-18 17-30 12-7-3-10-7-10-14Z"/><circle cx="24" cy="28" r="6" fill="#fff8e9"/><circle cx="41" cy="27" r="6" fill="#fff8e9"/><circle cx="26" cy="27" r="2" fill="#2d2625"/><circle cx="43" cy="26" r="2" fill="#2d2625"/><path d="M31 43c6 5 12 4 16-1" fill="none"/>${detail}</svg></span>`;
+  const stage=geckoStage(level);
+  return `<span class="defender-item-art defender-pet-art" data-pet-level="${stage.level}" data-renderer="threejs" style="--item-tone:${stage.color}" aria-hidden="true"><img src="/assets/home-defender/pets/gecko-${stage.level}.webp" width="256" height="256" alt="" draggable="false" decoding="async"></span>`;
  }
  if(WEAPON_MODEL_TYPES.includes(id)){
-  const visual=weaponVisual(level);
-  return `<span class="defender-item-art defender-weapon-art" data-weapon-level="${visual.level}" data-weapon-fill="${visual.fill}" data-renderer="threejs" style="--item-tone:${visual.color};--weapon-color:${visual.color};--weapon-glow:${visual.glow}" aria-hidden="true"><img src="${weaponIconPath(id,level)}" width="256" height="256" alt="" draggable="false" decoding="async"></span>`;
+  const visual=weaponVisual(level),paint='#'+weaponPaint(id,level).toString(16).padStart(6,'0');
+  return `<span class="defender-item-art defender-weapon-art" data-weapon-level="${visual.level}" data-weapon-fill="${visual.fill}" data-renderer="threejs" style="--item-tone:${paint};--weapon-color:${visual.color};--weapon-glow:${visual.glow}" aria-hidden="true"><img src="${weaponIconPath(id,level)}" width="256" height="256" alt="" draggable="false" decoding="async"></span>`;
  }
  return `<span class="defender-item-art" style="--item-tone:${item.tone}" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">${item.drawing}</svg></span>`;
 }

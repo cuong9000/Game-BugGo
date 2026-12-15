@@ -1,8 +1,9 @@
+import {createCreatureKit,createHammock} from './creatures.js';
 import {CatmullRomCurve3,Group,Mesh,TorusGeometry,TubeGeometry,Vector3} from '../house/vendor.js';
 import {createMapArt} from './map-art.js';
 
 export const GAMEPLAY_TYPES=Object.freeze(['Spider','Fly','GoldenFly','Rope','Anchor','AutomaticAnchor','ElasticRope','CollectibleStar','WoodenBlock','LeafPlatform','BranchPlatform','MushroomBouncePad','MovingMushroom','Spring','WindFan','RotatingGear','MovingPlatform','ConveyorBelt','Pulley','Counterweight','PressureSwitch','MovingDoor','FallingRock','CrystalObstacle','FloatingBubble','GravitySwitch','AntCarrier','BeetleObstacle','DragonflyWindZone','SporeDraft','SpikeTrap','TeleportPortal','ElectricTrap','PatrolBee']);
-export function createGameplayObjects(root){
+export function createGameplayObjects(root,{detailed=false}={}){
  const art=createMapArt(),pool=new Map(),active=[],cuts=new Map();let visualTime=0;
  const coilPoints=Array.from({length:65},(_,i)=>new Vector3(Math.cos(i/64*Math.PI*12)*.22,i/64,Math.sin(i/64*Math.PI*12)*.22));
  const coil=art.own(new TubeGeometry(new CatmullRomCurve3(coilPoints),100,.027,5,false));
@@ -26,7 +27,7 @@ export function createGameplayObjects(root){
   refs.caveWarningDots.forEach((dot,i)=>{dot.visible=i<Math.ceil(phase.fraction*3);dot.material=material;});
   refs.caveWarningSign.scale.x=.14*(reduced?1:1+Math.sin(game.time*12)*.05);
  }
- function character(type,color){
+ function classicCharacter(type,color){
   const group=new Group(),refs={legs:[],pupils:[],wings:[]},spider=type==='Spider',gold=type==='GoldenFly';
   if(spider){
    mesh(group,'round',color??0xd98246,0,.05,0,.36,.28,.30);mesh(group,'round',color??0xf0ac6b,0,.17,.22,.31,.29,.27);
@@ -41,6 +42,7 @@ export function createGameplayObjects(root){
   if(!spider)group.scale.setScalar(1.4);
   return {group,refs};
  }
+ const character=detailed?createCreatureKit(art):classicCharacter;
  const mascot=character('Spider');
  function make(type){
   const node=new Group();root.add(node);const actor={type,node,refs:{},extras:[],config:null,impactAt:-10,caughtAt:null};
@@ -48,10 +50,22 @@ export function createGameplayObjects(root){
    actor.extras.forEach(material=>material.dispose());actor.extras=[];art.release(node);node.clear();node.visible=true;node.scale.setScalar(1);node.rotation.set(0,0,0);actor.config=config;actor.collider={radius:config.radius,w:config.w,h:config.h};actor.caughtAt=null;actor.impactAt=-10;actor.catchCount=0;actor.chewUntil=0;actor.lastVisited=0;
    const w=config.w??1,h=config.h??.22,r=config.radius??.45;
    const refs=actor.refs={};
-   if(['Spider','Fly','GoldenFly'].includes(type)){const built=character(type,config.color);node.add(built.group);actor.refs={...built.refs,character:built.group};for(const{wing}of built.refs.wings)wing.traverse(child=>{if(child.isMesh&&child.material.transparent)actor.extras.push(child.material);});}
-   else if(['Rope','ElasticRope'].includes(type)){actor.refs.thread=mesh(node,'stem',type==='ElasticRope'?0x7ccaca:config.type==='fragile'?0xe2b7d2:0xfff4dd,0,0,0,.021,1,.021);if(config.visualStyle==='cave-warning'){refs.normalThreadMaterial=refs.thread.material;refs.caveWarningColors=[art.material(0xe5a343),art.material(0xdd6d58)];}}
-   else if(type==='Anchor'||type==='AutomaticAnchor'){mesh(node,'disc',type==='AutomaticAnchor'?0x8ebdb0:0xc49971,0,0,-.05,.15,.12,.15).rotation.x=Math.PI/2;mesh(node,'round',0xffd990,0,0,.05,.07,.07,.07);if(config.visualStyle==='cave-warning')addCaveWarning(node,refs,.22);}
-   else if(type==='CollectibleStar'){mesh(node,'star',0xf4c553,0,0,0,.21,.21,.21,'gold');mesh(node,'star',0xffdf8b,-.02,.025,.025,.145,.145,.145);}
+   if(['Spider','Fly','GoldenFly'].includes(type)){const built=character(type,config.color);node.add(built.group);if(detailed&&type==='Spider')node.add(createHammock(art));actor.refs={...built.refs,character:built.group};for(const{wing}of built.refs.wings)wing.traverse(child=>{if(child.isMesh&&child.material.transparent)actor.extras.push(child.material);});}
+   else if(!detailed&&(['Rope','ElasticRope'].includes(type))){actor.refs.thread=mesh(node,'stem',type==='ElasticRope'?0x7ccaca:config.type==='fragile'?0xe2b7d2:0xfff4dd,0,0,0,.021,1,.021);if(config.visualStyle==='cave-warning'){refs.normalThreadMaterial=refs.thread.material;refs.caveWarningColors=[art.material(0xe5a343),art.material(0xdd6d58)];}}
+   else if(!detailed&&(type==='Anchor'||type==='AutomaticAnchor')){mesh(node,'disc',type==='AutomaticAnchor'?0x8ebdb0:0xc49971,0,0,-.05,.15,.12,.15).rotation.x=Math.PI/2;mesh(node,'round',0xffd990,0,0,.05,.07,.07,.07);if(config.visualStyle==='cave-warning')addCaveWarning(node,refs,.22);}
+   else if(!detailed&&(type==='CollectibleStar')){mesh(node,'star',0xf4c553,0,0,0,.21,.21,.21,'gold');mesh(node,'star',0xffdf8b,-.02,.025,.025,.145,.145,.145);}
+   else if(['Rope','ElasticRope'].includes(type)){refs.edge=mesh(node,'stem',0x25435a,0,0,-.025,.046,1,.033,'basic');
+    refs.thread=mesh(node,'stem',type==='ElasticRope'?0x7ccaca:config.type==='fragile'?0xe2b7d2:0xf9ffff,0,0,0,.026,1,.026,'basic');if(config.visualStyle==='cave-warning'){refs.normalThreadMaterial=refs.thread.material;refs.caveWarningColors=[art.material(0xe5a343),art.material(0xdd6d58)];}}
+   else if(type==='Anchor'||type==='AutomaticAnchor'){const auto=type==='AutomaticAnchor';
+    mesh(node,'disc',auto?0x158e92:0x734024,0,0,0,.205,.13,.205).rotation.x=Math.PI/2;
+    ring(node,auto?0x8affec:0xffba55,.168,'gold').position.z=.08;
+    mesh(node,'round',auto?0x82e9ee:0xffbd41,0,0,.088,.115,.115,.085,'gold');
+    mesh(node,'round',0xffffe4,-.034,.037,.164,.035,.03,.012,'basic');if(config.visualStyle==='cave-warning')addCaveWarning(node,refs,.22);}
+   else if(type==='CollectibleStar'){mesh(node,'star',0x944017,0,-.015,-.038,.24,.24,.19,'basic');
+    mesh(node,'star',0xffaa0a,0,0,0,.225,.225,.225,'basic');
+    mesh(node,'star',0xffe750,0,.012,.049,.17,.17,.16,'light');
+    refs.spark=mesh(node,'round',0xffffe2,-.045,.058,.093,.036,.017,.017,'basic');
+    refs.spark.rotation.z=.48;}
    else if(['MushroomBouncePad','MovingMushroom'].includes(type)){actor.refs.cap=mesh(node,'round',type==='MovingMushroom'?0xc299bd:0xd99ba9,0,0,.03,w/2,h*.65,.32);for(let i=0;i<3;i++)mesh(node,'round',0xffe7bc,(i-1)*w*.23,h*.42,.24,.055,.035,.035);mesh(node,'stem',0xe4d5b3,0,-.44,-.18,.10,.8,.10);}
    else if(type==='Spring'){const spring=new Mesh(coil,art.material(0xb2bfc1,'gold'));spring.position.y=-.6;spring.scale.set(w*.6,.55,.8);node.add(spring);actor.refs.coil=spring;mesh(node,'box',0xdea76f,0,0,0,w,h,.5);mesh(node,'box',0xad8e69,0,-.65,-.05,w*.9,.12,.5);}
    else if(['WindFan','SporeDraft','DragonflyWindZone'].includes(type)){
@@ -144,12 +158,17 @@ export function createGameplayObjects(root){
    else if(type==='Rope'||type==='ElasticRope')state=game.ropes.find(rope=>rope.id===config.id);
    else state=game.objects.find(object=>object.id===config.id);
    if(!state){node.visible=false;return;}actor.state=state;node.visible=true;
-   if(type==='CollectibleStar'){node.visible=!state.collected&&state.visible!==false&&!state.expired;node.position.set(...state.point,.25);node.rotation.z=reduced?0:Math.sin(time*1.3+state.id)*.07;return;}
+   if(!detailed&&type==='CollectibleStar'){node.visible=!state.collected&&state.visible!==false&&!state.expired;node.position.set(...state.point,.25);node.rotation.z=reduced?0:Math.sin(time*1.3+state.id)*.07;return;}
+   if(type==='CollectibleStar'){node.visible=!state.collected&&state.visible!==false&&!state.expired;node.position.set(...state.point,.49);const phase=time*3+state.point[1]*2;
+    node.rotation.z=reduced?0:Math.sin(phase)*.09;
+    refs.spark.visible=reduced||Math.sin(phase)>.05;
+    node.scale.setScalar(reduced?1:1+.056*Math.sin(phase));return;}
    if(type==='Anchor'){node.position.set(...state.anchor,.14);node.visible=!state.cut;showCaveWarning(refs,caveWarning(state,game),game,reduced);return;}
    if(type==='Rope'||type==='ElasticRope'){
     if(config.visualStyle==='cave-warning'){const phase=caveWarning(state,game);refs.thread.material=phase.active?refs.caveWarningColors[phase.fraction<=1/3?1:0]:refs.normalThreadMaterial;}
     const body=game.bodies.find(body=>body.id===state.body);let shrink=1;if(state.cut){if(!cuts.has(state.id))cuts.set(state.id,time);shrink=Math.max(0,1-(time-cuts.get(state.id))/.22);}node.visible=shrink>0&&!body.caught;
-    from.set(...state.anchor,.20);to.set(body.x,body.y,.20);delta.copy(to).sub(from);node.position.copy(from).addScaledVector(delta,shrink*.5);node.quaternion.setFromUnitVectors(up,delta.clone().normalize());node.scale.set(1,delta.length()*shrink,1);return;
+    from.set(...state.anchor,.20);to.set(body.x,body.y,.20);delta.copy(to).sub(from);node.position.copy(from).addScaledVector(delta,shrink*.5);const length=delta.length();
+    node.quaternion.setFromUnitVectors(up,delta.normalize());node.scale.set(1,length*shrink,1);return;
    }
    node.position.set(state.x,state.y,['Fly','GoldenFly'].includes(type)?.34:.14);node.rotation.z=state.angle??0;
    if(type==='FallingRock'&&config.visualStyle==='cave-warning')showCaveWarning(refs,caveWarning(game.ropes.find(r=>r.body===state.id&&r.type==='fragile'&&r.visualStyle==='cave-warning'),game),game,reduced);
@@ -157,11 +176,16 @@ export function createGameplayObjects(root){
     node.position.y-=.10;const fly=game.bodies.find(body=>body.role!=='weight'&&!body.caught)??game.primary;const distance=Math.hypot(fly.x-state.x,fly.y-state.y),happy=game.state==='won',sad=game.state==='lost';
     if(!reduced&&happy)node.position.y+=Math.abs(Math.sin(time*5))*.06;if(state.caught>actor.catchCount){actor.catchCount=state.caught;actor.chewUntil=time+.6;}refs.mouth.scale.y=.035*(distance<.8&&!state.caught?2.6:time<actor.chewUntil?1.2+Math.sin(time*12)*.7:1);
     refs.pupils.forEach(({pupil,x,y,z})=>pupil.position.set(x+Math.max(-.035,Math.min(.035,(fly.x-state.x)*.035)),y+Math.max(-.035,Math.min(.035,(fly.y-state.y)*.025))-(sad?.035:0),z));
-    refs.legs.forEach(({joint,side,i})=>joint.rotation.z=side*(.5+i*.2)+(reduced?0:Math.sin(time*2+i)*.025)+(sad?side*.15:0));
+    if(!detailed){refs.legs.forEach(({joint,side,i})=>joint.rotation.z=side*(.5+i*.2)+(reduced?0:Math.sin(time*2+i)*.025)+(sad?side*.15:0));return;}
+    refs.legs.forEach(({joint,side,i,rest})=>joint.rotation.z=rest+side*((sad?-.15:0)+(reduced?0:Math.sin(time*3+i)*.074)));
+    const blink=reduced?1:1-.91*Math.pow(Math.max(0,Math.cos(time*1.87)),260);
+    refs.eyes.forEach(eye=>eye.scale.y=blink);
+    refs.character.rotation.z=reduced?0:.064*Math.sin(time*2.7);
+    refs.character.scale.setScalar(1+(reduced?0:.022*Math.sin(time*3.5)));
    }else if(type==='Fly'||type==='GoldenFly'){
     if(state.visited.length>actor.lastVisited){actor.lastVisited=state.visited.length;actor.impactAt=time;}const impact=Math.max(0,1-(time-actor.impactAt)/.20);refs.character.scale.set(1.4*(1+impact*.12),1.4*(1-impact*.10),1.4);
     if(state.caught){actor.caughtAt??=time;node.scale.setScalar(Math.max(0,1-(time-actor.caughtAt)*3));node.visible=time-actor.caughtAt<.34;}else{node.scale.setScalar(1);node.rotation.z=Math.max(-.3,Math.min(.3,-state.vx*.055));}
-    refs.wings.forEach(({wing,side})=>wing.rotation.z=side*(.35+(reduced?0:Math.sin(time*(state.vy<-3?48:33))*.45)));refs.mouth.scale.y=.02*(state.vy<-3?2:1);
+    refs.wings.forEach(({wing,side})=>wing.rotation.z=side*((detailed?-.32:.35)+(reduced?0:Math.sin(time*(state.vy<-3?48:33))*.42)));refs.mouth.scale.y=.02*(state.vy<-3?2:1);
    }else if(refs.cap){const squash=Math.max(0,1-(game.time-(state.deformedAt??-10))/.25);refs.cap.scale.y=(config.h??.18)*.65*(1-squash*.35);}
    if(refs.coil)refs.coil.scale.y=.55*(1-Math.max(0,1-(game.time-(state.deformedAt??-10))/.25)*.35);
    if(refs.blades){refs.blades.rotation.z=state.active?time*12:0;refs.air.forEach((particle,i)=>{particle.visible=state.active;const p=(time*.55+i/8)%1,fx=config.force?.[0]??1,fy=config.force?.[1]??0,d=Math.hypot(fx,fy)||1,travel=(p-.5)*(Math.abs(fx)>Math.abs(fy)?config.w??2:config.h??2);particle.position.set(fx/d*travel-fy/d*Math.sin(i*2)*.35,fy/d*travel+fx/d*Math.sin(i*2)*.35,.03);});}

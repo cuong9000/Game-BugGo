@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BugGO · Chuột trộm phô mai</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1240px;margin:auto;background:#26182d;color:#fff6d9;font:16px/1.4 "Segoe UI",sans-serif;padding:32px}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,38px)}h2{font-size:21px;color:#ffde87;margin:6px 0 12px}p{color:#ebdae6;margin:5px 0 18px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}
+.photo{position:relative;display:block;overflow:hidden;aspect-ratio:1.32;border-radius:16px}
+.photo img{position:absolute;top:var(--y);left:var(--x);width:var(--w);height:auto}
+article:nth-child(4){grid-column:span 2}
+.full img{display:block;width:100%;border-radius:16px}
+a{color:#b3ee86;text-underline-offset:4px}
+footer{display:flex;gap:22px;margin-top:18px;flex-wrap:wrap}
+@media(max-width:760px){main{grid-template-columns:1fr}article:nth-child(4){grid-column:auto}body{padding:19px}}
+</style>
+<h1>BugGO · Chuột trộm phô mai</h1>
+<p>Chọn từng ảnh để xem toàn cảnh trong trò chơi.</p>
+<main>
+<article><h2>Chuột ở gian bếp</h2><a class="photo" style="--w:740%;--x:-218%;--y:-338%" href="../hunt-3d/house-match.jpg"><img alt="Chuột Xám ở góc bếp" src="../hunt-3d/house-match.jpg"></a></article>
+<article><h2>Màn chờ cũ</h2><a class="photo" style="--w:116%;--x:-8%;--y:-48%" href="before-mobile-ready.jpg"><img alt="Chuột đội mũ đua" src="before-mobile-ready.jpg"></a></article>
+<article><h2>Chuột Xám trên xe 3D</h2><a class="photo" style="--w:205%;--x:-93%;--y:-29%" href="after-desktop-ready.jpg"><img alt="Chuột Xám giơ phô mai" src="after-desktop-ready.jpg"></a></article>
+<article><h2>Màn chờ mới</h2><a class="full" href="after-desktop-ready.jpg"><img alt="Toàn cảnh màn chờ" src="after-desktop-ready.jpg"></a></article>
+<article><h2>Vào đường đua</h2><a class="photo" style="--w:100%;--x:0%;--y:-46%;aspect-ratio:.79" href="after-mobile-race.jpg"><img alt="Góc máy sau xe" src="after-mobile-race.jpg"></a></article>
+</main>
+<footer><a href="driver.webm">Video từ ngôi nhà vào đường đua</a><a href="after-mobile-ready.jpg">Màn dọc</a><a href="reduced-844.jpg">Màn ngang</a><a href="after-desktop-race.jpg">Trên đường đua</a><a href="desktop-result.png">Kết quả 5 vòng</a></footer>
+</html>

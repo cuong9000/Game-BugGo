@@ -1,0 +1,302 @@
+[
+  {
+    "mobile": false,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 454,
+        "textures": 7,
+        "frame": 350,
+        "calls": 75,
+        "triangles": 142702,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 456,
+        "textures": 7,
+        "frame": 466,
+        "calls": 75,
+        "triangles": 142702,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-3",
+        "geometries": 461,
+        "textures": 7,
+        "frame": 571,
+        "calls": 75,
+        "triangles": 132486,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-5",
+        "geometries": 473,
+        "textures": 7,
+        "frame": 676,
+        "calls": 98,
+        "triangles": 144470,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-6",
+        "geometries": 476,
+        "textures": 7,
+        "frame": 782,
+        "calls": 91,
+        "triangles": 155122,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-9",
+        "geometries": 485,
+        "textures": 7,
+        "frame": 886,
+        "calls": 127,
+        "triangles": 178558,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-10",
+        "geometries": 499,
+        "textures": 7,
+        "frame": 990,
+        "calls": 115,
+        "triangles": 157932,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-11",
+        "geometries": 499,
+        "textures": 7,
+        "frame": 991,
+        "calls": 64,
+        "triangles": 118892,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "actualPointerCatch": true,
+    "pause": true,
+    "levels": [
+      {
+        "level": 3,
+        "state": "playing",
+        "score": 250,
+        "time": 11.7,
+        "targets": 0
+      },
+      {
+        "level": 5,
+        "state": "playing",
+        "score": 700,
+        "time": 28.36,
+        "targets": 0
+      },
+      {
+        "level": 6,
+        "state": "playing",
+        "score": 1600,
+        "time": 41.92,
+        "targets": 0
+      },
+      {
+        "level": 9,
+        "state": "playing",
+        "score": 3090,
+        "time": 76.62,
+        "targets": 2
+      },
+      {
+        "level": 10,
+        "state": "playing",
+        "score": 4360,
+        "time": 100.51,
+        "targets": 1
+      },
+      {
+        "level": 10,
+        "state": "GAME_OVER",
+        "score": 8510,
+        "time": 175.51,
+        "targets": 7
+      }
+    ],
+    "replayVerified": true,
+    "retry": true,
+    "lifecycleCycles": 4,
+    "memory": [
+      {
+        "geometries": 499,
+        "textures": 7
+      },
+      {
+        "geometries": 499,
+        "textures": 7
+      },
+      {
+        "geometries": 499,
+        "textures": 7
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 444,
+        "textures": 7,
+        "frame": 416,
+        "calls": 75,
+        "triangles": 142702,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 446,
+        "textures": 7,
+        "frame": 534,
+        "calls": 75,
+        "triangles": 142702,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-3",
+        "geometries": 453,
+        "textures": 7,
+        "frame": 642,
+        "calls": 72,
+        "triangles": 132410,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-5",
+        "geometries": 462,
+        "textures": 7,
+        "frame": 744,
+        "calls": 82,
+        "triangles": 139138,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-6",
+        "geometries": 466,
+        "textures": 7,
+        "frame": 847,
+        "calls": 102,
+        "triangles": 155070,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-9",
+        "geometries": 475,
+        "textures": 7,
+        "frame": 951,
+        "calls": 114,
+        "triangles": 167358,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-10",
+        "geometries": 489,
+        "textures": 7,
+        "frame": 1055,
+        "calls": 129,
+        "triangles": 168432,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "level-11",
+        "geometries": 490,
+        "textures": 7,
+        "frame": 1057,
+        "calls": 91,
+        "triangles": 145840,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "actualPointerCatch": true,
+    "pause": true,
+    "levels": [
+      {
+        "level": 3,
+        "state": "playing",
+        "score": 250,
+        "time": 11.7,
+        "targets": 0
+      },
+      {
+        "level": 5,
+        "state": "playing",
+        "score": 700,
+        "time": 22.95,
+        "targets": 0
+      },
+      {
+        "level": 6,
+        "state": "playing",
+        "score": 1500,
+        "time": 36.05,
+        "targets": 0
+      },
+      {
+        "level": 9,
+        "state": "playing",
+        "score": 2990,
+        "time": 72.2,
+        "targets": 5
+      },
+      {
+        "level": 10,
+        "state": "playing",
+        "score": 4240,
+        "time": 95.37,
+        "targets": 1
+      },
+      {
+        "level": 10,
+        "state": "GAME_OVER",
+        "score": 8310,
+        "time": 170.37,
+        "targets": 13
+      }
+    ],
+    "replayVerified": true,
+    "retry": true,
+    "lifecycleCycles": 4,
+    "memory": [
+      {
+        "geometries": 490,
+        "textures": 7
+      },
+      {
+        "geometries": 490,
+        "textures": 7
+      },
+      {
+        "geometries": 490,
+        "textures": 7
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  }
+]

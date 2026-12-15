@@ -1,0 +1,140 @@
+[
+  {
+    "mobile": false,
+    "firstDeliveries": true,
+    "skill": true,
+    "keyboardAndTap": true,
+    "phases": true,
+    "transitions": [
+      {
+        "at": 40,
+        "fps": 75.54327931038463,
+        "p95": 13.5,
+        "max": 14,
+        "cpuP95": 2,
+        "ants": 2,
+        "food": 34,
+        "drawCalls": 24,
+        "triangles": 67220,
+        "geometries": 424,
+        "textures": 6
+      },
+      {
+        "at": 85,
+        "fps": 75.26308778477156,
+        "p95": 13.5,
+        "max": 13.799999999999272,
+        "cpuP95": 2,
+        "ants": 2,
+        "food": 48,
+        "drawCalls": 24,
+        "triangles": 72652,
+        "geometries": 424,
+        "textures": 6
+      },
+      {
+        "at": "stress",
+        "ants": 30,
+        "food": 48,
+        "drawCalls": 25,
+        "triangles": 282014,
+        "geometries": 424,
+        "textures": 6
+      }
+    ],
+    "warningBeforeHit": true,
+    "respawn": true,
+    "exact120": true,
+    "retry": true,
+    "lifecycleCycles": 5,
+    "memory": [
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "firstDeliveries": true,
+    "skill": true,
+    "keyboardAndTap": true,
+    "phases": true,
+    "transitions": [
+      {
+        "at": 40,
+        "fps": 75.25055771987881,
+        "p95": 13.5,
+        "max": 13.899999999997817,
+        "cpuP95": 1.6999999955296516,
+        "ants": 2,
+        "food": 34,
+        "drawCalls": 24,
+        "triangles": 51740,
+        "geometries": 414,
+        "textures": 6
+      },
+      {
+        "at": 85,
+        "fps": 75.06809273902604,
+        "p95": 13.5,
+        "max": 13.900000000001455,
+        "cpuP95": 2.600000001490116,
+        "ants": 2,
+        "food": 48,
+        "drawCalls": 24,
+        "triangles": 55788,
+        "geometries": 414,
+        "textures": 6
+      },
+      {
+        "at": "stress",
+        "ants": 30,
+        "food": 48,
+        "drawCalls": 25,
+        "triangles": 195806,
+        "geometries": 414,
+        "textures": 6
+      }
+    ],
+    "warningBeforeHit": true,
+    "respawn": true,
+    "exact120": true,
+    "retry": true,
+    "lifecycleCycles": 5,
+    "memory": [
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      }
+    ],
+    "errors": [],
+    "guestScorePosts": 0
+  }
+]
