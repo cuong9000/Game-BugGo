@@ -1,0 +1,134 @@
+[
+  {
+    "mobile": false,
+    "stats": [
+      {
+        "label": "ready",
+        "frame": 136,
+        "calls": 82,
+        "triangles": 118558,
+        "points": 0,
+        "lines": 0,
+        "geometries": 430,
+        "textures": 8
+      },
+      {
+        "label": "run",
+        "frame": 159,
+        "calls": 109,
+        "triangles": 128246,
+        "points": 0,
+        "lines": 0,
+        "geometries": 431,
+        "textures": 8
+      },
+      {
+        "label": "lane",
+        "frame": 183,
+        "calls": 109,
+        "triangles": 128258,
+        "points": 0,
+        "lines": 0,
+        "geometries": 431,
+        "textures": 8
+      },
+      {
+        "label": "living",
+        "frame": 228,
+        "calls": 129,
+        "triangles": 136810,
+        "points": 0,
+        "lines": 0,
+        "geometries": 432,
+        "textures": 8
+      },
+      {
+        "label": "depot",
+        "frame": 272,
+        "calls": 134,
+        "triangles": 121178,
+        "points": 0,
+        "lines": 0,
+        "geometries": 432,
+        "textures": 8
+      },
+      {
+        "label": "sink",
+        "frame": 325,
+        "calls": 139,
+        "triangles": 130614,
+        "points": 0,
+        "lines": 0,
+        "geometries": 432,
+        "textures": 8
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "stats": [
+      {
+        "label": "ready",
+        "frame": 295,
+        "calls": 82,
+        "triangles": 118558,
+        "points": 0,
+        "lines": 0,
+        "geometries": 420,
+        "textures": 8
+      },
+      {
+        "label": "run",
+        "frame": 337,
+        "calls": 109,
+        "triangles": 128246,
+        "points": 0,
+        "lines": 0,
+        "geometries": 421,
+        "textures": 8
+      },
+      {
+        "label": "lane",
+        "frame": 372,
+        "calls": 107,
+        "triangles": 126912,
+        "points": 0,
+        "lines": 0,
+        "geometries": 421,
+        "textures": 8
+      },
+      {
+        "label": "living",
+        "frame": 458,
+        "calls": 126,
+        "triangles": 135908,
+        "points": 0,
+        "lines": 0,
+        "geometries": 421,
+        "textures": 8
+      },
+      {
+        "label": "depot",
+        "frame": 540,
+        "calls": 123,
+        "triangles": 119218,
+        "points": 0,
+        "lines": 0,
+        "geometries": 421,
+        "textures": 8
+      },
+      {
+        "label": "sink",
+        "frame": 623,
+        "calls": 130,
+        "triangles": 131172,
+        "points": 0,
+        "lines": 0,
+        "geometries": 422,
+        "textures": 8
+      }
+    ],
+    "errors": []
+  }
+]

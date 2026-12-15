@@ -1,0 +1,354 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      [
+        "A / ←",
+        "\"A / ←\""
+      ],
+      [
+        "D / →",
+        "\"D / →\""
+      ],
+      [
+        "S / ↓",
+        "\"S / ↓\""
+      ],
+      [
+        "F",
+        "\"F\""
+      ],
+      [
+        "Q",
+        "\"Q\""
+      ],
+      [
+        "E",
+        "\"E\""
+      ],
+      [
+        "Shift",
+        "\"Shift\""
+      ]
+    ],
+    "tips": [
+      "W / ↑\nGiữ trong giây cuối để tăng tốc",
+      "R\nCứu xe",
+      "Esc\nTạm dừng"
+    ],
+    "collision": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      [
+        "A / ←",
+        "\"A / ←\""
+      ],
+      [
+        "D / →",
+        "\"D / →\""
+      ],
+      [
+        "S / ↓",
+        "\"S / ↓\""
+      ],
+      [
+        "F",
+        "\"F\""
+      ],
+      [
+        "Q",
+        "\"Q\""
+      ],
+      [
+        "E",
+        "\"E\""
+      ],
+      [
+        "Shift",
+        "\"Shift\""
+      ]
+    ],
+    "tips": [
+      "Space\nDrift khi rẽ",
+      "R\nCứu xe",
+      "Esc\nTạm dừng"
+    ],
+    "collision": []
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "keys": [
+      [
+        "A / ←",
+        "\"A / ←\""
+      ],
+      [
+        "D / →",
+        "\"D / →\""
+      ],
+      [
+        "S / ↓",
+        "\"S / ↓\""
+      ],
+      [
+        "F",
+        "\"F\""
+      ],
+      [
+        "Q",
+        "\"Q\""
+      ],
+      [
+        "E",
+        "\"E\""
+      ],
+      [
+        "Shift",
+        "\"Shift\""
+      ]
+    ],
+    "tips": [
+      "Space\nDrift khi rẽ",
+      "R\nCứu xe",
+      "Esc\nTạm dừng"
+    ],
+    "collision": []
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "keys": [
+      [
+        "A / ←",
+        "\"A / ←\""
+      ],
+      [
+        "D / →",
+        "\"D / →\""
+      ],
+      [
+        "S / ↓",
+        "\"S / ↓\""
+      ],
+      [
+        "F",
+        "\"F\""
+      ],
+      [
+        "Q",
+        "\"Q\""
+      ],
+      [
+        "E",
+        "\"E\""
+      ],
+      [
+        "Shift",
+        "\"Shift\""
+      ]
+    ],
+    "tips": [
+      "Space\nDrift khi rẽ",
+      "R\nCứu xe",
+      "Esc\nTạm dừng"
+    ],
+    "collision": []
+  },
+  {
+    "width": 768,
+    "height": 600,
+    "keys": [
+      [
+        "A / ←",
+        "\"A / ←\""
+      ],
+      [
+        "D / →",
+        "\"D / →\""
+      ],
+      [
+        "S / ↓",
+        "\"S / ↓\""
+      ],
+      [
+        "F",
+        "\"F\""
+      ],
+      [
+        "Q",
+        "\"Q\""
+      ],
+      [
+        "E",
+        "\"E\""
+      ],
+      [
+        "Shift",
+        "\"Shift\""
+      ]
+    ],
+    "tips": [
+      "Space\nDrift khi rẽ",
+      "R\nCứu xe",
+      "Esc\nTạm dừng"
+    ],
+    "collision": []
+  },
+  {
+    "width": 720,
+    "height": 540,
+    "keys": [
+      [
+        "A / ←",
+        "\"A / ←\""
+      ],
+      [
+        "D / →",
+        "\"D / →\""
+      ],
+      [
+        "S / ↓",
+        "\"S / ↓\""
+      ],
+      [
+        "F",
+        "\"F\""
+      ],
+      [
+        "Q",
+        "\"Q\""
+      ],
+      [
+        "E",
+        "\"E\""
+      ],
+      [
+        "Shift",
+        "\"Shift\""
+      ]
+    ],
+    "tips": [
+      "Space\nDrift khi rẽ",
+      "R\nCứu xe",
+      "Esc\nTạm dừng"
+    ],
+    "collision": []
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "keys": [
+      [
+        "A / ←",
+        "\"A / ←\""
+      ],
+      [
+        "D / →",
+        "\"D / →\""
+      ],
+      [
+        "S / ↓",
+        "\"S / ↓\""
+      ],
+      [
+        "F",
+        "\"F\""
+      ],
+      [
+        "Q",
+        "\"Q\""
+      ],
+      [
+        "E",
+        "\"E\""
+      ],
+      [
+        "Shift",
+        "\"Shift\""
+      ]
+    ],
+    "tips": [
+      "Space\nDrift khi rẽ",
+      "R\nCứu xe",
+      "Esc\nTạm dừng"
+    ],
+    "collision": []
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "keys": [
+      [
+        "A / ←",
+        "none"
+      ],
+      [
+        "D / →",
+        "none"
+      ],
+      [
+        "S / ↓",
+        "none"
+      ],
+      [
+        "F",
+        "none"
+      ],
+      [
+        "Q",
+        "none"
+      ],
+      [
+        "E",
+        "none"
+      ],
+      [
+        "Shift",
+        "none"
+      ]
+    ],
+    "tips": [],
+    "collision": []
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "keys": [
+      [
+        "A / ←",
+        "none"
+      ],
+      [
+        "D / →",
+        "none"
+      ],
+      [
+        "S / ↓",
+        "none"
+      ],
+      [
+        "F",
+        "none"
+      ],
+      [
+        "Q",
+        "none"
+      ],
+      [
+        "E",
+        "none"
+      ],
+      [
+        "Shift",
+        "none"
+      ]
+    ],
+    "tips": [],
+    "collision": []
+  }
+]

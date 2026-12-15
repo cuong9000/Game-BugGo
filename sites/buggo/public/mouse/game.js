@@ -11,7 +11,7 @@ import {icon,setting,safe} from '../ui.js';
 import {getSiteAudio,SOUND_KEY} from '../audio/audio-manager.js';
 import {houseRooms} from '../house/rooms.js';
 import {SharedGameHUD,createSharedGameHUD} from '../framework/shared-game-hud.js';
-import {createRacingArt} from './racing-art.js';
+import {createRacingArt,createTrackCheese} from './racing-art.js';
 import {Shape,ExtrudeGeometry} from '../house/vendor.js';
 import {createKartFactory} from './premium-karts.js';
 import {createKitchenTrack} from './kitchen-track.js';
@@ -39,13 +39,7 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
  const occlusion=createRaceOcclusion(kitchen.root);
  const player=kartFactory.make(0),opponents=RACE_CONFIG.ai.map((_,i)=>kartFactory.make(i+1));for(const kart of [player,...opponents]){world.add(kart.group);art.kartShadow(kart.group);}
  const combatVisuals=createCombatVisuals(world,{shape,geo,art,kart:player});
- const cheese=Array.from({length:RACE_CONFIG.laps*14},(_,index)=>{
-  const itemGroup=new Group();world.add(itemGroup);
-  const body=shape(itemGroup,'cheese',index%7===6?0xffe25a:0xffcf4e,0,.4,0,1,1,1);
-  shape(itemGroup,'sphere',0xf4a541,.12,.57,.03,.07,.06,.05);
-  art.cheeseDetails(body);art.shadow(itemGroup,.28);
-  return {group:itemGroup,body};
- });
+ const cheese=createTrackCheese(world,geo,RACE_CONFIG.laps*14);
  host.innerHTML=`<section class="mouse-game" aria-label="Chuột trộm phô mai — Cheese Racing"><div class="mouse-input" tabindex="0" aria-label="Dùng bàn phím hoặc nút trên màn hình để lái xe"></div><div class="mouse-hud">${SharedGameHUD({score:0,resources:[{kind:'rank',value:'4/4'},{kind:'lap',value:`1/${RACE_CONFIG.laps}`},{kind:'elapsed',value:'0:00'},{kind:'speed',value:0},{kind:'cargo',value:`0/${RACE_CONFIG.cargoCapacity}`}],actions:'<button class="mouse-pause" data-mouse="pause" aria-label="Tạm dừng">Ⅱ</button>'})}</div><div class="mouse-nitro"><span>Nitro</span><meter min="0" max="1" value="0"></meter></div><p class="mouse-tip" role="status"></p><div class="mouse-controls"><div class="mouse-steer"><button data-hold="left" aria-label="Rẽ trái">◀</button><button data-hold="right" aria-label="Rẽ phải">▶</button></div><div class="mouse-actions"><button data-hold="brake" aria-label="Phanh hoặc lùi">Phanh</button><button data-hold="drift" aria-label="Drift">Drift</button><button data-mouse="nitro" aria-label="Kích hoạt Nitro">Nitro</button><button class="mouse-accelerate" data-hold="accelerate" aria-label="Tăng tốc">Ga</button></div></div><div class="mouse-overlay"><div class="mouse-card" role="dialog" aria-modal="true" tabindex="-1"></div></div></section>`;
  const root=host.firstElementChild,input=root.querySelector('.mouse-input'),overlay=root.querySelector('.mouse-overlay'),card=root.querySelector('.mouse-card'),tip=root.querySelector('.mouse-tip'),nitroMeter=root.querySelector('.mouse-nitro meter');
  let debug=null;if(['localhost','127.0.0.1'].includes(location.hostname)&&new URLSearchParams(location.search).has('raceDebug')){debug=document.createElement('output');debug.style.cssText='position:absolute;left:12px;top:140px;background:#fff5dc;color:#46372d;padding:8px;font:12px monospace;pointer-events:auto';root.append(debug);debug.addEventListener('click',()=>art.setQuality({low:'medium',medium:'high',high:'low'}[art.stats.quality]),options);}
@@ -148,7 +142,7 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
   player.wheels.forEach((wheel,i)=>{if(game.state==='playing')wheel.rotation.x+=Math.abs(game.speed)*dt*1.5;if(i%2===1)wheel.rotation.y=game.input.steer*.25;});
   player.cargo.forEach((piece,index)=>piece.visible=game.cargoWeight>(index*RACE_CONFIG.cargoCapacity/3));
   opponents.forEach((kart,index)=>{kart.group.visible=!preview;const racer=game.ai[index],pos=trackPosition(racer.progress,racer.lane);kart.group.position.set(pos.x,pos.y+.15,pos.z);kart.group.rotation.y=pos.heading;if(game.state==='playing')kart.wheels.forEach(wheel=>wheel.rotation.x+=racer.speed*dt*1.5);});
-  cheese.forEach((visual,index)=>{const item=game.cheese[index];visual.group.visible=!preview&&!item.collected&&item.progress>game.progress-2&&item.progress<game.progress+TRACK_LENGTH*.6;if(!visual.group.visible)return;const pos=trackPosition(item.progress,item.lane);visual.group.position.set(pos.x,pos.y+.2+Math.sin(animationTime*3+index)*.08,pos.z);visual.group.rotation.y=animationTime*1.8+index;});
+  cheese.update(game,animationTime,preview);
   if(preview)frameMousePortrait(camera,game,room,canvas.clientWidth,canvas.clientHeight,now/1000,reduced.matches);
   else {
    if(!lastRaceFrame)camera.fov=canvas.clientWidth<canvas.clientHeight?65:67;
@@ -164,10 +158,10 @@ export function mountMouse(host,view,{signal,onReturnHome,onGamePhase,onPanel,ap
   if(hud!==lastHud){lastHud=hud;nitroMeter.value=game.nitro;
   }
  });
- const lighting=view.beginSpiderEnvironment?.({fog:0xe2ece8,density:.008,hemi:0xf0f5ff,ground:0xb7b8aa,ambient:1.2,sun:0xfff1d8,sunIntensity:3,exposure:1.08,toneMapping:ACESFilmicToneMapping,environment:kitchen.environment,shadowExtent:4.5,origin:[room.x,room.y,0],shadows:false});
+ const lighting=view.beginSpiderEnvironment?.({fog:0x281d51,density:.071,hemi:0xd4dbff,ground:0xf38790,ambient:.89,sun:0xffdec1,sunIntensity:2.7,exposure:.96,toneMapping:ACESFilmicToneMapping,environment:kitchen.environment,shadowExtent:4.5,origin:[room.x,room.y,0],shadows:false});
  if(['localhost','127.0.0.1'].includes(location.hostname))root.raceDiagnostics=()=>({...lighting?.stats(),...art.stats,occluded});
  reset();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();raceHud.dispose();gameHud.dispose();combatVisuals.dispose();occlusion.dispose();kitchen.dispose();kartFactory.dispose();art.dispose();for(const item of Object.values(geo))item.dispose();for(const item of materials.values())item.dispose();void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
+ function dispose(){if(disposed)return;disposed=true;abort.abort();stop();raceHud.dispose();gameHud.dispose();combatVisuals.dispose();occlusion.dispose();kitchen.dispose();kartFactory.dispose();cheese.dispose();art.dispose();for(const item of Object.values(geo))item.dispose();for(const item of materials.values())item.dispose();void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
  const exitSaves=new WeakMap(),scoreRequests=new WeakMap();let exitPaused=false;
  function submitScore(current,endTick){
   const key=endTick===undefined?'complete':JSON.stringify([endTick,current.trace]),cached=scoreRequests.get(current);if(cached?.key===key)return cached.promise;

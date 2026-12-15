@@ -1,0 +1,114 @@
+[
+  {
+    "mobile": false,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 444,
+        "textures": 13,
+        "frame": 266,
+        "calls": 44,
+        "triangles": 160848,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 480,
+        "textures": 13,
+        "frame": 277,
+        "calls": 148,
+        "triangles": 267122,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "race",
+        "geometries": 480,
+        "textures": 13,
+        "frame": 566,
+        "calls": 148,
+        "triangles": 270766,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "cat",
+        "geometries": 486,
+        "textures": 13,
+        "frame": 813,
+        "calls": 159,
+        "triangles": 285140,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "chase",
+        "geometries": 486,
+        "textures": 13,
+        "frame": 898,
+        "calls": 159,
+        "triangles": 281660,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 435,
+        "textures": 13,
+        "frame": 415,
+        "calls": 43,
+        "triangles": 160808,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 472,
+        "textures": 13,
+        "frame": 460,
+        "calls": 145,
+        "triangles": 267058,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "race",
+        "geometries": 472,
+        "textures": 13,
+        "frame": 781,
+        "calls": 148,
+        "triangles": 269994,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "cat",
+        "geometries": 477,
+        "textures": 13,
+        "frame": 1106,
+        "calls": 151,
+        "triangles": 284158,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "chase",
+        "geometries": 478,
+        "textures": 13,
+        "frame": 1206,
+        "calls": 156,
+        "triangles": 281296,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "errors": []
+  }
+]

@@ -1,9 +1,9 @@
 // Rendering only. Never imported by the deterministic score/replay engine.
 export const VISUAL_ZONES=Object.freeze([
- {name:'Bếp BugGO',floor:0xd4a87d,road:0xe7c69c,accent:0x91b9a5,light:0xffe3bc},
- {name:'Phòng khách',floor:0xb69b85,road:0xc8bbba,accent:0x94abb7,light:0xe7e9ff},
- {name:'Nhà kho',floor:0xb69b78,road:0xd3c6a8,accent:0xb39170,light:0xffe6bd},
- {name:'Bếp · bồn rửa',floor:0xb1c7bb,road:0xd0ded0,accent:0x8cbab8,light:0xdff5eb}
+ {name:'Bếp BugGO',floor:0x312237,road:0xffefe4,accent:0x12efcd,light:0xffc489},
+ {name:'Phòng khách',floor:0x482641,road:0xffdaed,accent:0xff5491,light:0xffbadd},
+ {name:'Nhà kho',floor:0x392633,road:0xffe2bd,accent:0xffa920,light:0xffb864},
+ {name:'Bếp · bồn rửa',floor:0x172c44,road:0xd6f5ff,accent:0x49c9ff,light:0x87dfff}
 ]);
 export const TRACK_VISUAL_CONFIG=Object.freeze({length:12,count:12,behind:24,zoneLength:250,transitionLength:24});
 export const visualZoneAt=distance=>Math.floor(Math.max(0,distance)/TRACK_VISUAL_CONFIG.zoneLength)%VISUAL_ZONES.length;

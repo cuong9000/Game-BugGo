@@ -27,3 +27,104 @@
 .roach-ranks{list-style:none;margin:12px 0;padding:0;max-height:min(48dvh,360px);overflow:auto}.roach-ranks li{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 10px;border-radius:12px}.roach-ranks li:nth-child(odd){background:#f5e6c4}.roach-ranks li>b{width:24px}.roach-ranks li>span:not(.avatar){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.roach-ranks .avatar{width:32px;height:32px;flex:0 0 32px}
 .roach-game button:focus-visible{outline:3px solid #3a8047;outline-offset:4px}
 @media(max-width:600px){.roach-tip{bottom:80px;max-width:85%;font-size:12px}.roach-dash{right:12px;bottom:18px;width:64px;height:64px}.roach-swipe{left:10px;bottom:18px;max-width:55%;font-size:11px}.roach-card{padding:19px}.roach-card>img{width:90px;height:90px}}
+
+/* The title and controls sit beside the live character, sharing the house canvas. */
+.roach-game:is([data-phase=ready],[data-phase=starting])>:not(.roach-overlay){visibility:hidden}
+.roach-game:is([data-phase=ready],[data-phase=starting]) .roach-overlay{
+ background:linear-gradient(90deg,#080e1dfc 0%,#0a1023f7 25%,#121728de 39%,#0a102634 58%,transparent 72%),
+ linear-gradient(0deg,#070a1b85,transparent 45%);padding:0
+}
+.roach-game:is([data-phase=ready],[data-phase=starting]) .roach-card{
+ --ink:#260d1d;position:absolute;top:51%;left:26%;width:min(46vw,690px);transform:translate(-50%,-50%);
+ max-height:none;overflow:visible;padding:0;background:none;box-shadow:none;border:0;
+ color:#fff9e7;text-align:center;text-shadow:0 2px 4px #040816;
+}
+.roach-card h1{
+ font:1000 min(8.1vw,14.5dvh,139px)/.95 Nunito,Arial,sans-serif;
+ color:#fff6dc;text-transform:uppercase;white-space:nowrap;
+ -webkit-text-stroke:.104em var(--ink);paint-order:stroke fill;
+ text-shadow:0 .055em #ffba5a,0 .116em #c7450d,0 .17em var(--ink),0 .21em .09em #160419;
+ letter-spacing:-.055em;transform:rotate(-6deg) skewX(-12deg);margin:0;
+}
+.roach-card h1 em{
+ display:block;font-style:normal;font-size:.761em;line-height:1.19;color:#ffce37;
+ text-shadow:0 .065em #ff8913,0 .13em #c32f0b,0 .19em var(--ink),0 .24em .12em #080516;
+}
+.roach-card .roach-target{
+ color:#65ffe0;font-size:clamp(14px,min(1.9vw,2.95dvh),28px);font-weight:1000;font-style:italic;
+ display:flex;justify-content:center;gap:.55em;align-items:center;text-transform:uppercase;margin:5.6dvh 0 2.2dvh
+}
+.roach-target::before,.roach-target::after{
+ content:"";height:.62em;width:2em;background:repeating-linear-gradient(-58deg,#00e3b5 0 14%,transparent 15% 25%)
+}
+.roach-moves{display:flex;align-items:center;justify-content:center;gap:1.1em;font-size:clamp(12px,min(1.34vw,2.25dvh),21px);font-weight:900}
+.roach-moves b{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;padding:0 .22em;line-height:1.3;
+ background:linear-gradient(#fff5b1,#ffb729);color:#48202a;box-shadow:0 .13em #bd5211;
+ border-radius:.3em;text-shadow:none;font-weight:1000;font-size:1.23em;margin-right:.17em}
+.roach-card .roach-help{font:800 clamp(12px,min(1.19vw,2.01dvh),20px)/1.35 Nunito,sans-serif;color:#e6eafa;margin:.93em 0 0}
+.roach-card .roach-help+.roach-help{margin-top:.52em}
+.roach-help b{color:#ffda62;font-weight:1000}
+.roach-game[data-phase=ready] .roach-card .button{
+ background:linear-gradient(#abffe1,#31edbc 48%,#05cbaa 55%,#04b6a3);
+ border:3px solid #c7ffed;border-radius:14px;transform:skewX(-9deg);display:inline-flex;gap:.5em;
+ width:min(70%,340px);justify-content:center;align-items:center;
+ font:1000 clamp(18px,min(2vw,3dvh),29px)/1.18 Nunito,sans-serif;color:#08243a;
+ padding:1.35dvh 0;margin:3.7dvh 0 0;text-transform:uppercase;text-shadow:0 1px #b4ffed;
+ box-shadow:inset 0 3px #fffc,0 5px #047473,0 8px #06182f,0 13px 25px #03060caf
+}
+.roach-card .button[data-roach=start] svg{width:1em;height:1em}
+.roach-card .button[data-roach=start]:hover{filter:brightness(1.12)}
+.roach-card .button[data-roach=start]:focus-visible{outline:3px solid #ffe685;outline-offset:8px}
+.roach-game .roach-journey,.roach-game .roach-tip{
+ color:#fff4dc;background:linear-gradient(145deg,#232d47f5,#0f1427ee);
+ box-shadow:inset 0 1px #a0d8f51c,0 3px 0 #1009197a;
+ border:1px solid #6a768d;border-left:4px solid #ffac24;border-radius:8px;
+ font-weight:900;text-shadow:0 2px #070a19
+}
+.roach-game .roach-journey{border-left-color:#42ffe5}
+.roach-game .roach-dash{
+ width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 45% 21%,#e6ffe0,#60ffd6 33%,#11c6bb 80%);
+ border:3px solid #d7fff2;box-shadow:inset 0 0 0 3px #129789,0 4px #046471,0 8px 17px #0b173988;
+ text-align:center;font-weight:1000;color:#07354b;text-transform:uppercase
+}
+.roach-game .roach-dash svg{width:32px;height:32px}
+.roach-game .roach-dash path{fill:#ffb60f;stroke:#603215}
+.roach-dash small{font-size:13px;font-weight:1000;line-height:1.25;font-style:italic}
+.roach-game .roach-dash:disabled{opacity:.89;background:#17203e;color:white;border-color:#9aacc9;box-shadow:0 4px #0c1020}
+.roach-game .roach-dash:disabled small{font-size:18px}
+.roach-game .roach-dash:enabled:active{transform:translateY(4px)}
+@media(max-aspect-ratio:105/100){
+ .roach-game:is([data-phase=ready],[data-phase=starting]) .roach-overlay{
+  background:linear-gradient(0deg,#080e1d 3%,#0b1024fc 37%,#0a1026bd 51%,transparent 62%)
+ }
+ .roach-game:is([data-phase=ready],[data-phase=starting]) .roach-card{left:50%;top:73%;width:98%}
+ .roach-card h1{font-size:min(14vw,6.7dvh);width:84%;margin:auto}
+ .roach-card .roach-target{font-size:min(4.6vw,2.2dvh);margin:2.9dvh 0 1.42dvh}
+ .roach-moves{font-size:min(3.5vw,1.82dvh)}
+ .roach-card .roach-help{font-size:min(3.6vw,1.8dvh);margin-top:.79em;line-height:1.27}
+ .roach-game[data-phase=ready] .roach-card .button{font-size:min(5vw,2.4dvh);padding:1dvh 0;margin-top:2.03dvh;min-height:39px}
+}
+@media(max-height:580px) and (min-aspect-ratio:106/100){
+ .roach-card h1{font-size:min(7.9vw,10.8dvh)}
+ .roach-card .roach-target{font-size:clamp(11px,3.6dvh,18px);margin:4.2dvh 0 2.1dvh}
+ .roach-moves{font-size:clamp(10px,2.9dvh,15px)}
+ .roach-card .roach-help{font-size:clamp(10px,2.98dvh,15px);margin-top:.8em;line-height:1.17}
+ .roach-game[data-phase=ready] .roach-card .button{font-size:clamp(15px,3.8dvh,21px);padding:1.16dvh 0;min-height:34px}
+}
+@media(max-width:600px),(max-height:500px){
+ .roach-game .roach-dash{width:66px;height:66px;right:12px;bottom:15px}
+ .roach-game .roach-dash svg{width:25px;height:25px}
+ .roach-game .roach-journey{font-size:11px;padding:4px 9px}
+ .roach-game .roach-tip{bottom:max(13px,env(safe-area-inset-bottom));font-size:11px;margin:0;max-width:calc(100% - 102px);width:max-content;padding:6px 8px;left:calc(50% - 36px)}
+}
+@media(max-height:500px){.roach-game .roach-journey{top:56px}}
+
+.roach-game .buggo-game-hud-primary .defender-resource{
+ background:linear-gradient(#323652,#13172f);border-color:#7a8fa4;
+ box-shadow:inset 0 1px #fff3,0 3px #080c1c;color:#fff6d6
+}
+.roach-game .buggo-game-hud-primary .defender-resource-number{color:#fff6d6;text-shadow:0 1px #16122b}
+@media(max-height:350px) and (orientation:landscape){
+ .roach-game .roach-tip{bottom:7px}
+ .roach-game .roach-journey{top:52px}
+}

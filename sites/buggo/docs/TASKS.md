@@ -1,5 +1,27 @@
 # BugGO — Backlog & Phase Gates
 
+## Chuột trộm phô mai · Phím tắt PC · 15/12/2026
+
+- [x] Gắn phím tắt trên các nút lái xe và hành động, hướng dẫn xuất phát và Drift theo thời điểm. Kiểm tra lúc nhặt đồ và trên giao diện cảm ứng. [Ảnh PC](../reports/mouse-keys/desktop.jpg) · [Kiểm thử](../reports/frontend-interaction-qa.md#mouse-keys).
+
+
+## Chuột và gián theo mẫu ngôi nhà · 15/12/2026
+
+- [x] Khôi phục nét mặt, màu và dáng của hai nhân vật trong nhà. Chỉnh độ bóng, chi tiết và tư thế cho từng game.
+- [x] Kiểm tra màn chờ và khi chơi trên Chrome máy tính và giả lập cảm ứng. [Ảnh đối chiếu](../reports/house-pair/compare.html) · [Số đo](../reports/frontend-interaction-qa.md#house-pair).
+
+
+## Gián sinh tồn · 15/12/2026
+
+- [x] Dựng gián giáp đồng bằng Three.js, dùng chung ở màn chờ và đường chạy. Làm mới bốn khu vực, vật cản, thức ăn, nút Dash và hướng dẫn.
+- [x] Thử bàn phím, vuốt, va chạm, phát lại và vào lại game. [So sánh trước và sau](../reports/roach-3d/compare.html) · [Kết quả và giới hạn](../reports/frontend-interaction-qa.md#roach-3d).
+
+
+## Chuột trộm phô mai · Đường đua đêm · 15/12/2026
+
+- [x] Nâng cấp xe và Chuột Xám, bối cảnh bếp ban đêm, đồng hồ, đường đua, mèo và vật phẩm bằng Three.js. Giữ nguyên đường chạy, điều khiển, va chạm và điểm.
+- [x] Kiểm tra khung hình ở màn chờ, khi đua và khi mèo xuất hiện. [Ảnh so sánh](../reports/mouse-night/compare.html) · [Kiểm thử và hiệu năng](../reports/frontend-interaction-qa.md#mouse-night).
+
 ## Chuột trộm phô mai · 15/12/2026
 
 - [x] Đưa mẫu Chuột Xám ở bếp lên xe phô mai. Màn chờ và đường đua dùng chung nhân vật, đổi tư thế và góc máy khi xuất phát.

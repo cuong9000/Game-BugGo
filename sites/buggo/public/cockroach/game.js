@@ -1,8 +1,10 @@
 import {skinForestPanel,clearForestPanel} from '../framework/forest-panels.js';
 import {createForestResult} from '../framework/forest-game-over.js';
-import {BoxGeometry,CircleGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,Vector3,Color,HemisphereLight} from '../house/vendor.js';
+import {BoxGeometry,CircleGeometry,CylinderGeometry,Group,Mesh,MeshBasicMaterial,MeshStandardMaterial,SphereGeometry,Vector3,Color,HemisphereLight,ACESFilmicToneMapping} from '../house/vendor.js';
 import {RoachRunner,RUNNER_CONFIG,ROACH_RUNNER_RULES} from './runner-engine.js';
 import {nextMilestone} from './runner-config.js';
+import {poseRunner} from './runner-hero.js';
+import {frameRunner,createRunnerTrack} from './runner-track.js';
 import {createRunnerArt} from './runner-art.js';
 import {createTrackPool,VISUAL_ZONES,VISUAL_HAZARD_LABELS as HAZARD_LABELS,visualZoneAt,VisualQuality} from './runner-world.js';
 import {ROACH_GAME} from './engine.js';
@@ -18,33 +20,30 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
  const room=houseRooms.find(item=>item.id==='ninja-cat'),world=new Group();world.position.set(room.x,room.y+.18,0);world.scale.setScalar(.12);
  const geo={sphere:new SphereGeometry(1,12,8),box:new BoxGeometry(1,1,1),disc:new CircleGeometry(1,24),cylinder:new CylinderGeometry(1,1,1,10)};
  const materials=new Map(),mat=color=>{if(!materials.has(color))materials.set(color,new MeshStandardMaterial({color,roughness:.7}));return materials.get(color);};
- const warning=new MeshBasicMaterial({color:0xe75943,transparent:true,opacity:.4,depthWrite:false,side:2});materials.set('warning',warning);
+ const warning=new MeshBasicMaterial({color:0xff3b12,transparent:true,opacity:.46,toneMapped:false,depthWrite:false,side:2});materials.set('warning',warning);
  function shape(parent,type,color,x,y,z,sx=1,sy=sx,sz=sx){const mesh=new Mesh(geo[type],mat(color));mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);parent.add(mesh);return mesh;}
  const art=createRunnerArt({geo,mat,shape});
  const palette=VISUAL_ZONES.map(v=>({floor:new Color(v.floor),road:new Color(v.road),light:new Color(v.light)}));
+ const deck=createRunnerTrack(world,materials,geo);
  const track=createTrackPool({world,makeSegment(index){const group=new Group();
-  const floor=shape(group,'box',0xd4a87d,0,-.16,0,26,.28,RUNNER_CONFIG.segmentLength);
-  const border=shape(group,'box',0xe7c69c,0,-.018,0,8,.025,RUNNER_CONFIG.segmentLength);
-  floor.material=floor.material.clone();border.material=border.material.clone();materials.set('floor'+index,floor.material);materials.set('road'+index,border.material);
+  const {floor,border}=deck.lay(group,index);
   group.userData={floor,border,decor:art.scenery(group,index),area:-1};
-  const markings=new Group();for(const x of [-1.18,1.18])shape(markings,'box',0xcfa06d,x,-.005,0,.035,.01,RUNNER_CONFIG.segmentLength);
-  for(const z of [-4,0,4])shape(markings,'box',0xbd956d,0,-.005,z,8,.008,.022);group.add(art.batch(markings,'markings'));
   return group;
  },configureSegment(group,logical,area){const data=group.userData,center=Math.max(0,(logical+.5)*12),blend=Math.min(1,(center%250)/24),previous=area===0&&center<250?0:(area+3)%4;
   data.area=area;data.floor.material.color.copy(palette[previous].floor).lerp(palette[area].floor,blend);data.border.material.color.copy(palette[previous].road).lerp(palette[area].road,blend);data.decor.forEach((node,i)=>node.visible=i===area);
- }});const segments=track.segments;track.update(0);
- const {player,body,abdomen,head,legs,feelers}=art.character(world);
+ }});track.update(0);
+ const hero=art.character(world),{player,body}=hero;
  const quality=new VisualQuality({low:setting('buggo.roach.graphics')==='low'||matchMedia('(pointer: coarse)').matches||(navigator.deviceMemory??8)<=4||navigator.hardwareConcurrency<=4});
- const environment=view.beginSpiderEnvironment?.({fog:0xe4dec8,density:.026,hemi:0xfff3da,ground:0xb8a390,ambient:1.35,sun:0xffe7bf,sunIntensity:1.9,shadows:false,shadowExtent:10,origin:[room.x,room.y+.18,0]});
- const roomLight=new HemisphereLight(0xffe3bc,0xb6a58d,.28);world.add(roomLight);
+ const environment=view.beginSpiderEnvironment?.({fog:0x334566,density:.174,hemi:0xc1d6fc,ground:0xffac88,ambient:.95,sun:0xffdfba,sunIntensity:2.5,toneMapping:ACESFilmicToneMapping,exposure:1.03,shadows:false,shadowExtent:10,origin:[room.x,room.y+.18,0]});
+ const roomLight=new HemisphereLight(0xffe3bc,0x653543,.45);world.add(roomLight);
  for(const color of [...RUNNER_CONFIG.colors,0xffd4a0,0xffc698,0xff7048,0xffd65b,0xe3c6a0,0x8bdfeb])mat(color);
  const hazardPool=Array.from({length:20},()=>{const group=new Group();world.add(group);
   const parts=Object.fromEntries(['box','beam','gap','slipper','broom','water','hand'].map(kind=>[kind,art.hazard(group,kind)]));
-  const shadow=new Mesh(geo.disc,warning);shadow.rotation.x=-Math.PI/2;shadow.position.y=.035;group.add(shadow);
+  const shadow=new Mesh(geo.disc,warning);shadow.rotation.x=-Math.PI/2;shadow.position.y=.013;group.add(shadow);
   return {group,parts,shadow};
  });
  const foodPool=Array.from({length:32},()=>{const group=new Group();world.add(group);const types=RUNNER_CONFIG.food.map((_,i)=>art.food(group,i));return {group,types};});
- const contact=new Mesh(geo.disc,new MeshBasicMaterial({color:0x483221,transparent:true,opacity:.16,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.scale.set(.8,1.1,1);world.add(contact);materials.set('contact',contact.material);
+ const contact=new Mesh(geo.disc,new MeshBasicMaterial({map:deck.footprint,transparent:true,opacity:1,depthWrite:false}));contact.rotation.x=-Math.PI/2;contact.scale.set(.8,1.1,1);world.add(contact);materials.set('contact',contact.material);
  const dashAura=new Mesh(geo.ring,new MeshBasicMaterial({color:0x8bdfeb,transparent:true,opacity:.65,depthWrite:false}));dashAura.rotation.x=-Math.PI/2;dashAura.scale.set(1.7,2.3,1);world.add(dashAura);materials.set('dash-aura',dashAura.material);
  const particles=Array.from({length:32},()=>{const mesh=shape(world,'box',0xffd65b,0,0,0,.1);mesh.visible=false;return {mesh,life:0,maxLife:0,size:.1,vx:0,vy:1,vz:0};});
  // Prime every shared instance buffer/material once below the opaque floor.
@@ -69,13 +68,22 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
   oscillator.type='triangle';oscillator.frequency.setValueAtTime(type==='hit'?130:type==='perfect'?700:470,now);oscillator.frequency.exponentialRampToValueAtTime(type==='hit'?70:900,now+.12);
   gain.gain.setValueAtTime(.03,now);gain.gain.exponentialRampToValueAtTime(.001,now+.18);oscillator.connect(gain).connect(audioContext.destination);oscillator.start();oscillator.stop(now+.19);
  }catch{}}
- function phase(value){g.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,g.level);}
+ function phase(value){root.dataset.phase=value;g.state=value;onGamePhase(value==='over'?'ended':value);audioSession.update(value==='ready'?'menu':value,null,g.level);}
  function reset(){seed=crypto.getRandomValues(new Uint32Array(1))[0];g=new RoachRunner(seed);owner=null;round=null;savePromise=null;last=0;accumulator=0;lastHud='';impactTime=0;endTime=0;lastHintId=0;tipUntil=0;lastChrome='';tip.textContent='';for(const particle of particles){particle.life=0;particle.mesh.visible=false;}gameHud.reset({score:0,life:RUNNER_CONFIG.life,distance:0,food:0});phase('ready');showCard();}
  function showCard(){clearForestPanel(card,overlay);resultUI.hide();overlay.hidden=false;const best=Number(setting('buggo.roach.runner.best')||0);
-  if(g.state==='ready')card.innerHTML=`<h1>Gián sinh tồn</h1><p>Thoát hiểm trong ngôi nhà BugGO. Nhặt thức ăn, vượt mốc ${nextMilestone(Number(setting('buggo.roach.runner.distance')||0))} m!</p><p class="roach-help">← → / A D: đổi làn · ↑ / Space: nhảy · ↓: trượt.<br>Điện thoại: vuốt theo hướng tương ứng.<br>Shift / Dash: xuyên hộp và bình xịt trong 0,6 giây. Không xuyên dép, nước hoặc vợt ngang. Hồi chiêu 4 giây.</p><button class="button button-primary" data-roach="start">${icon('play')} Chơi ngay</button>`;
+  if(g.state==='ready')card.innerHTML=`
+   <h1>Gián <em>sinh tồn</em></h1>
+   <p class="roach-target">Vượt mốc ${nextMilestone(Number(setting('buggo.roach.runner.distance')||0))} m</p>
+   <div class="roach-moves">
+    <span><b>← →</b> Đổi làn</span><span><b>↑</b> Nhảy</span><span><b>↓</b> Trượt</span>
+   </div>
+   <p class="roach-help">Vuốt theo hướng mũi tên hoặc dùng phím.<br><b>A / D</b> đổi làn · <b>Space</b> nhảy</p>
+   <p class="roach-help"><b>Shift / Dash</b> chỉ xuyên hộp và bình xịt<br>trong 0,6 giây. Hồi chiêu 4 giây.</p>
+   <button class="button button-primary" data-roach="start">${icon('play')} Chơi ngay</button>`;
   if(g.state==='paused')card.innerHTML=`<h2>Tạm dừng</h2><p>${Math.floor(g.distance)}m · ${g.score} điểm</p><button class="button button-primary" data-roach="resume">${icon('play')} Chơi tiếp</button><button class="button button-quiet" data-roach="restart">${icon('replay')} Chơi lại</button>`;
   if(g.state==='over'){resultUI.show({score:g.score,metricText:Math.floor(g.distance)+' MÉT'});const details=document.createElement('div');details.className='roach-result-details';details.innerHTML=`<p>Kỷ lục: <b>${Math.max(best,g.score).toLocaleString('vi-VN')}</b> điểm · <b>${Math.max(Math.floor(g.distance),Number(setting('buggo.roach.runner.distance')||0))}</b> m</p><p>Mốc tiếp theo: <b>${nextMilestone(g.distance)} m</b></p><p>Va chạm cuối: <b>${HAZARD_LABELS[g.lastCollision]??'—'}</b></p>`;card.querySelector('.forest-result-summary').append(details);}
-  skinForestPanel(card,overlay,{gameKey:'roach',mode:g.state});card.focus({preventScroll:true});
+  if(g.state!=='ready')skinForestPanel(card,overlay,{gameKey:'roach',mode:g.state});
+  (g.state==='ready'?card.querySelector('[data-roach=start]'):card).focus({preventScroll:true});
  }
  async function start(){try{audioContext??=new AudioContext();void audioContext.resume();}catch{}phase('starting');card.innerHTML='<p>Đang chuẩn bị đường chạy…</p>';owner=getUser()?.id??null;
   try{if(owner){const result=await api('rounds','POST',{gameId:ROACH_GAME,rules:ROACH_RUNNER_RULES,seed});round=result.id;seed=result.seed;g=new RoachRunner(seed);}}catch{owner=null;round=null;}
@@ -124,35 +132,40 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
     if(event.type==='hit')notify(`${HAZARD_LABELS[event.kind]}! Còn ${g.life} mạng · Miễn thương 1,8 giây`);
     if(event.type==='cue')notify(({lane:'Dép phía trước! ← → / vuốt ngang để đổi làn',jump:'Vũng nước! ↑ / Space / vuốt lên để nhảy',slide:'Vợt ngang! ↓ / vuốt xuống để trượt',chase:`Cẩn thận! Dép đập làn ${event.lane+1} · Đổi làn để thoát`})[event.kind],3.2);
     if(event.type==='milestone'){notify(`Vượt mốc ${event.value} m! Mục tiêu tiếp: ${nextMilestone(g.distance)} m`,3);burst();}
-    if(event.type==='area'&&rafTime>=tipUntil)notify(RUNNER_AREAS[event.value].name,2);
+    if(event.type==='area'&&rafTime>=tipUntil)notify(VISUAL_ZONES[visualZoneAt(g.distance)].name,2);
    }
    audioSession.update('playing',null,g.level);
   }
   if(g.state==='over'&&!savePromise)savePromise=finish();
-  const mobile=canvas.clientWidth<canvas.clientHeight;cameraTarget.set(room.x+g.x*.12*.18,room.y+.25,-.88);look.lerp(cameraTarget,1-Math.exp(-dt*5));
-  const shake=!reducedMotion.matches&&g.state==='playing'?Math.sin(impactTime*65)*impactTime*.018:0;
-  const fov=(mobile?59:55)+(g.dashTime>0&&!reducedMotion.matches?2:0);camera.fov+=(fov-camera.fov)*(1-Math.exp(-dt*10));camera.position.set(look.x+shake,room.y+(mobile?1.42:1.03),mobile?2.3:1.95);camera.lookAt(look);const projection=camera.fov+'|'+camera.aspect;if(projection!==lastProjection){lastProjection=projection;camera.updateProjectionMatrix();}
+  const mobile=canvas.clientWidth<canvas.clientHeight,preview=g.state==='ready'||g.state==='starting';
+  if(preview){
+   frameRunner(camera,room,canvas.clientWidth/canvas.clientHeight,rafTime,reducedMotion.matches);
+   lastProjection='';
+  }else{
+   cameraTarget.set(room.x+g.x*.12*.18,room.y+.25,-.88);look.lerp(cameraTarget,1-Math.exp(-dt*5));
+   const shake=!reducedMotion.matches&&g.state==='playing'?Math.sin(impactTime*65)*impactTime*.018:0;
+   const fov=(mobile?59:55)+(g.dashTime>0&&!reducedMotion.matches?2:0);camera.fov=lastProjection?camera.fov+(fov-camera.fov)*(1-Math.exp(-dt*10)):fov;camera.position.set(look.x+shake,room.y+(mobile?1.42:1.03),mobile?2.3:1.95);camera.lookAt(look);const projection=camera.fov+'|'+camera.aspect;if(projection!==lastProjection){lastProjection=projection;camera.updateProjectionMatrix();}
+  }
   track.update(g.distance);
   lightTarget.copy(palette[visualZoneAt(g.distance)].light);roomLight.color.lerp(lightTarget,1-Math.exp(-dt*.65));
-  const impactProgress=impactTime>0?1-impactTime/.32:0,impactPulse=!reducedMotion.matches&&g.state!=='paused'?Math.sin(impactProgress*Math.PI):0,baseScale=1.25+(g.level-1)*.025;
-  player.position.set(g.x,g.y+impactPulse*.16,4);player.scale.set(baseScale*(1-impactPulse*.14),baseScale*(1+impactPulse*.12),baseScale*(1-impactPulse*.14));
-  contact.position.set(g.x,.015,4);contact.scale.set(.8+g.y*.12,1.1+g.y*.12,1);
+  const impactProgress=impactTime>0?1-impactTime/.32:0,impactPulse=!reducedMotion.matches&&g.state!=='paused'?Math.sin(impactProgress*Math.PI):0,baseScale=preview?1.38:1.22+(g.level-1)*.025;
+  player.position.set(g.x,g.y+impactPulse*.16+.022,4);player.scale.set(baseScale*(1-impactPulse*.14),baseScale*(1+impactPulse*.12),baseScale*(1-impactPulse*.14));
+  contact.position.set(g.x,.015,4);contact.scale.set(1.77+g.y*.12,1.87+g.y*.12,1);
   dashAura.visible=g.dashTime>0;dashAura.position.set(g.x,.05,4);root.classList.toggle('roach-hit',impactTime>0);
   if(g.state==='playing'&&!reducedMotion.matches&&rafTime-dustAt>.12){dustAt=rafTime;let dust;for(let i=0;i<quality.particles;i++)if(particles[i].life<=0){dust=particles[i];break;}if(dust){dust.life=.32;dust.maxLife=.32;dust.size=g.dashTime>0?.1:.06;dust.streak=g.dashTime>0;dust.vy=.4;dust.vx=Math.random()-.5;dust.vz=dust.streak?4:1.5;dust.mesh.material=mat(g.dashTime>0?0x8bdfeb:0xe3c6a0);dust.mesh.position.set(g.x+(Math.random()-.5)*.8,.08,4.35);dust.mesh.visible=true;}}
   body.scale.y=(g.slideTime>0?.48:1)*(1-impactPulse*.12);body.position.z=-impactPulse*.12;
   body.rotation.z=(RUNNER_CONFIG.lanes[g.targetLane]-g.x)*.08+impactPulse*.16;
-  if(g.state==='over')endTime=Math.max(0,endTime-dt);const defeat=reducedMotion.matches?1:1-endTime/.7;body.rotation.x=g.state==='over'?-.2*defeat:(g.slideTime>0?.12:g.jumpTime>0?-.08:0);body.position.y=g.state==='playing'&&!reducedMotion.matches?Math.sin(rafTime*12)*.025:0;
-  feelers.forEach((pivot,i)=>{pivot.rotation.z=reducedMotion.matches?0:Math.sin(rafTime*5+i)*.12;pivot.rotation.x=g.state==='over'?-.35*defeat:Math.sin(rafTime*4+i)*.04;});
-  const flashing=g.invulnerable>0&&Math.floor(g.invulnerable*8)%2===0;head.material=mat(flashing?0xffd4a0:RUNNER_CONFIG.colors[g.level-1]);abdomen.material=mat(flashing?0xffc698:g.level>=6?RUNNER_CONFIG.colors[g.level-1]:0x955536);
-  legs.forEach((leg,index)=>leg.rotation.x=g.state==='playing'?Math.sin(rafTime*g.speed*2+index)*.42:0);
-  hazardPool.forEach(({group,parts,shadow},index)=>{const item=g.obstacles[index];group.visible=!!item;if(!item)return;
+  if(g.state==='over')endTime=Math.max(0,endTime-dt);const defeat=reducedMotion.matches?1:1-endTime/.7;body.rotation.x=g.state==='over'?-.2*defeat:(g.slideTime>0?.12:g.jumpTime>0?-.08:0);body.position.y=g.state==='playing'&&!reducedMotion.matches?Math.sin(g.distance*4.76)*.019:0;
+  const flashing=g.invulnerable>0&&Math.floor(g.invulnerable*8)%2===0;
+  poseRunner(hero,g,rafTime,preview,reducedMotion.matches,flashing);
+  hazardPool.forEach(({group,parts,shadow},index)=>{const item=g.obstacles[index];group.visible=!preview&&!!item;if(!group.visible)return;
    group.position.set(RUNNER_CONFIG.lanes[item.lane],0,4-(item.distance-g.distance));
    for(const [name,mesh] of Object.entries(parts))mesh.visible=name===item.kind;
-   shadow.visible=true;shadow.scale.set(.85,item.kind==='beam'?.65:1.05,1);shadow.material=item.chase||item.distance-g.distance<g.speed*2.8?warning:contact.material;
+   shadow.visible=true;shadow.scale.set(1.01,item.kind==='beam'?.58:1.18,1);shadow.material=item.chase||item.distance-g.distance<g.speed*2.8?warning:contact.material;
    parts.hand.position.y=item.kind==='hand'?Math.max(0,Math.min(3,(item.distance-g.distance)/g.speed*.8)):0;
    parts.box.position.y=item.kind==='box'?Math.max(0,Math.min(1.6,((item.distance-g.distance)/g.speed-1.5)*.6)):0;
   });
-  foodPool.forEach(({group,types},index)=>{const food=g.food[index];group.visible=!!food&&!food.collected;if(!group.visible)return;
+  foodPool.forEach(({group,types},index)=>{const food=g.food[index];group.visible=!preview&&!!food&&!food.collected;if(!group.visible)return;
    group.position.set(RUNNER_CONFIG.lanes[food.lane],.65+(reducedMotion.matches?0:Math.sin(rafTime*3+index)*.09),4-(food.distance-g.distance));
    group.rotation.y=reducedMotion.matches?0:rafTime*.65;types.forEach((type,i)=>type.visible=i===food.type);});
   if(g.state==='playing'||endTime>0)for(const particle of particles)if(particle.life>0){particle.life-=dt;particle.mesh.position.x+=particle.vx*dt;
@@ -166,7 +179,7 @@ export function mountRoach(host,view,{signal,onReturnHome,onGamePhase,api,getUse
    dashButton.disabled=g.state!=='playing'||g.dashCooldown>0;dashButton.querySelector('small').textContent=g.dashCooldown>0?Math.ceil(g.dashCooldown)+'s':'Dash';}
  });
  reset();
- function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameHud.dispose();art.dispose();for(const geometry of Object.values(geo))geometry.dispose();for(const material of materials.values())material.dispose();
+ function dispose(){if(disposed)return;disposed=true;abort.abort();stop();gameHud.dispose();art.dispose();deck.dispose();for(const geometry of Object.values(geo))geometry.dispose();for(const material of materials.values())material.dispose();
   void audioContext?.close();sound.detach(audioOwner);host.replaceChildren();}
  const exitSaves=new WeakMap(),scoreRequests=new WeakMap();let exitPaused=false;
  function submitScore(current,endTick){

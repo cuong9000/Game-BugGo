@@ -1,4 +1,46 @@
-import {CanvasTexture,CircleGeometry,Color,Group,HemisphereLight,InstancedMesh,Mesh,MeshBasicMaterial,MeshStandardMaterial,Object3D,SRGBColorSpace} from '../house/vendor.js';
+import {CanvasTexture,CircleGeometry,RingGeometry,Color,Group,HemisphereLight,InstancedMesh,Mesh,MeshBasicMaterial,MeshStandardMaterial,Object3D,SRGBColorSpace} from '../house/vendor.js';
+
+import {TRACK_LENGTH,trackPosition} from './combat-racing.js';
+
+// Each visible cheese adds four instance transforms, never a new scene subtree.
+export function createTrackCheese(world,geo,capacity){
+ const wedgeMat=new MeshStandardMaterial({color:0xffc31d,roughness:.38,emissive:0xff7a09,emissiveIntensity:.48});
+ const spotMat=new MeshBasicMaterial({color:0xe66a0a,toneMapped:false});
+ const ringMat=new MeshBasicMaterial({color:0xffcb23,toneMapped:false});
+ const rim=new RingGeometry(.285,.333,24);
+ function instances(g,m,n){
+  const parts=new InstancedMesh(g,m,n);
+  parts.frustumCulled=false;
+  world.add(parts);return parts;
+ }
+ const wedges=instances(geo.cheese,wedgeMat,capacity);
+ const spots=instances(geo.sphere,spotMat,capacity*2);
+ const rings=instances(rim,ringMat,capacity);
+ const batches=[wedges,spots,rings],pose=new Object3D(),dot=new Object3D();
+ const marks=[[-.095,.225,.101,.055],[.08,.225,.055,.071]];
+ return {
+  update(game,time,preview){
+   let count=0;
+   if(!preview)for(const [i,item] of game.cheese.entries()){
+    if(item.collected||item.progress<=game.progress-2||item.progress>=game.progress+TRACK_LENGTH*.6)continue;
+    const p=trackPosition(item.progress,item.lane);
+    pose.position.set(p.x,p.y+.125,p.z);
+    pose.rotation.set(-Math.PI/2,0,0);pose.scale.setScalar(1);pose.updateMatrix();
+    rings.setMatrixAt(count,pose.matrix);
+    pose.position.y=p.y+.54+Math.sin(time*3+i)*.08;
+    pose.rotation.set(.34,time*1.8+i,0,'YXZ');pose.scale.setScalar(1.23);pose.updateMatrix();
+    wedges.setMatrixAt(count,pose.matrix);
+    for(const [j,[x,y,z,r]] of marks.entries()){
+     dot.position.set(x,y,z);dot.scale.set(r,.018,r);dot.updateMatrix();
+     dot.matrix.premultiply(pose.matrix);spots.setMatrixAt(count*2+j,dot.matrix);
+    }
+    count++;
+   }
+   for(const m of batches){m.count=m===spots?count*2:count;m.visible=count>0;if(count)m.instanceMatrix.needsUpdate=true;}
+  },
+  dispose(){for(const m of batches){m.removeFromParent();m.dispose();m.material.dispose();}rim.dispose();}
+ };
+}
 
 export function createRacingArt(world,{shape,geo,environment=true}){
  const owned=[],textureCanvas=document.createElement('canvas');textureCanvas.width=textureCanvas.height=512;const ctx=textureCanvas.getContext('2d');
@@ -50,7 +92,9 @@ export function createRacingArt(world,{shape,geo,environment=true}){
  const budgets={low:24,medium:48,high:80};
  function burst(x,z,tint,count=12){let used=0;count=Math.ceil(count*(quality==='low'?.4:quality==='medium'?.7:1));for(let i=0;i<budgets[quality]&&used<count;i++){const p=pool[i];if(p.ttl>0)continue;used++;const angle=Math.random()*Math.PI*2;Object.assign(p,{x,y:.25,z,life:.5,ttl:.5,vx:Math.cos(angle)*1.2,vz:Math.sin(angle)*1.2});color.setHex(tint);particles.setColorAt(i,color);}if(particles.instanceColor)particles.instanceColor.needsUpdate=true;}
  function update(dt,p,speed,nitro,drift,reduced){if(dt>.035)slow+=dt;else slow=Math.max(0,slow-dt);if(slow>2){quality=quality==='high'?'medium':'low';slow=0;}cooldown-=dt;if(!reduced&&Math.abs(speed)>5&&cooldown<=0){burst(p.x,p.z,nitro?0x9bdfff:drift?0xffca66:0xd8c5a3,nitro?4:2);cooldown=.08;}
-  for(let i=0;i<pool.length;i++){const v=pool[i];v.ttl=Math.max(0,v.ttl-dt);if(v.ttl){v.x+=v.vx*dt;v.z+=v.vz*dt;v.y+=dt*.6;dummy.position.set(v.x,v.y,v.z);dummy.scale.setScalar(.11*v.ttl/v.life);}else dummy.scale.setScalar(0);dummy.updateMatrix();particles.setMatrixAt(i,dummy.matrix);}particles.instanceMatrix.needsUpdate=true;
+  let lastActive=-1;
+  for(let i=0;i<pool.length;i++){const v=pool[i];v.ttl=Math.max(0,v.ttl-dt);if(v.ttl){lastActive=i;v.x+=v.vx*dt;v.z+=v.vz*dt;v.y+=dt*.6;dummy.position.set(v.x,v.y,v.z);dummy.scale.setScalar(.11*v.ttl/v.life);}else dummy.scale.setScalar(0);dummy.updateMatrix();particles.setMatrixAt(i,dummy.matrix);}
+  particles.count=lastActive+1;particles.visible=lastActive>=0;particles.instanceMatrix.needsUpdate=true;
  }
  function reset(){for(const p of pool)p.ttl=0;update(0,{x:0,z:0},0,false,false,true);}
  reset();return {shadow,kartShadow,enrichMouse,animateMouse,cheeseDetails,burst,update,reset,get stats(){return{quality,active:pool.filter(p=>p.ttl>0).length,budget:budgets[quality]};},setQuality(value){if(budgets[value])quality=value;},dispose(){world.remove(particles);particles.dispose();owned.forEach(r=>r.dispose());}};

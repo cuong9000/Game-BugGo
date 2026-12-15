@@ -1,0 +1,142 @@
+[
+  {
+    "mobile": false,
+    "keyboardOrTouch": true,
+    "pause": true,
+    "restart": true,
+    "confirmExit": true,
+    "lifecycleCycles": 7,
+    "canvasCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "memory": [
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      },
+      {
+        "geometries": 407,
+        "textures": 5
+      }
+    ],
+    "performanceSample": {
+      "fps": 75.42675664968714,
+      "p95FrameMs": 13.5,
+      "drawCalls": 109,
+      "triangles": 128246,
+      "memory": {
+        "geometries": 431,
+        "textures": 8
+      }
+    },
+    "replay": {
+      "score": 34872,
+      "level": 10,
+      "caught": 207,
+      "seconds": 216.6,
+      "distance": 2764.4633333333077,
+      "perfectDodge": 0,
+      "bestCombo": 114
+    },
+    "late": {
+      "time": 210.29999999999998,
+      "distance": 2653.5833333333226,
+      "score": 34816,
+      "level": 10
+    },
+    "errors": [],
+    "overflow": false,
+    "guestScorePosts": 0
+  },
+  {
+    "mobile": true,
+    "keyboardOrTouch": true,
+    "pause": true,
+    "restart": true,
+    "confirmExit": true,
+    "lifecycleCycles": 7,
+    "canvasCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "memory": [
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      },
+      {
+        "geometries": 397,
+        "textures": 5
+      }
+    ],
+    "performanceSample": {
+      "fps": 75.44672402382528,
+      "p95FrameMs": 13.5,
+      "drawCalls": 109,
+      "triangles": 128246,
+      "memory": {
+        "geometries": 421,
+        "textures": 8
+      }
+    },
+    "replay": {
+      "score": 45628,
+      "level": 10,
+      "caught": 216,
+      "seconds": 222.4,
+      "distance": 2866.543333333294,
+      "perfectDodge": 0,
+      "bestCombo": 111
+    },
+    "late": {
+      "time": 210.2,
+      "distance": 2651.823333333323,
+      "score": 43820,
+      "level": 10
+    },
+    "errors": [],
+    "overflow": false,
+    "guestScorePosts": 0
+  }
+]

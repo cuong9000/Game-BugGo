@@ -391,3 +391,132 @@ Lệnh vẽ giảm 114 ở cả hai cấu hình. Lưới chi tiết riêng cho c
 | Chuyển động | 2 → 2,5 | Chớp mắt, nghiêng đầu, nhúc nhích tai và hạ tay khi vào đua. |
 | Giao diện | 2 → 2,5 | Khổ dọc đặt tiêu đề và hướng dẫn dưới xe, khổ ngang đặt bên trái. |
 | Bằng chứng hiệu năng | 2 → 2,5 | Có ảnh, video, số liệu tài nguyên trước và sau cùng hai lượt đua hoàn chỉnh. |
+
+<a id="mouse-night"></a>
+## Chuột trộm phô mai · Đường đua đêm · 15/12/2026
+
+[So sánh trước và sau](mouse-night/compare.html) · [Video](mouse-night/driver.webm) · [Đường đua dọc](mouse-night/final-mobile-race.jpg) · [Mèo đuổi](mouse-night/final-desktop-cat.jpg) · [Ngang nhỏ](mouse-night/controls-568.jpg)
+
+Tất cả thay đổi hiển thị nằm trong `public/mouse/`. `night-circuit.js` và `kitchen-track.js` dựng cảnh bếp và vẽ vật liệu bằng Three.js và CanvasTexture. `house-driver.js` và `premium-karts.js` phụ trách kính, khăn, thân xe và đèn. `racing-art.js` và `combat-visuals.js` dựng phô mai, mèo và hộp vật phẩm. `game.js` và `game.css` tích hợp ánh sáng và đồng hồ. Các mô hình được tạo trực tiếp bằng mã, không cần tài nguyên ngoài. Giữ nguyên mô phỏng, đường chạy và cách tính điểm.
+
+### Kiểm tra tại localhost
+
+- `npm.cmd run build:house` thành công. `npm.cmd test` đạt 445/445. Hai ca mới ở `test/mouse-night.test.mjs` kiểm tra phụ kiện, vị trí phô mai và giải phóng các nhóm đối tượng.
+- `node reports/mouse-night/layout.mjs` đạt 7 kích thước màn chờ và 6 kích thước khi chơi, bật giảm chuyển động. Đã kiểm tra bằng ảnh và vị trí nhận chạm của nút. [Bố cục](mouse-night/layout.json).
+- `node reports/mouse-night/check.mjs final` ghi khung hình màn chờ, xuất phát, đua, mèo tới và truy đuổi trên Chrome 1440×900 và giả lập cảm ứng 390×844. [Mẫu đo](mouse-night/final-results.json) · [Phân tích ảnh](mouse-night/metrics.json).
+- `node reports/mouse-night/check.mjs after` hoàn thành hai lượt đua khách 5 vòng, đối chiếu 420 điểm trên máy tính và 395 điểm trên giả lập bằng `replayCombatRacing`, kiểm tra tạm dừng, tiếp tục, chơi lại, quay về nhà và vào lại ba lần. Không ghi nhận lỗi trang, WebGL hoặc yêu cầu gửi điểm khách. [Dữ liệu từng lượt](mouse-night/after-results.json).
+- Video Chrome 1152×720 giải mã đủ 644 khung hình trong 25,76 giây. Chưa đo điện thoại thật và chưa thử lưu điểm bằng tài khoản đăng nhập.
+
+### Số liệu kết xuất
+
+Cùng góc máy đầu ván, đối chiếu với [bản xe vàng trước đó](mouse-3d/after-results.json). Đỉnh trong lượt đua là giá trị cao nhất lấy mẫu theo từng khung hình từ đầu vòng thứ nhất đến khi về đích.
+
+| Mẫu | Lệnh vẽ | Tam giác | Hình học | Texture |
+|---|---:|---:|---:|---:|
+| Máy tính trước → sau | 345 → 148 | 487092 → 270766 | 578 → 480 | 10 → 13 |
+| Điện thoại giả lập trước → sau | 323 → 148 | 476556 → 269994 | 568 → 472 | 10 → 13 |
+| Đỉnh máy tính | 170 | 289772 | 486 | 13 |
+| Đỉnh giả lập | 163 | 291390 | 478 | 13 |
+| Mục tiêu máy tính | 300 | 750000 | 300 | 60 |
+| Mục tiêu di động | 150 | 300000 | 200 | 40 |
+
+Các lưới cùng hình được vẽ theo nhóm, màu sơn xe được lưu theo đỉnh và các hạt không hoạt động được bỏ qua. Đèn, cửa sổ và bóng nền dùng vật liệu tạo sẵn ở đầu ván. Số hình học tính cả ngôi nhà vẫn vượt mục tiêu trên cả hai cấu hình. Sau khi về nhà vẫn còn 405 và 398 hình học dùng chung. Lệnh vẽ trên giả lập còn vượt ngưỡng ở một số đoạn.
+
+### Đánh giá hình ảnh khi chơi theo thang 0–3
+
+| Tiêu chí | Trước → sau | Quan sát |
+|---|---|---|
+| Phong cách | 2 → 2,5 | Vạch đua, bảng hiệu ca rô, màu cam và xanh ngọc lặp lại trên xe, đường và đồng hồ. |
+| Nhân vật | 2 → 2,5 | Kính nằm trên trán. Cánh gió và dãy đèn hậu giúp nhận xe khi nhìn từ sau. |
+| Đối thủ và chướng ngại | 1,5 → 2 | Mèo có tai nhọn, vằn lưng, vòng cổ, chân và đuôi theo nhịp chạy. |
+| Vật phẩm | 1,5 → 2 | Vòng vàng bám mặt đường, hộp xanh giữ dấu hỏi hướng về phía tay đua. |
+| Không gian | 1,5 → 2,5 | Đường qua bếp, cửa sổ có nhiều lớp nhà và cổng đích dễ nhận biết. |
+| Vật liệu | 1,5 → 2,5 | Mặt đường có vệt lốp, viền phản quang, nền lát gạch và nhãn trên hộp. |
+| Ánh sáng | 1,5 → 2,5 | Độ chênh sáng P95–P5 ở đầu ván máy tính tăng từ 87 lên 173,6. |
+| Chuyển động | 2 → 2,5 | Mèo nhún trước khi vồ. Xe nghiêng theo tay lái. Hạt chỉ được vẽ khi hoạt động. |
+| Giao diện | 2 → 2,5 | Vòng tốc độ đổi theo vận tốc, đồng hồ và nút tạm dừng tách rời ở 568×320. |
+| Kiểm chứng | 2,5 → 2,5 | Có ảnh cùng góc máy trước và sau, hai lượt phát lại và thống kê giới hạn thiết bị. |
+
+<a id="roach-3d"></a>
+## Gián sinh tồn · 15/12/2026
+
+[So sánh trước và sau](roach-3d/compare.html) · [Video Chrome 1152×720](roach-3d/runner.webm) · [Bố cục](roach-3d/layout.json) · [Thao tác và phát lại](roach-3d/browser-results.json) · [Số đo](roach-3d/metrics.json)
+
+### Phạm vi và kiểm thử
+
+- Trong `public/cockroach/`, `runner-hero.js` tạo khớp, tư thế và vật liệu của gián. `runner-track.js` tạo mặt đường, đèn, bóng tiếp xúc và góc máy. `runner-art.js` và `runner-world.js` vẽ 4 khu, 7 vật cản và 9 loại thức ăn. `game.js` và `game.css` nối màn chờ, cảnh chạy, thông báo, nút và dọn tài nguyên. Tất cả hình được dựng tại chỗ bằng Three.js và Canvas. Không thay đổi luật, cấu hình hoặc định dạng phát lại.
+- `npm run build:house` thành công. `npm test` đạt 447/447. `node --test --test-isolation=none test/roach-armor.test.mjs test/roach-visuals.test.mjs` đạt 6/6, gồm tư thế, khớp chân, màu Dash, giải phóng vật liệu, góc máy và tái sử dụng cảnh.
+- Chạy từ `sites/buggo` với Chrome, Playwright Core và máy chủ tại `http://127.0.0.1:4174/`. Dùng `node reports/roach-3d/screens.mjs after`, `node reports/roach-3d/layout.mjs` và `node reports/roach-3d/play.mjs`. Ảnh trước thay đổi được chụp bằng tham số `before` ở bản cũ.
+- Kiểm tra màn chờ khi giảm chuyển động ở 1440×900, 1024×768, 768×1024, 390×844, 320×568, 568×320 và 844×390. Nút chơi nằm trong vùng nhìn ở cả 7 kích thước. Thử vùng bấm Dash, tạm dừng và về nhà ở 4 kích thước điện thoại.
+- Thử bàn phím và vuốt cảm ứng giả lập, đổi làn, nhảy, trượt, Dash, tạm dừng, tiếp tục, mất mạng, kết quả, chơi lại, xác nhận thoát và chế độ đồ họa thấp. Kiểm thử chờ chuyển làn hoàn tất. Không có lỗi trang hoặc WebGL được ghi nhận. Hai lượt khách không gửi điểm online.
+- Để kiểm tra các đoạn xa, chạy nhanh các bước mô phỏng thật đến giây 210, điều khiển né vật cản rồi để gián va chạm đến hết lượt. Phát lại bằng seed và chuỗi lệnh cho đúng 34.872 điểm trên máy tính và 45.628 điểm trên điện thoại giả lập. Chưa thử điện thoại thật, đăng nhập hoặc gửi điểm bằng tài khoản thật.
+
+### Tài nguyên
+
+Giá trị lớn nhất trong 3 ảnh trước và 6 ảnh sau trên mỗi cấu hình. Các ảnh sau gồm cả phòng khách, nhà kho và bồn rửa. Số liệu không đại diện cho mọi khung hình.
+
+| Mẫu | Lệnh vẽ | Tam giác | Hình học | Texture |
+|---|---:|---:|---:|---:|
+| Máy tính trước → sau | 127 → 139 | 30.064 → 136.810 | 414 → 432 | 5 → 8 |
+| Mục tiêu máy tính | 300 | 750.000 | 300 | 60 |
+| Điện thoại giả lập trước → sau | 124 → 130 | 30.016 → 135.908 | 404 → 422 | 5 → 8 |
+| Mục tiêu di động | 150 | 300.000 | 200 | 40 |
+
+Số hình học của renderer dùng chung với ngôi nhà vượt mục tiêu trên cả hai cấu hình từ trước khi cập nhật. Sau mỗi lần thoát trong sáu lần vào lại, bộ đếm ổn định ở 407 hình học trên máy tính và 397 trên giả lập, cùng 5 texture và một canvas. Chỉ số khung hình trong báo cáo trình duyệt lấy mẫu ngắn trên máy chạy Chrome, không dùng để suy ra tốc độ trên điện thoại thật.
+
+### Đánh giá hình ảnh theo thang 0–3
+
+| Tiêu chí | Trước → sau | Quan sát |
+|---|---|---|
+| Phong cách | 1,5 → 2,5 | Màu đồng, xanh ngọc và sọc cảnh báo nối màn chờ với đường chạy. |
+| Nhân vật | 1 → 2,5 | Mắt có phản sáng, lông mày dày, mũ nổi gờ và cặp cánh nhìn rõ từ phía sau. |
+| Chướng ngại | 1,5 → 2 | Dép có quai sọc, vợt nằm ngang, bóng cảnh báo đổi màu khi đến gần. |
+| Vật phẩm | 1,5 → 2 | Vòng vàng tách thức ăn khỏi mặt đường và vùng cảnh báo. |
+| Không gian | 1 → 2,5 | Tủ bếp, ghế, kệ hàng và bồn rửa phân biệt bốn khu. |
+| Vật liệu | 1 → 2,5 | Giáp có độ bóng riêng, mặt sàn có mối ghép, bu lông và vạch làn. |
+| Ánh sáng | 1 → 2,5 | Chênh lệch độ sáng P95–P5 ở cảnh né dép tăng từ 89,7 lên 143,9 trên máy tính và từ 113,6 lên 130,8 trên giả lập. |
+| Chuyển động | 1,5 → 2,5 | Hai nhóm ba chân thay phiên chịu lực, cánh mở khi nhảy, râu ngả khi Dash. |
+| Giao diện | 1,5 → 2,5 | Khung hình dọc đặt nhân vật phía trên hướng dẫn. Nút Dash nằm ngoài làn chạy. |
+| Kiểm chứng hiệu năng | 2 → 2,5 | Có mẫu trước và sau, video và kiểm tra vào lại. Số hình học vẫn vượt mục tiêu. |
+
+<a id="house-pair"></a>
+## Chuột và gián theo mẫu ngôi nhà · 15/12/2026
+
+[Ảnh mẫu và so sánh](house-pair/compare.html) · [Ảnh và bộ đếm chuột](house-pair/mouse-after-results.json) · [Ảnh và bộ đếm gián](house-pair/roach-after-results.json) · [Đo hình ảnh](house-pair/metrics.json)
+
+Mẫu lấy từ mouse() và roach() trong `scripts/house-art.mjs` và hai ảnh xuất từ GLB ngôi nhà. Phạm vi gồm `public/house/mascot-details.js`, `public/mouse/house-driver.js`, `public/cockroach/runner-hero.js` và tỉ lệ gián ở màn chờ trong `public/cockroach/game.js`. Mắt dùng tỉ lệ gốc, thêm viền hổ phách mảnh và phản sáng. Giữ tư thế ngồi của chuột, mở chân gián khi chạy để nhìn từ sau. Không sửa GLB, xe, cảnh nền, điều khiển và luật chơi.
+
+- `npm run build:house` thành công. `npm test` đạt 447/447, gồm kiểm tra màu, mắt, tư thế và giải phóng tài nguyên trong `test/mouse-night.test.mjs`, `test/roach-armor.test.mjs` cùng các kiểm thử hiện có.
+- Chrome 1440×900 và giả lập cảm ứng 390×844, chế độ khách. Mở từng game, bắt đầu và chụp lúc chơi. Không ghi nhận lỗi trang, shader hoặc WebGL. Chưa thử thiết bị thật hoặc chơi trọn ván trong lần chỉnh nhân vật này.
+- So ba ảnh đầu tương ứng của mỗi game với bản trước ở mouse-night và roach-3d. Đây là giá trị lớn nhất trong mẫu đầu ván. Cảnh chung với ngôi nhà vẫn vượt mục tiêu 300 hình học trên máy tính và 200 trên điện thoại. Các mẫu đều dưới mục tiêu lệnh vẽ 300/150, tam giác 750.000/300.000 và texture 60/40.
+
+| Cảnh | Lệnh vẽ | Tam giác | Hình học | Texture |
+|---|---:|---:|---:|---:|
+| Chuột máy tính | 148 → 146 | 270.766 → 262.366 | 480 → 479 | 13 |
+| Chuột giả lập | 148 → 146 | 269.994 → 261.594 | 472 → 471 | 13 |
+| Gián máy tính | 109 → 106 | 128.258 → 81.666 | 431 → 428 | 8 |
+| Gián giả lập | 109 → 106 | 128.246 → 81.666 | 421 → 418 | 8 |
+
+### Đánh giá hình ảnh hai game theo thang 0–3
+
+| Tiêu chí | Trước → sau | Quan sát |
+|---|---|---|
+| Phong cách | 2 → 2,5 | Bỏ kính đua và giáp, đường nét giống hai nhân vật ở nhà. |
+| Nhân vật | 2 → 2,5 | Tai chuột tròn, râu gián có đầu tròn và cánh nâu đối xứng. |
+| Chướng ngại | 2 → 2 | Giữ nguyên vị trí các xe và dép trên đường. |
+| Vật phẩm | 2 → 2 | Phô mai và thức ăn vẫn tách biệt với nhân vật. |
+| Không gian | 2,5 → 2,5 | Giữ nguyên đường đua và hành lang ba làn. |
+| Vật liệu | 2 → 2,5 | Mắt bóng hơn da, gân nhỏ trên cánh bắt sáng khi chạy. |
+| Ánh sáng | 2,5 → 2,5 | Độ chênh sáng P95–P5 cảnh chạy máy tính của chuột 173,6 → 173,7 và gián 143,9 → 143,2. |
+| Chuyển động | 2,5 → 2,5 | Tai chuột theo đầu khi lái, chân gián mở ra khi chạy. |
+| Giao diện | 2,5 → 2,5 | Nút và chữ giữ vị trí, gián đứng gọn trong khung dọc. |
+| Kiểm chứng | 2,5 → 2,5 | Có ảnh mẫu, trước và sau, bộ đếm và kiểm thử tự động. |
+
+<a id="mouse-keys"></a>
+## Chuột trộm phô mai · Phím tắt PC · 15/12/2026
+
+[Đếm ngược](mouse-keys/launch.jpg) · [Đang đua](mouse-keys/desktop.jpg) · [Nhặt vật phẩm](mouse-keys/pickup.jpg) · [Cảm ứng](mouse-keys/touch.jpg) · [Kết quả kiểm tra](mouse-keys/checks.json)
+
+- `public/mouse/race-hud.js` đặt nhãn phím và aria-keyshortcuts trên nút để giữ nhãn E qua mỗi lần thay biểu tượng. `public/mouse/game.css` chỉ hiện nhãn mới khi thiết bị trỏ chính có độ chính xác cao. Không thêm lệnh hoặc đổi luật chơi.
+- `npm test` đạt 447/447. Chạy `node reports/mouse-keys/check.mjs` với Chrome, Playwright Core và máy chủ cục bộ ở cổng 4174. Kiểm tra nhãn khi đếm ngược, đua, nhặt và dùng đồ, chuyển làn, lùi, Drift, tạm dừng và tiếp tục.
+- Quan sát ở 1440×900, 1280×720, 1024×768, 768×600 và 720×540. Thanh hướng dẫn tránh cụm điều khiển và thông báo. Nhãn mới ẩn ở 390×844 và 844×390 cảm ứng giả lập. Dùng chế độ khách, chưa thử điện thoại thật. Không đo lại tốc độ dựng hình vì thay đổi chỉ liên quan đến giao diện HTML và CSS.

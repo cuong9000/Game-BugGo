@@ -1,4 +1,4 @@
-// Same warm colours and curved smile as the three house mascots in house-art.
+// Same warm colours and curved smile as the house mascots in house-art.
 import {ExtrudeGeometry,Shape} from './vendor.js';
 
 export const mascotColors=Object.freeze({
@@ -18,4 +18,16 @@ export function mascotSmile(){
   const geometry=new ExtrudeGeometry(path,{depth:.05,curveSegments:5,bevelSize:.036,bevelThickness:.032,bevelSegments:1});
   geometry.setIndex(Array.from({length:geometry.attributes.position.count},(_,i)=>i));
   return geometry;
+}
+
+// Same eye profile as eyes() in scripts/house-art.mjs, local to a blink pivot.
+// The narrow amber rim sits behind the pupil and both catchlights.
+export function paintMascotEye(eye,ball,radius,look){
+ const dot=(color,x,y,z,w,h,d)=>ball(eye,color,x*radius,y*radius,z*radius,w*radius,h*radius,d*radius);
+ const x=look/radius;
+ dot(mascotColors.white,0,0,0,1,1.115,.73);
+ dot(mascotColors.iris,x,.08,.552,.665,.78,.35);
+ dot(mascotColors.pupil,x,.08,.58,.637,.752,.365);
+ dot(0xffffff,x-.17,.38,.897,.19,.19,.08);
+ dot(0xfff9e8,x+.181,-.188,.919,.07,.074,.038);
 }

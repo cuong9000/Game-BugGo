@@ -2,7 +2,7 @@ import {
   BufferGeometry, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial,
   SphereGeometry, CylinderGeometry, CatmullRomCurve3, TubeGeometry, Vector3
 } from '../house/vendor.js';
-import {mascotColors, mascotSmile} from '../house/mascot-details.js';
+import {mascotColors, mascotSmile, paintMascotEye} from '../house/mascot-details.js';
 
 // Same pigments and relative face measurements as mouse() in scripts/house-art.mjs.
 // The arms, feet and tail follow the kart's seat and steering wheel.
@@ -21,38 +21,34 @@ function attach(parent,name,x=0,y=0,z=0){
 export function createHouseDriver(driver,{geometry,mesh,tube,batch}){
  const round=geometry('mouse-round',()=>new SphereGeometry(1,32,22));
  const small=geometry('mouse-detail',()=>new SphereGeometry(1,16,10));
- const ball=(root,color,x,y,z,w,h=w,d=w)=>mesh(root,w>.11?round:small,color,x,y,z,w,h,d,'soft');
+ const ball=(root,color,x,y,z,w,h=w,d=w)=>mesh(root,w>.14?round:small,color,x,y,z,w,h,d,'soft');
  const mouse=attach(driver,'mouse-body',0,.865,0);
- ball(mouse,bodyColor,0,.008,-.036,.407,.386,.325);
- ball(mouse,belly,0,.005,.154,.283,.292,.175);
+ ball(mouse,bodyColor,0,.008,-.036,.453,.399,.353);
+ ball(mouse,belly,.009,.005,.165,.312,.304,.188);
  const head=attach(driver,'mouse-head',0,1.45,.063);
  ball(head,coat,0,0,0,.534,.457,.423);
  const eyes=[],ears=[],hands=[];
  for(const s of sides){
   const ear=attach(head,'mouse-ear',s*.363,.362,-.098);
   ear.rotation.z=-s*.28;
-  ear.rotation.y=-s*.145;
+  ear.rotation.y=-s*.07;
   ball(ear,rim,0,0,0,.291,.327,.13);
-  ball(ear,0xb0aaca,0,.009,.041,.263,.293,.102);
-  ball(ear,0xd0849b,0,.014,.078,.216,.249,.078);
+  ball(ear,0x9894b4,0,.009,.041,.263,.293,.102);
+  ball(ear,0xd88fa1,0,.014,.078,.216,.249,.078);
   ball(ear,pink,0,.012,.091,.204,.232,.068);
-  ball(ear,0xffc1bd,-s*.026,-.036,.114,.149,.171,.051);
-  batch(ear,'mouse-ear:'+s,.43);
+  ball(ear,0xf9b9b9,-s*.026,-.036,.114,.149,.171,.051);
+  batch(ear,'mouse-ear:'+s,.345);
   ears.push(ear);
-  const eye=attach(head,'mouse-eye',s*.183,.092,.317);
+  const eye=attach(head,'mouse-eye',s*.183,.094,.309);
   eye.rotation.z=-s*.082;
-  ball(eye,mascotColors.white,0,0,0,.168,.186,.127);
-  ball(eye,mascotColors.iris,.019,.012,.073,.115,.134,.072);
-  ball(eye,mascotColors.pupil,.019,.018,.091,.105,.122,.066);
-  ball(eye,0xffffff,-.016,.063,.151,.033,.034,.014);
-  ball(eye,0xfffbe3,.052,-.028,.15,.014,.015,.008);
+  paintMascotEye(eye,ball,.166,.051);
   batch(eye,'mouse-eye',.135);
   eyes.push(eye);
   for(let j=0;j<2;j++){
-   const y=j*.073-.131;
-   tube(head,[[s*.177,y,.423],[s*.38,y+(j-.5)*.036,.47],[s*.589,y+(j-.5)*.102,.449]],.009,0x53445b,'mouse-whisker:'+s+':'+j);
+   const y=j*.084-.131;
+   tube(head,[[s*.196,y,.39],[s*.38,y+(j-.5)*.036,.43],[s*.58,y+(j-.5)*.093,.45]],.011,0x53445b,'mouse-whisker:'+s+':'+j);
   }
-  for(let j=0;j<3;j++)ball(head,0xaa91a2,s*(.143+.027*j),-.126+(j%2)*.027,.489-j*.013,.011);
+  for(let j=0;j<3;j++)ball(head,0xaa91a2,s*(.143+.027*j),-.126+(j%2)*.027,.477-j*.014,.011);
   const arm=attach(driver,'mouse-arm',s*.279,1.033,.065);
   tube(arm,[[0,0,0],[s*.074,-.032,.153],[-s*.089,-.06,.393]],.082,coat,'mouse-arm:'+s);
   ball(arm,foot,-s*.097,-.061,.411,.101,.095,.09);
@@ -61,16 +57,16 @@ export function createHouseDriver(driver,{geometry,mesh,tube,batch}){
   hands.push(arm);
   ball(mouse,foot,s*.251,-.18,.343,.133,.092,.178);
  }
- ball(head,muzzle,0,-.129,.368,.278,.154,.161);
- ball(head,nose,.004,-.066,.504,.104,.07,.074);
- ball(head,0xffede8,-.025,-.042,.573,.016,.01,.006);
- const mouth=attach(head,'mouse-smile',.015,-.174,.528);
+ ball(head,muzzle,.005,-.131,.347,.272,.15,.159);
+ ball(head,nose,.047,-.068,.487,.106,.068,.074);
+ ball(head,0xffede8,.018,-.044,.556,.016,.01,.006);
+ const mouth=attach(head,'mouse-smile',.028,-.178,.506);
  mouth.rotation.x=-.19;
- mesh(mouth,geometry('mouse-grin',mascotSmile),mascotColors.mouth,0,0,0,.126,.126,.126);
+ mesh(mouth,geometry('mouse-grin',mascotSmile),mascotColors.mouth,0,0,0,.116,.116,.116);
  ball(mouth,mascotColors.tongue,.009,-.061,.015,.053,.019,.012);
  batch(mouth,'mouse-lips',.37);
- batch(head,'mouse-face',.415);
- batch(mouse,'mouse-torso',.48);
+ batch(head,'mouse-face',.315);
+ batch(mouse,'mouse-torso',.38);
 
  const tail=attach(driver,'mouse-tail',-.245,.849,-.204);
  const path=[[-.06,0,0],[-.25,.058,-.19],[-.352,.067,-.578],[-.403,.104,-.876],
@@ -121,8 +117,8 @@ export function animateHouseDriver(kart,{time,speed,steer=0,hit,boost,won,reduce
 }
 
 // Keep each independent joint in one draw, with per-vertex albedo and shared finishes.
-export function batchPaintedParts(parent,geometry,materials,key,roughness){
- const parts=parent.children.filter(node=>node.isMesh&&!node.isInstancedMesh&&!node.children.length);
+export function batchPaintedParts(parent,geometry,materials,key,roughness,exclude=[]){
+ const parts=parent.children.filter(node=>node.isMesh&&!node.isInstancedMesh&&!node.children.length&&!exclude.includes(node)&&!node.material.vertexColors);
  if(!parts.length)return;
  const merged=geometry(key,()=>{
   const positions=[],normals=[],colors=[],indices=[];
@@ -130,8 +126,8 @@ export function batchPaintedParts(parent,geometry,materials,key,roughness){
    part.updateMatrix();
    const source=part.geometry.clone().applyMatrix4(part.matrix);
    const offset=positions.length/3,count=source.attributes.position.count;
-   positions.push(...source.attributes.position.array);
-   normals.push(...source.attributes.normal.array);
+   for(const v of source.attributes.position.array)positions.push(v);
+   for(const v of source.attributes.normal.array)normals.push(v);
    const {r,g,b}=part.material.color;
    for(let i=0;i<count;i++)colors.push(r,g,b);
    for(let i=0;i<(source.index?.count??count);i++)indices.push(offset+(source.index?source.index.getX(i):i));

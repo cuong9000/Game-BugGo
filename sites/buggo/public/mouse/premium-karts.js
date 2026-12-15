@@ -1,26 +1,24 @@
 import {createHouseDriver,animateHouseDriver,batchPaintedParts} from './house-driver.js';
-import {BoxGeometry,Group,Mesh,MeshStandardMaterial,SphereGeometry,CylinderGeometry,TorusGeometry,LatheGeometry,TubeGeometry,CatmullRomCurve3,Vector2,Vector3,Shape,ExtrudeGeometry,BufferGeometry,Float32BufferAttribute} from '../house/vendor.js';
+import {BoxGeometry,Group,Mesh,MeshStandardMaterial,SphereGeometry,CylinderGeometry,TorusGeometry,LatheGeometry,TubeGeometry,CatmullRomCurve3,Vector2,Vector3,Shape,ExtrudeGeometry,MeshBasicMaterial} from '../house/vendor.js';
 
 // All geometry/materials belong to this factory; six vehicles share cached resources.
 export function createKartFactory(){
  const geometries=new Map(),materials=new Map();
- let mergedId=0;
- function mergeDirect(parent,exclude=[]){const groups=new Map();for(const m of parent.children){if(!m.isMesh||m.isInstancedMesh||exclude.includes(m))continue;const key=m.material.uuid;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m);}for(const parts of groups.values()){if(parts.length<2)continue;const p=[],n=[],uv=[];for(const m of parts){m.updateMatrix();const clone=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();clone.applyMatrix4(m.matrix);for(const v of clone.attributes.position.array)p.push(v);for(const v of clone.attributes.normal.array)n.push(v);if(clone.attributes.uv)for(const v of clone.attributes.uv.array)uv.push(v);else for(let i=0;i<clone.attributes.position.count;i++)uv.push(0,0);clone.dispose();m.removeFromParent();}const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(p,3));g.setAttribute('normal',new Float32BufferAttribute(n,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeBoundingSphere();geometries.set('merged:'+mergedId++,g);const m=new Mesh(g,parts[0].material);m.castShadow=true;m.receiveShadow=true;parent.add(m);}}
  const geometry=(key,build)=>{if(!geometries.has(key))geometries.set(key,build());return geometries.get(key);};
  const material=(color,kind='paint')=>{const key=color+kind;if(!materials.has(key))materials.set(key,new MeshStandardMaterial({color,roughness:kind==='rubber'?.9:kind==='fur'?.83:kind==='metal'?.3:.36,metalness:kind==='metal'?.65:.03}));return materials.get(key);};
- const batch=(parent,key,roughness)=>batchPaintedParts(parent,geometry,materials,key,roughness);
+ const batch=(parent,key,roughness,exclude)=>batchPaintedParts(parent,geometry,materials,key,roughness,exclude);
  const orb=geometry('orb',()=>new SphereGeometry(1,16,10));
  function mesh(parent,geo,color,x,y,z,sx=1,sy=sx,sz=sx,kind){const m=new Mesh(geo,material(color,kind));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
- function rounded(w,h,d,r=.12){return geometry(`box:${w}:${h}:${d}:${r}`,()=>{const s=new Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelSize:r,bevelThickness:r,bevelSegments:2,curveSegments:4,steps:1});g.translate(0,0,-(d-2*r)/2);return g;});}
+ function rounded(w,h,d,r=.12){return geometry(`box:${w}:${h}:${d}:${r}`,()=>{const s=new Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);const g=new ExtrudeGeometry(s,{depth:d-2*r,bevelEnabled:true,bevelSize:r,bevelThickness:r,bevelSegments:1,curveSegments:3,steps:1});g.translate(0,0,-(d-2*r)/2);return g;});}
  function tube(parent,points,r,color,key,kind){return mesh(parent,geometry(key,()=>new TubeGeometry(new CatmullRomCurve3(points.map(p=>new Vector3(...p))),14,r,7,false)),color,0,0,0,1,1,1,kind);}
  const headGeo=geometry('sculpted-head',()=>{const g=new SphereGeometry(1,24,16),a=g.attributes.position;for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const front=Math.max(0,z);a.setXYZ(i,x*(1-.12*Math.max(0,y)),y*.9,z*.85+front*front*.16-.05);}g.computeVertexNormals();return g;});
  const bodyGeo=geometry('pear-body',()=>new LatheGeometry([new Vector2(0,0),new Vector2(.23,.03),new Vector2(.31,.18),new Vector2(.3,.35),new Vector2(.22,.52),new Vector2(.12,.62),new Vector2(0,.65)],18));
  const earGeo=geometry('curved-ear',()=>{const points=[];for(let i=0;i<=10;i++){const t=i/10*Math.PI/2;points.push(new Vector2(Math.sin(t)*.32,.08*Math.cos(t)));}return new LatheGeometry(points,24);});
  const wheelGeo=geometry('tire',()=>new TorusGeometry(.29,.115,10,28)),rimGeo=geometry('rim',()=>new CylinderGeometry(.2,.2,.17,16));
- const palettes=[0xa9aebb,0xa77b5f,0xf3eee5,0x454b5b,0xe0b66b,0xdfc9a9],paint=[0xffc94c,0xa5d9e5,0xde9163,0xca9d67,0x7acfc7,0xa6b4e9];
+ const palettes=[0xa9aebb,0xa77b5f,0xf3eee5,0x454b5b,0xe0b66b,0xdfc9a9],paint=[0xffab09,0xa5d9e5,0xde9163,0xca9d67,0x7acfc7,0xa6b4e9];
  function make(index){const group=new Group(),chassis=new Group(),driver=new Group(),wheels=[],cargo=[];group.add(chassis);chassis.add(driver);const color=paint[index],fur=palettes[index];
   mesh(chassis,rounded(1.28,.38,1.82,.13),color,0,.47,0);mesh(chassis,rounded(.8,.16,1.24,.06),0x393e4b,0,.33,0,1,1,1,'metal');
-  mesh(chassis,rounded(1.48,.15,.22,.06),0xe6e3d8,0,.42,1.04,1,1,1,'metal');mesh(chassis,rounded(1.48,.15,.22,.06),0x6f7783,0,.42,-1.02,1,1,1,'metal');
+  mesh(chassis,rounded(1.48,.15,.22,.06),index===0?0x25243a:0xe6e3d8,0,.42,1.04,1,1,1,'metal');mesh(chassis,rounded(1.48,.15,.22,.06),0x6f7783,0,.42,-1.02,1,1,1,'metal');
   mesh(chassis,rounded(.72,.55,.2,.08),0x635565,0,.8,-.29);mesh(chassis,rounded(.69,.12,.5,.04),0x53475a,0,.57,-.06);
   for(const side of [-1,1]){
    mesh(chassis,rounded(.28,.18,1.3,.06),color,side*.68,.61,0);
@@ -28,15 +26,15 @@ export function createKartFactory(){
    for(const z of [-.65,.66]){
     const pivot=new Group();pivot.position.set(side*.79,.35,z);chassis.add(pivot);wheels.push(pivot);
     const tire=mesh(pivot,wheelGeo,0x30313b,0,0,0,1,1,1,'rubber');tire.rotation.y=Math.PI/2;
-    const rim=mesh(pivot,rimGeo,0xd6e0e3,0,0,0,1,1,1,'metal');rim.rotation.z=Math.PI/2;
-    mesh(pivot,orb,color,side*.13,0,0,.025,.095,.095);
+    const rim=mesh(pivot,rimGeo,index===0?0x272339:0xd6e0e3,0,0,0,1,1,1,'metal');rim.rotation.z=Math.PI/2;
+    mesh(pivot,orb,index===0?0xff5b0b:color,side*.13,0,0,.025,.095,.095);
     const tread=geometry('tread',()=>new BoxGeometry(.185,.034,.061));
     for(let k=0;k<20;k++){
      const a=k*Math.PI/10;
      mesh(pivot,tread,0x3f3e49,0,Math.sin(a)*.391,Math.cos(a)*.391).rotation.x=Math.PI/2-a;
     }
     if(index===0){
-     mesh(pivot,geometry('hub-ring',()=>new TorusGeometry(.189,.017,6,24)),0x414454,side*.098,0,0).rotation.y=Math.PI/2;
+     mesh(pivot,geometry('hub-ring',()=>new TorusGeometry(.189,.017,6,24)),0xffb10e,side*.098,0,0).rotation.y=Math.PI/2;
      for(let j=0;j<5;j++){
       const a=j*Math.PI*.4;
       mesh(pivot,geometry('hub-stud',()=>new CylinderGeometry(.018,.02,.033,6)),0x695762,side*.105,Math.sin(a)*.133,Math.cos(a)*.133).rotation.z=Math.PI/2;
@@ -53,10 +51,46 @@ export function createKartFactory(){
   if(index===0){
    const hood=mesh(chassis,rounded(.98,.24,.55,.07),0xffc137,0,.71,.67);
    for(const [x,z,r] of [[-.337,.12,.071],[-.176,.003,.056],[.278,.061,.103],[.077,.137,.042],[.397,-.09,.037]]){
-    mesh(hood,orb,0xffdf7a,x,.19,z,r+.014,.01,r+.014);
+    mesh(hood,orb,0xffe791,x,.19,z,r+.014,.01,r+.014);
     mesh(hood,orb,0xe9951c,x,.193,z,r,.011,r);
    }
    batch(hood,'hood-spots',.33);
+   // A two-level splitter, brake ducts, sill guards and raised wing frame the yellow nose.
+   const panel=geometry('aero-panel',()=>new BoxGeometry(1,1,1));
+   function bar(color,x,y,z,w,h,d){return mesh(chassis,panel,color,x,y,z,w,h,d);}
+   const graphite=0x18182b,red=0xff3810,gold=0xffb008;
+   bar(graphite,0,.27,1.072,1.63,.082,.234);
+   bar(red,0,.265,1.191,1.64,.033,.018);
+   bar(0x090a15,0,.433,1.185,.78,.185,.031);
+   for(let j=-4;j<=4;j++)bar(0x535065,j*.075,.433,1.205,.024,.148,.014).rotation.z=-.31;
+   for(const s of [-1,1]){
+    bar(red,s*.564,.431,1.17,.3,.14,.051);
+    bar(graphite,s*.564,.431,1.199,.212,.086,.018);
+    bar(0x242338,s*.714,.81,.045,.28,.092,1.522).rotation.x=.045;
+    bar(gold,s*.715,.843,.05,.226,.067,1.485).rotation.x=.045;
+    bar(red,s*.84,.545,0,.089,.183,.712);
+    for(let j=-1;j<=1;j++)bar(graphite,s*.894,.56,j*.127,.027,.148,.054).rotation.x=.36;
+    bar(graphite,s*.456,.86,-.854,.069,.538,.128).rotation.x=-.31;
+    bar(red,s*.778,1.122,-.966,.064,.235,.438).rotation.x=.18;
+    for(let j=0;j<3;j++)bar(0xffdb49,s*(.41+j*.128),1.17,-.958,.07,.025,.27).rotation.y=s*.32;
+    bar(0x141827,s*.513,.631,-1.032,.42,.18,.112);
+    const nozzle=geometry('nozzle',()=>new CylinderGeometry(.121,.095,.25,16));
+    mesh(chassis,nozzle,0x453848,s*.45,.452,-1.128).rotation.x=Math.PI/2;
+    const lip=geometry('nozzle-lip',()=>new TorusGeometry(.106,.02,6,16));
+    mesh(chassis,lip,0xf59635,s*.45,.452,-1.252);
+   }
+   bar(graphite,0,1.114,-.958,1.562,.098,.316);
+   bar(red,0,1.115,-1.125,1.562,.058,.026);
+   const lamps=new Group();chassis.add(lamps);lamps.name='kart-lights';
+   for(const s of [-1,1]){
+    for(let i=0;i<3;i++)mesh(lamps,panel,0xff2314,s*(.394+i*.113),.63,-1.092,.074,.11,.024).rotation.z=s*.22;
+    mesh(lamps,orb,0xfff9b4,s*.572,.648,1.024,.074,.059,.024);
+    mesh(lamps,orb,0xff5c0e,s*.45,.452,-1.251,.088,.088,.008);
+    mesh(lamps,panel,0xffec92,s*.556,.435,1.211,.168,.027,.013);
+   }
+   batch(lamps,'kart-bulbs',.2);
+   const bulbs=new MeshBasicMaterial({vertexColors:true,toneMapped:false});materials.set('bulbs',bulbs);
+   lamps.children[0].material=bulbs;
    for(const side of [-1,1]){
     mesh(chassis,orb,0x70472b,side*.572,.644,.949,.119,.101,.05);
     mesh(chassis,orb,0xffeba0,side*.572,.644,.974,.094,.078,.052);
@@ -90,14 +124,16 @@ export function createKartFactory(){
   if(index===1||index===5){const scarfColor=index===1?0xd96b59:0x72b7ca;mesh(driver,geometry('scarf',()=>new TorusGeometry(.22,.06,7,16)),scarfColor,0,1.12,.04).rotation.x=Math.PI/2;tube(driver,[[.13,1.1,-.06],[.26,1.03,-.28],[.3,.92,-.44]],.09,scarfColor,'scarf-tail:'+index);}
   for(const ear of ears)batch(ear,'rival-ear:'+index,.57);
   for(const eye of eyes)batch(eye,'rival-eye',.19);
-  mergeDirect(driver,[mouse,head,mouth]);
+  batch(driver,'rival-body:'+index,.58,[mouse,head,mouth]);
   return {mouse,head,ears,eyes,hands,tail,mouth};
   }
   // Number plates are mesh bars with one through six short embossed marks.
   mesh(chassis,rounded(.48,.25,.06,.02),0xfff8df,0,.52,-1.15);const digits=['bc','abged','abgcd','fgbc','afgcd','afgecd'],segments={a:[0,.085,.13,.025],g:[0,0,.13,.025],d:[0,-.085,.13,.025],f:[-.075,.043,.025,.075],b:[.075,.043,.025,.075],e:[-.075,-.043,.025,.075],c:[.075,-.043,.025,.075]};for(const key of digits[index]){const [x,y,w,h]=segments[key];mesh(chassis,rounded(w,h,.025,.005),0x6a5350,x,.52+y,-1.19);}
   for(let j=0;j<3;j++){const c=mesh(chassis,rounded(.16,.12,.18,.02),0xffd362,(j-1)*.2,.87,-.42);c.visible=false;cargo.push(c);}
   const attachments={};for(const [name,x,y,z] of [['RearLeftWheelFX',-.79,.2,-.65],['RearRightWheelFX',.79,.2,-.65],['FrontLeftWheelFX',-.79,.2,.66],['FrontRightWheelFX',.79,.2,.66],['ExhaustFX',.45,.48,-1.14],['WeaponSpawnFX',0,.8,1],['ShieldFX',0,.9,0],['GroundFX',0,.02,0],['CenterImpactFX',0,.65,0]]){const a=new Group();a.position.set(x,y,z);chassis.add(a);attachments[name]=a;}
-  mergeDirect(chassis,[engine,...cargo]);mergeDirect(engine);
+  batch(chassis,'racing-shell:'+index,.34,[engine,...cargo]);
+  batch(engine,'motor-fins',.42);
+  batch(steering,'steering-wheel',.44);
   return{group,chassis,driver,...rider,wheels,cargo,steering,engine,attachments};
  }
  function animate(kart,{time,speed,steer=0,boost=false,hit=false,won=false,reduced=false,preview=false},dt){const moving=Math.min(1,speed/12),lean=reduced?0:steer*.12;kart.driver.rotation.z+=(-lean-kart.driver.rotation.z)*(1-Math.exp(-dt*12));kart.driver.rotation.x=reduced?0:boost?-.1:0;kart.driver.position.y=reduced?0:Math.sin(time*3)*.008+Math.sin(time*18)*moving*.012;kart.steering.rotation.z=-steer*.35;

@@ -1,0 +1,74 @@
+[
+  {
+    "mobile": false,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 443,
+        "textures": 13,
+        "frame": 206,
+        "calls": 42,
+        "triangles": 152448,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 479,
+        "textures": 13,
+        "frame": 222,
+        "calls": 146,
+        "triangles": 258722,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "race",
+        "geometries": 479,
+        "textures": 13,
+        "frame": 477,
+        "calls": 146,
+        "triangles": 262366,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "stats": [
+      {
+        "label": "ready",
+        "geometries": 434,
+        "textures": 13,
+        "frame": 428,
+        "calls": 41,
+        "triangles": 152408,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "start",
+        "geometries": 471,
+        "textures": 13,
+        "frame": 468,
+        "calls": 143,
+        "triangles": 258658,
+        "points": 0,
+        "lines": 0
+      },
+      {
+        "label": "race",
+        "geometries": 471,
+        "textures": 13,
+        "frame": 795,
+        "calls": 146,
+        "triangles": 261594,
+        "points": 0,
+        "lines": 0
+      }
+    ],
+    "errors": []
+  }
+]

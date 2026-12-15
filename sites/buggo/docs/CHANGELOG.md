@@ -1,5 +1,29 @@
 # Changelog
 
+## Chuột trộm phô mai · Phím tắt PC · 15/12/2026
+
+- Hiển thị phím lái và lùi trên cụm trái, Q, F, Shift và E trên cụm phải. Khi hết đếm ngược, hướng dẫn W/↑ chuyển thành Space để Drift. Có thêm nhắc phím R và Esc. Giữ nguyên cách điều khiển và bố cục cảm ứng. [Xem ảnh](../reports/mouse-keys/desktop.jpg).
+
+
+## Chuột và gián theo mẫu ngôi nhà · 15/12/2026
+
+- Chuột trộm phô mai bỏ kính và khăn đua, trở lại dáng tai hồng, mắt tròn và ria mảnh của chuột ở bếp. Gián sinh tồn bỏ mũ, khăn và giáp, trở lại dáng đứng với mặt cam, bụng vàng và hai cánh nâu có gân nhỏ.
+- Dùng chung cách dựng mắt Three.js, giữ tư thế lái xe và chuyển động chạy, nhảy, trượt. Bản này thay thế phần phụ kiện nhân vật trong các mục trước cùng ngày. [Đối chiếu với ngôi nhà](../reports/house-pair/compare.html).
+
+
+## Gián sinh tồn · 15/12/2026
+
+- Màn chờ hiển thị gián 3D đội mũ, đeo khăn và mặc giáp đồng. Sáu chân chạy luân phiên, cánh tách ra khi nhảy, râu ngả về sau khi Dash.
+- Làm mới đường chạy ba làn với vạch phản quang, đèn từng khu và cảnh báo bên dưới vật cản. Dùng tên khu vực đang hiển thị để sửa lỗi thông báo chuyển cảnh mỗi 250 m.
+- Giữ nguyên điều khiển, va chạm, tính điểm và phát lại. [Xem ảnh và video](../reports/roach-3d/compare.html).
+
+
+## 2026-12-15 · Chuột trộm phô mai trên đường đua đêm
+
+- Chuột Xám đeo kính đua và khăn đỏ. Xe phô mai có cánh gió, cản trước thấp, đèn hậu và mâm bánh đồng màu.
+- Dựng đường đua đêm trong căn bếp, thêm cửa sổ nhìn ra thành phố, đèn treo, vạch phản quang, biển chỉ cua và cổng đích. Đổi mặt đồng hồ, bản đồ và các phím điều khiển theo màu của xe.
+- Mèo mướp chạy sau xe, cúi người trước khi vồ. Phô mai có vòng sáng ở mặt đường, hộp vật phẩm hướng về phía xe đến. [Xem bản đua đêm](../reports/mouse-night/compare.html) · [Video](../reports/mouse-night/driver.webm).
+
 ## 2026-12-15 · Chuột trộm phô mai theo mẫu ở gian bếp
 
 - Dựng Chuột Xám bằng Three.js với tai hồng, mắt bóng, mõm sáng màu và đuôi cong. Chuột giơ phô mai trên màn chờ và cầm vô lăng khi đua.
