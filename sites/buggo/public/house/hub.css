@@ -62,6 +62,15 @@ body.hub-route {
   box-shadow: 0 3px 0 #5c513f60, 0 8px 21px #263c2e21;
   transition: background-color .16s ease, transform .16s ease;
 }
+.hub-stage .hub-tools .hub-tool[data-hud="theme"][aria-pressed="true"] {
+  background: linear-gradient(#444c9b, #263570 60%, #152354);
+  border-color: #adbff7;
+  color: #ffda76;
+  box-shadow: inset 0 2px 2px #c5d2ff66, 0 4px 0 #101e4b, 0 7px 7px #080b234d;
+}
+.hub-stage .hub-tools .hub-tool[data-hud="theme"][aria-pressed="true"] svg {
+  filter: drop-shadow(0 0 3px #ffc23788);
+}
 .hub-tool[aria-pressed="true"] { background: #efd7ad; }
 .hub-tool:hover:not(:disabled) { transform: translateY(-2px); background: #fff0be; }
 .hub-tool:active:not(:disabled) { transform: translateY(1px); }
@@ -272,6 +281,23 @@ body.hub-route {
 .hub-route [data-hub-panel] .page-intro { padding-block: 0 14px; }
 .hub-route [data-hub-panel] .page-intro h1 { font-size: clamp(1.7rem, 6vw, 2.45rem); }
 
+/* Keep five utilities clear of the 3D sign on short, wide screens. */
+@media (max-width: 840px) and (orientation: landscape) {
+  .hub-stage:is([data-house-state="WELCOME_GATE"],[data-house-state="HOUSE_OVERVIEW"]) {
+    --hud-top: max(10px, env(safe-area-inset-top));
+    --hud-right: max(10px, env(safe-area-inset-right));
+    --hud-size: 42px;
+    --hud-gap: 4px;
+  }
+}
+@media (max-width: 760px) and (min-aspect-ratio: 1/1),
+       (max-width: 540px) and (min-aspect-ratio: 4/5) {
+  .hub-stage[data-house-state="WELCOME_GATE"] .hub-tools {
+    flex-direction: column;
+    max-height: calc(100dvh - var(--hud-top) - var(--hud-bottom));
+    flex-wrap: wrap-reverse;
+  }
+}
 @media (max-width: 540px) {
   .hub-stage {
     --hud-top: max(10px, env(safe-area-inset-top));
@@ -282,12 +308,24 @@ body.hub-route {
     --hud-gap: 4px;
     --hud-logo-width: 93px;
   }
+  .hub-stage[data-house-state="HOUSE_OVERVIEW"] .hub-logo {
+    max-width: calc(100% - 5 * var(--hud-size) - 4 * var(--hud-gap) - 6px);
+  }
   .hub-tool { border-radius: 13px; }
   .hub-tools .hub-tool svg { width: 20px; height: 20px; }
 }
 @media (max-width: 345px) {
   .hub-stage { --hud-size: 38px; --hud-logo-width: 80px; }
   .hub-stage[data-house-state="GAMEPLAY"] { --hud-logo-width: clamp(64px, 25vw, 80px); }
+}
+@media (max-width: 740px) and (min-aspect-ratio: 4/5) and (max-aspect-ratio: 7/5) {
+  .hub-stage[data-house-state="HOUSE_OVERVIEW"] {
+    --hud-size: clamp(38px, 10.5vw, 42px);
+    --hud-gap: 4px;
+  }
+  .hub-stage[data-house-state="HOUSE_OVERVIEW"] .hub-logo {
+    max-width: 16vw;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hub-tool { transition: none; }

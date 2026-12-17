@@ -520,3 +520,15 @@ Mẫu lấy từ mouse() và roach() trong `scripts/house-art.mjs` và hai ảnh
 - `public/mouse/race-hud.js` đặt nhãn phím và aria-keyshortcuts trên nút để giữ nhãn E qua mỗi lần thay biểu tượng. `public/mouse/game.css` chỉ hiện nhãn mới khi thiết bị trỏ chính có độ chính xác cao. Không thêm lệnh hoặc đổi luật chơi.
 - `npm test` đạt 447/447. Chạy `node reports/mouse-keys/check.mjs` với Chrome, Playwright Core và máy chủ cục bộ ở cổng 4174. Kiểm tra nhãn khi đếm ngược, đua, nhặt và dùng đồ, chuyển làn, lùi, Drift, tạm dừng và tiếp tục.
 - Quan sát ở 1440×900, 1280×720, 1024×768, 768×600 và 720×540. Thanh hướng dẫn tránh cụm điều khiển và thông báo. Nhãn mới ẩn ở 390×844 và 844×390 cảm ứng giả lập. Dùng chế độ khách, chưa thử điện thoại thật. Không đo lại tốc độ dựng hình vì thay đổi chỉ liên quan đến giao diện HTML và CSS.
+
+<a id="house-theme"></a>
+## Ngôi nhà · Ngày và đêm · 16/12/2026
+
+[Ảnh ngày và đêm](house-theme/compare.jpg) · [Các kích thước](house-theme/compare.html) · [Dữ liệu từng cảnh](house-theme/results.json) · [Kiểm tra trên Chrome](house-theme/check.mjs)
+
+- `public/house/hub.js` và `hub.css` thêm nút cạnh âm thanh, lưu `buggo.house.theme` trong trình duyệt và giới hạn nút ở hai góc nhìn của ngôi nhà. `world.js` vẽ sao và trăng. `night.js`, `daylight.js` và `view.js` điều phối màu trời, đèn và ánh sáng khi vào hoặc thoát game.
+- `npm run build:house` thành công. `npm test` đạt 448/448, bao gồm `test/house-theme.test.mjs` kiểm tra đèn và vật liệu trên mô hình GLB phát hành, cùng việc khôi phục ánh sáng ban ngày.
+- Chạy `node reports/house-theme/check.mjs` từ thư mục ứng dụng với Playwright Core, Chrome và máy chủ cục bộ cổng 4174. Đạt trên 1440×900, 390×844, 320×568, 390×390, 568×320, 768×1024 và 844×390. Cả cổng chào và toàn cảnh đều dùng một canvas. Trăng nằm ngoài vùng logo và các nút. Kiểm tra bằng chuột, phím cách và cảm ứng giả lập, bao gồm giảm chuyển động, đổi liên tục, tải lại và quay về cổng. Không ghi nhận lỗi JavaScript hay lỗi console.
+- Từ cảnh đêm, mở Chuột trộm phô mai, bắt đầu chơi và quay lại màn chọn phòng. Nút đổi cảnh ẩn khi chơi, không có đèn đêm trong game. Khi trở về, sáu đèn phòng bật lại. Kiểm tra tài khoản khách giả lập, không gửi điểm.
+- `node reports/house-theme/journeys.mjs` mở và thoát [cả sáu game](house-theme/journeys.json) trong một phiên trên Chrome 1280×720, đồ họa thấp, giảm chuyển động. Nút ẩn trong cả sáu game và lựa chọn ban đêm vẫn giữ sau mỗi lần quay lại. [Cổng chào khi kết thúc](house-theme/returned.jpg). Máy chủ cục bộ chưa cấu hình dịch vụ trực tuyến và trả 503 khi Tắc kè xin mã lượt chơi. Bài thử dùng tài khoản khách và mã lượt giả lập. Chưa kiểm tra lưu điểm trực tuyến.
+- Trên Chrome 1440×900, số lệnh vẽ mỗi khung hình mẫu ở cổng là 247 ban ngày và 234 ban đêm, toàn cảnh là 309 và 283. Ở cổng 390×844 mức đồ họa thấp, số đo là 229 và 224. Luôn có 5 texture ở các ảnh mẫu. Số lượng đối tượng hình học và texture ổn định khi lặp chu kỳ đổi cảnh. Chưa kiểm tra hoặc đo FPS trên điện thoại thật.

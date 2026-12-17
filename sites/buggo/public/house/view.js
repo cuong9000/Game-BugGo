@@ -12,6 +12,7 @@ import { houseState as state } from "./states.js";
 import { createAmbient } from "./ambient.js";
 import { finishSurface } from "./surfaces.js";
 import { addSky } from "./world.js";
+import { createHouseLighting } from "./night.js";
 import { createArenaActors } from "./arena-actors.js";
 import { createArenaPortrait } from "./arena-portrait.js";
 import { createMapRenderSession } from "./map-render-session.js";
@@ -21,7 +22,7 @@ import {createResidents} from "./residents.js";
 import {medallion,woodPlaque} from "./medallion.js";
 
 
-export async function createHouseView(surface, { signal, reduced, onLoss, projectLabel, startAtGate }) {
+export async function createHouseView(surface, { signal, reduced, onLoss, projectLabel, startAtGate, night = false }) {
   const renderer = new WebGLRenderer({ alpha: false, antialias: true, powerPreference: "high-performance" });
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
@@ -107,6 +108,22 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
   const rooms = new Map();
   let mode = state.loading;
   let ambient, residents, lightPools, clock = 0;
+  let lighting;
+  const theme = { value: Number(night) };
+  function setNight(enabled) {
+    night = enabled;
+    gsap.killTweensOf(theme);
+    function update() {
+      lighting.set(theme.value);
+      invalidate();
+    }
+    if (!motionEnabled || reduced.matches) {
+      theme.value = Number(enabled);
+      update();
+    } else {
+      gsap.to(theme,{value:Number(enabled),duration:.58,ease:"sine.inOut",onUpdate:update});
+    }
+  }
   const drift = new Vector2();
   surface.addEventListener("pointermove", e=>{
     if(mode!==state.gate || e.pointerType!=="mouse")return;
@@ -199,7 +216,8 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
 
   function draw() {
     sky.position.copy(camera.position);
-    lightPools(!arena && !miniGame);
+    lighting.frame(aspect, mode===state.gate || (mode===state.enteringGate && camera.position.z>=gateLayout.z-1.75), clock);
+    lightPools(!arena && !miniGame,sky.material.uniforms.night.value);
     if (shadowWarmupFrames > 0) {
       // A few forced updates prevent an empty shadow texture from presenting
       // as a large black polygon on browsers that restore WebGL asynchronously.
@@ -432,10 +450,14 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
 
   function travel(returning, onInterior, onDone) {
     const { start, end, curve, progress, room } = motion;
+    gsap.killTweensOf(theme);
+    if (returning) theme.value = Number(night);
     mode = returning ? state.returning : state.focus;
     controls.enabled = false;
     const update = () => {
       const t = progress.value;
+      // Restore daylight before a game takes its renderer snapshot.
+      lighting.set(theme.value * Math.max(0,1-t*1.65));
       curve.getPointAt(t, position);
       if (!returning && mode === state.focus && position.z <= 4.3) {
         mode = state.interior;
@@ -522,6 +544,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       timeline=journey=null;
       mode=reverse?state.gate:state.overview;
       setWelcomeMeshes(reverse);
+      if (reverse) showDollhouse(false);
       centerSun(reverse?gateLayout.x:0,reverse?gateLayout.z:0);
       setPose(reverse?welcomePose(aspect):defaultPose);
       controls.enabled=!reverse;
@@ -561,6 +584,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     destroyed = true;
     mapEnvironment?.dispose();
     timeline?.kill();
+    gsap.killTweensOf(theme);
     gsap.killTweensOf(doors);
     for (const entry of rooms.values()) gsap.killTweensOf(entry.characters.scale);
     cancelAnimationFrame(frame);
@@ -640,6 +664,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
         ]
       });
     }
+    lighting = createHouseLighting({model,sky,scene,sun,hemi,fill,rim,plaque});
     lightPools=addLightPools(model,graphics);
     gate = await prepareWelcomeGate(model,probe);
     residents = createResidents(model,model.getObjectByName("welcome-gate-garden"));
@@ -654,7 +679,11 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       setWelcomeMeshes(false);
     }
     ambient = createAmbient(model);
+    lighting.set(theme.value);
     residents(0,null,startAtGate);
+    // A still gate may only draw once. Keep the cutaway and its lights
+    // out of the sky behind the roof, even during the first shadow pass.
+    if (startAtGate && (reduced.matches || night)) showDollhouse(false);
     shadowWarmupFrames = 4;
     renderer.shadowMap.needsUpdate = true;
   } catch (error) {
@@ -671,6 +700,7 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
     controls.enableDamping = !reduced.matches;
     if (reduced.matches) {
       timeline?.progress(1);
+      if (gsap.isTweening(theme)) setNight(night);
       ambient.reset();
       gate.clearSweep();
     }
@@ -798,9 +828,11 @@ export async function createHouseView(surface, { signal, reduced, onLoss, projec
       restoreRendererState();
       syncSize();
     },
+    setNight,
     setAmbient(enabled) {
       motionEnabled = enabled;
       if (!enabled) {
+        if (mode === state.gate) showDollhouse(false);
         ambient.reset();
         gate.clearSweep();
       }

@@ -27,19 +27,23 @@ export function daylightProbe() {
 // the actual furniture. No fullscreen blur pass or extra render target.
 export function addLightPools(model, graphics) {
   const plane=new PlaneGeometry(1,1);
-  const material=shaft=>new ShaderMaterial({
+  const night={value:0};
+  const material=(shaft,nightOnly=false)=>new ShaderMaterial({
+    uniforms:{night},
     transparent:true, depthWrite:false, blending:AdditiveBlending,
     vertexShader:`varying vec2 st;
       void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 st;
+      uniform float night;
       void main(){
         vec2 p=st-.5;
         float a=${shaft?`(1.-smoothstep(.12,.37,abs(p.x+.26*p.y)))*smoothstep(.0,.84,st.y)*(1.-smoothstep(.82,1.,st.y))*.126`:
           `pow(max(0.,1.-length(p)*2.),2.6)*.69`};
-        gl_FragColor=vec4(1.,.63,.21,a);
+        a *= ${shaft?"1.-night":nightOnly?"night*.72":"1.+night*.57"};
+        gl_FragColor=vec4(1.,.63-.15*night,.21-.10*night,a);
       }`
   });
-  const halo=material(false), beam=material(true);
+  const halo=material(false), beam=material(true), glow=material(false,true);
   function pool(parent,x,y,z,w,h,mat) {
     const light=new Mesh(plane,mat);
     light.position.set(x,y,z);
@@ -48,17 +52,46 @@ export function addLightPools(model, graphics) {
     return light;
   }
   const porch=model.getObjectByName("welcome-gate-garden");
-  for(const s of [-1,1])pool(porch,s*1.68,2.38,.65,1.45,1.45,halo);
+  const lanterns=[];
+  for(const s of [-1,1]){
+    lanterns.push(pool(porch,s*1.68,2.38,.65,1.45,1.45,halo));
+    pool(porch,s*3.65,2.15,-.17,4.55,4.55,glow);
+    pool(porch,s*3.65,5.056,.67,3.54,3.54,glow);
+  }
+  // Reuse a small emissive panel on the back wall of rooms without a lamp.
+  const sconce=new ShaderMaterial({
+    uniforms:{night}, transparent:true, depthWrite:false, blending:AdditiveBlending,
+    vertexShader:glow.vertexShader,
+    fragmentShader:`varying vec2 st;
+      uniform float night;
+      void main(){
+        vec2 p=vec2(st.x-.5,st.y-.68);
+        float bulb=1.-smoothstep(.06,.077,length(p*vec2(1.,1.75)));
+        float halo=exp(-length(p)*9.);
+        float pool=(1.-smoothstep(.06,.63,length(p)))*(1.-smoothstep(.0,.08,p.y))
+                   *(1.-smoothstep(.02,.21-p.y*.39,abs(p.x)));
+        gl_FragColor=vec4(1.,.55+.37*bulb,.12+.55*bulb,night*min(1.,bulb+halo*.8+pool*.4));
+      }`
+  });
+  for (const [id,x] of [["mouse-smash",.24],["jumping-box",.25],["ant-smash",.85]]) {
+    pool(model.getObjectByName("interior-"+id),x,2.31,-2.025,2.42,2.42,sconce);
+  }
   for(const [id,x] of [["mouse-smash",-.77],["hungry-gecko",-.26],["ninja-cat",.78],
     ["jumping-box",-1.02],["crazy-fly",.55],["ant-smash",-.83]]){
     const parent=model.getObjectByName("interior-"+id);
     pool(parent,x+.18,1.59,-1.42,2.14,2.64,beam).rotation.x=-.53;
     if(id==="hungry-gecko")pool(parent,1.49,2,-1.17,1.67,1.67,halo);
+    if(id==="ninja-cat")pool(parent,1.28,2.34,-.99,1.69,1.69,glow);
     if(id==="crazy-fly")pool(parent,1.32,1.24,-1.56,1.35,1.35,halo);
   }
-  return enabled=>{
-    halo.visible=enabled && graphics.tier>0;
-    beam.visible=enabled && graphics.tier===2;
+  return (enabled,amount=0)=>{
+    if (amount!==night.value) {
+      night.value=amount;
+      for (const lamp of lanterns) lamp.scale.set(1.45+amount*1.74,1.45+amount*1.74,1);
+    }
+    sconce.visible=glow.visible=enabled && amount>0;
+    halo.visible=enabled && (graphics.tier>0 || amount>0);
+    beam.visible=enabled && graphics.tier===2 && amount<1;
   };
 }
 

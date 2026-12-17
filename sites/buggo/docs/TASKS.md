@@ -1,5 +1,10 @@
 # BugGO — Backlog & Phase Gates
 
+## Ngôi nhà · Ngày và đêm · 16/12/2026
+
+- [x] Đặt nút đổi ngày và đêm cạnh nút âm thanh ở cổng và màn chọn phòng. Ghi nhớ lựa chọn trong trình duyệt.
+- [x] Dựng trăng và sao trên bầu trời 3D, bật đèn ở cửa chính, bốn ô cửa sổ và sáu phòng. Giữ ánh sáng riêng trong game và khôi phục cảnh đã chọn khi quay về. [So sánh](../reports/house-theme/compare.html) · [Kiểm thử](../reports/frontend-interaction-qa.md#house-theme)
+
 ## Chuột trộm phô mai · Phím tắt PC · 15/12/2026
 
 - [x] Gắn phím tắt trên các nút lái xe và hành động, hướng dẫn xuất phát và Drift theo thời điểm. Kiểm tra lúc nhặt đồ và trên giao diện cảm ứng. [Ảnh PC](../reports/mouse-keys/desktop.jpg) · [Kiểm thử](../reports/frontend-interaction-qa.md#mouse-keys).

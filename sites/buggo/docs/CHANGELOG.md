@@ -1,5 +1,10 @@
 # Changelog
 
+## Ngôi nhà · Ngày và đêm · 16/12/2026
+
+- Nhấn biểu tượng trăng cạnh nút âm thanh để ngắm trời sao, đèn hiên và ánh đèn sau rèm. Nhấn mặt trời để trở về ban ngày. Nút có ở cổng chào và màn chọn sáu phòng. [Xem ảnh ngày và đêm](../reports/house-theme/compare.jpg)
+- Ngôi nhà mặc định là ban ngày và ghi nhớ lần chọn gần nhất trên trình duyệt. Chuyển cảnh tức thời nếu người chơi tắt chuyển động môi trường hoặc bật chế độ giảm chuyển động của hệ thống.
+
 ## Chuột trộm phô mai · Phím tắt PC · 15/12/2026
 
 - Hiển thị phím lái và lùi trên cụm trái, Q, F, Shift và E trên cụm phải. Khi hết đếm ngược, hướng dẫn W/↑ chuyển thành Space để Drift. Có thêm nhắc phím R và Esc. Giữ nguyên cách điều khiển và bố cục cảm ứng. [Xem ảnh](../reports/mouse-keys/desktop.jpg).

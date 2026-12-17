@@ -11,6 +11,9 @@ const byId = new Map(rooms.map(room => [room.id, room]));
 const playable = rooms.find(room => room.id === "hungry-gecko" && room.game.status === "active")
   ?? rooms.find(room => room.game.status === "active");
 const ambientKey = "buggo.house.ambient";
+const themeKey = "buggo.house.theme";
+const moonIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 2a10 10 0 1 0 11 12.2A8.4 8.4 0 0 1 11 2Z"/><path d="m17 1 1.2 3.7L22 6l-3.8 1.3L17 11l-1.3-3.7L12 6l3.7-1.3Z"/></svg>`;
+const sunIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2.6M12 20.4V23M1 12h2.6M20.4 12H23M4.2 4.2l1.9 1.9m11.8 11.8 1.9 1.9m0-15.6-1.9 1.9M6.1 17.9l-1.9 1.9" stroke="currentColor" stroke-linecap="round"/></svg>`;
 let passedWelcome = false;
 const gear = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 2-.6 2.9-1.8 1-2.8-.9-2 3.4L5 10.5v2L2.8 15l2 3.4 2.8-.9 1.8 1 .6 3h4l.6-3 1.8-1 2.8.9 2-3.4-2.2-2.5v-2l2.2-2.1-2-3.4-2.8.9-1.8-1L14 2Z"/><circle cx="12" cy="12" r="3"/></svg>`;
 
@@ -26,6 +29,7 @@ function content() {
     <div class="hub-hud">
       <img class="hub-logo" src="/assets/buggo-logo.png" width="180" height="60" alt="BugGO">
       <div class="hub-tools" role="group" aria-label="Tiện ích">
+        ${tool("theme", "Chế độ ban đêm", moonIcon)}
         ${tool("sound", "Tắt âm thanh", icon("sound", 22))}
         ${tool("leaderboard", "Bảng xếp hạng", icon("trophy", 23))}
         ${tool("profile", "Tài khoản", icon("user", 22))}
@@ -64,6 +68,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   const feedback = stage.querySelector("[data-house-feedback]");
   const label = stage.querySelector("[data-house-label]");
   const sound = stage.querySelector('[data-hud="sound"]');
+  const theme = stage.querySelector('[data-hud="theme"]');
   const returnButton = stage.querySelector('[data-hud="home"]');
   const pauseButton = stage.querySelector('[data-hud="pause"]');
   const gameScreen = stage.querySelector("[data-hub-game]");
@@ -77,6 +82,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   const pointers = new Set();
   let phase = state.loading;
   let ambient = setting(ambientKey) !== "false";
+  let night = setting(themeKey) === "night";
   let dragging;
   let chosen;
   let interiorReady = false;
@@ -110,6 +116,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     if (value !== state.gameplay) pauseButton.hidden = true;
     returnButton.hidden = value === state.gameplay && chosen?.game.id === 'crazy-fly';
     const atGate = value === state.gate;
+    theme.hidden = fallback || !(atGate || value === state.overview);
     surface.tabIndex = (atGate || value === state.overview) && !fallback ? 0 : -1;
     surface.setAttribute("aria-label", atGate ? "Mở cổng chào BugGO" : "Chọn phòng trong ngôi nhà 3D");
     keys.textContent = atGate
@@ -332,7 +339,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
       const { createHouseView } = await import("./view.js");
       if (signal.aborted) return;
       const startAtGate = !passedWelcome && !directPlay;
-      view = await createHouseView(surface, { signal, reduced, onLoss: showFallback, projectLabel, startAtGate });
+      view = await createHouseView(surface, { signal, reduced, onLoss: showFallback, projectLabel, startAtGate, night });
       if (signal.aborted || !view) return;
       notice.hidden = true;
       setPhase(startAtGate ? state.gate : state.overview,
@@ -358,11 +365,23 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
     highlight(keyboardRoom, true);
   }
 
+  function paintTheme() {
+    theme.innerHTML = night ? sunIcon : moonIcon;
+    theme.setAttribute("aria-pressed", String(night));
+    theme.title = night ? "Chuyển sang ban ngày" : "Chuyển sang ban đêm";
+  }
+
   stage.addEventListener("click", event => {
     const action = event.target.closest("[data-hud]")?.dataset.hud;
     if (action === "home") requestHome();
     else if (action === "pause") pauseFrame();
     else if (action === "sound") toggleSound(event);
+    else if (action === "theme" && view && (phase === state.gate || phase === state.overview)) {
+      night = !night;
+      setting(themeKey, night ? "night" : "day");
+      paintTheme();
+      view.setNight(night);
+    }
     else if (action === "leaderboard" || action === "profile") showPanel(action);
     else if (action === "settings") {
       pauseFrame();
@@ -455,6 +474,7 @@ export function mountHub(container, { startGame, openPanel, paintSound, toggleSo
   }, { signal });
 
   paintSound(sound);
+  paintTheme();
   updateAmbient();
   void loadScene();
 

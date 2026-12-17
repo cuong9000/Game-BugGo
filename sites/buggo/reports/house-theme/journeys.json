@@ -1,0 +1,41 @@
+{
+  "results": [
+    {
+      "game": "arena-action",
+      "started": true,
+      "hiddenInGame": true,
+      "returnedToNight": true
+    },
+    {
+      "game": "mouse",
+      "started": true,
+      "hiddenInGame": true,
+      "returnedToNight": true
+    },
+    {
+      "game": "spider",
+      "started": true,
+      "hiddenInGame": true,
+      "returnedToNight": true
+    },
+    {
+      "game": "defender",
+      "started": true,
+      "hiddenInGame": true,
+      "returnedToNight": true
+    },
+    {
+      "game": "ant",
+      "started": true,
+      "hiddenInGame": true,
+      "returnedToNight": true
+    },
+    {
+      "game": "roach",
+      "started": true,
+      "hiddenInGame": true,
+      "returnedToNight": true
+    }
+  ],
+  "errors": []
+}
